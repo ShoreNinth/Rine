@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.core.widget.NestedScrollView android:id="@id/scroll_view" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+        <LinearLayout android:orientation="vertical" android:paddingBottom="@dimen/card_margin" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/content_margin" android:layout_marginRight="@dimen/content_margin">
+            <com.google.android.material.card.MaterialCardView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/card_margin">
+                <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <LinearLayout android:orientation="horizontal" android:paddingLeft="16.0dip" android:paddingTop="8.0dip" android:paddingRight="16.0dip" android:paddingBottom="8.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/detail_filter_amount" android:layout_weight="1.0" style="@style/Text.Normal.SingleLine" />
+                        <com.google.android.material.chip.Chip android:textColor="?colorOutline" android:id="@id/tv_amount_start" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/detail_filter_min_amount" style="@style/DetailDatePicker.Chip" />
+                        <TextView android:textSize="@dimen/text_small" android:textColor="?android:textColorSecondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8.0dip" android:layout_marginRight="8.0dip" android:text="-" />
+                        <com.google.android.material.chip.Chip android:textColor="?colorOutline" android:id="@id/tv_amount_end" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/detail_filter_max_amount" style="@style/DetailDatePicker.Chip" />
+                    </LinearLayout>
+                    <LinearLayout android:orientation="horizontal" android:id="@id/layout_date" android:paddingLeft="16.0dip" android:paddingRight="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip">
+                        <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/detail_filter_date" android:layout_weight="1.0" style="@style/Text.Normal.SingleLine" />
+                        <com.google.android.material.chip.Chip android:textColor="?colorOutline" android:id="@id/tv_date_start" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/date_picker_date_start" style="@style/DetailDatePicker.Chip" />
+                        <TextView android:textSize="@dimen/text_small" android:textColor="?android:textColorSecondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8.0dip" android:layout_marginRight="8.0dip" android:text="-" />
+                        <com.google.android.material.chip.Chip android:textColor="?colorOutline" android:id="@id/tv_date_end" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/date_picker_date_end" style="@style/DetailDatePicker.Chip" />
+                    </LinearLayout>
+                    <HorizontalScrollView android:id="@id/layout_chip_date" android:paddingLeft="16.0dip" android:paddingRight="16.0dip" android:scrollbars="none" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip">
+                        <com.google.android.material.chip.ChipGroup android:layout_width="wrap_content" android:layout_height="wrap_content" app:singleLine="true">
+                            <com.google.android.material.chip.Chip android:id="@id/tv_all" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/detail_type_all" style="@style/DetailDatePicker.Chip" />
+                            <com.google.android.material.chip.Chip android:id="@id/tv_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/date_picker_date_1" style="@style/DetailDatePicker.Chip" />
+                            <com.google.android.material.chip.Chip android:id="@id/tv_week" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/date_picker_date_week" style="@style/DetailDatePicker.Chip" />
+                            <com.google.android.material.chip.Chip android:id="@id/tv_month" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/date_picker_date_month" style="@style/DetailDatePicker.Chip" />
+                            <com.google.android.material.chip.Chip android:id="@id/tv_year" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/date_picker_date_year" style="@style/DetailDatePicker.Chip" />
+                            <com.google.android.material.chip.Chip android:id="@id/tv_7" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/date_picker_date_7" style="@style/DetailDatePicker.Chip" />
+                            <com.google.android.material.chip.Chip android:id="@id/tv_30" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/date_picker_date_30" style="@style/DetailDatePicker.Chip" />
+                            <com.google.android.material.chip.Chip android:id="@id/tv_90" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/date_picker_date_90" style="@style/DetailDatePicker.Chip" />
+                            <com.google.android.material.chip.Chip android:id="@id/tv_180" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/date_picker_date_180" style="@style/DetailDatePicker.Chip" />
+                            <com.google.android.material.chip.Chip android:id="@id/tv_365" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/date_picker_date_365" style="@style/DetailDatePicker.Chip" />
+                        </com.google.android.material.chip.ChipGroup>
+                    </HorizontalScrollView>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView android:id="@id/card_other" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/card_margin">
+                <HorizontalScrollView android:paddingLeft="16.0dip" android:paddingRight="16.0dip" android:scrollbars="none" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <com.google.android.material.chip.ChipGroup android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:layout_marginBottom="8.0dip" app:chipSpacingVertical="-8.0dip">
+                        <com.google.android.material.chip.Chip android:id="@id/chip_image" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/detail_filter_image" style="@style/DetailDatePicker.Chip.Choice" />
+                        <com.google.android.material.chip.Chip android:id="@id/chip_refund" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/detail_filter_refund" style="@style/DetailDatePicker.Chip.Choice" />
+                        <com.google.android.material.chip.Chip android:id="@id/chip_preferential" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/detail_filter_preferential" style="@style/DetailDatePicker.Chip.Choice" />
+                        <com.google.android.material.chip.Chip android:id="@id/chip_include" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/detail_not_include_speeding" style="@style/DetailDatePicker.Chip.Choice" />
+                        <com.google.android.material.chip.Chip android:id="@id/chip_bx_wait" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/bx_wait" style="@style/DetailDatePicker.Chip.Choice" />
+                        <com.google.android.material.chip.Chip android:id="@id/chip_bx_finish" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/bx_finish" style="@style/DetailDatePicker.Chip.Choice" />
+                    </com.google.android.material.chip.ChipGroup>
+                </HorizontalScrollView>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/card_margin">
+                <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <dev.shoreninth.rine.widget.CommonOptionTextView android:id="@id/tv_book" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" app:optionPosition="none" app:optionTitle="@string/book" />
+                    <dev.shoreninth.rine.widget.CommonOptionTextView android:id="@id/tv_type" android:layout_width="fill_parent" android:layout_height="wrap_content" app:optionPosition="none" app:optionTitle="@string/detail_filter_type" />
+                    <dev.shoreninth.rine.widget.CommonOptionTextView android:id="@id/tv_account" android:layout_width="fill_parent" android:layout_height="wrap_content" app:optionPosition="none" app:optionTitle="@string/detail_filter_account" />
+                    <dev.shoreninth.rine.widget.CommonOptionTextView android:id="@id/tv_tag" android:layout_width="fill_parent" android:layout_height="wrap_content" app:optionPosition="none" app:optionTitle="@string/detail_filter_tag" />
+                    <dev.shoreninth.rine.widget.CommonOptionTextView android:id="@id/tv_member" android:layout_width="fill_parent" android:layout_height="wrap_content" app:optionPosition="none" app:optionTitle="@string/detail_filter_member" />
+                    <dev.shoreninth.rine.widget.CommonOptionTextView android:id="@id/tv_shop" android:layout_width="fill_parent" android:layout_height="wrap_content" app:optionPosition="none" app:optionTitle="@string/detail_shop_title" />
+                    <dev.shoreninth.rine.widget.CommonOptionTextView android:id="@id/tv_currency" android:layout_width="fill_parent" android:layout_height="wrap_content" app:optionPosition="none" app:optionTitle="@string/detail_filter_currency" />
+                    <dev.shoreninth.rine.widget.CommonOptionTextView android:id="@id/tv_bx" android:layout_width="fill_parent" android:layout_height="wrap_content" app:optionPosition="none" app:optionTitle="@string/detail_filter_bx" />
+                    <dev.shoreninth.rine.widget.CommonOptionTextView android:id="@id/tv_budget" android:layout_width="fill_parent" android:layout_height="wrap_content" app:optionPosition="none" app:optionTitle="@string/budget_label" />
+                    <dev.shoreninth.rine.widget.CommonOptionTextView android:id="@id/tv_remark" android:layout_width="fill_parent" android:layout_height="wrap_content" app:optionPosition="none" app:optionTitle="@string/auto_widget_remark" />
+                    <dev.shoreninth.rine.widget.CommonOptionTextView android:id="@id/tv_address" android:layout_width="fill_parent" android:layout_height="wrap_content" app:optionPosition="none" app:optionTitle="@string/detail_filter_location" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/card_margin">
+                <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <dev.shoreninth.rine.widget.CommonOptionTextView android:id="@id/tv_from" android:layout_width="fill_parent" android:layout_height="wrap_content" app:optionPosition="none" app:optionTitle="@string/detail_filter_from" />
+                    <dev.shoreninth.rine.widget.CommonOptionTextView android:id="@id/tv_check" android:layout_width="fill_parent" android:layout_height="wrap_content" app:optionPosition="none" app:optionTitle="@string/account_reconciliation_state" />
+                    <dev.shoreninth.rine.widget.CommonOptionTextView android:id="@id/tv_pre" android:layout_width="fill_parent" android:layout_height="wrap_content" app:optionPosition="none" app:optionTitle="@string/pre_state" />
+                    <dev.shoreninth.rine.widget.CommonOptionTextView android:id="@id/tv_link" android:layout_width="fill_parent" android:layout_height="wrap_content" app:optionPosition="none" app:optionTitle="@string/detail_link_name" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <LinearLayout android:orientation="vertical" android:id="@id/bottom_bar" android:paddingLeft="0.0dip" android:paddingRight="0.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" style="@style/CommonBottomLayout">
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/rv_common_list" android:paddingLeft="16.0dip" android:paddingRight="8.0dip" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:layout_marginBottom="6.0dip" />
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="16.0dip" android:layout_marginRight="16.0dip">
+            <com.google.android.material.button.MaterialButton android:id="@id/btn_rollback" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_marginRight="16.0dip" android:layout_marginBottom="12.0dip" android:text="@string/batch_rollback" android:layout_weight="1.0" style="?materialButtonOutlinedStyle" />
+            <com.google.android.material.button.MaterialButton android:id="@id/btn_save" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_marginBottom="12.0dip" android:text="@string/action_confirm" android:layout_weight="1.0" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

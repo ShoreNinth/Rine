@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="历史备注" style="@style/Text.Category" />
+    <dev.shoreninth.rine.widget.CommonSettingSwitch android:id="@id/layout_remark_link" android:layout_width="fill_parent" android:layout_height="wrap_content" app:cs_sub_title="@string/setting_remark_link_sub" app:cs_title="@string/setting_remark_link" />
+    <dev.shoreninth.rine.widget.CommonSettingSwitch android:id="@id/layout_remark_link_empty" android:layout_width="fill_parent" android:layout_height="wrap_content" app:cs_sub_title="未输入备注时不显示最近备注记录" app:cs_title="仅输入后显示历史备注" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="常用备注" style="@style/Text.Category" />
+    <dev.shoreninth.rine.widget.CommonSettingSwitch android:id="@id/layout_remark_common" android:layout_width="fill_parent" android:layout_height="wrap_content" app:cs_sub_title="@string/setting_remark_common_sub" app:cs_title="@string/setting_remark_common_title" />
+    <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/tv_manage" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="@string/setting_remark_common_manage" />
+</LinearLayout>

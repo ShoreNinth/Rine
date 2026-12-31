@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Base" parent="@style/Theme.Material3Expressive.Light.NoActionBar">
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="materialAlertDialogTheme">@style/Widget.Base.Dialog</item>
+        <item name="materialCardViewStyle">@style/Widget.Base.CardView</item>
+    </style>
+</resources>

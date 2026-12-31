@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/content_margin" android:layout_marginTop="8dp" android:layout_marginBottom="5dp"
+    app:cardBackgroundColor="@android:color/transparent" app:cardElevation="0dp" app:strokeWidth="0dp" app:cardCornerRadius="12dp" android:layout_marginRight="@dimen/content_margin"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="4.0dip" android:paddingRight="8.0dip" android:paddingBottom="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <com.google.android.material.checkbox.MaterialCheckBox android:id="@id/ckb" android:layout_width="56.0dip" android:layout_height="wrap_content" style="@style/CheckBoxOnlyShow" />
+        <LinearLayout android:orientation="vertical" android:paddingRight="16.0dip" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <TextView android:id="@id/tv_month" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.Normal" />
+            <TextView android:id="@id/tv_year" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1.0dip" style="@style/Text.Small" />
+        </LinearLayout>
+        <dev.shoreninth.rine.widget.AmountTextView android:id="@id/tv_month_balance" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.Amount.Medium" />
+        <ImageView android:id="@id/img_arrow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_group_arrow_right" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

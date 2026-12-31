@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  一点记自动记账无障碍服务配置。
+
+  说明：
+  - 只监听 packageNames 里的应用（运行时由一点记的 AutoAccessibilityService.onServiceConnected 设置）；
+  - typeWindowStateChanged 用于页面切换（付款成功页、账单详情页），
+    typeWindowContentChanged 用于页面内容加载完成（金额/商户文本后到）；
+  - flagIncludeNotImportantViews 必须开：微信/支付宝的金额文本节点常被标记为「不重要」；
+  - isAccessibilityTool=true（Android 12+）声明为辅助工具类无障碍服务。
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowContentChanged|typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackAllMask"
+    android:accessibilityFlags="flagDefault|flagIncludeNotImportantViews|flagRetrieveInteractiveWindows"
+    android:canPerformGestures="true"
+    android:canRequestEnhancedWebAccessibility="true"
+    android:canRequestFilterKeyEvents="true"
+    android:canRetrieveWindowContent="true"
+    android:description="@string/auto_service_des"
+    android:isAccessibilityTool="true"
+    android:notificationTimeout="0"
+    android:settingsActivity="dev.shoreninth.rine.auto.AutoSettingActivity" />

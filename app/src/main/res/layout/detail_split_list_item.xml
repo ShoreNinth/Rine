@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/content_margin" android:layout_marginRight="@dimen/content_margin" android:layout_marginBottom="@dimen/card_margin"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_weight="1.0">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="64.0dip" android:baselineAligned="false">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/layout_type" android:background="?selectableItemBackground" android:paddingLeft="16.0dip" android:paddingRight="12.0dip" android:layout_width="wrap_content" android:layout_height="fill_parent">
+                <ImageView android:id="@id/img_icon" android:layout_width="@dimen/icon_size" android:layout_height="@dimen/icon_size" />
+                <TextView android:ellipsize="end" android:gravity="center_vertical" android:id="@id/tv_type_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8.0dip" android:maxWidth="160.0dip" android:text="@string/new_detail_no_type" android:maxLines="1" app:drawableRightCompat="@drawable/ic_group_arrow_bottom" app:drawableTint="?colorControlNormal" style="@style/Text.Large" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center|right" android:orientation="vertical" android:id="@id/layout_amount" android:background="?selectableItemBackground" android:paddingRight="16.0dip" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+                <dev.shoreninth.rine.widget.AmountTextView android:textSize="24.0sp" android:ellipsize="end" android:gravity="center|right" android:id="@id/tv_amount" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="0.00" android:maxLines="1" app:autoSizeMaxTextSize="24.0sp" app:autoSizeMinTextSize="8.0sp" app:autoSizeTextType="uniform" app:lightFont="true" style="@style/Text.Amount" />
+            </LinearLayout>
+        </LinearLayout>
+        <include layout="@layout/include_line" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/layout_account" android:background="?selectableItemBackground" android:paddingRight="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:minHeight="54.0dip">
+            <TextView android:textColor="?colorOnSurfaceVariant" android:id="@id/tv_account_title" android:padding="16.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="16.0dip" android:text="@string/menu_account" style="@style/Text.OptionItemTitle" />
+            <LinearLayout android:gravity="center|right" android:orientation="horizontal" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                <ImageView android:id="@id/img_account" android:layout_width="@dimen/detail_item_icon" android:layout_height="@dimen/detail_item_icon" android:layout_marginRight="4.0dip" />
+                <TextView android:ellipsize="end" android:gravity="center|right" android:id="@id/tv_account" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.Normal" />
+            </LinearLayout>
+        </LinearLayout>
+        <include layout="@layout/include_line" />
+        <TextView android:ellipsize="end" android:id="@id/tv_remark" android:background="?selectableItemBackground" android:paddingLeft="16.0dip" android:paddingTop="16.0dip" android:paddingRight="16.0dip" android:paddingBottom="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:minHeight="54.0dip" android:hint="@string/new_detail_remark" android:maxLines="5" style="@style/Text.Normal" />
+        <include layout="@layout/include_line" />
+        <com.google.android.material.button.MaterialButton android:textColor="?colorError" android:layout_gravity="center_horizontal" android:id="@id/layout_remove" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/content_margin" android:layout_marginRight="@dimen/content_margin" android:text="@string/action_remove" app:icon="@drawable/ic_action_delete" app:iconGravity="textStart" app:iconTint="?colorError" style="@style/Widget.Material3Expressive.Button.TextButton" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

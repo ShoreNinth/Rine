@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:id="@id/tv_info" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/auto_config_pkg_info" style="@style/Text.Normal" />
+    <dev.shoreninth.rine.widget.CommonTextTipView android:textColor="?colorPrimary" android:id="@id/tv_tip" android:background="?selectableItemBackground" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" android:layout_marginBottom="16.0dip" app:help_enter="true" app:text_tip_text="@string/auto_custom_pkg_tip" />
+    <com.google.android.material.textfield.TextInputLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="16.0dip" android:hint="@string/auto_config_pkg_hint">
+        <com.google.android.material.textfield.TextInputEditText android:id="@id/edt" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    </com.google.android.material.textfield.TextInputLayout>
+    <com.google.android.material.button.MaterialButton android:id="@id/btn_save" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/action_save" />
+</LinearLayout>

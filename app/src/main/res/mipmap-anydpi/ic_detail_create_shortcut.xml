@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="@color/oentap_blue"
+        android:pathData="M24 0H84A24 24 0 0 1 108 24V84A24 24 0 0 1 84 108H24A24 24 0 0 1 0 84V24A24 24 0 0 1 24 0Z" />
+    <group android:scaleX="0.72" android:scaleY="0.72"
+        android:translateX="14" android:translateY="14">
+        <path android:strokeWidth="12" android:strokeColor="#FFFFFFFF"
+            android:strokeLineCap="round" android:pathData="M74 51A24 24 0 1 1 50 27" />
+        <path android:fillColor="#FFA5F5F9"
+            android:pathData="M70 18a10 10 0 1 1 -0.01 0Z" />
+    </group>
+</vector>

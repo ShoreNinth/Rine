@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@id/toolbar" android:layout_width="fill_parent" android:layout_height="wrap_content" app:navigationIcon="@drawable/ic_action_back" app:navigationIconTint="?colorControlNormal" style="@style/CommonToolbarStyle">
+        <com.google.android.material.button.MaterialButton android:layout_gravity="right" android:id="@id/btn_save" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/action_save" android:layout_marginEnd="4.0dip" style="@style/Widget.Material3Expressive.Button.TextButton" />
+    </com.google.android.material.appbar.MaterialToolbar>
+    <TextView android:id="@id/tv_time" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="16.0dip" android:layout_marginRight="16.0dip" style="@style/Text.Small" />
+    <EditText android:textSize="15.0sp" android:textColor="?colorOnSurface" android:gravity="center|left|top" android:id="@id/edt_value" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent" android:hint="@string/chart_summary_hint" android:cursorVisible="true" android:maxLength="3000" android:inputType="textMultiLine" android:importantForAutofill="no" style="@style/CommonEditText.Transparent" />
+</LinearLayout>

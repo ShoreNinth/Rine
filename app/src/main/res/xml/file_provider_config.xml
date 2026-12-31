@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <paths>
+        <cache-path name="camera" path="images" />
+        <cache-path name="cache_images" path="image_manager_disk_cache" />
+        <cache-path name="export" path="export" />
+        <files-path name="images" path="images" />
+    </paths>
+</resources>

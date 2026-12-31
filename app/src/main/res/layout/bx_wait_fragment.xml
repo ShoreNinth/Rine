@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <dev.shoreninth.rine.core.widget.EmptySwipeRecyclerView android:id="@id/rv_list" android:paddingTop="2.0dip" android:paddingBottom="10.0dip" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" />
+    <dev.shoreninth.rine.widget.EmptyView android:id="@id/empty_view" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/empty_view_margin" android:layout_marginBottom="@dimen/empty_view_margin" app:text="@string/bx_wait_empty" />
+    <LinearLayout android:orientation="horizontal" android:id="@id/layout_button" android:layout_width="fill_parent" android:layout_height="wrap_content" style="@style/CommonBottomLayout">
+        <com.google.android.material.checkbox.MaterialCheckBox android:id="@id/ckb_all" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/action_select_all" android:layout_weight="1.0" />
+        <LinearLayout android:gravity="right" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <dev.shoreninth.rine.widget.AmountTextView android:gravity="center|right" android:id="@id/tv_amount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0.00" style="@style/Text.Amount" />
+            <TextView android:id="@id/tv_count" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1.0dip" style="@style/Text.Small" />
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton android:enabled="false" android:id="@id/btn_bx" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16.0dip" android:layout_marginTop="12.0dip" android:layout_marginBottom="12.0dip" android:text="@string/bx" />
+    </LinearLayout>
+</LinearLayout>

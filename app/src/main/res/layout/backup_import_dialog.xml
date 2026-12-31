@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <dev.shoreninth.rine.core.widget.EmptyRecyclerView android:id="@id/rv_list" android:paddingLeft="@dimen/content_margin" android:paddingTop="@dimen/content_margin" android:paddingRight="@dimen/content_margin" android:paddingBottom="16.0dip" android:visibility="visible" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <LinearLayout android:orientation="vertical" android:id="@id/empty_view" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <TextView android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/tv_empty" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16.0dip" android:layout_marginTop="64.0dip" android:layout_marginRight="16.0dip" android:text="@string/backup_web_empty" android:drawablePadding="8.0dip" app:drawableTopCompat="@drawable/ic_backup_web_empty" style="@style/Text.EmptyTip" />
+        <com.google.android.material.button.MaterialButton android:layout_gravity="center_horizontal" android:id="@id/btn_empty" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24.0dip" android:text="@string/backup_web_login_label" style="@style/Widget.Material3Expressive.Button.TonalButton" />
+    </LinearLayout>
+</LinearLayout>

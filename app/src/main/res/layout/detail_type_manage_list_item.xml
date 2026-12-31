@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="?selectableItemBackground" android:layout_width="fill_parent" android:layout_height="56.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.checkbox.MaterialCheckBox android:id="@id/ckb" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16.0dip" android:layout_marginRight="-8.0dip" android:minWidth="0.0dip" android:minHeight="0.0dip" app:centerIfNoTextEnabled="false" style="@style/CheckBoxOnlyShow" />
+    <ImageView android:id="@id/img_move" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16.0dip" android:layout_marginRight="-8.0dip" android:src="@drawable/ic_arrow_right" />
+    <ImageView android:id="@id/img_icon" android:layout_width="@dimen/icon_size" android:layout_height="@dimen/icon_size" android:layout_marginLeft="16.0dip" />
+    <TextView android:id="@id/tv_name" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" style="@style/DetailSelectItem" />
+    <ImageView android:id="@id/img_commonly" android:background="?actionBarItemBackground" android:paddingLeft="16.0dip" android:paddingRight="16.0dip" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="fill_parent" android:src="@drawable/ic_star_outline" />
+</LinearLayout>

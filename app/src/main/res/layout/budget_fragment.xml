@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <dev.shoreninth.rine.core.widget.EmptySwipeRecyclerView android:id="@id/rv_list" android:paddingBottom="@dimen/has_fab_list_bottom_margin" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="@dimen/content_margin" android:layout_marginRight="@dimen/content_margin" />
+    <dev.shoreninth.rine.widget.EmptyView android:id="@id/empty_view" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="120.0dip" android:layout_marginBottom="@dimen/empty_view_margin" app:text="@string/budget_empty" />
+</FrameLayout>

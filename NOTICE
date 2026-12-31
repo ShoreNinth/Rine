@@ -1,0 +1,47 @@
+NOTICE
+======
+
+本仓库是 Backdrop 库的使用指南(指南、文档与代码模板),不是 Backdrop 库本身。
+
+上游项目
+--------
+Backdrop (AndroidLiquidGlass)
+Copyright Kyant0
+https://github.com/Kyant0/AndroidLiquidGlass
+License: Apache License 2.0
+https://www.apache.org/licenses/LICENSE-2.0
+
+Shapes
+Copyright Kyant0
+https://github.com/Kyant0/Shapes
+License: Apache License 2.0
+
+移植/改编的代码
+--------------
+以下文件改编自上游 Apache-2.0 代码(注释、包名、参数与版本降级保护为本仓库所作
+修改,逻辑与上游对应文件一致),分发时请保留本 NOTICE 与 Apache-2.0 许可声明:
+
+  assets/GlassButton.kt          ← catalog/components/LiquidButton.kt
+  assets/GlassToggle.kt          ← catalog/components/LiquidToggle.kt
+  assets/GlassSlider.kt          ← catalog/components/LiquidSlider.kt
+  assets/GlassBottomTabs.kt      ← catalog/components/LiquidBottomTabs.kt,
+                                   catalog/components/LiquidBottomTab.kt
+  assets/GlassDragUtils.kt       ← catalog/utils/DampedDragAnimation.kt,
+                                   catalog/utils/InteractiveHighlight.kt,
+                                   catalog/utils/DragGestureInspector.kt
+  assets/en/(同名文件)            与上面中文版代码逐行一致,仅注释语言不同
+
+本仓库原创的代码与文字
+----------------------
+  assets/GlassSurface.kt
+  assets/GlassBottomBar.kt
+  assets/GlassCapsuleBar.kt
+  assets/GlassBottomSheet.kt
+  assets/GlassHighlightStyles.kt
+  SKILL.md / SKILL.en.md / references/** / README.md
+  (依据上游公开文档与源码重写,未复制其图片资源)
+
+上游文档
+--------
+https://kyant.gitbook.io/backdrop
+文档与截图的版权归其作者所有;本仓库只链接,不转载图片。

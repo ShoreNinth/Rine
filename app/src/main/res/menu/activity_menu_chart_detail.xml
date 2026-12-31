@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:icon="@drawable/ic_action_chart_line" android:id="@id/action_line_chart" android:orderInCategory="101" android:title="@string/chart_action_month" app:showAsAction="always" />
+</menu>

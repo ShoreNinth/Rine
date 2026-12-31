@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingBottom="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/layout_long_click" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="@string/setting_long_click" />
+    <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/layout_fab_position" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="@string/setting_fab_position" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="记账" style="@style/Text.Category" />
+    <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/tv_detail_create" android:layout_width="fill_parent" android:layout_height="wrap_content" app:sub_title_text="记账选项、数字键盘、地理位置" app:title_text="@string/setting_create_title2" />
+    <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/layout_bx" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="@string/setting_bx" />
+    <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/layout_link" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="@string/setting_link" />
+    <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/tv_currency" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="@string/currency_label" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="语音" style="@style/Text.Category" />
+    <dev.shoreninth.rine.widget.CommonSettingSwitch android:id="@id/layout_remark" android:layout_width="fill_parent" android:layout_height="wrap_content" app:cs_title="@string/setting_voice_remark" />
+</LinearLayout>

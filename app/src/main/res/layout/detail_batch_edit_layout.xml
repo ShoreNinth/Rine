@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_gravity="bottom" android:orientation="vertical" android:background="@drawable/bg_auto_confirm_panel" android:elevation="12dp" android:clickable="true" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="horizontal" android:paddingLeft="12.0dip" android:paddingRight="12.0dip" android:layout_width="fill_parent" android:layout_height="48.0dip">
+        <CheckBox android:id="@id/ckb_all" android:paddingRight="6dp" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/action_select_all" android:layout_weight="1.0" />
+        <LinearLayout android:gravity="center|right" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="fill_parent">
+            <TextView android:id="@id/tv_count" android:textColor="?colorOnSurfaceVariant" android:textSize="13sp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8.0dip" style="@style/Text.Medium" />
+            <dev.shoreninth.rine.widget.AmountTextView android:id="@id/tv_amount" android:textSize="18sp" android:fontFamily="sans-serif-medium" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8.0dip" style="@style/Text.Amount.Medium" />
+        </LinearLayout>
+    </LinearLayout>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginHorizontal="16dp"
+        android:background="?colorOnSurface" android:alpha="0.07" />
+    <com.google.android.material.button.MaterialButtonGroup android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="66dp" android:spacing="0.0dip" app:overflowMode="none">
+        <com.google.android.material.button.MaterialButton android:id="@id/tv_migrate" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/action_migrate" android:layout_weight="1.0" app:icon="@drawable/ic_book_move" style="@style/Button.BatchEdit" />
+        <com.google.android.material.button.MaterialButton android:id="@id/tv_edit" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/action_edit" android:layout_weight="1.0" app:icon="@drawable/ot_edit" style="@style/Button.BatchEdit" />
+        <com.google.android.material.button.MaterialButton android:id="@id/tv_merge" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/detail_merge" android:layout_weight="1.0" app:icon="@drawable/ic_merge" style="@style/Button.BatchEdit" />
+        <com.google.android.material.button.MaterialButton android:id="@id/tv_link" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/detail_link" android:layout_weight="1.0" app:icon="@drawable/ic_link" style="@style/Button.BatchEdit" />
+        <com.google.android.material.button.MaterialButton android:id="@id/tv_check" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/action_check" android:layout_weight="1.0" app:icon="@drawable/ic_check_circle_outline" style="@style/Button.BatchEdit" />
+        <com.google.android.material.button.MaterialButton android:id="@id/tv_remove" app:iconTint="?colorError" android:textColor="?colorError" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/action_delete" android:layout_weight="1.0" app:icon="@drawable/ot_trash" style="@style/Button.BatchEdit" />
+        <com.google.android.material.button.MaterialButton android:id="@id/tv_export" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/action_export" android:layout_weight="1.0" app:icon="@drawable/ic_export" style="@style/Button.BatchEdit" />
+    </com.google.android.material.button.MaterialButtonGroup>
+</LinearLayout>

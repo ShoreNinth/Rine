@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  自动记账确认面板（对齐原版 AutoWidget）：
+  - 底部卡片内直接 include 原版布局 auto_widget_layout.xml（标题/余额提示/四 Tab/
+    分类行/金额/常用分类宫格/账户/备注/chips/chips2/取消-草稿-保存）；
+  - 本文件只补「全屏 dim + 底部卡片容器」和面板内的选择器浮层（原版是
+    BottomSheetDialog + 各种 Dialog/Fragment，悬浮窗里不能用 Dialog，所以选择器
+    统一做成面板内浮层）；
+  - 保留 auto_confirm_root / auto_confirm_picker 两个 id，
+    悬浮窗 AutoConfirmOverlay 与兜底透明页 AutoConfirmActivity 无需改绑定。
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/auto_confirm_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <View
+        android:id="@+id/auto_confirm_dim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/dialog_dim" />
+
+    <!-- 底部卡片：用 CollapseSheetLayout 接管「下滑临时收起」手势（原版由 BottomSheetBehavior 负责） -->
+    <dev.shoreninth.rine.auto.CollapseSheetLayout
+        android:id="@+id/auto_confirm_sheet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_auto_confirm_panel"
+        android:clickable="true"
+        android:orientation="vertical">
+
+        <View android:layout_width="36dp" android:layout_height="4dp" android:layout_gravity="center_horizontal"
+            android:layout_marginTop="8dp" android:background="?colorOutlineVariant" />
+        <include
+            android:id="@+id/auto_widget"
+            layout="@layout/auto_widget_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </dev.shoreninth.rine.auto.CollapseSheetLayout>
+
+    <!-- 面板内选择器（替代原版 Dialog/Fragment，悬浮窗/透明页都能用） -->
+    <FrameLayout
+        android:id="@+id/auto_confirm_picker"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/dialog_dim"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone" />
+</FrameLayout>

@@ -1,0 +1,2677 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="FQA">常见问题</string>
+    <string name="abc_action_bar_home_description">Navigate home</string>
+    <string name="abc_action_bar_up_description">Navigate up</string>
+    <string name="abc_action_menu_overflow_description">More options</string>
+    <string name="abc_action_mode_done">Done</string>
+    <string name="abc_activity_chooser_view_see_all">See all</string>
+    <string name="abc_activitychooserview_choose_application">Choose an app</string>
+    <string name="abc_capital_off">OFF</string>
+    <string name="abc_capital_on">ON</string>
+    <string name="abc_menu_alt_shortcut_label">Alt+</string>
+    <string name="abc_menu_ctrl_shortcut_label">Ctrl+</string>
+    <string name="abc_menu_delete_shortcut_label">delete</string>
+    <string name="abc_menu_enter_shortcut_label">enter</string>
+    <string name="abc_menu_function_shortcut_label">Function+</string>
+    <string name="abc_menu_meta_shortcut_label">Meta+</string>
+    <string name="abc_menu_shift_shortcut_label">Shift+</string>
+    <string name="abc_menu_space_shortcut_label">space</string>
+    <string name="abc_menu_sym_shortcut_label">Sym+</string>
+    <string name="abc_prepend_shortcut_label">Menu+</string>
+    <string name="abc_search_hint">Search…</string>
+    <string name="abc_searchview_description_clear">Clear query</string>
+    <string name="abc_searchview_description_query">Search query</string>
+    <string name="abc_searchview_description_search">Search</string>
+    <string name="abc_searchview_description_submit">Submit query</string>
+    <string name="abc_searchview_description_voice">Voice search</string>
+    <string name="abc_shareactionprovider_share_with">Share with</string>
+    <string name="abc_shareactionprovider_share_with_application">Share with %s</string>
+    <string name="abc_toolbar_collapse_description">Collapse</string>
+    <string name="account_action_show_chart">资产报表</string>
+    <string name="account_action_sort">账户排序</string>
+    <string name="account_action_sort_group">类型排序</string>
+    <string name="account_add">添加账户</string>
+    <string name="account_add_tip">快来添加自己的各类账户吧</string>
+    <string name="account_balance">净资产</string>
+    <string name="account_balance_amount">金额</string>
+    <string name="account_balance_edit_tip">余额变更：%s</string>
+    <string name="account_balance_greater">高于</string>
+    <string name="account_balance_less">低于</string>
+    <string name="account_balance_notify_content" formatted="false">%s当前余额为%s，%s设定值%s</string>
+    <string name="account_balance_notify_content_create" formatted="false">%s当前欠款为%s，%s设定值%s</string>
+    <string name="account_balance_notify_title">余额提醒</string>
+    <string name="account_balance_open">开启提醒</string>
+    <string name="account_balance_open_sub">当余额高于或低于设定值时将发出通知提醒</string>
+    <string name="account_balance_open_sub_credit">当欠款高于或低于设定值时将发出通知提醒</string>
+    <string name="account_balance_preview" formatted="false">当%s的余额%s时将发出通知提醒</string>
+    <string name="account_balance_preview_credit" formatted="false">当%s的欠款%s时将发出通知提醒</string>
+    <string name="account_balance_tip">余额提醒</string>
+    <string name="account_balance_type">类型</string>
+    <string name="account_borrow">总负债</string>
+    <string name="account_borrow_need_income">待收 %s</string>
+    <string name="account_borrow_need_speeding">待还 %s</string>
+    <string name="account_borrow_none">已结清</string>
+    <string name="account_bx">%d笔</string>
+    <string name="account_chart_assets_change">本期变化</string>
+    <string name="account_chart_assets_date">截止日期</string>
+    <string name="account_chart_by_account">账户</string>
+    <string name="account_chart_by_type">类型</string>
+    <string name="account_chart_empty_assets">暂无资产数据</string>
+    <string name="account_chart_empty_debt">暂无负债数据</string>
+    <string name="account_chart_empty_line">暂无净资产数据</string>
+    <string name="account_chart_label">资产报表</string>
+    <string name="account_chart_month">月统计</string>
+    <string name="account_chart_text_assets" formatted="false">总资产 %s，主要由%s构成</string>
+    <string name="account_chart_text_debt" formatted="false">总负债 %s，主要由%s构成</string>
+    <string name="account_chart_type_assets_line">净资产趋势</string>
+    <string name="account_chart_type_assets_pie">资产构成</string>
+    <string name="account_chart_type_debt_pie">负债构成</string>
+    <string name="account_chart_year">年统计</string>
+    <string name="account_create_amount">账户余额</string>
+    <string name="account_create_amount_borrow">正数表示借出，负数表示借入</string>
+    <string name="account_create_amount_credit">当前欠款</string>
+    <string name="account_create_bank">其他信息</string>
+    <string name="account_create_book">适用账本</string>
+    <string name="account_create_book_sub">设置此账户可在哪些账本中使用</string>
+    <string name="account_create_card">卡号</string>
+    <string name="account_create_credit">信用卡信息</string>
+    <string name="account_create_credit_billing">账单日</string>
+    <string name="account_create_credit_card">卡号</string>
+    <string name="account_create_credit_date">每月%d号</string>
+    <string name="account_create_credit_delay">%d天</string>
+    <string name="account_create_credit_fee">已免年费</string>
+    <string name="account_create_credit_include">账单日当天的消费计入下一期</string>
+    <string name="account_create_credit_limit">信用额度</string>
+    <string name="account_create_credit_limit_balance">可用额度</string>
+    <string name="account_create_credit_limit_share">额度共享</string>
+    <string name="account_create_credit_limit_share_currency">账户币种不一致，无法共享额度</string>
+    <string name="account_create_credit_limit_share_empty">无可选的信用卡</string>
+    <string name="account_create_credit_limit_share_sub">与其他信用卡共享信用额度</string>
+    <string name="account_create_credit_limit_share_tip">已被其他账户设置为共享账户，可在其他账户取消共享</string>
+    <string name="account_create_credit_repay">还款日</string>
+    <string name="account_create_credit_repay2">还款间隔</string>
+    <string name="account_create_credit_repay_notify">还款提醒</string>
+    <string name="account_create_credit_repay_notify_current">当天提醒</string>
+    <string name="account_create_credit_repay_notify_current_3">提前3天+当天提醒</string>
+    <string name="account_create_credit_repay_notify_current_7">提前7天+当天提醒</string>
+    <string name="account_create_credit_repay_notify_none">无需提醒</string>
+    <string name="account_create_credit_repay_type">还款日类型</string>
+    <string name="account_create_credit_repay_type_delay">账单日后间隔若干天</string>
+    <string name="account_create_credit_repay_type_fix">固定日期</string>
+    <string name="account_create_credit_tip">正数表示欠款，负数表示还款溢出</string>
+    <string name="account_create_currency">账户币种</string>
+    <string name="account_create_error_empty">请输入账户名称</string>
+    <string name="account_create_error_some">已存在同名账户，请修改名称</string>
+    <string name="account_create_error_some2">其他账本中已存在同名账户，请修改名称</string>
+    <string name="account_create_error_some3">您的隐藏账户列表中已存在同名账户，请修改名称</string>
+    <string name="account_create_error_some4">其他账本的隐藏账户列表中已存在同名账户，请修改名称</string>
+    <string name="account_create_expire">到期日</string>
+    <string name="account_create_expire_ckb_title">显示提醒</string>
+    <string name="account_create_expire_error">请选择到期日</string>
+    <string name="account_create_expire_sub">设置账户到期日，账户首页将显示剩余天数提醒。适用于银行卡有效期、理财到期、会员订阅管理等场景。</string>
+    <string name="account_create_expire_tip" formatted="false">%s 到期，剩余 %d 天</string>
+    <string name="account_create_expire_tip2">%s 到期，已过期</string>
+    <string name="account_create_expire_tip3">%s 到期，今天到期</string>
+    <string name="account_create_expire_title">到期提醒</string>
+    <string name="account_create_name">账户名称</string>
+    <string name="account_create_name_borrow">名称</string>
+    <string name="account_create_normal">基本信息</string>
+    <string name="account_create_other">扩展信息（选填）</string>
+    <string name="account_create_record">计入净资产</string>
+    <string name="account_create_remark">备注</string>
+    <string name="account_create_setting">账户设置</string>
+    <string name="account_create_title">添加%s</string>
+    <string name="account_credit_ins1">豁免</string>
+    <string name="account_credit_ins2">坏账</string>
+    <string name="account_credit_repay">还款</string>
+    <string name="account_credit_repay1">收款</string>
+    <string name="account_credit_repay_mark">标记已还</string>
+    <string name="account_credit_repay_mark_cancel">清除标记</string>
+    <string name="account_credit_repay_mark_tip">标记成功</string>
+    <string name="account_credit_repay_mark_tip_cancel">清除成功</string>
+    <string name="account_credit_repay_title">剩余应还</string>
+    <string name="account_credit_repay_title2">剩余应收</string>
+    <string name="account_credit_sort_auto">按免息期自动排序</string>
+    <string name="account_credit_sort_auto2">当天消费时能享受的免息期越长，排在越前</string>
+    <string name="account_credit_sort_auto_amount">按可用额度自动排序</string>
+    <string name="account_credit_sort_auto_amount2">账户当前的可用额度越多，排在越前</string>
+    <string name="account_credit_sort_auto_title">信用账户额外配置</string>
+    <string name="account_credit_tip">右上角菜单内可进行年费管理、到期提醒等操作</string>
+    <string name="account_delete_account">删除账户</string>
+    <string name="account_delete_msg">"请放心，删除账户不会影响您已添加的明细数据。若您需要删除账户下的明细，可在账户详情界面长按明细批量删除。
+
+对于含有明细数据的账户，我们推荐您采用「隐藏账户」而非直接删除，以确保您的历史净资产统计完整无误，便于未来回顾与分析。
+
+请问您确定要删除该账户吗？"</string>
+    <string name="account_detail_balance_credit">%s总欠款</string>
+    <string name="account_detail_balance_normal">%s余额</string>
+    <string name="account_detail_in">流入</string>
+    <string name="account_detail_installment" formatted="false">%s总欠款（当前 %s + 分期 %s）</string>
+    <string name="account_detail_item_balance">余额 %s</string>
+    <string name="account_detail_out">流出</string>
+    <string name="account_edit">搜索明细</string>
+    <string name="account_edit_amount">将差额补记为收支</string>
+    <string name="account_edit_currency_tip">修改币种会重新计算该账户下所有明细的汇率、金额数据，这可能导致您的资产数据发生变化。请确认是否进行修改？</string>
+    <string name="account_edit_currency_tip_btn">确定修改</string>
+    <string name="account_edit_title">编辑账户</string>
+    <string name="account_empty_tip">当前没有可选的账户，快去添加一个吧~</string>
+    <string name="account_empty_tip_borrow">当前没有可选的借贷对象，快去添加一个吧~</string>
+    <string name="account_empty_tip_credit">当前没有可选的信用账户，快去添加一个吧~</string>
+    <string name="account_group">账户类型</string>
+    <string name="account_hidden">隐藏账户</string>
+    <string name="account_hidden_auto">余额为0时自动隐藏，非0时自动显示</string>
+    <string name="account_hidden_cancel">显示账户</string>
+    <string name="account_hidden_menu">隐藏账户</string>
+    <string name="account_hidden_tip_hide">账户已隐藏</string>
+    <string name="account_hidden_tip_show">账户已显示</string>
+    <string name="account_hide_amount">****</string>
+    <string name="account_hide_empty_tip">当前没有隐藏的账户</string>
+    <string name="account_icon">账户图标</string>
+    <string name="account_icon_feedback">没有找到想要的图标？点击反馈</string>
+    <string name="account_icon_feedback_hint">请输入希望添加的银行或应用名称</string>
+    <string name="account_icon_feedback_success">感谢反馈，我们会持续完善账户图标库~</string>
+    <string name="account_icon_feedback_title">图标反馈</string>
+    <string name="account_item_credit_billing">%s出账</string>
+    <string name="account_item_credit_replay">本期已还清</string>
+    <string name="account_item_credit_replay2" formatted="false">%s待还 %s</string>
+    <string name="account_item_credit_replay3">逾期未还 %s</string>
+    <string name="account_item_mask">今日支付推荐</string>
+    <string name="account_list_info" formatted="false">%d 个账户，净资产 %s</string>
+    <string name="account_manage">账户管理</string>
+    <string name="account_many">组合</string>
+    <string name="account_mark_repay_msg">"标记后将不再显示本期账单的还款提醒，是否现在标记已还？
+
+该功能适用于在特殊情况下取消还款提醒。正常情况下，您应通过记录【转账-信用还款】明细来消除信用卡欠款，而不是在未平账的情况下直接标记已还。"</string>
+    <string name="account_multi">组合支付</string>
+    <string name="account_multi_amount">金额</string>
+    <string name="account_multi_amount_error">明细金额与各账户总金额不一致</string>
+    <string name="account_multi_none">请至少选择2个账户</string>
+    <string name="account_need_income">%s借出（待收款）</string>
+    <string name="account_need_speeding">%s借入（待还款）</string>
+    <string name="account_no_exist">账户不存在</string>
+    <string name="account_ranking">参与「今日支付推荐」</string>
+    <string name="account_ranking_sub">该功能将根据您每张信用卡设置的账单日与还款日，推荐出今天消费时可享受免息期最长的一张卡（即今天产生的消费可以最迟还款的一张卡）</string>
+    <string name="account_ranking_tip_title">今日支付推荐</string>
+    <string name="account_reconciliation">对账模式</string>
+    <string name="account_reconciliation_all">标记全部</string>
+    <string name="account_reconciliation_checked">已核对</string>
+    <string name="account_reconciliation_confirm_msg">确定将当前账户下的所有明细都标记为已核对吗？</string>
+    <string name="account_reconciliation_confirm_tip">已将%d笔明细标记为已核对</string>
+    <string name="account_reconciliation_confirm_title">全部标记为已核对</string>
+    <string name="account_reconciliation_edit_cancel">退出编辑</string>
+    <string name="account_reconciliation_edit_msg">当前明细已完成对账，请问您确定要修改吗？</string>
+    <string name="account_reconciliation_edit_ok">确定修改</string>
+    <string name="account_reconciliation_edit_title">已核对</string>
+    <string name="account_reconciliation_info">"在与实际账户对账过程中，您可以关注标题栏内的账户余额是否与实际账户相符。在逐一核对账单时，您可以通过勾选明细左侧的选择框来标记该明细是否已经完成核对，方便您快速找出错记漏记的明细。同时标记将永久生效，核对过的明细之后不用重复核对。
+
+点击右上角的漏斗按钮可以筛选明细。"</string>
+    <string name="account_reconciliation_no_confirm_tip">已将%d笔明细标记为未核对</string>
+    <string name="account_reconciliation_no_tip">没有明细需要标记</string>
+    <string name="account_reconciliation_not_confirm_msg">确定将当前账户下的所有明细都标记为未核对吗？</string>
+    <string name="account_reconciliation_not_confirm_title">全部标记为未核对</string>
+    <string name="account_reconciliation_state">对账状态</string>
+    <string name="account_reconciliation_uncheck">未核对</string>
+    <string name="account_single">单选</string>
+    <string name="account_sort_empty_tip">账户类型下至少要有2个账户才能排序哦</string>
+    <string name="account_sort_expand">展开/收起所有</string>
+    <string name="account_sort_manage">排序管理</string>
+    <string name="account_sort_manage_tip">当前排序方式为【按余额高低排序】，无法手动调整</string>
+    <string name="account_sort_manage_tip_credit">当前排序方式为【按免息期自动排序】，无法手动调整</string>
+    <string name="account_sort_manage_tip_credit2">当前排序方式为【按可用额度自动排序】，无法手动调整</string>
+    <string name="account_sort_manage_type">排序方式</string>
+    <string name="account_sort_search">搜索账户</string>
+    <string name="account_sort_tip1">按住右侧的“</string>
+    <string name="account_sort_tip2">”上下拖动排序</string>
+    <string name="account_sum">总资产</string>
+    <string name="account_type">账户类型</string>
+    <string name="account_type_add_error_name">已存在同名的类型，请修改后再试</string>
+    <string name="account_type_add_hint">请输入账户类型名称</string>
+    <string name="account_type_add_item">新增类型</string>
+    <string name="account_type_cant_delete">"该类型下已存在账户：
+
+%s
+请先将上述账户修改为其他类型（账户-账户详情页-右上角菜单-编辑）或者彻底删除（主页侧边栏-回收站-账户-彻底删除）"</string>
+    <string name="account_type_cant_edit">内置类型不支持编辑</string>
+    <string name="account_type_custom">自定义账户类型</string>
+    <string name="account_type_custom2">自定义类型</string>
+    <string name="account_type_delete_msg">确定要删除类型\"%1$s\"吗？</string>
+    <string name="account_type_name">类型名称</string>
+    <string name="account_type_remark">类型说明（选填）</string>
+    <string name="account_type_select">添加账户</string>
+    <string name="account_type_select_for_edit">选择账户类型</string>
+    <string name="action_add">添加</string>
+    <string name="action_agree">同意</string>
+    <string name="action_browser">用系统浏览器打开</string>
+    <string name="action_calendar">日历视图</string>
+    <string name="action_calendar2">日历</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_change_date">修改日期与时间</string>
+    <string name="action_change_type">转为收支明细</string>
+    <string name="action_check">对账</string>
+    <string name="action_clear">清空</string>
+    <string name="action_close">关闭</string>
+    <string name="action_commit">提交</string>
+    <string name="action_confirm">确定</string>
+    <string name="action_copy">复制</string>
+    <string name="action_copy_book">跨账本复制</string>
+    <string name="action_create">创建</string>
+    <string name="action_crop">裁剪</string>
+    <string name="action_current">此刻</string>
+    <string name="action_date">选择日期范围</string>
+    <string name="action_delete">删除</string>
+    <string name="action_edit">编辑</string>
+    <string name="action_edit_close">退出编辑</string>
+    <string name="action_export">导出</string>
+    <string name="action_filter">筛选</string>
+    <string name="action_finish">完成</string>
+    <string name="action_group">分组</string>
+    <string name="action_hide_amount">隐藏/显示余额</string>
+    <string name="action_left">左箭头</string>
+    <string name="action_list_style">切换列表样式</string>
+    <string name="action_manage">管理</string>
+    <string name="action_migrate">迁移</string>
+    <string name="action_more_chart">更多报表</string>
+    <string name="action_multiple">多选</string>
+    <string name="action_new">新增</string>
+    <string name="action_no_agree">拒绝</string>
+    <string name="action_no_show">不显示</string>
+    <string name="action_not_select_all">取消全选</string>
+    <string name="action_paste">粘贴</string>
+    <string name="action_remove">移除</string>
+    <string name="action_rename">重命名</string>
+    <string name="action_right">右箭头</string>
+    <string name="action_save">保存</string>
+    <string name="action_save_restart">再记</string>
+    <string name="action_search">搜索</string>
+    <string name="action_search_all">全局搜索</string>
+    <string name="action_select_all">全选</string>
+    <string name="action_sort">排序</string>
+    <string name="action_style">样式</string>
+    <string name="action_swap_chart">切换报表</string>
+    <string name="action_today">今天</string>
+    <string name="action_toggle">切换</string>
+    <string name="add_refund">添加退款</string>
+    <string name="alipay_standard_sdk_loading">Loading</string>
+    <string name="alipay_standard_sdk_loading_go_auth">Go to Alipay for authorization</string>
+    <string name="alipay_standard_sdk_loading_go_pay">Go to Alipay for payment</string>
+    <string name="androidx_startup">androidx.startup</string>
+    <string name="app_name">Rine</string>
+    <string name="appbar_scrolling_view_behavior">com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
+    <string name="auto_account_book_setting">默认账本</string>
+    <string name="auto_account_default">默认账户</string>
+    <string name="auto_account_default_clear">清除默认账户</string>
+    <string name="auto_account_default_none">无</string>
+    <string name="auto_account_default_tip">自动记账时，若识别的应用界面本身没有账户信息（例如微信红包界面，只显示金额不显示账户），弹窗中会提示「未识别到账户」。您可通过设置默认账户以避免每次手动选择，若实际交易账户与默认账户不符请记得修改。</string>
+    <string name="auto_account_setting">默认账户</string>
+    <string name="auto_account_setting_sub">未识别到账户时将填充默认账户</string>
+    <string name="auto_account_tip">请先在应用内将自己名下所有的账户创建好，如花呗、储蓄卡、信用卡等，方便识别与选择</string>
+    <string name="auto_book_default">同商户记忆上次所选</string>
+    <string name="auto_book_default2">账本中的默认角色</string>
+    <string name="auto_book_default_cur">当前账本</string>
+    <string name="auto_channel_tag">自动添加「交易渠道」标签</string>
+    <string name="auto_channel_tag_tip">"开启此选项，自动记账时将在标签中默认加入当前的交易渠道。
+
+与账户不同，渠道是指交易的平台与方式。例如微信支付，支付账户可以选择储蓄卡或信用卡，而支付渠道均为微信，可以在微信账单中查询交易信息。通过交易渠道标签可以清晰标记您的交易方式。
+
+首次识别时，软件会自动创建「交易渠道」标签分组，并在该分组下创建对应的渠道标签。您可以在标签管理中调整标签的颜色和排序，但请勿修改标签和分组的名称，防止重复创建。"</string>
+    <string name="auto_channel_tag_tip_title">交易渠道标签</string>
+    <string name="auto_config_ali">支付宝</string>
+    <string name="auto_config_change_ok">立即重启</string>
+    <string name="auto_config_change_tip">应用配置发生变更，需重启无障碍服务后生效：请在【无障碍】-【已下载的应用/服务】-【Rine-自动记账】中重新开启辅助功能。</string>
+    <string name="auto_config_change_title">重启服务</string>
+    <string name="auto_config_dss">抖省省</string>
+    <string name="auto_config_dy">抖音</string>
+    <string name="auto_config_dyhs">抖音火山版</string>
+    <string name="auto_config_dyjs">抖音极速版</string>
+    <string name="auto_config_dysc">抖音商城</string>
+    <string name="auto_config_dzdp">大众点评</string>
+    <string name="auto_config_jd">京东</string>
+    <string name="auto_config_jdjr">京东金融</string>
+    <string name="auto_config_jdwm">京东外卖</string>
+    <string name="auto_config_label">应用开关</string>
+    <string name="auto_config_mt">美团</string>
+    <string name="auto_config_mtwm">美团外卖</string>
+    <string name="auto_config_mtyx">美团优选</string>
+    <string name="auto_config_pdd">拼多多</string>
+    <string name="auto_config_pkg_error">包名无效，请检查：%s</string>
+    <string name="auto_config_pkg_hint">请输入分身包名</string>
+    <string name="auto_config_pkg_info">"若您是使用第三方工具创建微信分身，且分身的应用包名与微信原包名不一致，可在下方填写分身包名，将微信分身加入到自动记账的识别范围。
+
+每个分身包名单独占用一行。"</string>
+    <string name="auto_config_szrmb">数字人民币</string>
+    <string name="auto_config_tb">淘宝</string>
+    <string name="auto_config_tip">自动记账支持的应用和场景</string>
+    <string name="auto_config_title">配置自动记账支持的应用</string>
+    <string name="auto_config_tm">天猫</string>
+    <string name="auto_config_wsbank">网商银行</string>
+    <string name="auto_config_wx">微信</string>
+    <string name="auto_config_wx_pkg">微信分身</string>
+    <string name="auto_config_ysf">云闪付</string>
+    <string name="auto_create_already_add">继续识别</string>
+    <string name="auto_custom_pkg_tip"><u>如何获取应用包名？</u></string>
+    <string name="auto_data">数据</string>
+    <string name="auto_default_type_empty">首次识别新商户时需手动归类，后续自动记忆。您可在此设置首次归类时的默认类别。</string>
+    <string name="auto_default_type_income">默认收入</string>
+    <string name="auto_default_type_income_none">无默认收入类别</string>
+    <string name="auto_default_type_speeding">默认支出</string>
+    <string name="auto_default_type_speeding_none">无默认支出类别</string>
+    <string name="auto_detail_empty_tip">当前暂无自动识别的数据哦</string>
+    <string name="auto_detail_list">已保存的明细</string>
+    <string name="auto_detail_list_title">自动记账明细</string>
+    <string name="auto_device_doc">保活设置</string>
+    <string name="auto_draft">草稿箱</string>
+    <string name="auto_draft_delete">是否删除这条草稿？（删除草稿不会影响已添加的明细）</string>
+    <string name="auto_draft_delete_all_msg">是否清空草稿箱？（删除草稿不会影响已添加的明细）</string>
+    <string name="auto_draft_home_tip">%d 条草稿待处理</string>
+    <string name="auto_draft_list_empty">草稿箱内很干净哦</string>
+    <string name="auto_draft_num_title">待处理</string>
+    <string name="auto_draft_num_title2">条</string>
+    <string name="auto_draft_read_all">全部标记为已处理</string>
+    <string name="auto_draft_save">存入草稿</string>
+    <string name="auto_draft_save_success">已存入草稿箱，请在应用内处理</string>
+    <string name="auto_edit_already_add">打开明细</string>
+    <string name="auto_edit_already_add_tip">当应用内已存在一笔金额相同、时间相近的明细时，会优先提示您“该账单已添加”。该提示仅供参考，若您实际未添加过该账单请点击【继续识别】。若已添加过但想替换明细内容，可点击【删除重记】。</string>
+    <string name="auto_edit_already_add_tip_ok">我知道了</string>
+    <string name="auto_edit_replace">删除重记</string>
+    <string name="auto_edit_replace_tip">保存后原明细将被替换</string>
+    <string name="auto_income_to_bx">记为报销款</string>
+    <string name="auto_income_to_pre_income">记为应收结算</string>
+    <string name="auto_income_to_pre_speeding">记为应付结算</string>
+    <string name="auto_income_to_refund_income">记为退款</string>
+    <string name="auto_income_to_refund_speeding">记为退款</string>
+    <string name="auto_item_type">请添加小类</string>
+    <string name="auto_map_account">账户识别配置</string>
+    <string name="auto_member_setting">默认角色</string>
+    <string name="auto_no_account">未识别到账户</string>
+    <string name="auto_no_app">请先在应用内配置自动记账支持的应用</string>
+    <string name="auto_no_match_account">首次识别需设置账户</string>
+    <string name="auto_no_match_type">首次识别需设置类别</string>
+    <string name="auto_no_permission">请先在应用内开启自动记账，根据提示授予权限</string>
+    <string name="auto_no_permission_title">尚未授予悬浮窗权限</string>
+    <string name="auto_no_simple_chinese">自动记账仅支持简体中文，请检查系统语言设置。</string>
+    <string name="auto_no_type">未识别到类别</string>
+    <string name="auto_no_vip">您的自动记账免费试用次数已用完，请激活产品后继续使用</string>
+    <string name="auto_no_vip_sms">您的自动记账(短信识别)免费试用次数已经用完咯~ 请激活产品后继续使用</string>
+    <string name="auto_no_vip_sms_limit">您的激活密钥已过期，暂停使用短信识别</string>
+    <string name="auto_no_vip_title">一点记待激活</string>
+    <string name="auto_notify_action">点击通知操作</string>
+    <string name="auto_notify_action1">点击通知打开应用，点击左侧图标暂停/启动服务</string>
+    <string name="auto_notify_action2">点击通知暂停/启动服务，点击左侧图标打开应用</string>
+    <string name="auto_notify_action3">打开应用</string>
+    <string name="auto_notify_action_raw_tip">原生样式下，长按通知或展开通知可出现记一笔、暂停服务等操作按钮</string>
+    <string name="auto_notify_book">显示哪个账本的数据</string>
+    <string name="auto_notify_content">只显示通知标题</string>
+    <string name="auto_notify_create">显示记一笔按钮</string>
+    <string name="auto_notify_label">自动记账常驻通知设置</string>
+    <string name="auto_notify_label2">常驻通知设置</string>
+    <string name="auto_notify_logo">显示左侧图标</string>
+    <string name="auto_notify_permission">系统通知管理</string>
+    <string name="auto_notify_setting">通知设置</string>
+    <string name="auto_notify_style_text">通知样式</string>
+    <string name="auto_notify_template">显示模板按钮</string>
+    <string name="auto_notify_text">数据一</string>
+    <string name="auto_notify_text2">数据二</string>
+    <string name="auto_notify_tip">温馨提示：显示常驻通知有利于提升自动记账稳定性，建议您开启。若您不希望显示通知，可在系统通知管理中关闭【自动记账】通知类别。</string>
+    <string name="auto_notify_type_account">今日支付推荐账户</string>
+    <string name="auto_notify_type_account_balance">%s余额</string>
+    <string name="auto_open_app_tip_btn">确定，不再提示</string>
+    <string name="auto_open_app_tip_msg">"即将关闭弹窗并打开应用进行该操作，之后可以在应用内继续保存账单。
+
+注意：如果您在点击确定后没有弹出应用界面，请在一点记的权限管理中开启【允许后台弹出界面】权限。"</string>
+    <string name="auto_open_app_tip_title">进入应用</string>
+    <string name="auto_open_tips">需授予应用悬浮窗权限，并开启无障碍功能</string>
+    <string name="auto_other_setting">其他</string>
+    <string name="auto_parse">记账设置</string>
+    <string name="auto_permission_auto">亲爱的用户，自动记账功能依赖系统的无障碍服务，需要您在【无障碍】-【已下载的应用/服务】-【Rine-自动记账】中开启辅助功能。</string>
+    <string name="auto_permission_auto_go">去开启</string>
+    <string name="auto_permission_auto_harmony">亲爱的用户，自动记账功能依赖系统的无障碍服务，需要您在【无障碍】-【已安装的服务】-【Rine-自动记账】中开启辅助功能。</string>
+    <string name="auto_permission_overlay">亲爱的用户，由于要在其他应用上方弹出自动记账面板，需要您授予 Rine 悬浮窗权限。</string>
+    <string name="auto_permission_overlay_go">去授权</string>
+    <string name="auto_remark_setting">默认备注</string>
+    <string name="auto_remark_tip">提示：若您遇到输入法无法显示的问题，请尝试在输入法设置中关闭【隐私输入】模式。此模式无法在悬浮窗中输入内容。</string>
+    <string name="auto_remove_recent">隐藏后台</string>
+    <string name="auto_remove_recent_sub">在系统最近任务中隐藏 Rine</string>
+    <string name="auto_secret_order_verify_failure">密钥校验失败，请尝试重新开启自动记账开关</string>
+    <string name="auto_service_des">"自动记账为本地服务，不涉及任何网络交互，您可以放心开启！ 
+
+提示： 
+
+1. 若当前界面无法开启无障碍开关，或开启时提示「受限制的设置」，请参考自动记账主页上的「使用手册」，查看常见问题中的解决方案。 
+
+2. 若当前界面提示「此服务运行异常」，请重新关闭再开启一次无障碍开关，可以多试几次。 
+
+3. 当前界面上除了无障碍开关，可能还存在「无障碍快捷方式」选项，开启快捷方式后屏幕边缘会始终显示一个一点记图标。您可以不用开启快捷方式，或者将快捷方式修改为「按住音量键」（后续可通过长按音量上下键快捷启动/关闭自动记账服务） 
+
+4. 为保障服务稳定运行，请参考自动记账主页上的「权限设置教程」把后台权限设置好。首次使用建议先查看「使用手册」，帮助您快速上手。"</string>
+    <string name="auto_service_name">Rine-自动记账</string>
+    <string name="auto_shop_setting">默认商家</string>
+    <string name="auto_show_repeat">重复账单显示编辑弹窗</string>
+    <string name="auto_show_repeat_sub">关闭后，对于已添加的账单将只显示提示，不显示弹窗</string>
+    <string name="auto_sms_clip">读取剪贴板中的短信</string>
+    <string name="auto_sms_clip_sub">进入应用时自动识别已复制的短信，该功能无需授予短信权限</string>
+    <string name="auto_switch_setting">启动应用时检查服务状态</string>
+    <string name="auto_switch_setting_sub">如果无障碍服务被关闭会显示弹窗提醒</string>
+    <string name="auto_switch_setting_toast">"亲爱的用户，一点记的无障碍开关已被关闭，是否立即重新开启？
+
+温馨提示：建议参考「保活设置」中的方法，可以有效避免后台被系统清理哦！"</string>
+    <string name="auto_switch_setting_toast_title">自动记账已关闭</string>
+    <string name="auto_tag_setting">默认标签</string>
+    <string name="auto_tip">无法开启无障碍？</string>
+    <string name="auto_tip_already_add">该账单已添加</string>
+    <string name="auto_type_setting">默认类别</string>
+    <string name="auto_type_setting_sub">首次识别将填充默认类别</string>
+    <string name="auto_widget_account">账户</string>
+    <string name="auto_widget_already_add">该账单已添加</string>
+    <string name="auto_widget_amount">金额</string>
+    <string name="auto_widget_change_time">日期与时间</string>
+    <string name="auto_widget_member">角色</string>
+    <string name="auto_widget_month">月份</string>
+    <string name="auto_widget_remark">备注</string>
+    <string name="auto_widget_remark_hint">点击输入备注</string>
+    <string name="auto_widget_remark_history">获取</string>
+    <string name="auto_widget_time">日期</string>
+    <string name="auto_widget_type">类别</string>
+    <string name="auto_widget_year">年份</string>
+    <string name="auto_widget_balance">余额 %s</string>
+    <string name="auto_widget_back">返回</string>
+    <string name="auto_widget_clear">清除</string>
+    <string name="auto_widget_confirm">确定</string>
+    <string name="auto_widget_fee_hint">正数为手续费，负数为补贴</string>
+    <string name="auto_widget_include_budget">不计入预算</string>
+    <string name="auto_widget_include_flow">不计入收支</string>
+    <string name="auto_widget_interest_hint">请输入利息金额</string>
+    <string name="auto_widget_none">无</string>
+    <string name="auto_widget_error_account2">请选择转入账户</string>
+    <string name="auto_widget_pick_book">选择账本</string>
+    <string name="auto_widget_pick_account">选择账户</string>
+    <string name="auto_widget_pick_account2">选择转入账户</string>
+    <string name="auto_widget_pick_borrow_date">选择收款/还款日期</string>
+    <string name="auto_widget_pick_handling_fee">手续费 / 补贴</string>
+    <string name="auto_widget_pick_include">统计设置</string>
+    <string name="auto_widget_pick_interest">利息</string>
+    <string name="auto_widget_pick_member">选择角色</string>
+    <string name="auto_widget_pick_preferential">优惠金额</string>
+    <string name="auto_widget_pick_remark">选择备注</string>
+    <string name="auto_widget_pick_shop">选择商家</string>
+    <string name="auto_widget_pick_tag">选择标签</string>
+    <string name="auto_widget_pick_time">选择日期与时间</string>
+    <string name="auto_widget_pick_type">选择类别</string>
+    <string name="auto_widget_pref_hint">请输入优惠金额</string>
+    <string name="auto_widget_remark_input_hint">输入备注</string>
+    <string name="auto_wiki">使用手册与常见问题</string>
+    <string name="auto_wiki2">后台权限设置教程</string>
+    <string name="auto_wiki2_sub">必看</string>
+    <string name="auto_wx_shop">识别微信商家收款</string>
+    <string name="auto_wx_shop_sub">设置是否识别微信支付商家助手-收款详情界面</string>
+    <string name="avg_day">日均</string>
+    <string name="avg_year">年均</string>
+    <string name="backup_aliyunpan_reset">阿里云盘授权已过期，请您重新授权</string>
+    <string name="backup_dialog_title">备份与恢复</string>
+    <string name="backup_jgy_register"><u>注册坚果云</u></string>
+    <string name="backup_local_path">"本地备份的路径固定为：
+Documents/一点记/数据备份
+
+备份数据时，导出的备份文件会存放在此路径下。恢复数据时，会显示此路径下的备份文件以供选择。
+
+如果需要将记账数据转移至其他设备，建议使用云盘备份与恢复。或者将当前设备的“一点记”文件夹手动拷贝至新设备的“Documents”内进行恢复。
+
+请注意：本地备份的文件是存放在您的手机中，卸载重装应用后可进行数据恢复。但如果您的手机丢失、损坏、或者恢复出厂设置，则无法找回本地备份的数据。"</string>
+    <string name="backup_login_btn_ali">授权阿里云盘</string>
+    <string name="backup_login_btn_jgy">配置坚果云</string>
+    <string name="backup_login_btn_webdav">配置WebDAV</string>
+    <string name="backup_login_empty">点击开始配置</string>
+    <string name="backup_login_tip">数据安全加密，云盘备份无忧</string>
+    <!-- 本工程只实现标准 WebDAV（可接坚果云 WebDAV），没有阿里云盘/坚果云专有 SDK，文案只保留实际能力 -->
+    <string name="backup_login_tip2">WebDAV</string>
+    <string name="backup_login_type">请选择</string>
+    <string name="backup_login_type_ali">阿里云盘</string>
+    <string name="backup_login_type_info">云盘选择的建议</string>
+    <string name="backup_login_type_jgy">坚果云</string>
+    <string name="backup_login_type_webdav">WebDAV</string>
+    <string name="backup_logout">云盘信息</string>
+    <string name="backup_logout_btn">退出账号</string>
+    <string name="backup_logout_copy">复制信息</string>
+    <string name="backup_logout_msg">"%s
+
+提示：退出账号不会影响本地记账数据"</string>
+    <string name="backup_web_account_title">云盘账号</string>
+    <string name="backup_web_delete_msg">"%s
+
+确定删除该备份文件么？"</string>
+    <string name="backup_web_empty">尚未配置云盘账号</string>
+    <string name="backup_web_empty2">云盘内暂无数据</string>
+    <string name="backup_web_empty_local">尚未授予文件读写权限</string>
+    <string name="backup_web_empty_local2">本地路径下暂无数据</string>
+    <string name="backup_web_empty_local_btn">授予权限</string>
+    <string name="backup_web_empty_local_tip">如何跨设备转移数据？</string>
+    <string name="backup_web_empty_toast">请先配置您的云盘</string>
+    <string name="backup_web_import_msg">"%s
+
+确定使用该备份文件覆盖当前记账数据么？"</string>
+    <string name="backup_web_import_msg2">"%s
+
+【请注意】该文件可能是空白备份文件，请确认备份文件的创建时间和明细数量，避免选择错误。
+
+确定使用该备份文件覆盖当前记账数据么？"</string>
+    <string name="backup_web_import_tip">点击选择您要恢复的备份文件，长按可删除</string>
+    <string name="backup_web_login_fail">未配置</string>
+    <string name="backup_web_login_label">配置云盘</string>
+    <string name="backup_web_login_save">保存配置</string>
+    <string name="backup_web_login_save_success">配置成功</string>
+    <string name="backup_web_login_success">已配置：%s</string>
+    <string name="backup_web_logining">验证中</string>
+    <string name="backup_web_no_login">请先配置您的云盘</string>
+    <string name="backup_web_password_hint">请输入密码</string>
+    <string name="backup_web_password_hint2">密码</string>
+    <string name="backup_web_password_hint2_gjy">应用密码（非登录密码）</string>
+    <string name="backup_web_password_hint_gjy">请输入应用密码（非登录密码）</string>
+    <string name="backup_web_tip"><u>如何生成应用密码？</u></string>
+    <string name="backup_web_path_hint2">远端目录</string>
+    <string name="backup_web_path_invalid">远端目录格式不正确（不能包含 ? 或 #）</string>
+    <string name="backup_web_url_hint">请输入服务器地址</string>
+    <string name="backup_web_url_hint2">服务器地址</string>
+    <string name="backup_web_username_hint">请输入您的账号</string>
+    <string name="backup_web_username_hint2">账号</string>
+    <string name="backup_webdav_tip">温馨提示：自建 WebDAV 服务器请填写完整地址（可含端口与基础路径，如 http://192.168.1.2:5005/dav/），并在「远端目录」指定可写的备份目录（默认 /一点记备份，填 / 表示直接使用地址对应的根目录）。使用 http 地址时请确认处于可信局域网；若配置失败，请检查账号权限与服务器认证方式。</string>
+    <string name="balance">结余</string>
+    <string name="balance3">账单</string>
+    <string name="base_action_share">分享</string>
+    <string name="base_copy_text_failure">无法复制，请检查“写入剪切板”权限是否开启</string>
+    <string name="base_copy_text_success">已复制到剪切板</string>
+    <string name="base_network_not_connect">当前网络不可用，请允许%s访问网络</string>
+    <string name="batch">批量操作</string>
+    <string name="batch_account">转出账户</string>
+    <string name="batch_account2">转入账户</string>
+    <string name="batch_amount">合计 %s</string>
+    <string name="batch_change">修改</string>
+    <string name="batch_count">已选%d笔</string>
+    <string name="batch_delete">确定删除选中的%d笔明细吗？</string>
+    <string name="batch_delete_success">已成功删除%d笔明细</string>
+    <string name="batch_edit">批量编辑</string>
+    <string name="batch_edit_dialog_title">请选择同类型明细进行编辑</string>
+    <string name="batch_edit_item" formatted="false">%d笔%s</string>
+    <string name="batch_info" formatted="false">批量修改 %d 笔%s明细</string>
+    <string name="batch_info_borrow">，借贷不支持批量修改账户和类别</string>
+    <string name="batch_link">确定关联选中的%d笔明细吗？</string>
+    <string name="batch_link_success">关联成功</string>
+    <string name="batch_merge_dialog_title">请选择同类型明细进行合并</string>
+    <string name="batch_migrate" formatted="false">确定迁移选中的%d笔明细至【%s】吗？</string>
+    <string name="batch_migrate_success">已成功迁移%d笔明细</string>
+    <string name="batch_migrate_success2" formatted="false">"已成功迁移%d笔明细，失败%d笔明细。
+失败原因：明细中使用了仅当前账本可用的账户，无法迁移至其他账本。"</string>
+    <string name="batch_migrate_tip_some_book">当前已是【%s】，请重新选择其他账本</string>
+    <string name="batch_no_change">保持不变</string>
+    <string name="batch_refund_all">全额退款</string>
+    <string name="batch_refund_no">无退款</string>
+    <string name="batch_remark_add">追加：%s</string>
+    <string name="batch_remark_add_hint">在原有备注的基础上增加</string>
+    <string name="batch_remark_add_title">追加备注</string>
+    <string name="batch_replace">替换</string>
+    <string name="batch_replace_1">  将</string>
+    <string name="batch_replace_2">  替换为</string>
+    <string name="batch_replace_hint">请输入关键字</string>
+    <string name="batch_rollback">重置</string>
+    <string name="batch_time">时间</string>
+    <string name="biometricprompt_cancel">取消</string>
+    <string name="biometricprompt_fingerprint_verification">指纹验证</string>
+    <string name="biometricprompt_pwd">使用手势</string>
+    <string name="biometricprompt_verify_failed">验证失败</string>
+    <string name="biometricprompt_verify_success">验证成功</string>
+    <string name="book">账本</string>
+    <string name="book_add">添加账本</string>
+    <string name="book_add2">编辑账本</string>
+    <string name="book_clear_detail">清空明细</string>
+    <string name="book_clear_detail_msg">确定删除当前账本下的所有明细吗？</string>
+    <string name="book_clear_detail_success">明细数据已清空</string>
+    <string name="book_cover">账本封面</string>
+    <string name="book_cover_text">封面文字</string>
+    <string name="book_cover_title">选择封面</string>
+    <string name="book_create_tip">请输入账本名称</string>
+    <string name="book_create_tip_some">已存在同名账本，请修改后再试</string>
+    <string name="book_delete">删除账本</string>
+    <string name="book_delete_msg">"温馨提示：删除账本后，该账本下的所有明细将被一并删除。如果您希望将明细数据迁移至其他账本，可以通过「首页-搜索-高级筛选」选择全部明细，长按明细-批量操作-迁移。
+
+确定现在删除该账本以及账本内的所有明细吗？"</string>
+    <string name="book_delete_not_allow_msg">内置账本不允许删除，可以选择隐藏它哦。如果您希望删除当前账本下的所有明细数据，可以点击【清空明细】按钮。</string>
+    <string name="book_delete_not_allow_msg2">该账本正在使用中，请先切换至其他账本，再进行删除。</string>
+    <string name="book_edit">账本管理</string>
+    <string name="book_hide_empty">当前没有隐藏的账本</string>
+    <string name="book_hide_title">隐藏账本</string>
+    <string name="book_item_sub">共 %d 笔明细</string>
+    <string name="book_name">账本名称</string>
+    <string name="book_show_hide">查看隐藏账本</string>
+    <string name="book_sort">账本排序</string>
+    <string name="book_template">选择账本模板</string>
+    <string name="book_template_tip">新账本如何复用旧账本的类别、标签等数据？</string>
+    <string name="book_tip">每个账本拥有独立的收支类别、预算和报表</string>
+    <string name="book_title">选择账本</string>
+    <string name="book_use">当前账本</string>
+    <string name="borrow">借贷</string>
+    <string name="bottom_sheet_behavior">com.google.android.material.bottomsheet.BottomSheetBehavior</string>
+    <string name="bottomsheet_action_collapse">Collapse</string>
+    <string name="bottomsheet_action_collapse_description">Collapse the bottom sheet</string>
+    <string name="bottomsheet_action_expand">Expand</string>
+    <string name="bottomsheet_action_expand_description">Expand the bottom sheet</string>
+    <string name="bottomsheet_action_expand_halfway">Expand halfway</string>
+    <string name="bottomsheet_action_half_expand_description">Half expand the bottom sheet</string>
+    <string name="bottomsheet_drag_handle_content_description">Drag handle</string>
+    <string name="bottomsheet_state_collapsed">Collapsed</string>
+    <string name="bottomsheet_state_expanded">Expanded</string>
+    <string name="bottomsheet_state_half_expanded">Half expanded</string>
+    <string name="budget_balance">结余目标</string>
+    <string name="budget_create_account">账户</string>
+    <string name="budget_create_amount">预算额度</string>
+    <string name="budget_create_amount_income">目标金额</string>
+    <string name="budget_create_amount_over">已结转</string>
+    <string name="budget_create_carry_over">剩余或超支的部分自动结转至下期</string>
+    <string name="budget_create_carry_over1">结转</string>
+    <string name="budget_create_carry_over_income">未完成或超额的部分自动结转至下期</string>
+    <string name="budget_create_carry_over_title">自动结转</string>
+    <string name="budget_create_end">结束日期</string>
+    <string name="budget_create_group">分组</string>
+    <string name="budget_create_icon">图标</string>
+    <string name="budget_create_label">创建预算目标</string>
+    <string name="budget_create_member">角色</string>
+    <string name="budget_create_name">名称</string>
+    <string name="budget_create_repeat">周期</string>
+    <string name="budget_create_shop">商家</string>
+    <string name="budget_create_start">开始日期</string>
+    <string name="budget_create_tip_amount">请输入有效的金额</string>
+    <string name="budget_create_tip_date">结束日期不得早于开始日期</string>
+    <string name="budget_create_tip_end">请选择结束日期</string>
+    <string name="budget_create_tip_icon">请选择一个图标</string>
+    <string name="budget_create_tip_name">请输入名称</string>
+    <string name="budget_create_tip_name2">已存在相同的名称，请重新输入</string>
+    <string name="budget_create_tip_start">请选择开始日期</string>
+    <string name="budget_create_tip_type">请至少选择一个类别、账户、角色、商家或标签作为关联范围</string>
+    <string name="budget_create_title1">关联范围</string>
+    <string name="budget_create_type">类别</string>
+    <string name="budget_delete_default_msg">内置预算暂不支持删除，您可选择隐藏该预算。入口：点击预算界面【编辑】按钮 - 隐藏</string>
+    <string name="budget_delete_default_title">内置预算</string>
+    <string name="budget_delete_msg">确定删除【%s】吗？</string>
+    <string name="budget_edit_tip">长按预算可进行编辑、排序、转移等操作</string>
+    <string name="budget_empty">暂无数据</string>
+    <string name="budget_group_default">默认</string>
+    <string name="budget_group_manage">分组管理</string>
+    <string name="budget_group_manage2">分组</string>
+    <string name="budget_group_select">选择分组</string>
+    <string name="budget_hide">隐藏</string>
+    <string name="budget_hide_tip">隐藏后可通过「预算与目标-右上角菜单-隐藏项」查看</string>
+    <string name="budget_include">预算</string>
+    <string name="budget_include_budget">计入预算</string>
+    <string name="budget_income">收入目标</string>
+    <string name="budget_label">预算</string>
+    <string name="budget_label_home">预算与目标</string>
+    <string name="budget_last_amount" formatted="false">%s / %s</string>
+    <string name="budget_last_amount2">剩余日均 %s</string>
+    <string name="budget_manage">预算管理</string>
+    <string name="budget_no_vip_tip">产品未激活，停止统计</string>
+    <string name="budget_not_include">不计入预算</string>
+    <string name="budget_show_hide">隐藏项</string>
+    <string name="budget_show_home">在应用首页显示</string>
+    <string name="budget_show_home_tip">首页最多显示%d个预算/目标，请调整您的选择</string>
+    <string name="budget_sort_tip">按住按钮上下拖动排序</string>
+    <string name="budget_speeding">支出预算</string>
+    <string name="budget_sum">总预算</string>
+    <string name="budget_sum_setting">设置总预算</string>
+    <string name="budget_transfer_amount">转移额度</string>
+    <string name="budget_transfer_from">从</string>
+    <string name="budget_transfer_hint">请选择</string>
+    <string name="budget_transfer_label1">转移</string>
+    <string name="budget_transfer_label_income">目标转移</string>
+    <string name="budget_transfer_label_speeding">预算转移</string>
+    <string name="budget_transfer_tip">最多可转 %s</string>
+    <string name="budget_transfer_tip2">转移操作仅对当前周期生效，您可以根据实际情况灵活调整当前周期内的%s计划，下个周期会重置额度。</string>
+    <string name="budget_transfer_tip_from">请选择要转出的预算/目标</string>
+    <string name="budget_transfer_tip_none">当前预算/目标没有剩余额度，无法转移</string>
+    <string name="budget_transfer_tip_same">同一预算/目标不能互转</string>
+    <string name="budget_transfer_tip_to">请选择要转入的预算/目标</string>
+    <string name="budget_transfer_to">转移到</string>
+    <string name="budget_type_all">全部</string>
+    <string name="budget_type_custom">自定义</string>
+    <string name="budget_type_month">月预算</string>
+    <string name="budget_type_month2">月目标</string>
+    <string name="budget_type_week">周预算</string>
+    <string name="budget_type_week2">周目标</string>
+    <string name="budget_type_year">年预算</string>
+    <string name="budget_type_year2">年目标</string>
+    <string name="bx">报销</string>
+    <string name="bx_account_none">请选择报销账户</string>
+    <string name="bx_account_title">转入账户</string>
+    <string name="bx_action_name">报销管理</string>
+    <string name="bx_amount_title">报销金额</string>
+    <string name="bx_amount_title2">报销金额（%s）</string>
+    <string name="bx_ckb_finish">结束报销</string>
+    <string name="bx_ckb_finish_tip">当前金额已满足待报销总额，将直接结束报销流程</string>
+    <string name="bx_ckb_finish_tip2">批量操作将直接结束所有明细的报销流程，若存在未结束的明细，请返回上级界面单独勾选操作</string>
+    <string name="bx_ckb_finish_tip_def">若报销已完成，可勾选「结束报销」，差额部分将自动记为收支</string>
+    <string name="bx_currency_tip" formatted="false">当前报销款币种（%s）与转入账户的币种（%s）不一致，请您在保存后根据实际情况调整「报销款」明细的币种与金额</string>
+    <string name="bx_date">报销日期</string>
+    <string name="bx_finish">已报销</string>
+    <string name="bx_finish_empty">当前账本没有已报销的数据</string>
+    <string name="bx_finish_tip_btn">改为待报销</string>
+    <string name="bx_finish_tip_msg">当前明细已报销。若报销错误，您可将其改为「待报销」状态，并自行删除或编辑之前已生成的报销款明细。</string>
+    <string name="bx_finish_tip_title">已报销</string>
+    <string name="bx_finish_wait">待报%s</string>
+    <string name="bx_gen_btn">生成</string>
+    <string name="bx_none">非报销</string>
+    <string name="bx_success">报销成功</string>
+    <string name="bx_sum_info" formatted="false">"共%d笔明细，待报销总额 %s
+支持修改报销金额，差额部分将自动记为收支"</string>
+    <string name="bx_time">报销时间</string>
+    <string name="bx_wait">待报销</string>
+    <string name="bx_wait_empty">当前账本没有待报销的数据</string>
+    <string name="calculate">计算器</string>
+    <string name="calculate_error">表达式输入有误</string>
+    <string name="call_notification_answer_action">Answer</string>
+    <string name="call_notification_answer_video_action">Video</string>
+    <string name="call_notification_decline_action">Decline</string>
+    <string name="call_notification_hang_up_action">Hang Up</string>
+    <string name="call_notification_incoming_text">Incoming call</string>
+    <string name="call_notification_ongoing_text">Ongoing call</string>
+    <string name="call_notification_screening_text">Screening an incoming call</string>
+    <string name="character_counter_content_description">Characters entered %1$d of %2$d</string>
+    <string name="character_counter_overflowed_content_description">Character limit exceeded %1$d of %2$d</string>
+    <string name="character_counter_pattern">%1$d/%2$d</string>
+    <string name="chart_action_1">查看%s统计</string>
+    <string name="chart_action_2">查看明细</string>
+    <string name="chart_action_item">查看小类统计</string>
+    <string name="chart_action_month">逐月统计</string>
+    <string name="chart_action_tip">提示：点击右上角报表按钮可查看逐月统计</string>
+    <string name="chart_all_book">全部账本</string>
+    <string name="chart_avg">月均 %s</string>
+    <string name="chart_balance">对比统计</string>
+    <string name="chart_balance_text">结余 %1$s</string>
+    <string name="chart_balance_text1_avg">结余 %1$s，日均 %2$s，量入为出，精打细算积少成多</string>
+    <string name="chart_balance_text2_avg">结余 %1$s，日均 %2$s，生财有道，财富积累未来可期</string>
+    <string name="chart_balance_text3_avg">结余 %1$s，日均 %2$s，入不敷出，开源节流势在必行</string>
+    <string name="chart_budget">%1$s预算 %2$s</string>
+    <string name="chart_detail_empty_tip">这个类别下还没有账单</string>
+    <string name="chart_detail_empty_tip_account">这个账户下还没有账单</string>
+    <string name="chart_detail_empty_tip_group">这个分组下还没有账单</string>
+    <string name="chart_detail_empty_tip_member">这个角色下还没有账单</string>
+    <string name="chart_detail_empty_tip_shop">这个商家下还没有账单</string>
+    <string name="chart_detail_empty_tip_tag">这个标签下还没有账单</string>
+    <string name="chart_empty_balance_month">暂无结余数据</string>
+    <string name="chart_empty_income_month">暂无收入数据</string>
+    <string name="chart_empty_speeding_month">暂无支出数据</string>
+    <string name="chart_income">收入报表</string>
+    <string name="chart_income_sum">%s收入</string>
+    <string name="chart_income_text" formatted="false">收入 %s，日均 %s，共计%d笔</string>
+    <string name="chart_income_text_no_avg" formatted="false">收入 %s，共计%d笔</string>
+    <string name="chart_item_count">(%d笔)</string>
+    <string name="chart_item_count_tag">%d笔</string>
+    <string name="chart_item_income">收</string>
+    <string name="chart_item_speeding">支</string>
+    <string name="chart_not_percent">金额</string>
+    <string name="chart_order_setting">卡片顺序</string>
+    <string name="chart_percent">占比</string>
+    <string name="chart_pie_center_text_income">"总收入
+%s"</string>
+    <string name="chart_pie_center_text_speeding">"总支出
+%s"</string>
+    <string name="chart_speeding">支出报表</string>
+    <string name="chart_speeding_sum">%s支出</string>
+    <string name="chart_speeding_text" formatted="false">支出 %s，日均 %s，共计%d笔</string>
+    <string name="chart_speeding_text_no_avg" formatted="false">支出 %s，共计%d笔</string>
+    <string name="chart_summary">报表小结</string>
+    <string name="chart_summary_add">添加报表小结</string>
+    <string name="chart_summary_hint">收支缘由，总结归纳</string>
+    <string name="chart_summary_subtitle">编辑于 %s</string>
+    <string name="chart_summary_subtitle_create">当前日期 %s</string>
+    <string name="chart_summary_title">%s 小结</string>
+    <string name="chart_summary_vip">"点滴收支，缘由尽录，数据回顾更清晰
+
+未激活用户可免费试用%d次报表小结"</string>
+    <string name="chart_type_balance">月收支差</string>
+    <string name="chart_type_balance_day">日收支差</string>
+    <string name="chart_type_balance_year">年收支差</string>
+    <string name="chart_type_income">类别收入</string>
+    <string name="chart_type_income_account">账户收入</string>
+    <string name="chart_type_income_big">大类收入</string>
+    <string name="chart_type_income_item">小类收入</string>
+    <string name="chart_type_income_member">角色收入</string>
+    <string name="chart_type_income_month">逐月收入</string>
+    <string name="chart_month_avg_prefix">个月平均</string>
+    <string name="chart_type_income_shop">商家收入</string>
+    <string name="chart_type_income_tag">标签收入</string>
+    <string name="chart_type_speeding">大类支出</string>
+    <string name="chart_type_speeding_account">账户支出</string>
+    <string name="chart_type_speeding_item">小类支出</string>
+    <string name="chart_type_speeding_member">角色支出</string>
+    <string name="chart_type_speeding_month">逐月支出</string>
+    <string name="chart_type_speeding_shop">商家支出</string>
+    <string name="chart_type_speeding_tag">标签支出</string>
+    <string name="clear_text_end_icon_content_description">Clear text</string>
+    <string name="common_error_amount_invalid">请输入金额</string>
+    <string name="common_error_amount_max">金额超出有效范围</string>
+    <string name="common_error_amount_negative">金额不能为负</string>
+    <string name="common_error_name">请输入名称</string>
+    <string name="copy_success">复制成功</string>
+    <string name="creating">创建中，请稍后</string>
+    <string name="credit_fee_ckb">免年费达标提醒</string>
+    <string name="credit_fee_info_amount" formatted="false">%s 前需再交易 %s 可免年费</string>
+    <string name="credit_fee_info_count" formatted="false">%s 前需再交易 %d 次可免年费</string>
+    <string name="credit_fee_info_month" formatted="false">%s 前任意 %d 个月有交易可免年费</string>
+    <string name="credit_fee_info_not_completed">年费未达标</string>
+    <string name="credit_fee_label">年费管理</string>
+    <string name="credit_fee_preview" formatted="false">%s至%s期间%s满%s可免年费</string>
+    <string name="credit_fee_preview_month" formatted="false">%s至%s期间任意%d个月有动卡交易可免年费</string>
+    <string name="credit_fee_preview_no_start">%s前免年费</string>
+    <string name="credit_fee_start">年费周期起始日</string>
+    <string name="credit_fee_sum_amount">交易金额</string>
+    <string name="credit_fee_sum_amount_hint">请输入交易金额</string>
+    <string name="credit_fee_sum_count">交易次数</string>
+    <string name="credit_fee_sum_count_hint">请输入交易次数</string>
+    <string name="credit_fee_sum_count_value">%d次</string>
+    <string name="credit_fee_sum_month">交易月数</string>
+    <string name="credit_fee_sum_month_hint">请输入交易月数</string>
+    <string name="credit_fee_sum_month_value">%d个月</string>
+    <string name="credit_fee_type">免年费规则</string>
+    <string name="currency_add">新增币种</string>
+    <string name="currency_auto">自动设置汇率</string>
+    <string name="currency_base">本位币</string>
+    <string name="currency_code">符号（仅支持大写字母）</string>
+    <string name="currency_code_empty">请输入币种符号</string>
+    <string name="currency_code_same">已存在相同的币种符号</string>
+    <string name="currency_create_label">新增币种</string>
+    <string name="currency_delete">确定要删除该币种吗？</string>
+    <string name="currency_detail">明细币种</string>
+    <string name="currency_detail_amount">折合本位币（%s）</string>
+    <string name="currency_detail_amount1">折合账户币种（%s）</string>
+    <string name="currency_detail_amount_tip">若与实际不符，请修正该值</string>
+    <string name="currency_detail_currency_amount">金额</string>
+    <string name="currency_dialog_title">选择币种</string>
+    <string name="currency_edit_label">编辑币种</string>
+    <string name="currency_label">币种管理</string>
+    <string name="currency_name">名称</string>
+    <string name="currency_name_empty">请输入币种名称</string>
+    <string name="currency_name_same">已存在相同的币种名称</string>
+    <string name="currency_rate">汇率</string>
+    <string name="currency_rate_empty">请输入汇率</string>
+    <string name="currency_rate_error">请输入有效的汇率</string>
+    <string name="currency_show_other_tip">仅支持快捷切换相同本位币的账本</string>
+    <string name="currency_show_other_tip2">请先切换至对应账本再记账哦</string>
+    <string name="currency_sub_name" formatted="false">%s %s</string>
+    <string name="currency_title">多币种</string>
+    <string name="currency_to_rmb" formatted="false">%s→%s = %s</string>
+    <string name="custom">自定义</string>
+    <string name="cycle_add">创建任务</string>
+    <string name="cycle_add_cycle">周期任务</string>
+    <string name="cycle_add_installment_manage">分期管理</string>
+    <string name="cycle_cycle">重复频率</string>
+    <string name="cycle_delete">确定删除这项周期任务吗？</string>
+    <string name="cycle_delete_all">确定删除这项周期任务和该任务生成的所有明细数据吗？</string>
+    <string name="cycle_delete_bill">删除任务时将已生成的明细同步删除</string>
+    <string name="cycle_delete_bill2">将已生成的明细同步删除</string>
+    <string name="cycle_delete_normal">删除任务</string>
+    <string name="cycle_detail_empty">点击设置明细</string>
+    <string name="cycle_detail_empty_installment">点击添加消费明细</string>
+    <string name="cycle_disable">产品未激活，暂停执行</string>
+    <string name="cycle_edit_tip">编辑任务只对之后生成的明细生效</string>
+    <string name="cycle_empty">暂无任务</string>
+    <string name="cycle_empty_installment">当前账户没有分期记录</string>
+    <string name="cycle_end_count">执行%d次后结束</string>
+    <string name="cycle_end_count_edit_hint">请输入次数</string>
+    <string name="cycle_end_count_edit_tip">执行次数必须大于0</string>
+    <string name="cycle_end_count_edit_title">执行次数</string>
+    <string name="cycle_end_count_last">再执行%d次后结束任务</string>
+    <string name="cycle_end_count_last_installment">剩余%d期</string>
+    <string name="cycle_end_custom">每%d天</string>
+    <string name="cycle_end_custom_edit_hint">请输入天数</string>
+    <string name="cycle_end_custom_edit_tip">重复天数必须大于0</string>
+    <string name="cycle_end_date">%s结束</string>
+    <string name="cycle_end_time">结束日期</string>
+    <string name="cycle_error">明细数据错误，请重新设置</string>
+    <string name="cycle_family">亲情卡余额重置</string>
+    <string name="cycle_family_amount">重置金额</string>
+    <string name="cycle_family_date">每月%d号</string>
+    <string name="cycle_family_delete">确定删除这项余额重置任务吗？</string>
+    <string name="cycle_family_delete_all">确定删除这项余额重置任务和该任务生成的所有明细数据吗？</string>
+    <string name="cycle_family_help">"通过余额重置任务，可以将账户余额定期重置至固定值，这通常适用于「亲情卡」的使用场景。
+
+如果您是亲情卡的使用方，可以新增一个亲情卡账户，并创建余额重置任务。例如您每月的可用额度为3000元，可以通过余额重置任务实现「在每月1号自动将账户余额重置为3000」。
+
+如果您是亲情卡的发卡方，则无需创建账户和该任务。对方消费后，若实际是从您的储蓄卡扣款，直接记储蓄卡的支出即可。"</string>
+    <string name="cycle_family_time">重置日期</string>
+    <string name="cycle_family_tip" formatted="false">每月%d号0点将账户余额重置为 %s</string>
+    <string name="cycle_family_tip2">每天0点将账户余额重置为 %s</string>
+    <string name="cycle_family_type">周期</string>
+    <string name="cycle_info">已执行%d次</string>
+    <string name="cycle_info2" formatted="false">%s执行，%d天后将%s</string>
+    <string name="cycle_info2_pause">%s执行，任务已暂停</string>
+    <string name="cycle_info3">正在入账（如未刷新，请重启应用）</string>
+    <string name="cycle_installment">分期</string>
+    <string name="cycle_installment_amount_tip1" formatted="false">首期入账 %s，其余每期入账 %s</string>
+    <string name="cycle_installment_amount_tip2" formatted="false">末期入账 %s，其余每期入账 %s</string>
+    <string name="cycle_installment_amount_tip3">每期入账 %s</string>
+    <string name="cycle_installment_count">分期数</string>
+    <string name="cycle_installment_count_add">已执行期数</string>
+    <string name="cycle_installment_count_add_hint">请输入已执行期数</string>
+    <string name="cycle_installment_count_add_tip">"此值表示分期任务已执行的期数。
+
+在创建任务时，若填写了已执行期数，则会跳过相应期数的明细生成。例如填写已执行期数为3，则从首笔入账日期起的前3个月都不会生成分期明细，明细入账将从第4个月开始。这通常适用于之前已经记录过分期明细，避免重复入账的场景。"</string>
+    <string name="cycle_installment_count_hint">请输入分期数</string>
+    <string name="cycle_installment_count_text">%d期</string>
+    <string name="cycle_installment_count_tip">分期数必须大于0</string>
+    <string name="cycle_installment_date_info" formatted="false">每月执行，%d天后将支出%s</string>
+    <string name="cycle_installment_date_info2" formatted="false">每月执行，%d天后将入账%s</string>
+    <string name="cycle_installment_date_info_pause">每月执行，任务已暂停</string>
+    <string name="cycle_installment_delete">确定删除这项分期任务吗？</string>
+    <string name="cycle_installment_delete_all">确定删除这项分期任务和该任务生成的所有明细数据吗？</string>
+    <string name="cycle_installment_detail">分期详情</string>
+    <string name="cycle_installment_detail_btn_create">创建分期</string>
+    <string name="cycle_installment_detail_btn_edit">保存修改</string>
+    <string name="cycle_installment_detail_repay">提前结清</string>
+    <string name="cycle_installment_detail_see">查看明细</string>
+    <string name="cycle_installment_edit_tip">点击列表项可编辑每期的本金与手续费</string>
+    <string name="cycle_installment_edit_tip_amount" formatted="false">当前编辑的总金额%s（本金%s，手续费%s）与您设定的总金额%s（本金%s，手续费%s）不一致，是否确定使用自定义金额入账？</string>
+    <string name="cycle_installment_edit_tip_amount_reset">重置金额</string>
+    <string name="cycle_installment_edit_tip_amount_title">金额不一致</string>
+    <string name="cycle_installment_handle_fee">手续费总额</string>
+    <string name="cycle_installment_handle_fee_in_limit">未入账的手续费计入总欠款</string>
+    <string name="cycle_installment_handle_fee_tip">，手续费 %s</string>
+    <string name="cycle_installment_handle_fee_type">手续费收取方式</string>
+    <string name="cycle_installment_include">未入账的分期金额计入总欠款</string>
+    <string name="cycle_installment_info">已执行%d期</string>
+    <string name="cycle_installment_item_amount" formatted="false">本金 %s，手续费 %s</string>
+    <string name="cycle_installment_item_amount2">本金 %s，无手续费</string>
+    <string name="cycle_installment_item_count">第%d期</string>
+    <string name="cycle_installment_item_count2">分期第%d期</string>
+    <string name="cycle_installment_item_date">%s 入账</string>
+    <string name="cycle_installment_item_date2">%s（不创建）</string>
+    <string name="cycle_installment_item_header" formatted="false">总金额 %s（本金 %s，手续费 %s）</string>
+    <string name="cycle_installment_item_header2" formatted="false">未入账 %s（本金 %s，手续费 %s）</string>
+    <string name="cycle_installment_item_header3" formatted="false">已入账 %s（本金 %s，手续费 %s）</string>
+    <string name="cycle_installment_none">无分期</string>
+    <string name="cycle_installment_preview">下一步：预览分期账单</string>
+    <string name="cycle_installment_preview2">修改</string>
+    <string name="cycle_installment_recent_type">余数计入</string>
+    <string name="cycle_installment_recent_type_tip">如果分期总金额和手续费总金额除以分期数后存在余数，请根据实际情况选择余数计入方式。通过【预览分期账单】可以确认每期的金额是否与实际一致，在预览界面您也可以手动调整每期的金额。</string>
+    <string name="cycle_installment_repay_account">信用账户</string>
+    <string name="cycle_installment_repay_amount">分期金额</string>
+    <string name="cycle_installment_repay_success">分期已结束</string>
+    <string name="cycle_installment_repay_tip">"即将结束当前分期任务，并将剩余未入账的%s计入本期账单。
+
+温馨提示：如果提前结清有产生额外的违约费用，请在结清后根据实际情况另记一笔支出明细。"</string>
+    <string name="cycle_installment_setting">分期设置</string>
+    <string name="cycle_installment_start_time">首笔入账日期</string>
+    <string name="cycle_installment_start_time_tip">"首笔分期明细将在首笔入账日期生成，并从该日期起，每月都会生成一笔分期明细入账，作为当期账单的一部分。
+
+具体入账日期可根据实际情况灵活设置，通常只要确保在当期的日期范围内即可。例如，若您的账单日为每月1号，还款日为每月10号，那么在6月份申请分期时，首笔入账日期应设置在6月1日至6月30日之间。这样，在7月1日出账时，出账金额（即本期应还金额）将包含第一笔入账的分期金额，您需在7月10日之前完成还款。"</string>
+    <string name="cycle_list_empty">暂无周期入账的数据</string>
+    <string name="cycle_list_title">周期明细</string>
+    <string name="cycle_list_title_installment">分期明细</string>
+    <string name="cycle_menu_installment">消费分期</string>
+    <string name="cycle_menu_installment2">账单分期</string>
+    <string name="cycle_normal">周期</string>
+    <string name="cycle_pause">启动</string>
+    <string name="cycle_play">暂停</string>
+    <string name="cycle_pre_execute">确定要在当前时间生成下期的明细吗？</string>
+    <string name="cycle_pre_execute_tip">该任务已暂停，请先切换为运行状态</string>
+    <string name="cycle_pre_execute_title">提前执行</string>
+    <string name="cycle_setting">周期设置</string>
+    <string name="cycle_start_time">首笔入账日期</string>
+    <string name="cycle_stop">周期任务已结束</string>
+    <string name="cycle_stop_installment">分期任务已结束</string>
+    <string name="cycle_tip_end">结束日期不能早于首笔入账日期</string>
+    <string name="cycle_tip_no_detail">请添加账单明细</string>
+    <string name="cycle_tip_start">首笔入账日期无效，请重新选择</string>
+    <string name="cycle_title">周期记账</string>
+    <string name="data_no_init">数据尚未初始化，请先启动 Rine</string>
+    <string name="date_picker_custom">自定义</string>
+    <string name="date_picker_date_1">今天</string>
+    <string name="date_picker_date_180">近半年</string>
+    <string name="date_picker_date_30">近30天</string>
+    <string name="date_picker_date_365">近一年</string>
+    <string name="date_picker_date_7">近7天</string>
+    <string name="date_picker_date_90">近三月</string>
+    <string name="date_picker_date_end">截止日期</string>
+    <string name="date_picker_date_month">本月</string>
+    <string name="date_picker_date_start">起始日期</string>
+    <string name="date_picker_date_tip">请选择起止日期</string>
+    <string name="date_picker_date_week">本周</string>
+    <string name="date_picker_date_year">本年</string>
+    <string name="date_picker_item_month">%s月</string>
+    <string name="date_picker_item_year">%s年</string>
+    <string name="date_picker_month">月账单</string>
+    <string name="date_picker_year">年账单</string>
+    <string name="delete_success">删除成功</string>
+    <string name="detail_action_group">第 %d 排</string>
+    <string name="detail_action_order_setting">记账选项</string>
+    <string name="detail_action_tip">点击设置是否显示，长按拖动上下排序</string>
+    <string name="detail_action_title">记账选项</string>
+    <string name="detail_action_title_sub">设置底部两排选项的显示与顺序</string>
+    <string name="detail_add_photo">添加账单图片</string>
+    <string name="detail_amount_paste_error">金额无效</string>
+    <string name="detail_amount_paste_error2">折合后的金额不能为0</string>
+    <string name="detail_calendar_date" formatted="false">%d年%d月</string>
+    <string name="detail_calendar_empty">%s 没有记录数据</string>
+    <string name="detail_calendar_empty2">没有记录数据</string>
+    <string name="detail_calendar_lunar">显示农历</string>
+    <string name="detail_calendar_map">热力图</string>
+    <string name="detail_calendar_mon">周一</string>
+    <string name="detail_calendar_month_title">选择月份</string>
+    <string name="detail_calendar_none">收支</string>
+    <string name="detail_calendar_sat">周六</string>
+    <string name="detail_calendar_sun">周日</string>
+    <string name="detail_calendar_today">今</string>
+    <string name="detail_cancel_link">取消关联</string>
+    <string name="detail_cancel_link_tip">确定取消该明细与其他明细的关联吗？</string>
+    <string name="detail_chart_tip">所有图表均可点击查看详情</string>
+    <string name="detail_create_borrow_date_collect">收款日</string>
+    <string name="detail_create_borrow_date_collect2">收款</string>
+    <string name="detail_create_borrow_date_repay">还款日</string>
+    <string name="detail_create_borrow_date_repay2">还款</string>
+    <string name="detail_borrow_date_title">借贷日期</string>
+    <string name="detail_create_handling_fee">无手续费/补贴</string>
+    <string name="detail_create_handling_fee2">手续费 %s</string>
+    <string name="detail_create_handling_fee3">补贴 %s</string>
+    <string name="detail_create_handling_fee_dialog_msg">请输入金额</string>
+    <string name="detail_create_handling_fee_dialog_msg2">输入到账金额，自动计算手续费</string>
+    <string name="detail_create_handling_fee_dialog_msg3">请输入费率，如4.8</string>
+    <string name="detail_create_handling_fee_dialog_title">手续费</string>
+    <string name="detail_create_handling_fee_dialog_title2">到账金额</string>
+    <string name="detail_create_handling_fee_dialog_title3">转账差额</string>
+    <string name="detail_create_handling_fee_error">到账金额必须大于0</string>
+    <string name="detail_create_handling_fee_error2">转出金额必须大于0</string>
+    <string name="detail_create_handling_fee_rb" formatted="false">转出 %s = 到账 %s + 手续费 %s</string>
+    <string name="detail_create_handling_fee_rb2">到账 %2$s = 转出 %1$s + 补贴 %3$s</string>
+    <string name="detail_create_handling_fee_rb3">到账 %2$s = 转出 %1$s + 手续费 %3$s</string>
+    <string name="detail_create_handling_fee_title">手续费</string>
+    <string name="detail_create_handling_fee_title1">补贴</string>
+    <string name="detail_create_handling_fee_type1">输入金额</string>
+    <string name="detail_create_handling_fee_type2">输入费率</string>
+    <string name="detail_create_handling_tip">请先输入明细金额</string>
+    <string name="detail_create_interest">无利息</string>
+    <string name="detail_create_interest2">含利息 %s</string>
+    <string name="detail_create_interest3" formatted="false">利息 %s = 总额 %s - 本金 %s</string>
+    <string name="detail_create_interest_error">利息金额不能超过交易总额</string>
+    <string name="detail_create_interest_hint">请输入利息</string>
+    <string name="detail_create_interest_hint2">请输入本金，自动计算利息</string>
+    <string name="detail_create_interest_title">利息</string>
+    <string name="detail_create_interest_title2">本金</string>
+    <string name="detail_create_preferential">优惠 %s</string>
+    <string name="detail_create_preferential3" formatted="false">优惠 %s = 原价 %s - 实付 %s</string>
+    <string name="detail_create_preferential_error">原价不能低于实付金额</string>
+    <string name="detail_create_preferential_for_list">优惠%s</string>
+    <string name="detail_create_preferential_msg">请输入优惠金额</string>
+    <string name="detail_create_preferential_msg2">输入原价，自动计算优惠金额</string>
+    <string name="detail_create_preferential_none">无优惠</string>
+    <string name="detail_create_preferential_tip">可在「首页-搜索-高级筛选」中选择「有优惠」查看所有优惠汇总金额</string>
+    <string name="detail_create_preferential_title">优惠</string>
+    <string name="detail_create_preferential_title2">原价</string>
+    <string name="detail_create_preferential_title3">支出优惠</string>
+    <string name="detail_create_type">新增</string>
+    <string name="detail_edit_type">编辑</string>
+    <string name="detail_empty_btn_month">查看上月数据</string>
+    <string name="detail_empty_btn_year">查看上年数据</string>
+    <string name="detail_empty_tip">这段时间还没有账单</string>
+    <string name="detail_filter_account">账户</string>
+    <string name="detail_filter_amount">金额区间</string>
+    <string name="detail_filter_book_default">当前账本</string>
+    <string name="detail_filter_bx">报销</string>
+    <string name="detail_filter_currency">币种</string>
+    <string name="detail_filter_date">日期区间</string>
+    <string name="detail_filter_from">明细来源</string>
+    <string name="detail_filter_from_account_change">余额变更差额</string>
+    <string name="detail_filter_from_normal">手动记账</string>
+    <string name="detail_filter_image">有图片</string>
+    <string name="detail_filter_location">地理位置</string>
+    <string name="detail_filter_max_amount">最高金额</string>
+    <string name="detail_filter_member">角色</string>
+    <string name="detail_filter_min_amount">最低金额</string>
+    <string name="detail_filter_preferential">有优惠</string>
+    <string name="detail_filter_refund">有退款</string>
+    <string name="detail_filter_remark_hint">请输入关键字</string>
+    <string name="detail_filter_save_common">存为常用</string>
+    <string name="detail_filter_save_common_error">已存在相同名称，请修改名称或先删除同名方案（长按删除）</string>
+    <string name="detail_filter_save_common_hint">请为当前筛选方案设置名称</string>
+    <string name="detail_filter_save_common_msg">您可将常用的筛选方案进行保存，方便后续快捷使用</string>
+    <string name="detail_filter_save_common_title">命名</string>
+    <string name="detail_filter_save_delete">确定删除【%s】吗？</string>
+    <string name="detail_filter_tag">标签</string>
+    <string name="detail_filter_type">类别</string>
+    <string name="detail_icon_default">自动</string>
+    <string name="detail_include_all">计入收支和预算</string>
+    <string name="detail_include_setting">统计</string>
+    <string name="detail_include_setting2">统计设置</string>
+    <string name="detail_include_speeding">计入收支</string>
+    <string name="detail_link">关联</string>
+    <string name="detail_link2">查看关联明细</string>
+    <string name="detail_link_copy">整体复制</string>
+    <string name="detail_link_copy_msg">即将在当前时间生成%d笔相同的新明细，是否确定复制？</string>
+    <string name="detail_link_copy_success">复制成功</string>
+    <string name="detail_link_count">查看%d笔关联明细</string>
+    <string name="detail_link_empty">暂无关联明细</string>
+    <string name="detail_link_error">太多啦！最多关联%d笔明细</string>
+    <string name="detail_link_error2">请勾选要关联在一起的明细</string>
+    <string name="detail_link_label">交易关联</string>
+    <string name="detail_link_name">关联名称</string>
+    <string name="detail_link_default_name">关联明细</string>
+    <string name="detail_link_off_msg">确定要取消这%d笔明细的关联吗？</string>
+    <string name="detail_link_off_success">已取消关联</string>
+    <string name="detail_list">明细列表</string>
+    <string name="detail_location_address_full">完整地址（选填）</string>
+    <string name="detail_location_address_sample">简略地址（选填）</string>
+    <string name="detail_location_edit">编辑地址</string>
+    <string name="detail_location_item">显示简略地址</string>
+    <string name="detail_location_replace">批量修改相同定位的地址信息</string>
+    <string name="detail_member_add_error_name">已存在同名的角色，请修改后再试</string>
+    <string name="detail_member_add_hint">请输入角色名称</string>
+    <string name="detail_member_add_item">新增角色</string>
+    <string name="detail_member_default_use">默认</string>
+    <string name="detail_member_delete_not_allow">默认角色不允许删除</string>
+    <string name="detail_member_edit">角色编辑</string>
+    <string name="detail_member_icon_title">角色头像</string>
+    <string name="detail_member_many">多选</string>
+    <string name="detail_member_name">角色名称</string>
+    <string name="detail_member_single">单选</string>
+    <string name="detail_member_title">角色</string>
+    <string name="detail_merge">合并</string>
+    <string name="detail_merge_error">请至少选择2笔明细进行合并</string>
+    <string name="detail_merge_error_borrow">借贷仅支持合并同类别的明细</string>
+    <string name="detail_merge_label">交易合并</string>
+    <string name="detail_merge_msg">"【合并】功能可将选中的多笔明细合并为一笔，保留金额、备注和图片。类别与账户将以时间最近的一笔明细为准。若每笔明细的类别、账户不同，建议改用【关联】功能。
+
+确定合并所选明细吗？"</string>
+    <string name="detail_merge_success">合并成功</string>
+    <string name="detail_month_info" formatted="false">收入 %s   支出 %s   结余 %s</string>
+    <string name="detail_month_info2" formatted="false">收入 %s   支出 %s   结余 %s   待还 %s</string>
+    <string name="detail_multi_account_transfer">组合转出不支持调换位置</string>
+    <string name="detail_no_edit">系统明细不支持编辑哦</string>
+    <string name="detail_not_include_all">不计入收支和预算</string>
+    <string name="detail_not_include_speeding">不计入收支</string>
+    <string name="detail_old_amount">原金额</string>
+    <string name="detail_option_create_bx">删除并改记为报销款</string>
+    <string name="detail_option_create_cycle">创建周期记账</string>
+    <string name="detail_option_create_pre_income">删除并改记为应收结算款</string>
+    <string name="detail_option_create_pre_speeding">删除并改记为应付结算款</string>
+    <string name="detail_option_create_refund_income">删除并改记为支出退款</string>
+    <string name="detail_option_create_refund_speeding">删除并改记为收入退款</string>
+    <string name="detail_option_create_template">创建模板记账</string>
+    <string name="detail_option_enter_cycle">编辑周期任务</string>
+    <string name="detail_option_more">更多操作</string>
+    <string name="detail_photo_alarm_error">获取相册图片失败</string>
+    <string name="detail_photo_clear_msg">确定要移除所有图片吗？</string>
+    <string name="detail_photo_clear_title">清空图片</string>
+    <string name="detail_photo_delete">确定删除该图片吗？</string>
+    <string name="detail_photo_dialog_tip">点击图片切换大图，长按图片拖动排序</string>
+    <string name="detail_photo_permission_tip">由于要从外部存储获取相册图片，请您授予应用文件读写权限。</string>
+    <string name="detail_photo_save_camera_fail">保存失败：%s</string>
+    <string name="detail_photo_save_permission_tip">由于要将图片保存至相册，请您授予应用文件读写权限。</string>
+    <string name="detail_photo_take_photo_error">添加失败，请重试或从相册中选择</string>
+    <string name="detail_pre_not_support_installment">应付款与分期不支持同时设置哦</string>
+    <string name="detail_refund">退款</string>
+    <string name="detail_refund_account_amount">折合金额</string>
+    <string name="detail_refund_account_amount_error">请输入折合账户币种金额</string>
+    <string name="detail_refund_account_amount_hint">请填写实际折合金额</string>
+    <string name="detail_refund_account_ckb_income">锁定退款转出账户</string>
+    <string name="detail_refund_account_ckb_speeding">锁定退款转入账户</string>
+    <string name="detail_refund_account_ckb_tip">锁定退款账户</string>
+    <string name="detail_refund_account_ckb_tip_income">勾选后，后续所有退款都将固定使用【此次选择的账户】进行转出；不勾选则默认使用原账户。</string>
+    <string name="detail_refund_account_ckb_tip_speeding">勾选后，后续所有退款都将固定转入【此次选择的账户】；不勾选则默认退回原账户。</string>
+    <string name="detail_refund_amount">已退款 %s</string>
+    <string name="detail_refund_amount2">将自动生成%s差额明细</string>
+    <string name="detail_refund_amount_all">已全额退款 %s</string>
+    <string name="detail_refund_amount_error">被退款的明细金额需大于0</string>
+    <string name="detail_refund_amount_for_list">退款%s</string>
+    <string name="detail_refund_amount_none">无退款</string>
+    <string name="detail_refund_amount_tip">可在键盘中直接输入，无需点击</string>
+    <string name="detail_refund_change">明细的退款记录发生变更，是否保存？</string>
+    <string name="detail_refund_change_title">退款变更</string>
+    <string name="detail_refund_date">退款日期</string>
+    <string name="detail_refund_delete">确定要删除这条退款记录吗？</string>
+    <string name="detail_refund_list">退款记录</string>
+    <string name="detail_refund_none">请选择账户</string>
+    <string name="detail_refund_raw">进入原账单明细</string>
+    <string name="detail_refund_time">退款时间</string>
+    <string name="detail_refund_tip_no_need">已全额退款，无法继续添加退款记录</string>
+    <string name="detail_refund_title">退款金额</string>
+    <string name="detail_refund_title_currency">退款金额（%s）</string>
+    <string name="detail_relink">删除并改记</string>
+    <string name="detail_relink_bx">"确实删除这笔明细并改记为报销款吗？
+
+确定后请在报销列表中勾选对应的待报销明细进行报销。"</string>
+    <string name="detail_relink_pre" formatted="false">"确实删除这笔明细并改记为%s吗？
+
+确定后请在%s列表中选择勾选对应的明细进行结算。"</string>
+    <string name="detail_relink_refund">"确实删除这笔明细并改记为退款吗？
+
+确定后请在明细列表中选择对应的原账单进行退款。"</string>
+    <string name="detail_remove_type">即将从常用类别中移除【%s】，移除后依旧可以在“全部”中进行选择。</string>
+    <string name="detail_select_big_type_title_income">收入大类</string>
+    <string name="detail_select_big_type_title_speeding">支出大类</string>
+    <string name="detail_select_delete_all">确定删除所选的%d项吗？（删除操作不会影响您已添加的明细数据）</string>
+    <string name="detail_select_item_type">小类</string>
+    <string name="detail_select_tag_empty">暂无标签</string>
+    <string name="detail_select_type">大类</string>
+    <string name="detail_select_type_add">新增大类</string>
+    <string name="detail_select_type_add_error">请先选择大类</string>
+    <string name="detail_select_type_add_error_name">已存在同名的类别，请修改后再试</string>
+    <string name="detail_select_type_add_hint">请输入类别名称</string>
+    <string name="detail_select_type_add_item">新增小类</string>
+    <string name="detail_select_type_add_item2">新增类别</string>
+    <string name="detail_select_type_delete_child_msg">删除%2$s不会影响已添加的明细数据。若您希望将当前%2$s下的明细转移至其他%2$s，可点击【转移明细】按钮。</string>
+    <string name="detail_select_type_delete_group_msg">"温馨提示：删除%2$s不会影响您已添加的明细数据，可以放心删除。如果您希望将当前%2$s下的明细修改至其他%2$s，可以通过「查看明细-长按明细批量编辑」进行修改。
+
+\"%1$s\"下的所有%2$s都将删除，确定吗？"</string>
+    <string name="detail_select_type_delete_no_allow">内置类别无法删除</string>
+    <string name="detail_select_type_tip">左侧的支出大类可以通过长按进行编辑~</string>
+    <string name="detail_select_type_title_borrow">借贷类别</string>
+    <string name="detail_select_type_title_income">收入类别</string>
+    <string name="detail_select_type_title_speeding">支出类别</string>
+    <string name="detail_select_type_title_system">系统类别</string>
+    <string name="detail_select_type_title_transfer">转账类别</string>
+    <string name="detail_shop_add_error_name">已存在同名的商家，请修改后再试</string>
+    <string name="detail_shop_add_error_name2">不支持使用该名称，请修改后再试</string>
+    <string name="detail_shop_add_error_name3">其他账本已存在同名的商家，请修改后再试</string>
+    <string name="detail_shop_add_hint">请输入商家名称</string>
+    <string name="detail_shop_add_item">新增商家</string>
+    <string name="detail_shop_add_vip_tip">产品尚未激活，无法添加更多商家哦</string>
+    <string name="detail_shop_edit_item">商家编辑</string>
+    <string name="detail_shop_group_delete">\"%s\"分组下的所有商家也将同步删除，确定吗？（删除商家和商家分组不会影响已添加的明细数据）</string>
+    <string name="detail_shop_name">商家名称</string>
+    <string name="detail_shop_none">无商家</string>
+    <string name="detail_shop_none2">不使用商家</string>
+    <string name="detail_shop_title">商家</string>
+    <string name="detail_sort_amount">共%d笔</string>
+    <string name="detail_sort_amount_search" formatted="false">合计 %s · 共%d笔 按%s</string>
+    <string name="detail_split">拆分</string>
+    <string name="detail_split_add">添加拆分明细</string>
+    <string name="detail_split_error_amount" formatted="false">当前所有明细的总金额为 %s，与原明细金额 %s 不一致，是否确定进行拆分？</string>
+    <string name="detail_split_error_num">请至少拆分为2笔明细</string>
+    <string name="detail_split_info" formatted="false">原金额 %s，拆分为 %d 笔明细</string>
+    <string name="detail_split_label">交易拆分</string>
+    <string name="detail_system_tip">该明细无法编辑，可长按明细进行操作</string>
+    <string name="detail_tag">标签</string>
+    <string name="detail_tag_add">新增标签</string>
+    <string name="detail_tag_add_error_name">已存在同名的标签，请修改后再试</string>
+    <string name="detail_tag_add_msg">请输入标签名称</string>
+    <string name="detail_tag_already_add">已选中该标签</string>
+    <string name="detail_tag_belong">所属分组</string>
+    <string name="detail_tag_color_custom">自定义颜色</string>
+    <string name="detail_tag_color_custom_title">选择颜色</string>
+    <string name="detail_tag_edit">标签编辑</string>
+    <string name="detail_tag_group">分组</string>
+    <string name="detail_tag_group_add">新增分组</string>
+    <string name="detail_tag_group_add_error_name">已存在同名的分组，请修改后再试</string>
+    <string name="detail_tag_group_add_msg">请输入分组名称</string>
+    <string name="detail_tag_group_delete">\"%s\"分组下的所有标签也将同步删除，确定吗？（删除标签和标签分组不会影响已添加的明细数据）</string>
+    <string name="detail_tag_group_edit">分组编辑</string>
+    <string name="detail_tag_group_name">分组名称</string>
+    <string name="detail_tag_group_select">选择分组</string>
+    <string name="detail_tag_group_success">分组成功</string>
+    <string name="detail_tag_name">标签名称</string>
+    <string name="detail_tag_none">无标签</string>
+    <string name="detail_type_all">全部</string>
+    <string name="detail_type_belone">所属大类</string>
+    <string name="detail_type_icon_bg_all">保存时，将颜色应用至所有小类</string>
+    <string name="detail_type_icon_photo">从相册中选择</string>
+    <string name="detail_type_manage_batch_group">请先完成批量操作</string>
+    <string name="detail_type_manage_move_detail">转移明细</string>
+    <string name="detail_type_manage_move_detail_del">转移成功后删除【%s】</string>
+    <string name="detail_type_manage_move_detail_error">转移操作无效</string>
+    <string name="detail_type_manage_move_detail_msg" formatted="false">将【%s】的明细转移至【%s】</string>
+    <string name="detail_type_manage_move_detail_success">转移完成</string>
+    <string name="detail_type_manage_move_detail_tip">请点击转移目标</string>
+    <string name="detail_type_manage_move_detail_tip2">将【%s】转移至</string>
+    <string name="detail_type_manage_reset">重置类别</string>
+    <string name="detail_type_manage_reset_msg">确定要将所有%s类别重置为初始类别吗？(重置类别不会影响已添加的明细数据)</string>
+    <string name="detail_type_manage_show_detail">查看明细</string>
+    <string name="detail_type_title">常用类别</string>
+    <string name="doing">处理中，请稍后</string>
+    <string name="empty_data">暂无数据</string>
+    <string name="error">操作失败</string>
+    <string name="error_a11y_label">Error: invalid</string>
+    <string name="error_context_null">数据有点小问题，请您重新打开界面再试</string>
+    <string name="error_entity_null">数据加载失败</string>
+    <string name="error_icon_content_description">Error</string>
+    <string name="event_progressing">您的操作过于频繁，请稍后再试</string>
+    <string name="exposed_dropdown_menu_content_description">Show dropdown menu</string>
+    <string name="fri">五</string>
+    <string name="getting">请稍等</string>
+    <string name="go_setting">去设置</string>
+    <string name="guide_privacy">《隐私政策》</string>
+    <string name="guide_privacy_msg" formatted="false">尊敬的用户您好，一点记根据最新的法律法规及监管政策要求，向您推送本提示。请您在使用本产品前仔细阅读%s和%s，了解应用权限的申请用途和个人信息的使用说明。如您同意，请点击“同意”开始接受我们的服务。</string>
+    <string name="guide_privacy_title">用户协议与隐私政策</string>
+    <string name="guide_user">《用户协议》</string>
+    <string name="home_backup_exporting">正在备份数据，请稍后查看</string>
+    <string name="home_book_no_open_tip">您已关闭多账本功能，如需使用可在【设置-主题与显示-功能开关】中开启</string>
+    <string name="home_book_no_open_tip2">"您已关闭多账本功能，如需使用可在【设置-主题与显示-功能开关】中开启。
+
+当前账本明细数量：%d"</string>
+    <string name="home_budget_balance">剩余</string>
+    <string name="home_budget_balance2">超支</string>
+    <string name="home_budget_balance2_income">超额</string>
+    <string name="home_budget_edit_tip">上月总支出 %s</string>
+    <string name="home_budget_edit_tip2">上月无支出</string>
+    <string name="home_budget_foot">暂无显示在首页的预算或目标</string>
+    <string name="home_budget_list_foot">更多预算</string>
+    <string name="home_bx">%d笔待报</string>
+    <string name="home_cover_setting">封面显示设置</string>
+    <string name="home_currency_no_open_tip">您已关闭多币种功能，如需使用可在【设置-主题与显示-功能开关】中开启</string>
+    <string name="home_cycle_title">周期账单</string>
+    <string name="home_day_speeding">今日支出</string>
+    <string name="home_delete_msg">确定删除明细%s吗？</string>
+    <string name="home_delete_msg_pre">确定删除记录%s吗？</string>
+    <string name="home_empty_tip">还没有账单</string>
+    <string name="home_list_foot">更多明细</string>
+    <string name="home_month_balance">本月结余</string>
+    <string name="home_month_budget">本月预算</string>
+    <string name="home_month_budget_balance">剩余预算</string>
+    <string name="home_month_income">本月收入</string>
+    <string name="home_month_speeding">本月支出</string>
+    <string name="home_order_setting">卡片顺序</string>
+    <string name="home_order_setting_tip">长按拖动排序</string>
+    <string name="home_pre_income">%d笔应收</string>
+    <string name="home_pre_speeding">%d笔应付</string>
+    <string name="home_show_budget_item">显示预算</string>
+    <string name="home_show_quick">显示快捷入口</string>
+    <string name="home_show_quick_bx">待报销</string>
+    <string name="home_show_quick_cycle">周期记账</string>
+    <string name="home_show_quick_pre_income">应收款</string>
+    <string name="home_show_quick_pre_speeding">应付款</string>
+    <string name="home_show_setting">全局设置</string>
+    <string name="home_speeding_sum">总支出</string>
+    <string name="home_sum">快捷入口</string>
+    <string name="home_voice">语音记账</string>
+    <string name="detail_photo_delete_source_title">删除相册原图</string>
+    <string name="detail_photo_delete_source_msg">图片已存入账单，是否同时删除相册里的原图？删除后不可恢复。</string>
+    <string name="detail_photo_delete_source_ok">删除原图</string>
+    <string name="home_voice_tip">说出「五十块打车」这样的短句，自动帮你填好金额和备注</string>
+    <string name="home_voice_state">请开始说话…</string>
+    <string name="home_voice_cancel_tip">松开手指 结束说话</string>
+    <string name="home_voice_complete">识别中</string>
+    <string name="home_voice_create_success" formatted="false">新增【%s】明细至【%s】</string>
+    <string name="home_voice_create_success2" formatted="false">新增【%s】明细【%s】至【%s】</string>
+    <string name="home_voice_empty">未识别到内容</string>
+    <string name="home_voice_limit">您今日的识别额度（%d次）已用完，请先改用其他方式记账，明日再试</string>
+    <string name="home_voice_not_auth">语音识别请求失败，请稍后再试</string>
+    <string name="home_voice_permission_success">授权成功，请重新长按开始语音记账</string>
+    <string name="home_voice_permission_tip">亲爱的用户，Rine 需要解析您的语音内容来完成语音记账，请您授予应用录音权限。</string>
+    <string name="home_voice_permission_title">语音记账授权提示</string>
+    <string name="home_voice_recording">正在倾听</string>
+    <string name="home_voice_start_error">语音识别启动失败</string>
+    <string name="home_voice_tip_title">您可以说</string>
+    <string name="icon">图标</string>
+    <string name="icon_content_description">Dialog Icon</string>
+    <string name="import_account">关联账户</string>
+    <string name="import_account_title">共识别到 %d 个账户</string>
+    <string name="import_account_create">导入时自动创建</string>
+    <string name="import_account_create_count">共 %1$d 个账户，待创建 %2$d 个</string>
+    <string name="import_borrow_target">%s（借贷对象）</string>
+    <string name="import_alipay">支付宝账单</string>
+    <string name="import_bill_tip_alipay">账单获取：支付宝 - 我的 - 账单 - 右上角“…” - 开具交易流水证明 - 用于个人对账（开启“展示交易对手信息”和“展示商品说明信息”）。建议将账单压缩包下载至手机解压，解压后可直接长按文件 - 发送 - 导入到一点记。</string>
+    <string name="import_bill_tip_custom">点击获取后分享至电脑，请根据模板文件内的要求将数据填入模板（不要新建文件），再传回手机进行导入。</string>
+    <string name="import_bill_tip_other">导入其他记账产品账单，如遇问题请点击标题栏问号按钮查看帮助文档。</string>
+    <string name="import_bill_tip_wx">账单获取：微信 - 我 - 服务 - 钱包 - 账单 - 右上角“…” - 下载账单 - 用于个人对账。接收方式选择微信，下载后直接长按文件 - 发送 - 导入到一点记。</string>
+    <string name="import_bill_tip_xxjz">按账户名识别类型和图标，确认导入时按原名创建缺少的账户。</string>
+    <string name="import_lch">小星记账.lch</string>
+    <string name="import_button_lch">选择 .lch 文件</string>
+    <string name="import_bill_tip_lch">选取备份后自动读取，确认后按原账本分别新增。</string>
+    <string name="import_book">导入至</string>
+    <string name="import_button_alipay">导入支付宝账单</string>
+    <string name="import_button_custom">导入模板文件</string>
+    <string name="import_button_other">点击选择具体产品</string>
+    <string name="import_button_wx">导入微信支付账单</string>
+    <string name="import_button_xxjz">选择 .xls 表格</string>
+    <string name="import_custom">模板文件</string>
+    <string name="import_custom2">通用模板导入（推荐）</string>
+    <string name="import_detail">导入</string>
+    <string name="import_detail_default_title">正在解析中…</string>
+    <string name="import_detail_empty">未识别到账单明细</string>
+    <string name="import_detail_title">共%d笔明细</string>
+    <string name="import_exit">离开</string>
+    <string name="import_finish_btn">查看失败数据</string>
+    <string name="import_finish_msg1">成功导入%d笔明细，可在“导入管理”中查看和删除。</string>
+    <string name="import_finish_msg2" formatted="false">"成功%d笔，失败%d笔。
+失败原因：
+%s"</string>
+    <string name="import_finish_title">导入完成</string>
+    <string name="import_get_file">获取模板文件</string>
+    <string name="import_get_file_failure">获取失败，请检查文件读写权限是否授予</string>
+    <string name="import_get_file_permission">由于要将模板文件保存至外部存储，请您授予应用文件读写权限。</string>
+    <string name="import_get_file_success">模板保存至：%s</string>
+    <string name="import_manage">导入管理</string>
+    <string name="import_manage_delete">删除记录</string>
+    <string name="import_manage_delete_msg">将导入的明细数据一并删除</string>
+    <string name="import_manage_empty">暂无导入记录</string>
+    <string name="import_manage_item_msg" formatted="false">%s导入，共 %d 笔明细</string>
+    <string name="import_manage_title">已导入的账单</string>
+    <string name="import_new">导入新账单</string>
+    <string name="import_only_type">只导入支出和收入类型</string>
+    <string name="import_other">其他记账产品</string>
+    <string name="import_other_feedback">导入适配</string>
+    <string name="import_tip_account">首次导入需关联账户</string>
+    <string name="import_tip_account_doing">正在关联账户</string>
+    <string name="import_tip_account_null">请先配置好对应的账户信息</string>
+    <string name="import_tip_type_doing">正在关联类别</string>
+    <string name="import_tip_type_null">请先配置好对应的类别信息</string>
+    <string name="import_type">账单类别：%s</string>
+    <string name="import_type_ckb">批量修改所有同类别的明细</string>
+    <string name="import_type_dialog_to">关联至</string>
+    <string name="import_type_title">共识别到 %d 个类别</string>
+    <string name="import_type_remembered">已记住规则，本批更新 %1$d 笔明细</string>
+    <string name="backup_local_pick">选择备份目录…</string>
+    <string name="backup_local_reset">恢复默认目录</string>
+    <string name="import_uri_tip">请选择「%s」的账单类型：</string>
+    <string name="import_wx">微信支付账单</string>
+    <string name="import_xxjz">小星记账.xls</string>
+    <string name="import_xxjz_tip">多账本提示</string>
+    <string name="import_xxjz_tip_btn">全部导入</string>
+    <string name="import_xxjz_tip_content">"您的账单文件中包含了多个账本的明细数据，请问是否都要导入至【%s】中？
+
+如果不是，您可以在导出账单时选择指定的账本，或者通过编辑账单文件将其他账本的数据暂时移除。"</string>
+    <string name="income">收入</string>
+    <string name="income_sample">收</string>
+    <string name="item_view_role_description">Tab</string>
+    <string name="lib_name">PatternLockView</string>
+    <string name="loading">加载中，请稍后</string>
+    <string name="lock_can_create">未解锁时允许快捷记账</string>
+    <string name="lock_cancel">取消验证</string>
+    <string name="lock_create">请设置手势密码</string>
+    <string name="lock_create_error">两次手势密码不一致</string>
+    <string name="lock_create_repeat">请再次绘制确认手势密码</string>
+    <string name="lock_create_success">请备份好您的产品激活密钥，忘记手势密码可以通过密钥进行重置哦~</string>
+    <string name="lock_create_success_title">设置成功</string>
+    <string name="lock_error">手势密码错误，<u>忘记密码？</u></string>
+    <string name="lock_finger_not_set">请先在系统设置中添加指纹信息</string>
+    <string name="lock_finger_not_set2">当前设备无指纹信息，跳过指纹验证</string>
+    <string name="lock_finger_not_support">当前设备不支持指纹识别</string>
+    <string name="lock_forget">重置手势密码</string>
+    <string name="lock_forget_error">密钥不匹配，请重新输入</string>
+    <string name="lock_forget_hint">请输入产品密钥或激活订单的商户单号</string>
+    <string name="lock_forget_success">安全锁已被重置且关闭</string>
+    <string name="lock_help">"每次退出应用或离开主界面超过1小时，再次打开时需要手势解锁。
+
+建议备份好您的产品密钥，忘记手势时可通过密钥进行重置。"</string>
+    <string name="lock_no_vip">当前产品未激活，安全锁功能已关闭</string>
+    <string name="lock_tip">请至少连接4个点</string>
+    <string name="lock_title">手势解锁</string>
+    <string name="lock_verify">请验证手势密码</string>
+    <string name="login_wx_no_install">请先安装微信</string>
+    <string name="m3_exceed_max_badge_text_suffix">%1$s%2$s</string>
+    <string name="m3_loading_indicator_content_description">Loading</string>
+    <string name="m3_overflow_linear_layout_button_content_description">Overflow menu</string>
+    <string name="m3_overflow_linear_layout_button_tooltip_text">More options</string>
+    <string name="m3_ref_typeface_brand_medium">sans-serif-medium</string>
+    <string name="m3_ref_typeface_brand_regular">sans-serif</string>
+    <string name="m3_ref_typeface_plain_medium">sans-serif-medium</string>
+    <string name="m3_ref_typeface_plain_regular">sans-serif</string>
+    <string name="m3_sys_motion_easing_emphasized">path(M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1)</string>
+    <string name="m3_sys_motion_easing_emphasized_accelerate">cubic-bezier(0.3, 0, 0.8, 0.2)</string>
+    <string name="m3_sys_motion_easing_emphasized_decelerate">cubic-bezier(0.1, 0.7, 0.1, 1)</string>
+    <string name="m3_sys_motion_easing_emphasized_path_data">M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1</string>
+    <string name="m3_sys_motion_easing_legacy">cubic-bezier(0.4, 0, 0.2, 1)</string>
+    <string name="m3_sys_motion_easing_legacy_accelerate">cubic-bezier(0.4, 0, 1, 1)</string>
+    <string name="m3_sys_motion_easing_legacy_decelerate">cubic-bezier(0, 0, 0.2, 1)</string>
+    <string name="m3_sys_motion_easing_linear">cubic-bezier(0, 0, 1, 1)</string>
+    <string name="m3_sys_motion_easing_standard">cubic-bezier(0.2, 0, 0, 1)</string>
+    <string name="m3_sys_motion_easing_standard_accelerate">cubic-bezier(0.3, 0, 1, 1)</string>
+    <string name="m3_sys_motion_easing_standard_decelerate">cubic-bezier(0, 0, 0, 1)</string>
+    <string name="main_hook">"因多次检测到您的非法破解行为，您已被禁止使用一点记。
+
+软件即将自动关闭"</string>
+    <string name="main_praise_cancel">暂时不了，谢谢</string>
+    <string name="main_praise_feedback">不满意，我要反馈</string>
+    <string name="main_praise_like">⭐ 去给个五星好评</string>
+    <string name="main_praise_msg">评个分吧</string>
+    <string name="main_praise_msg_sub">感谢您选择用「一点记」记录每一笔生活点滴。如果您有几分钟时间，希望您能在应用商店为我们评分。您的每一个“五星好评”，都是我们持续优化的最大动力！</string>
+    <string name="main_time_title">系统时间异常</string>
+    <string name="main_time_verify">当前系统时间%s与实际时间存在偏差，为避免您的记账数据异常，请先检查系统时间设置。</string>
+    <string name="material_clock_display_divider">:</string>
+    <string name="material_clock_toggle_content_description">Select AM or PM</string>
+    <string name="material_hour_24h_suffix">%1$s hours</string>
+    <string name="material_hour_selection">Select hour</string>
+    <string name="material_hour_suffix">"%1$s o'clock"</string>
+    <string name="material_minute_selection">Select minutes</string>
+    <string name="material_minute_suffix">%1$s minutes</string>
+    <string name="material_motion_easing_accelerated">cubic-bezier(0.4, 0.0, 1.0, 1.0)</string>
+    <string name="material_motion_easing_decelerated">cubic-bezier(0.0, 0.0, 0.2, 1.0)</string>
+    <string name="material_motion_easing_emphasized">path(M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1)</string>
+    <string name="material_motion_easing_linear">cubic-bezier(0.0, 0.0, 1.0, 1.0)</string>
+    <string name="material_motion_easing_standard">cubic-bezier(0.4, 0.0, 0.2, 1.0)</string>
+    <string name="material_slider_range_end">Range end</string>
+    <string name="material_slider_range_start">Range start</string>
+    <string name="material_slider_value">Value</string>
+    <string name="material_timepicker_am">AM</string>
+    <string name="material_timepicker_clock_mode_description">Switch to clock mode for the time input.</string>
+    <string name="material_timepicker_clock_mode_tooltip">Switch to clock mode</string>
+    <string name="material_timepicker_hour">Hour</string>
+    <string name="material_timepicker_hour_error">Hour must be 1–12</string>
+    <string name="material_timepicker_hour_error_24h">Hour must be 0–23</string>
+    <string name="material_timepicker_minute">Minute</string>
+    <string name="material_timepicker_minute_error">Minute must be 0–59</string>
+    <string name="material_timepicker_pm">PM</string>
+    <string name="material_timepicker_select_time">Select time</string>
+    <string name="material_timepicker_text_input_mode_description">Switch to text input mode for the time input.</string>
+    <string name="material_timepicker_text_input_mode_tooltip">Switch to text input mode</string>
+    <string name="menu_about">关于</string>
+    <string name="menu_account">账户</string>
+    <string name="menu_backup">数据备份与恢复</string>
+    <string name="menu_chart">报表</string>
+    <string name="menu_export">账单导入与导出</string>
+    <string name="menu_feedback">使用帮助</string>
+    <string name="menu_home">首页</string>
+    <string name="menu_praise">好评鼓励</string>
+    <string name="menu_recycle">回收站</string>
+    <string name="menu_setting">设置</string>
+    <string name="menu_theme">切换主题</string>
+    <string name="menu_vip_active">关于 Rine</string>
+    <string name="message_pattern_cleared">Pattern cleared</string>
+    <string name="message_pattern_detected">Pattern drawing completed</string>
+    <string name="message_pattern_dot_added">Dot added to pattern</string>
+    <string name="message_pattern_started">Pattern drawing started</string>
+    <string name="mon">一</string>
+    <string name="mtrl_badge_numberless_content_description">New notification</string>
+    <string name="mtrl_button_collapsed_content_description">Collapsed</string>
+    <string name="mtrl_button_expanded_content_description">Expanded</string>
+    <string name="mtrl_button_overflow_icon_content_description">Overflow menu</string>
+    <string name="mtrl_button_snackbar_close_content_description">Close</string>
+    <string name="mtrl_checkbox_button_icon_path_checked">M14,18.2 11.4,15.6 10,17 14,21 22,13 20.6,11.6z</string>
+    <string name="mtrl_checkbox_button_icon_path_group_name">icon</string>
+    <string name="mtrl_checkbox_button_icon_path_indeterminate">M13.4,15 11,15 11,17 13.4,17 21,17 21,15z</string>
+    <string name="mtrl_checkbox_button_icon_path_name">icon path</string>
+    <string name="mtrl_checkbox_button_path_checked">M23,7H9C7.9,7,7,7.9,7,9v14c0,1.1,0.9,2,2,2h14c1.1,0,2-0.9,2-2V9C25,7.9,24.1,7,23,7z</string>
+    <string name="mtrl_checkbox_button_path_group_name">button</string>
+    <string name="mtrl_checkbox_button_path_name">button path</string>
+    <string name="mtrl_checkbox_button_path_unchecked">M23,7H9C7.9,7,7,7.9,7,9v14c0,1.1,0.9,2,2,2h14c1.1,0,2-0.9,2-2V9C25,7.9,24.1,7,23,7z M23,23H9V9h14V23z</string>
+    <string name="mtrl_checkbox_state_description_checked">Checked</string>
+    <string name="mtrl_checkbox_state_description_indeterminate">Partially checked</string>
+    <string name="mtrl_checkbox_state_description_unchecked">Not checked</string>
+    <string name="mtrl_chip_close_icon_content_description">Remove %1$s</string>
+    <string name="mtrl_exceed_max_badge_number_content_description">More than %1$d new notifications</string>
+    <string name="mtrl_exceed_max_badge_number_suffix">%1$d%2$s</string>
+    <string name="mtrl_picker_a11y_next_month">Change to next month</string>
+    <string name="mtrl_picker_a11y_prev_month">Change to previous month</string>
+    <string name="mtrl_picker_announce_current_range_selection">Start date selection: %1$s – End date selection: %2$s</string>
+    <string name="mtrl_picker_announce_current_selection">Current selection: %1$s</string>
+    <string name="mtrl_picker_announce_current_selection_none">none</string>
+    <string name="mtrl_picker_cancel">Cancel</string>
+    <string name="mtrl_picker_confirm">OK</string>
+    <string name="mtrl_picker_date_header_selected">%1$s</string>
+    <string name="mtrl_picker_date_header_title">Select Date</string>
+    <string name="mtrl_picker_date_header_unselected">Selected date</string>
+    <string name="mtrl_picker_day_of_week_column_header">%1$s</string>
+    <string name="mtrl_picker_end_date_description">End date %1$s</string>
+    <string name="mtrl_picker_invalid_format">Invalid format.</string>
+    <string name="mtrl_picker_invalid_format_example">Example: %1$s</string>
+    <string name="mtrl_picker_invalid_format_use">Use: %1$s</string>
+    <string name="mtrl_picker_invalid_range">Invalid range.</string>
+    <string name="mtrl_picker_navigate_to_current_year_description">Navigate to current year %1$d</string>
+    <string name="mtrl_picker_navigate_to_year_description">Navigate to year %1$d</string>
+    <string name="mtrl_picker_next_month_tooltip">Next month</string>
+    <string name="mtrl_picker_out_of_range">Out of range: %1$s</string>
+    <string name="mtrl_picker_pane_title_calendar_view">Calendar view</string>
+    <string name="mtrl_picker_pane_title_year_view">Year view</string>
+    <string name="mtrl_picker_prev_month_tooltip">Previous month</string>
+    <string name="mtrl_picker_range_header_only_end_selected">Start date – %1$s</string>
+    <string name="mtrl_picker_range_header_only_start_selected">%1$s – End date</string>
+    <string name="mtrl_picker_range_header_selected">%1$s – %2$s</string>
+    <string name="mtrl_picker_range_header_unselected">Start date – End date</string>
+    <string name="mtrl_picker_save">Save</string>
+    <string name="mtrl_picker_start_date_description">Start date %1$s</string>
+    <string name="mtrl_picker_text_input_date_hint">Date</string>
+    <string name="mtrl_picker_text_input_date_range_end_hint">End date</string>
+    <string name="mtrl_picker_text_input_date_range_start_hint">Start date</string>
+    <string name="mtrl_picker_text_input_day_abbr">d</string>
+    <string name="mtrl_picker_text_input_month_abbr">m</string>
+    <string name="mtrl_picker_text_input_year_abbr">y</string>
+    <string name="mtrl_picker_today_description">Today %1$s</string>
+    <string name="mtrl_picker_toggle_to_calendar_input_mode">Switch to calendar input mode</string>
+    <string name="mtrl_picker_toggle_to_calendar_input_mode_tooltip">Switch to calendar</string>
+    <string name="mtrl_picker_toggle_to_day_selection">Switch to Calendar view</string>
+    <string name="mtrl_picker_toggle_to_text_input_mode">Switch to text input mode</string>
+    <string name="mtrl_picker_toggle_to_text_input_mode_tooltip">Switch to text input</string>
+    <string name="mtrl_picker_toggle_to_year_selection">Switch to year view</string>
+    <string name="mtrl_switch_thumb_group_name">circle_group</string>
+    <string name="mtrl_switch_thumb_path_checked">M4,16 A12,12 0 0,1 16,4 H16 A12,12 0 0,1 16,28 H16 A12,12 0 0,1 4,16</string>
+    <string name="mtrl_switch_thumb_path_morphing">M0,16 A11,11 0 0,1 11,5 H21 A11,11 0 0,1 21,27 H11 A11,11 0 0,1 0,16</string>
+    <string name="mtrl_switch_thumb_path_name">circle</string>
+    <string name="mtrl_switch_thumb_path_pressed">M2,16 A14,14 0 0,1 16,2 H16 A14,14 0 0,1 16,30 H16 A14,14 0 0,1 2,16</string>
+    <string name="mtrl_switch_thumb_path_unchecked">M8,16 A8,8 0 0,1 16,8 H16 A8,8 0 0,1 16,24 H16 A8,8 0 0,1 8,16</string>
+    <string name="mtrl_switch_track_decoration_path">M1,16 A15,15 0 0,1 16,1 H36 A15,15 0 0,1 36,31 H16 A15,15 0 0,1 1,16</string>
+    <string name="mtrl_switch_track_path">M0,16 A16,16 0 0,1 16,0 H36 A16,16 0 0,1 36,32 H16 A16,16 0 0,1 0,16</string>
+    <string name="mtrl_timepicker_cancel">Cancel</string>
+    <string name="mtrl_timepicker_confirm">OK</string>
+    <string name="nav_rail_collapsed_a11y_label">Collapsed</string>
+    <string name="nav_rail_expanded_a11y_label">Expanded</string>
+    <string name="network_not_connect">当前网络不可用，请允许 Rine 访问网络</string>
+    <string name="new_detail_account_title_income">收款账户</string>
+    <string name="new_detail_account_title_speeding">付款账户</string>
+    <string name="new_detail_copy_success">复制成功，保存可生成新明细</string>
+    <string name="new_detail_delete_msg">确定要删除该明细吗？</string>
+    <string name="new_detail_label">明细</string>
+    <string name="new_detail_no_type">未选择</string>
+    <string name="new_detail_remark">备注…</string>
+    <string name="new_detail_remark_helper_auto">若当前无法显示输入法，请尝试关闭输入法「隐私输入」模式，该模式无法在悬浮窗中使用</string>
+    <string name="new_detail_tip_account_book_error" formatted="false">%s不适用于【%s】</string>
+    <string name="new_detail_tip_account_borrow_error1">借入或收款类型，转出账户必须是借贷对象</string>
+    <string name="new_detail_tip_account_borrow_error2">借出或还款类型，转入账户必须是借贷对象</string>
+    <string name="new_detail_tip_account_error">请选择账户</string>
+    <string name="new_detail_tip_account_same_error">同一账户不能互转，请重新选择</string>
+    <string name="new_detail_tip_book_error">请选择账本</string>
+    <string name="new_detail_tip_member_amount" formatted="false">【各角色的总金额%s】不等于【当前账单金额%s】，请点击角色重新分配金额</string>
+    <string name="new_detail_tip_pre_has_refund">该明细已存在退款记录，无法设置为应收款</string>
+    <string name="new_detail_tip_pre_has_refund_speeding">该明细已存在退款记录，无法设置为应付款</string>
+    <string name="new_detail_tip_type_detail_error">明细类别有误，请重新选择</string>
+    <string name="new_detail_tip_type_error">请选择明细类别</string>
+    <string name="next">下一步</string>
+    <string name="no_select">未选择</string>
+    <string name="no_set">未设置</string>
+    <string name="no_set2">选填</string>
+    <string name="not_tip">不再提示</string>
+    <string name="notify_auto_create_action_pause">暂停</string>
+    <string name="notify_auto_create_action_run">启动</string>
+    <string name="notify_auto_create_title">自动记账已启动</string>
+    <string name="notify_auto_create_title_pause">自动记账已暂停</string>
+    <string name="notify_borrow_in_msg">待收款%s，点击查看详情</string>
+    <string name="notify_borrow_in_title">今天是%s的收款日</string>
+    <string name="notify_borrow_out_msg">待还款%s，点击查看详情</string>
+    <string name="notify_borrow_out_title">今天是%s的还款日</string>
+    <string name="notify_channel_auto_create">自动记账</string>
+    <string name="notify_channel_auto_create2">开启自动记账</string>
+    <string name="notify_channel_borrow">借贷提醒</string>
+    <string name="notify_channel_credit">还款提醒</string>
+    <string name="notify_credit_content">剩余应还%s，点击查看账单详情</string>
+    <string name="notify_credit_title">今天是%s的还款日</string>
+    <string name="notify_credit_title3">3天后是%s的还款日</string>
+    <string name="notify_credit_title7">7天后是%s的还款日</string>
+    <string name="other">其他</string>
+    <string name="password_toggle_content_description">Show password</string>
+    <string name="path_password_eye">M12,4.5C7,4.5 2.73,7.61 1,12c1.73,4.39 6,7.5 11,7.5s9.27,-3.11 11,-7.5c-1.73,-4.39 -6,-7.5 -11,-7.5zM12,17c-2.76,0 -5,-2.24 -5,-5s2.24,-5 5,-5 5,2.24 5,5 -2.24,5 -5,5zM12,9c-1.66,0 -3,1.34 -3,3s1.34,3 3,3 3,-1.34 3,-3 -1.34,-3 -3,-3z</string>
+    <string name="path_password_eye_mask_strike_through">M2,4.27 L19.73,22 L22.27,19.46 L4.54,1.73 L4.54,1 L23,1 L23,23 L1,23 L1,4.27 Z</string>
+    <string name="path_password_eye_mask_visible">M2,4.27 L2,4.27 L4.54,1.73 L4.54,1.73 L4.54,1 L23,1 L23,23 L1,23 L1,4.27 Z</string>
+    <string name="path_password_strike_through">M3.27,4.27 L19.74,20.74</string>
+    <string name="pay_alipay">支付宝</string>
+    <string name="pay_amount_changed">激活价格发生变更，请重新打开激活界面</string>
+    <string name="pay_amount_title">支付金额</string>
+    <string name="pay_commit">立即支付</string>
+    <string name="pay_config_null">获取数据失败，请检查网络权限是否正常授予，并重新打开激活界面</string>
+    <string name="pay_confirm_dialog_btn1">已完成支付</string>
+    <string name="pay_confirm_dialog_btn2">未支付</string>
+    <string name="pay_confirm_dialog_msg">您是否已完成支付？</string>
+    <string name="pay_confirm_dialog_title">支付结果确认</string>
+    <string name="pay_failure">支付未完成</string>
+    <string name="pay_label">收银台</string>
+    <string name="pay_loading">正在创建订单</string>
+    <string name="pay_order_create_failure">订单创建失败，请稍后再试或选择支付宝支付</string>
+    <string name="pay_query_loading">获取支付结果中，请耐心等待</string>
+    <string name="pay_select">支付方式</string>
+    <string name="pay_type_error">无可用的支付方式，请更新一点记最新版本</string>
+    <string name="pay_wx">微信支付</string>
+    <string name="pay_wx_no_install">您未安装微信，建议您选择支付宝支付</string>
+    <string name="pay_wx_no_support">当前版本的微信不支持支付，建议您更新微信或选择支付宝支付</string>
+    <string name="permission_audio_denied_never">录音权限被永久拒绝，请您手动授予权限</string>
+    <string name="permission_audio_request_failure">获取录音权限失败，无法使用语音记账</string>
+    <string name="permission_camera_denied_never">相机权限被永久拒绝，请您手动授予权限</string>
+    <string name="permission_camera_request_failure">获取相机权限失败</string>
+    <string name="permission_imei_denied_never">读取设备标识权限被永久拒绝，请您手动授予权限</string>
+    <string name="permission_imei_request_failure">获取设备标识权限失败</string>
+    <string name="permission_location_denied_never">定位权限被永久拒绝，请您手动授予权限</string>
+    <string name="permission_location_request_failure">获取定位权限失败</string>
+    <string name="permission_notification_btn_cancel">暂不授权</string>
+    <string name="permission_notification_btn_ok">授权允许</string>
+    <string name="permission_notification_denied_never">通知权限被永久拒绝，请您手动授予权限</string>
+    <string name="permission_notification_request_failure">获取通知权限失败</string>
+    <string name="permission_notification_title">允许发送通知</string>
+    <string name="permission_sd_denied_never">文件读写权限被永久拒绝，请您手动授予权限</string>
+    <string name="permission_sd_request_failure">获取文件读写权限失败</string>
+    <string name="permission_tip_title">授权提示</string>
+    <string name="pre_account_income">收款账户</string>
+    <string name="pre_account_none">请选择收款账户</string>
+    <string name="pre_account_speeding">付款账户</string>
+    <string name="pre_amount_income">收款金额</string>
+    <string name="pre_amount_income_not_support">多笔明细批量收款不支持修改金额</string>
+    <string name="pre_amount_speeding">付款金额</string>
+    <string name="pre_amount_speeding_not_support">多笔明细批量付款不支持修改金额</string>
+    <string name="pre_income">应收款</string>
+    <string name="pre_income_confirm">收款</string>
+    <string name="pre_income_date">收款日期</string>
+    <string name="pre_income_empty">适用于记录未来应得的收入</string>
+    <string name="pre_income_none">已收款</string>
+    <string name="pre_income_one">合并为一笔%s明细</string>
+    <string name="pre_income_success">收款成功</string>
+    <string name="pre_income_time">收款时间</string>
+    <string name="pre_income_tip">"「应收款」和「应付款」适用于记录个人的预期收入和预期支出，起到备忘和提醒的作用。例如，应收款可以记录你参与的兼职工作但薪资尚未结算的收入，应付款则可以记录你采购货品但货款尚未支付的支出。在实际完成收款和付款后，这些记录将转为正常的收支明细入账。
+
+应收应付面向的是个人的「收入」和「支出」，如果需要记录与他人之间的借还款，请使用「借贷」类型记录。"</string>
+    <string name="pre_income_title">应收管理</string>
+    <string name="pre_save_income">已保存至【应收款】</string>
+    <string name="pre_save_speeding">已保存至【应付款】</string>
+    <string name="pre_speeding">应付款</string>
+    <string name="pre_speeding_account_none">请选择付款账户</string>
+    <string name="pre_speeding_confirm">付款</string>
+    <string name="pre_speeding_date">付款日期</string>
+    <string name="pre_speeding_empty">适用于记录未来应付的支出</string>
+    <string name="pre_speeding_none">已付款</string>
+    <string name="pre_speeding_success">付款成功</string>
+    <string name="pre_speeding_time">付款时间</string>
+    <string name="pre_speeding_title">应付管理</string>
+    <string name="pre_state">收付状态</string>
+    <string name="pre_title">应收应付</string>
+    <string name="quick_entry_add_tip">该入口已添加</string>
+    <string name="quick_entry_count_tip">至少保留1个入口。无需使用可在「自定义首页」关闭「快捷入口」</string>
+    <string name="quick_entry_title1">常用功能</string>
+    <string name="recycle_delete">彻底删除</string>
+    <string name="recycle_delete_msg">数据彻底删除后将不可恢复，确定要删除吗？</string>
+    <string name="recycle_delete_success">数据删除成功</string>
+    <string name="recycle_empty_tip">回收站里很干净哦</string>
+    <string name="recycle_label_account">已删除账户</string>
+    <string name="recycle_label_book">已删除账本</string>
+    <string name="recycle_label_detail">已删除明细</string>
+    <string name="recycle_rollback">还原数据</string>
+    <string name="recycle_rollback_msg">确定还原选中的数据吗？</string>
+    <string name="recycle_rollback_success">数据还原成功</string>
+    <string name="recycle_tip">已删除的数据会被存放在回收站中</string>
+    <string name="sat">六</string>
+    <string name="save_success">保存成功</string>
+    <string name="scheme">URL Scheme</string>
+    <string name="scheme2">开启 URL Scheme</string>
+    <string name="scheme_dialog_auto_not_run">自动记账尚未启动，无法唤起弹窗。请先开启自动记账服务。</string>
+    <string name="scheme_doc">URL Scheme 接口文档</string>
+    <string name="scheme_error">参数错误</string>
+    <string name="scheme_error_no_open">接口禁止访问，请先在 Rine「主页侧边栏-设置-扩展功能」中开启URL Scheme</string>
+    <string name="scheme_sub">允许其他应用通过接口访问 Rine</string>
+    <string name="scheme_vip">URL Scheme 试用次数已用完，请激活产品后继续使用</string>
+    <string name="search_clear_history">清空历史记录</string>
+    <string name="search_empty_tip">没有找到匹配的账单</string>
+    <string name="search_filter">高级筛选</string>
+    <string name="search_hint">可输入金额、类别、标签、商家和备注</string>
+    <string name="search_hint1">点击右上角“</string>
+    <string name="search_hint2">”可进行高级筛选</string>
+    <string name="search_hint_home">搜索明细</string>
+    <string name="search_history">搜索历史</string>
+    <string name="search_menu_title">Search</string>
+    <string name="searchbar_scrolling_view_behavior">com.google.android.material.search.SearchBar$ScrollingViewBehavior</string>
+    <string name="searchview_clear_text_content_description">Clear text</string>
+    <string name="searchview_navigation_content_description">Back</string>
+    <string name="setting_about">关于</string>
+    <string name="setting_about_log">"%s
+
+【已开启日志输出】
+
+保存路径：存储根目录/logger/ 
+
+复现问题后，请打开手机的文件管理，将logger文件夹内所有日志文件发送到邮箱：xxjz@cxincx.com
+
+操作完毕后可关闭日志输出，感谢您的配合！"</string>
+    <string name="setting_about_log_close">关闭日志输出</string>
+    <string name="setting_action">点击组件</string>
+    <string name="setting_action_add">打开记账页</string>
+    <string name="setting_action_app">打开应用</string>
+    <string name="setting_action_both">左侧应用，右侧记账</string>
+    <string name="setting_alpha">透明度</string>
+    <string name="setting_app_more">扩展功能</string>
+    <string name="setting_app_title">应用</string>
+    <string name="setting_app_widget">桌面小组件设置</string>
+    <string name="setting_app_widget_book">提示：小部件的背景为当前账本封面，若需修改请在应用内编辑账本</string>
+    <string name="setting_app_widget_color">收支数据使用红绿配色</string>
+    <string name="setting_app_widget_match">2x2组件高度铺满</string>
+    <string name="setting_app_widget_tip">以下设置仅适用于安卓组件，不适用MIUI小部件。添加安卓组件的方式通常为：长按桌面-小部件-搜索-界面底部-安卓组件。</string>
+    <string name="setting_app_widget_title">桌面小组件</string>
+    <string name="setting_backup_already_active">当前设备已激活</string>
+    <string name="setting_backup_auto_export_none">尚未开启本地、云盘自动备份</string>
+    <string name="setting_backup_btn_export">立即备份</string>
+    <string name="setting_backup_btn_import">恢复数据</string>
+    <string name="setting_backup_data_auto">自动管理备份文件</string>
+    <string name="setting_backup_data_auto_close_tip">已关闭自动管理，请定期手动清理手机和云盘中的备份文件，避免文件过多影响应用性能。</string>
+    <string name="setting_backup_data_auto_tip">"开启此选项，一点记会在每次备份完成后自动对备份文件夹进行管理：仅保留最近备份的若干份文件，其余的自动删除。
+
+自动管理有利于提升性能和节省空间，建议您开启。"</string>
+    <string name="setting_backup_device_name">本机名称</string>
+    <string name="setting_backup_device_name_error">请不要使用\\/:*?\"|等特殊字符</string>
+    <string name="setting_backup_device_name_hint">请输入名称，避免使用特殊字符</string>
+    <string name="setting_backup_device_name_tip">"备份文件的名称格式为：
+应用版本_本机名称_备份时间
+
+通过自定义本机名称可以更直观地标记备份文件是由哪个设备生成。"</string>
+    <string name="setting_backup_downloading">正在下载文件</string>
+    <string name="setting_backup_export_auto">自动备份</string>
+    <string name="setting_backup_export_auto_local">进入应用首页时自动执行本地备份</string>
+    <string name="setting_backup_export_auto_web">进入应用首页时自动执行云盘备份</string>
+    <string name="setting_backup_export_auto_wifi">仅WiFi连接时</string>
+    <string name="setting_backup_export_auto_wifi_sub">仅WiFi时执行自动备份和快速同步</string>
+    <string name="setting_backup_export_failure">备份失败，请检查权限是否授予或手机存储空间是否足够</string>
+    <string name="setting_backup_export_image" formatted="false">正在备份图片 %d/%d</string>
+    <string name="setting_backup_export_local">本地</string>
+    <string name="setting_backup_export_local_path">备份路径</string>
+    <string name="setting_backup_export_notify_channel">数据备份</string>
+    <string name="setting_backup_export_success">备份成功！</string>
+    <string name="setting_backup_export_web">云盘</string>
+    <string name="setting_backup_exporting">正在备份数据</string>
+    <string name="setting_backup_get_failure">获取失败，请检查云盘配置信息是否正确，以及网络是否正常连接</string>
+    <string name="setting_backup_getting">正在获取密钥</string>
+    <string name="setting_backup_guide_msg">尚未开启数据自动备份</string>
+    <string name="setting_backup_guide_msg1">"亲爱的用户，一点记是一款独特的本地记账应用：无需注册与登录，您的所有数据均存储在手机本地，也只掌握在您个人手中。
+
+我们提供了安全便捷的【数据备份与恢复】功能，帮助您将记账数据轻松备份在您个人的手机和云盘中，无论是重装应用还是更换手机，您都可以通过本地或云盘中的备份文件来快速恢复数据。
+
+为了避免卸载应用或其他意外情况导致数据丢失，建议您至少开启「本地自动备份」或「云盘自动备份」中的一项！"</string>
+    <string name="setting_backup_guide_msg1_btn">去开启</string>
+    <string name="setting_backup_guide_web_ali">阿里云盘授权已过期，请重新授权以保障备份正常（每次授权有效期为1个月）</string>
+    <string name="setting_backup_guide_web_no_auto">为防数据丢失，建议开启云盘自动备份</string>
+    <string name="setting_backup_import">恢复数据</string>
+    <string name="setting_backup_import_failure">数据恢复失败</string>
+    <string name="backup_lch_tip">小星记账.lch</string>
+    <string name="backup_web_delete_failure">删除失败</string>
+    <string name="setting_backup_import_image" formatted="false">正在恢复图片 %d/%d</string>
+    <string name="setting_backup_import_local">从本地恢复</string>
+    <string name="setting_backup_import_local_sub">Documents/一点记/数据备份</string>
+    <string name="setting_backup_import_success">数据恢复成功</string>
+    <string name="setting_backup_import_web">从云盘恢复</string>
+    <string name="setting_backup_importing">正在恢复数据</string>
+    <string name="setting_backup_local_running">正在进行本地备份，请稍后再试</string>
+    <string name="setting_backup_local_start">备份至本地</string>
+    <string name="setting_backup_local_web">备份至云盘</string>
+    <string name="setting_backup_permission_tip">由于要将数据备份至外部存储，请您授予应用文件读写权限。</string>
+    <string name="setting_backup_quick_sync">快速同步</string>
+    <string name="setting_backup_quick_sync_btn">确定开启</string>
+    <string name="setting_backup_quick_sync_dialog">"云盘中有新备份：
+
+%s"</string>
+    <string name="setting_backup_quick_sync_dialog2">"云盘中已存在备份：
+
+%s"</string>
+    <string name="setting_backup_quick_sync_dialog_rb1">恢复（使用云盘数据覆盖本地）</string>
+    <string name="setting_backup_quick_sync_dialog_rb2">丢弃（使用本地数据覆盖云盘）</string>
+    <string name="setting_backup_quick_sync_sub">适用于多台设备共同记账</string>
+    <string name="setting_backup_quick_sync_tip">"如果您需要在多台设备上共同记账，请先配置相同的云盘账号，然后开启快速同步。
+
+开启后，每次进入应用首页，一点记会对比本地与云盘的数据时间戳。如果本地数据更新，会立即执行自动备份；如果云盘数据更新，会询问您是否需要恢复。为了保证数据的连贯性，当您在不同设备上记账时，请务必先确保设备的数据已同步至最新。
+
+如果您主要在固定设备上记账，无需开启此功能。请问是否现在开启快速同步？"</string>
+    <string name="setting_backup_quick_sync_tip_title">快速同步使用须知</string>
+    <string name="setting_backup_time">自动备份的时间间隔</string>
+    <string name="setting_backup_time_tip">"每次进入应用首页时（包括从其他界面返回、重新启动应用、从后台唤起应用等）都会进行检测：如果距离上次自动备份的时间已超过设置的时间间隔，则会再次执行自动备份。
+
+云盘快速同步不受时间间隔限制。"</string>
+    <string name="setting_backup_time_value">%d小时</string>
+    <string name="setting_backup_upgrade_jgy">一点记现已接入阿里云盘，容量大，限制少！可以点击下方账号进行切换哦~</string>
+    <string name="setting_backup_uploading">正在上传文件</string>
+    <string name="setting_backup_version_no_support">"所选备份文件版本为%1$s，高于当前应用版本%2$s，无法进行恢复。
+
+请先更新一点记至%1$s及以上版本。"</string>
+    <string name="setting_backup_version_no_support_title">版本不兼容</string>
+    <string name="setting_backup_web_auto_error_tip">云盘配置信息为空，关闭云盘自动备份</string>
+    <string name="setting_backup_web_export_success">备份完成</string>
+    <string name="setting_backup_web_export_success_local">本地备份完成</string>
+    <string name="setting_backup_web_export_success_web">云盘备份完成</string>
+    <string name="setting_backup_web_login_failure">验证失败，请检查云盘配置信息是否正确，以及网络是否正常连接</string>
+    <string name="setting_backup_web_login_failure1">验证失败，请检查您的云盘账号与应用密码是否正确</string>
+    <string name="setting_backup_web_login_failure2">验证失败，错误信息：%s</string>
+    <string name="setting_backup_web_running">正在进行云盘备份，请稍后再试</string>
+    <string name="setting_book">账本管理</string>
+    <string name="setting_borrow_manage">借贷类别管理</string>
+    <string name="setting_bx">报销设置</string>
+    <string name="setting_bx_include">待报销计入净资产</string>
+    <string name="setting_bx_show">账户首页显示「待报销」</string>
+    <string name="setting_camera_permission_tip">由于要使用系统相机拍照，请您授予应用相机权限。</string>
+    <string name="setting_chart">报表与统计</string>
+    <string name="setting_chart_count2">饼图扇区的最大数量</string>
+    <string name="setting_chart_home">自定义报表首页</string>
+    <string name="setting_chart_shop">商家报表中显示「无商家」数据</string>
+    <string name="setting_chart_show1">显示资产构成</string>
+    <string name="setting_chart_show2">显示负债构成</string>
+    <string name="setting_chart_tag">标签报表中显示「无标签」数据</string>
+    <string name="setting_commonly_type_empty">暂未设置常用类别</string>
+    <string name="setting_commonly_type_tip">长按类别可拖动排序。明细界面将优先展示您设置的常用类别，剩余位置会自动按使用频率加载类别。</string>
+    <string name="setting_company">"版权所有©2021-%s 厦门承星创想科技有限公司
+闽ICP备2021010355号-2A"</string>
+    <string name="setting_contact">关于</string>
+    <string name="setting_contact_change_log">版本更新日志</string>
+    <string name="setting_contact_douyin">抖音</string>
+    <string name="setting_contact_email">邮箱</string>
+    <string name="setting_contact_web">官网</string>
+    <string name="setting_contact_weibo">微博</string>
+    <string name="setting_contact_wx">公众号</string>
+    <string name="setting_coolapk">酷安</string>
+    <string name="setting_create">记账</string>
+    <string name="setting_create_image_quality">账单图片质量</string>
+    <string name="setting_create_restart">再记重置项</string>
+    <string name="setting_create_restart_sub">使用「再记」时需要重置的数据</string>
+    <string name="setting_create_restart_title">需要重置的数据</string>
+    <string name="setting_create_title">记账设置</string>
+    <string name="setting_create_title2">偏好设置</string>
+    <string name="setting_data1">数据一</string>
+    <string name="setting_data2">数据二</string>
+    <string name="setting_data3">数据三</string>
+    <string name="setting_data_title">统计</string>
+    <string name="setting_detail_count">首页显示设置</string>
+    <string name="setting_detail_count1">最近明细数量</string>
+    <string name="setting_detail_style">明细列表样式</string>
+    <string name="detail_style_sample_photo">示例图片</string>
+    <string name="setting_display">主题与显示</string>
+    <string name="setting_display_title">显示</string>
+    <string name="setting_export_all">全部</string>
+    <string name="setting_export_book">导出账本</string>
+    <string name="setting_export_btn">导出为Excel</string>
+    <string name="setting_export_current_month">本月</string>
+    <string name="setting_export_current_year">本年</string>
+    <string name="setting_export_custom">自定义</string>
+    <string name="setting_export_date_title">时间范围</string>
+    <string name="setting_export_dialog">以下设置对「长按明细 - 批量操作 - 导出」同样生效</string>
+    <string name="setting_export_element">导出的字段</string>
+    <string name="setting_export_element_dialog">需要导出的字段</string>
+    <string name="setting_export_element_tip">"您可以自定义勾选需要导出的字段，让账单内仅包含您需要的数据。该配置对「长按明细 - 批量操作 - 导出」同样生效。
+
+请注意：若您希望导出的账单能够通过「账单导入」功能重新导回一点记，请在导出时勾选全部字段。未包含完整字段的账单仅适用于浏览与对账，不支持导入操作。"</string>
+    <string name="setting_export_export">账单导出</string>
+    <string name="setting_export_failure">导出失败，请检查权限是否授予或手机存储空间是否足够</string>
+    <string name="setting_export_failure_count">导出失败，可导出的明细数量为 0（仅支持导出支出、收入、转账、借贷明细）</string>
+    <string name="setting_export_image">账单图片</string>
+    <string name="setting_export_image_tip">注意：该操作会使导出过程变得非常缓慢，非必要不建议开启。图片嵌入Excel后会被压缩，仅适用于预览，若需原图请选择导出至Zip文件。</string>
+    <string name="setting_export_image_tip2">Zip文件导出路径：手机存储/Documents/一点记/账单导出/</string>
+    <string name="setting_export_import">账单导入</string>
+    <string name="setting_export_permission_tip">由于要将数据导出至外部存储，请您授予应用文件读写权限。</string>
+    <string name="setting_export_setting">高级设置</string>
+    <string name="setting_export_share_fail">分享失败，请您手动传输文件</string>
+    <string name="setting_export_sharing">准备中，请稍后</string>
+    <string name="setting_export_success">保存路径：%s</string>
+    <string name="setting_export_success_btn">分享文件</string>
+    <string name="setting_export_success_title">导出成功！</string>
+    <string name="setting_export_tip">"1. 导出的账单文件中包含 6 张表格，分别为支出、收入、转账、借贷、应付款、应收款。文件格式为xls，可通过Excel或WPS另存为csv等其他格式。 
+
+2. 对于仅需导出特定数据的场景，可通过首页搜索、筛选等方式查询明细，长按明细 - 批量操作 - 导出。 
+
+3. 账单导出功能适用于浏览账单与对账，若您需要备份完整数据以及同步数据到其他设备，请使用「数据备份与恢复」功能。"</string>
+    <string name="setting_export_to">至</string>
+    <string name="setting_exporting">正在导出数据</string>
+    <string name="setting_fab_position">记账按钮位置</string>
+    <string name="setting_feature">功能开关</string>
+    <string name="setting_feature_bar">主页底部导航栏</string>
+    <string name="setting_feature_bar_style">主页导航顺序</string>
+    <string name="setting_feature_date_format">日期简写</string>
+    <string name="setting_feature_date_format_sub">对今天和昨天的日期进行简写，如：今天 08:00；关闭则显示完整日期</string>
+    <string name="setting_feature_default_tab">初始选中类型</string>
+    <string name="setting_feature_icon_round">类别 - 圆形图标</string>
+    <string name="setting_feature_icon_round2">账户 - 圆形图标</string>
+    <string name="setting_feature_icon_round_sub">自定义的类别图标自动裁剪为圆形</string>
+    <string name="setting_feature_icon_round_sub2">自定义的账户图标自动裁剪为圆形</string>
+    <string name="setting_feature_system_type">隐藏系统明细</string>
+    <string name="setting_feature_system_type_sub">开启后，明细列表将不显示退款、分期等系统明细，仅在账户详情页显示</string>
+    <string name="setting_feature_time">记账时间</string>
+    <string name="setting_feature_time_sub">关闭后将只显示日期，不显示具体时间</string>
+    <string name="setting_feature_title">功能入口</string>
+    <string name="setting_feature_title2">显示设置</string>
+    <string name="setting_feature_type_count">常用类别数量</string>
+    <string name="setting_feature_type_count_sub">在记账界面可长按移除不再常用的类别</string>
+    <string name="setting_feedback">反馈</string>
+    <string name="setting_feedback_coolapk">酷安社区</string>
+    <string name="setting_feedback_coolapk_no_install_btn">去官网下载</string>
+    <string name="setting_feedback_coolapk_no_install_msg">"请先安装「酷安」后，再通过此入口进入一点记的产品社区。
+
+温馨提示：一点记每次版本更新会优先在酷安进行公测。建议您使用浏览器下载官网版本的酷安，不要通过手机应用商店安装（应用商店版本的酷安仅包含社区功能，无法下载应用）"</string>
+    <string name="setting_feedback_coolapk_no_install_title">尚未安装酷安</string>
+    <string name="setting_feedback_coolapk_sub">提交建议、反馈BUG、用户交流</string>
+    <string name="setting_feedback_title">请选择反馈渠道</string>
+    <string name="setting_feedback_wx">微信公众号</string>
+    <string name="setting_feedback_wx_info">请主动搜索「一点记」公众号</string>
+    <string name="setting_feedback_wx_sub">通过一点记公众号私信反馈</string>
+    <string name="setting_finger">指纹解锁</string>
+    <string name="setting_finger_success">请问是否继续设置手势密码？如果指纹识别失败可以通过手势解锁哦~</string>
+    <string name="setting_font_scale">字体大小</string>
+    <string name="setting_get_template_success">获取成功！</string>
+    <string name="setting_home_data">自定义首页</string>
+    <string name="setting_import_bill_permission_tip">由于要从外部存储读取账单文件，请您授予应用文件读写权限。</string>
+    <string name="setting_import_book_error">导入失败，请选择导入的账本</string>
+    <string name="setting_import_data_error">解析失败，账单内容与%s不匹配</string>
+    <string name="setting_import_data_error_xxjz">"解析失败，账单数据不完整。
+请确认【账单导出 - 配置导出的字段】是否为【全部】"</string>
+    <string name="setting_import_file_error">请选择 .lch 备份，或 CSV、XLS、XLSX 账单文件</string>
+    <string name="setting_import_file_error_csv" formatted="false">%s应为%s文件，请检查是否选择错误</string>
+    <string name="setting_import_label">导入到 Rine</string>
+    <string name="setting_import_path_error">获取失败，请尝试在手机【文件管理】中长按账单文件 - 发送 - 导入到 Rine</string>
+    <string name="setting_import_permission_tip">由于要从外部存储读取备份数据，请您授予应用文件读写权限。</string>
+    <string name="setting_importing">正在导入数据</string>
+    <string name="setting_income_manage">收入类别管理</string>
+    <string name="setting_income_manage_tip">点击类别进行编辑，长按类别拖动排序。若需二级分类，可在「设置 - 主题与显示 - 功能开关」中开启「收入大类」</string>
+    <string name="setting_item_remark_single">备注单独一行</string>
+    <string name="setting_item_show_account">账户</string>
+    <string name="setting_item_show_image">图片</string>
+    <string name="setting_item_show_member">角色</string>
+    <string name="setting_item_show_money_micrometer">金额千位分隔符</string>
+    <string name="setting_item_show_rec">对账状态</string>
+    <string name="setting_item_show_rec_sub">未核对的明细将在类别图标处显示红点标记</string>
+    <string name="setting_item_show_remark">备注</string>
+    <string name="setting_item_show_shop">商家</string>
+    <string name="setting_item_show_tag">标签</string>
+    <string name="setting_item_show_type">大类</string>
+    <string name="setting_keyboard">键盘</string>
+    <string name="setting_keyboard_desc">倒序排列数字按键</string>
+    <string name="setting_keyboard_large">按键大小</string>
+    <string name="setting_link">关联设置</string>
+    <string name="setting_location">保存地理位置信息</string>
+    <string name="setting_location_fail">定位失败，请检查定位权限与定位开关</string>
+    <string name="setting_location_no_address">未解析到地址信息，请在地图中查看定位地点</string>
+    <string name="setting_location_permission_tip">"由于要获取记账时的地理位置信息，请您授予应用定位权限。
+
+为保证功能正常，请开启「精确位置」选项，并设置权限为「始终允许」或「使用时允许」，不要设为「每次询问」。"</string>
+    <string name="setting_lock">应用锁</string>
+    <string name="setting_lock_title">安全</string>
+    <string name="setting_long_click">长按记账按钮</string>
+    <string name="setting_member">角色管理</string>
+    <string name="setting_miui_widget_title">编辑小部件</string>
+    <string name="setting_month_start">每月起始日</string>
+    <string name="setting_month_start_day">%d号</string>
+    <string name="setting_month_start_sub">收支统计、预算、报表的月起始日</string>
+    <string name="setting_new_version_tag">有新版本！</string>
+    <string name="setting_no_market">未发现应用商店</string>
+    <string name="setting_notify">通知</string>
+    <string name="setting_notify_activity">通知与提醒</string>
+    <string name="setting_notify_borrow">借贷收还款提醒</string>
+    <string name="setting_notify_create">每日记账提醒</string>
+    <string name="setting_notify_create_content">今天还没有记账，别忘记咯！</string>
+    <string name="setting_notify_create_sub_title">提醒时间 %s</string>
+    <string name="setting_notify_create_time_title">提醒时间</string>
+    <string name="setting_notify_create_tip">"一点记将于每天%s左右进行判断：如果当天没有记录任何明细，将会发出记账提醒通知。
+
+为保证功能正常运行，请确保开启一点记的「通知权限」与「自启动」开关。"</string>
+    <string name="setting_notify_create_title">记账提醒</string>
+    <string name="setting_notify_credit">信用账户还款提醒</string>
+    <string name="setting_praise_tip">有彩蛋！</string>
+    <string name="setting_privacy">隐私政策</string>
+    <string name="setting_recycle_tip_msg">当前回收站内的数据有点多，清空有利于提升性能哦</string>
+    <string name="setting_refresh">首页下拉操作</string>
+    <string name="setting_remark_common">常用备注</string>
+    <string name="setting_remark_common_add">添加备注</string>
+    <string name="setting_remark_common_delete">确定删除这条备注吗？</string>
+    <string name="setting_remark_common_empty">暂无常用备注</string>
+    <string name="setting_remark_common_hint">请输入备注内容</string>
+    <string name="setting_remark_common_manage">常用备注管理</string>
+    <string name="setting_remark_common_sub">未输入备注时，优先显示常用备注以供选择</string>
+    <string name="setting_remark_common_title">显示常用备注</string>
+    <string name="setting_remark_link">显示历史备注</string>
+    <string name="setting_remark_link_sub">输入备注时，自动显示相关历史备注以供选择</string>
+    <string name="setting_remark_setting">备注设置</string>
+    <string name="setting_select_haptic">数字键盘触感反馈</string>
+    <string name="setting_share">推荐给好友</string>
+    <string name="setting_share_app_msg">快来试试我发现的宝藏软件！功能完善，界面美观，支付后能自动记账！超级好用哇！</string>
+    <string name="setting_share_app_title">🌟 一点记，推荐！🌟</string>
+    <string name="setting_share_wx_no_install">您未安装微信</string>
+    <string name="setting_share_wx_no_install2">未检测到有效的微信版本，请通过微信公众号联系客服</string>
+    <string name="setting_shop">商家管理</string>
+    <string name="setting_shop_manage_tip">选中分组后，再次点击分组名称可编辑分组。长按商家可拖动排序。</string>
+    <string name="setting_shortcut">创建「记一笔」桌面快捷方式</string>
+    <string name="setting_shortcut_failure">创建失败，请先在系统权限设置中允许 Rine 创建桌面快捷方式。</string>
+    <string name="setting_shortcut_success">已创建，快去桌面上看看吧！（如果未创建成功，请先在系统权限设置中允许 Rine 创建桌面快捷方式）</string>
+    <string name="setting_speeding_manage">支出类别管理</string>
+    <string name="setting_speeding_manage_tip">选中大类后，再次点击大类名称可编辑大类。长按类别可拖动排序。</string>
+    <string name="setting_style">深色模式</string>
+    <string name="setting_surprise">哇~ 是一个彩蛋！</string>
+    <string name="setting_surprise_btn">哈哈，好评鼓励</string>
+    <string name="setting_surprise_msg">非常感谢您愿意好评鼓励我们，一点记一定会越来越棒的！作为回报，我们为您免费解锁了「桌面小组件设置」功能，并额外赠送您20次自动记账免费体验次数！</string>
+    <string name="setting_system_manage">系统类别管理</string>
+    <string name="setting_tag">标签管理</string>
+    <string name="setting_tag_manage_tip">选中分组后，再次点击分组名称可编辑分组。长按标签可拖动排序。</string>
+    <string name="setting_tag_multi">标签默认多选</string>
+    <string name="setting_tag_multi_sub">添加标签时默认使用「多选」模式</string>
+    <string name="setting_theme_color_speeding_green">支出绿色，收入红色</string>
+    <string name="setting_theme_color_speeding_red">支出红色，收入绿色</string>
+    <string name="setting_theme_dark">深色模式</string>
+    <string name="setting_theme_dark_force_dark">固定深色模式</string>
+    <string name="setting_theme_dark_force_light">固定浅色模式</string>
+    <string name="setting_theme_dark_system">跟随系统</string>
+    <string name="setting_theme_font">内置</string>
+    <string name="setting_theme_title_color">收支配色</string>
+    <string name="setting_theme_title_theme">主题</string>
+    <string name="setting_title_create">记账</string>
+    <string name="setting_transfer_manage">转账类别管理</string>
+    <string name="setting_update_already_last">已经是最新版本</string>
+    <string name="setting_update_btn_download">立即更新</string>
+    <string name="setting_update_btn_ignore">忽略</string>
+    <string name="setting_update_btn_update">去应用商店更新</string>
+    <string name="setting_update_title">新版本%s发布啦！</string>
+    <string name="setting_version">当前版本</string>
+    <string name="setting_version_name" formatted="false">Rine %s (%d)</string>
+    <string name="setting_voice">语音记账</string>
+    <string name="setting_voice_remark">将语音内容作为默认备注</string>
+    <string name="setting_week_start">每周起始日</string>
+    <string name="setting_week_start_sub">本周收支统计的周起始日</string>
+    <string name="shortcut_create">记一笔</string>
+    <string name="show_budget_balance">显示结余目标</string>
+    <string name="show_budget_income">显示收入目标</string>
+    <string name="show_budget_speeding">显示支出预算</string>
+    <string name="side_sheet_accessibility_pane_title">Side Sheet</string>
+    <string name="side_sheet_behavior">com.google.android.material.sidesheet.SideSheetBehavior</string>
+    <string name="sms_add_msg">请粘贴短信内容</string>
+    <string name="sms_add_title">添加短信</string>
+    <string name="sms_confirm">记账</string>
+    <string name="sms_delete">是否删除这条短信记录？（删除短信记录不会影响已添加的明细）</string>
+    <string name="sms_delete_all">清空</string>
+    <string name="sms_delete_all_msg">是否清空所有短信记录？（清空短信记录不会影响已添加的明细）</string>
+    <string name="sms_fail_btn">立即上传</string>
+    <string name="sms_fail_btn_complete">上传成功，感谢反馈</string>
+    <string name="sms_fail_btn_update">去应用商店</string>
+    <string name="sms_fail_upload_copied">失败短信已复制，请通过「帮助与反馈」发送给开发者</string>
+    <string name="sms_fail_upload_copy_failed">复制失败，请稍后重试</string>
+    <string name="sms_fail_msg">"当前版本暂不支持该银行短信，建议您更新至最新版本后再试。
+
+若当前已是最新版本，请选择是否上传短信进行适配？"</string>
+    <string name="sms_fail_title">识别失败</string>
+    <string name="sms_filter">短信过滤</string>
+    <string name="sms_filter_hint">请输入关键字</string>
+    <string name="sms_filter_sub">无需识别的短信可配置关键字过滤</string>
+    <string name="sms_filter_title">"当接收到新短信时，如果短信内容包含以下关键字，将不会触发自动识别和提醒。
+
+每个关键字单独占用一行。"</string>
+    <string name="sms_home_tip">%d 条短信待处理</string>
+    <string name="sms_list">已接收的短信</string>
+    <string name="sms_list_empty">暂无短信数据</string>
+    <string name="sms_list_title">短信列表</string>
+    <string name="sms_notify_title">识别到一条新短信</string>
+    <string name="sms_notify_channel">短信账单识别通知</string>
+    <string name="sms_notify_title_amount">识别到账单短信 %s</string>
+    <string name="sms_permission_denied_never">短信接收权限被永久拒绝，请您手动授予权限</string>
+    <string name="sms_permission_request_failure">获取短信接收权限失败</string>
+    <string name="sms_permission_tip">"亲爱的用户，短信识别将在系统收到新短信时触发提醒，请您授予应用短信接收权限。
+
+短信识别操作仅在当前手机内部完成，数据不会上传网络，可放心使用~"</string>
+    <string name="sms_permission_tip_miui">小米需要您手动授予通知类短信权限：请在【权限管理】的【其他权限】中将【通知类短信】设置为始终允许</string>
+    <string name="sms_title">开启短信识别</string>
+    <string name="sms_title2">短信</string>
+    <string name="speeding">支出</string>
+    <string name="speeding_income">收支</string>
+    <string name="speeding_sample">支</string>
+    <string name="status_bar_notification_info_overflow">999+</string>
+    <string name="sun">日</string>
+    <string name="system">系统</string>
+    <string name="template_add_title">添加模板</string>
+    <string name="template_auto">快速保存</string>
+    <string name="template_auto_tip">已设置金额的模板，使用时可直接保存</string>
+    <string name="template_bx_no_vip">模板中使用了「报销」功能</string>
+    <string name="template_delete">确定删除模板【%s】吗？</string>
+    <string name="template_delete_no_vip_tip">产品未激活，暂停使用</string>
+    <string name="template_detail_type">类型</string>
+    <string name="template_edit_title">编辑模板</string>
+    <string name="template_empty">日常交易可以通过模板来快捷记账哦</string>
+    <string name="template_error_auto">开启「快速保存」需要设置明细金额</string>
+    <string name="template_error_name">请输入模板名称</string>
+    <string name="template_label">模板记账</string>
+    <string name="template_label_from">模板记账（快速保存）</string>
+    <string name="template_long_click_msg">"请问您习惯在长按时进行哪项操作？
+
+之后也可以在「设置-记账设置」中进行调整~"</string>
+    <string name="template_long_click_title">偏好设置</string>
+    <string name="template_name">模板名称</string>
+    <string name="template_pre_no_vip">模板中使用了「应收款」功能</string>
+    <string name="template_pre_speeding_no_vip">模板中使用了「应付款」功能</string>
+    <string name="template_title">模板</string>
+    <string name="thu">四</string>
+    <string name="tile_create">快捷记账</string>
+    <string name="tile_search">明细搜索</string>
+    <string name="tip">温馨提示</string>
+    <string name="tip2">重要提示</string>
+    <string name="tip_confirm">好的</string>
+    <string name="transfer">转账</string>
+    <string name="tue">二</string>
+    <string name="user_agreement">用户协议</string>
+    <string name="user_name_empty">Rine 用户</string>
+    <string name="user_name_normal">亲爱的用户</string>
+    <string name="user_use_day">已陪伴%d天</string>
+    <string name="vip_account_balance_notify_enter">账户主页 - 点击具体账户 - 右上角菜单 - 余额提醒</string>
+    <string name="vip_account_balance_notify_msg">"账户变动智能监测，实时发送余额提醒
+
+未激活用户可免费试用%d个余额提醒"</string>
+    <string name="vip_account_chart">资产报表</string>
+    <string name="vip_account_chart_msg">"账户资产专项统计，详细记录资产变化
+
+未激活用户可免费展示%d条净资产变化数据"</string>
+    <string name="vip_account_chart_msg_enter">"
+1.账户首页 - 右上角菜单 - 资产报表；
+2.报表首页 - 点击任一报表进入报表详情页 - 点击标题 - 资产报表"</string>
+    <string name="vip_account_empty">请登录账号</string>
+    <string name="vip_account_expire_notify_enter">账户主页 - 点击具体账户 - 右上角菜单 - 到期提醒</string>
+    <string name="vip_account_expire_notify_msg">"银行卡有效期、理财到期、会员订阅管理等提醒
+
+未激活用户可免费试用%d个到期提醒"</string>
+    <string name="vip_account_group">"账户类型自由扩展，账户分类更加清晰
+
+未激活用户不支持新增与编辑账户类型"</string>
+    <string name="vip_account_group_enter">创建账户 - 账户类型选择界面 - 右上角添加按钮</string>
+    <string name="vip_active">使用密钥激活</string>
+    <string name="vip_active_failure">激活失败，密钥无效</string>
+    <string name="vip_active_failure10">请先配置云盘账号，再进行激活</string>
+    <string name="vip_active_failure11">请登录验证密钥绑定的个人账号</string>
+    <string name="vip_active_failure2">激活失败，密钥与当前设备不匹配</string>
+    <string name="vip_active_failure3">激活失败，该密钥对应的激活订单无效。如有疑问，请联系人工客服寻求帮助。</string>
+    <string name="vip_active_failure4">激活失败，该密钥不属于当前设备</string>
+    <string name="vip_active_failure5">激活失败，该密钥不支持在当前版本使用，请更新一点记至最新版本</string>
+    <string name="vip_active_failure6">激活失败，该密钥已过有效期</string>
+    <string name="vip_active_failure6_time">"激活失败，该密钥已过有效期
+到期时间：%s"</string>
+    <string name="vip_active_failure7">激活失败，请在系统隐私设置中允许一点记获取设备虚拟身份标识，并重启应用</string>
+    <string name="vip_active_failure8">激活失败，该密钥不属于当前账号</string>
+    <string name="vip_active_failure8_ali">当前密钥绑定的是支付宝账号哦！请授权您的支付宝账号进行校验。</string>
+    <string name="vip_active_failure8_ali_btn">授权支付宝</string>
+    <string name="vip_active_failure8_wx">当前密钥绑定的是微信账号哦！请授权您的微信账号进行校验。</string>
+    <string name="vip_active_failure8_wx_btn">授权微信</string>
+    <string name="vip_active_failure9">激活失败，该密钥由于违规使用，已被封禁</string>
+    <string name="vip_active_failure_title">激活失败</string>
+    <string name="vip_active_info">绑定设备</string>
+    <string name="vip_active_info2">限时绑定设备</string>
+    <string name="vip_active_info3">绑定云盘账号</string>
+    <string name="vip_active_info_ali">绑定支付宝（永久）</string>
+    <string name="vip_active_info_ali_limit1">绑定支付宝（一个月）</string>
+    <string name="vip_active_info_ali_limit2">绑定支付宝（一年）</string>
+    <string name="vip_active_info_ali_limit3">绑定支付宝（三年）</string>
+    <string name="vip_active_info_wx">绑定微信（永久）</string>
+    <string name="vip_active_info_wx_limit1">绑定微信（一个月）</string>
+    <string name="vip_active_info_wx_limit2">绑定微信（一年）</string>
+    <string name="vip_active_info_wx_limit3">绑定微信（三年）</string>
+    <string name="vip_active_normal">永久</string>
+    <string name="vip_active_order_query_error">订单校验失败，请稍后再试</string>
+    <string name="vip_active_subtitle">密钥已和您的设备完成绑定。请备份好您的密钥，未来重装应用时可使用密钥直接激活产品。</string>
+    <string name="vip_active_subtitle_account">密钥已上传至您的云盘中。为了您的数据安全，请勿将您的个人云盘账号和应用密码告知任何人。</string>
+    <string name="vip_active_subtitle_wx">请备份好您的密钥，未来重装应用时需使用该密钥激活产品。</string>
+    <string name="vip_active_title_limit_sub">支持绑定微信/支付宝，换机也能继续用</string>
+    <string name="vip_active_title_limit_sub_timeout">账号授权已过期，请您重新授权</string>
+    <string name="vip_agreement_title">产品激活协议</string>
+    <string name="vip_batch_msg">"批量迁移账本、关联明细、编辑、删除和导出
+
+未激活用户可免费使用批量删除，不支持其他操作"</string>
+    <string name="vip_batch_msg_enter">长按明细列表 - 批量操作</string>
+    <string name="vip_bind_ali_info">绑定支付宝账号</string>
+    <string name="vip_bind_alipay">支付宝</string>
+    <string name="vip_bind_title">请选择密钥绑定的个人账号</string>
+    <string name="vip_bind_wx">微信</string>
+    <string name="vip_bind_wx_info">绑定微信账号</string>
+    <string name="vip_calendar">"以日历形式展示每日收支、信用卡还款等信息
+
+未激活用户可免费试用%d次日历视图"</string>
+    <string name="vip_calendar_enter">点击首页的今日数据统计（首页封面下方的 今天周几 收入XX 支出XX）</string>
+    <string name="vip_common_remark">"添加常用备注，方便日常选择
+
+未激活用户可免费添加%d条"</string>
+    <string name="vip_common_remark_enter">备注输入框 - 右上角设置按钮 - 常用备注管理</string>
+    <string name="vip_contact">联系客服</string>
+    <string name="vip_contact2"><u>联系客服</u></string>
+    <string name="vip_copy_secret">复制产品密钥</string>
+    <string name="vip_cover">自定义封面</string>
+    <string name="vip_cover_msg">"我的应用，我来装饰
+
+未激活用户不支持使用自定义封面"</string>
+    <string name="vip_credit_fee">"设置信用卡免年费规则达标提醒
+
+未激活用户可免费设置%d张信用卡达标提醒"</string>
+    <string name="vip_credit_fee_enter">账户首页 - 点击任一【信用账户】进入账户详情页 - 右上角菜单 - 年费管理</string>
+    <string name="vip_credit_sort">免息期排序</string>
+    <string name="vip_credit_sort_enter">账户首页 - 右上角菜单 - 排序管理</string>
+    <string name="vip_credit_sort_sub">"信用账户自动排序，为您今日支付提供最优选择
+
+未激活用户不支持开启免息期排序"</string>
+    <string name="vip_currency_msg">"资产管理无缝对接，任意货币自由转换
+
+未激活用户可免费试用%d次明细币种，不支持自定义货币、修改账户币种与本位币"</string>
+    <string name="vip_currency_msg_enter1">主页侧边栏 - 设置 - 本位币</string>
+    <string name="vip_currency_msg_enter2">创建明细 - 点击上方的明细金额 - 如果数字键盘没有弹出会先弹出键盘，弹出键盘后再次点击明细金额即可进入明细币种界面</string>
+    <string name="vip_currency_msg_enter3">创建账户界面 - 设置账户币种</string>
+    <string name="vip_currency_msg_enter4">主页侧边栏 - 设置 - 币种设置 - 列表最下方 - 新增币种</string>
+    <string name="vip_custom_currency">自定义货币</string>
+    <string name="vip_detail_action">自定义记账选项</string>
+    <string name="vip_detail_action_enter">主页侧边栏 - 设置 - 记账设置 - 记账选项配置</string>
+    <string name="vip_detail_action_sub">"记账选项自由配置，更加贴合记账习惯
+
+未激活用户不支持自定义记账选项"</string>
+    <string name="vip_detail_link">"多笔明细一键关联，收纳汇总轻松搞定
+
+未激活用户不支持主动关联明细"</string>
+    <string name="vip_detail_link_enter">长按明细 - 批量操作 - 关联</string>
+    <string name="vip_detail_merge">"合并操作一键完成，省去手动计算编辑
+
+未激活用户不支持快捷合并明细"</string>
+    <string name="vip_detail_merge_enter">长按明细 - 批量操作 - 合并</string>
+    <string name="vip_detail_split">"混合交易一键拆分，精准记账轻松搞定
+
+未激活用户可免费试用%d次交易拆分"</string>
+    <string name="vip_detail_split_enter">长按收支明细 - 拆分</string>
+    <string name="vip_device">当前设备：%s</string>
+    <string name="vip_device_no_match_btn">查看升级方案</string>
+    <string name="vip_dialog_btn">立即激活</string>
+    <string name="vip_dialog_tip">极致体验一触即达，快来激活一点记吧！</string>
+    <string name="vip_dialog_tip_count">您的试用已结束，快来激活一点记吧！</string>
+    <string name="vip_feature_count">激活畅享高级功能</string>
+    <string name="vip_feature_setting">功能管理</string>
+    <string name="vip_feature_setting_enter">主页侧边栏 - 设置 - 主题与显示 - 功能开关</string>
+    <string name="vip_feature_setting_sub">"功能入口自由定制，简约精致一步到位
+
+未激活用户可免费关闭预算和多账本入口"</string>
+    <string name="vip_filter_msg">"多种条件自由组合，精确筛选明细数据
+
+未激活用户可免费试用%d次"</string>
+    <string name="vip_filter_msg_enter">"
+1.应用首页 - 搜索 - 右上角高级筛选；
+2.报表首页 - 点击任一报表 - 右上角高级筛选"</string>
+    <string name="vip_find_secret_local">本地备份中存在密钥，点击使用</string>
+    <string name="vip_find_secret_web">云盘备份中存在密钥，点击使用</string>
+    <string name="vip_forget">自助找回密钥</string>
+    <string name="vip_forget_error">请输入正确的商户单号（含有“WT”或“AT”字符）</string>
+    <string name="vip_forget_error_account">该订单是与云盘账号绑定，请先在【数据备份与恢复】中配置您的云盘</string>
+    <string name="vip_forget_error_device">账号不匹配，请切换您的其他账号再试</string>
+    <string name="vip_forget_error_no_match">订单不属于当前设备</string>
+    <string name="vip_forget_error_order">查询失败，订单无效或网络连接异常，请检查后重试</string>
+    <string name="vip_forget_error_wx">请先在激活界面登录密钥绑定的微信或支付宝账号</string>
+    <string name="vip_forget_hint">请输入支付账单中的商户单号</string>
+    <string name="vip_forget_hint2">点击此处输入商户单号</string>
+    <string name="vip_forget_loading">订单校验中</string>
+    <string name="vip_forget_on_active">请在【自助找回密钥】中输入您的订单号</string>
+    <string name="vip_forget_tip1">若您有备份过数据，可直接在【数据备份与恢复】-【恢复数据】中点击【我的密钥】进行激活</string>
+    <string name="vip_forget_tip1_title">方式一：数据恢复</string>
+    <string name="vip_forget_tip2">若您有将密钥备份在微信收藏中，可在微信【我】-【收藏】中查找备份的密钥（密钥为一串由字母和数字等字符组成的加密字符串，长度在200~300个字符左右）</string>
+    <string name="vip_forget_tip2_title">方式二：微信收藏</string>
+    <string name="vip_forget_tip3">通过激活支付账单中的【商户单号/商家订单号】找回密钥，请在下方输入：</string>
+    <string name="vip_forget_tip3_title">方式三：商户单号</string>
+    <string name="vip_forget_tip4">"【如何查看账单】
+
+请根据您的支付方式，在微信或支付宝的账单中查看。
+
+支付宝：我的 - 账单 - 搜索“一点记”
+
+微信：我 - 服务 - 钱包 - 右上角账单按钮 - 筛选“商户消费”进行查找（商户名称：一点记）
+
+
+【如何导出账单】
+
+支付时间超过一年以上的需导出微信、支付宝账单，在导出的账单文件中搜索“一点记”查询单号。
+
+支付宝：我的 - 账单 - 右上角菜单 - 开具交易流水证明 - 用于个人对账
+
+微信：我 - 服务 - 钱包 - 右上角账单按钮 - 右上角常见问题 - 下载账单 - 用于个人对账
+
+若您的历史账单无法查询，请联系微信、支付宝的客服获取。"</string>
+    <string name="vip_forget_title">找回密钥</string>
+    <string name="vip_go_web">备份至微信收藏</string>
+    <string name="vip_income_big">收入大类</string>
+    <string name="vip_income_big_sub">"收入大类自由扩展，不同类别轻松归集
+
+未激活用户不支持开启收入大类"</string>
+    <string name="vip_limit1">一个月</string>
+    <string name="vip_limit_msg">%s 到期</string>
+    <string name="vip_limit_no_msg">于 %s 永久激活</string>
+    <string name="vip_limit_time_out_notify">您的产品密钥已到期</string>
+    <string name="vip_limit_time_out_notify_content">感谢您过往的支持，点击可重新激活</string>
+    <string name="vip_limit_time_out_toast">您的产品密钥已到期，请重新激活</string>
+    <string name="vip_limit_year1">一年</string>
+    <string name="vip_limit_year3">三年</string>
+    <string name="vip_location">保存地理位置</string>
+    <string name="vip_location_enter">主页侧边栏 - 设置 - 记账设置 - 保存地理位置信息</string>
+    <string name="vip_location_finish">您的保存地理位置试用次数已用完，请激活产品后再重新开启</string>
+    <string name="vip_location_finish_title">保存地理位置功能已关闭</string>
+    <string name="vip_location_sub">"记账时自动保存当前地理位置信息
+
+未激活用户可免费试用%d次"</string>
+    <string name="vip_lock">安全锁</string>
+    <string name="vip_lock_enter">主页侧边栏 - 设置 - 指纹/手势解锁</string>
+    <string name="vip_lock_msg">"指纹、手势解锁应用，隐私数据更加安全
+
+未激活用户不支持设置应用安全锁"</string>
+    <string name="vip_login_ali_time_out">您的支付宝授权已过期，请重新授权</string>
+    <string name="vip_login_go">立即绑定</string>
+    <string name="vip_login_manage">注销账号</string>
+    <string name="vip_login_manage_msg">"即将在一点记内清除您的授权账号信息。如果您后续不再使用一点记，可在微信/支付宝APP的授权管理中解除对一点记的登录授权。
+
+您的记账数据依旧存放在应用内，卸载应用后数据将一并清除。如果您备份过数据，可自行决定是否在本地Documents文件夹和您的云盘中删除备份文件。"</string>
+    <string name="vip_login_manage_tip">已注销账号信息</string>
+    <string name="vip_login_tip">亲爱的用户，为保障您的权益，产品密钥将与您的个人账号（微信或支付宝）绑定，请先选择密钥绑定的个人账号</string>
+    <string name="vip_login_title">绑定账号</string>
+    <string name="vip_login_wx_error">授权失败，请检查网络是否正常连接</string>
+    <string name="vip_login_wx_success">授权成功</string>
+    <string name="vip_login_wx_time_out">您的微信授权已过期，请重新授权</string>
+    <string name="vip_msg2">免除广告打扰，尊享纯净记账体验！</string>
+    <string name="vip_notify">记账提醒</string>
+    <string name="vip_notify_enter">主页侧边栏 - 设置 - 每日记账提醒</string>
+    <string name="vip_notify_msg">"每日智能通知提醒，避免当天遗忘记账
+
+未激活用户不支持开启记账提醒"</string>
+    <string name="vip_pay">去支付</string>
+    <string name="vip_pay_success_msg">恭喜您获得一个专属产品密钥，请妥善保管，未来可使用该密钥直接激活产品~</string>
+    <string name="vip_pay_success_title">激活成功！</string>
+    <string name="vip_permission_tip_oaid">请先在系统隐私设置中允许一点记获取设备OAID，并重启应用后再试</string>
+    <string name="vip_reconciliation_msg">"交易明细核对标记，轻松找出错记漏记
+
+未激活用户可免费试用%d次对账操作"</string>
+    <string name="vip_reconciliation_msg_enter">"
+1.账户首页 - 点击任一账户进入账户详情页 - 右上角菜单 - 对账模式； 
+2.长按明细 - 批量操作 - 对账"</string>
+    <string name="vip_refund">支出退款</string>
+    <string name="vip_refund2">多笔退款</string>
+    <string name="vip_refund_income">收入退款</string>
+    <string name="vip_refund_income_msg">"营收退款、交易返利轻松记录
+
+未激活用户可免费试用%d次收入退款"</string>
+    <string name="vip_refund_msg">"消费退款、AA收款轻松记录
+
+未激活用户每笔明细可免费添加1条退款记录"</string>
+    <string name="vip_refund_msg_enter">"
+1.长按支出明细 - 退款；
+2.进入明细界面 - 点击界面上的退款按钮"</string>
+    <string name="vip_refund_msg_enter2">"
+1.长按支出明细 - 退款；
+2.进入明细界面 - 点击界面上的退款按钮。
+在退款过一次后，可以重复操作添加多笔退款。"</string>
+    <string name="vip_remove">删除密钥</string>
+    <string name="vip_remove_tip">"删除密钥后，产品将变为「待激活」状态。
+
+删除操作不影响密钥有效性，依旧可使用该密钥重新激活产品。"</string>
+    <string name="vip_scheme_enter">主页侧边栏 - 设置 - 扩展功能</string>
+    <string name="vip_scheme_msg">"通过URL Scheme接口访问一点记
+
+未激活用户可免费试用%d次接口调用"</string>
+    <string name="vip_secret_hint">请粘贴您的产品密钥</string>
+    <string name="vip_secret_title">密钥激活</string>
+    <string name="vip_state_no_active">待激活</string>
+    <string name="vip_state_no_active_menu">产品未激活</string>
+    <string name="vip_table_tip">更多信息请查询 <u>激活常见问题</u>" "</string>
+    <string name="vip_table_title1">权益名称</string>
+    <string name="vip_table_title2">激活后</string>
+    <string name="vip_table_title2_sub">%d项特权</string>
+    <string name="vip_table_title3">未激活</string>
+    <string name="vip_table_title3_sub">免费使用</string>
+    <string name="vip_template_msg">"日常交易预设模板，一键填充便捷记账
+
+未激活用户可免费试用%d个模板"</string>
+    <string name="vip_template_msg_enter">"
+1.长按应用首页的记账按钮；（如果长按后为语音记账，可在主页侧边栏-设置-记账设置中修改长按操作为模板记账）
+2.创建明细时，点击明细界面右上角的模板按钮"</string>
+    <string name="vip_text_0">基础功能</string>
+    <string name="vip_text_0_content">除激活权益外的所有基础功能均可免费使用！部分高级功能亦可免费试用~</string>
+    <string name="vip_text_1">自动记账</string>
+    <string name="vip_text_2">短信记账</string>
+    <string name="vip_text_2_auto">"银行短信自动识别，一键记账避免遗忘
+
+未激活用户可免费试用%d次（与自动记账共享次数）"</string>
+    <string name="vip_text_3">语音记账</string>
+    <string name="vip_text_5">云盘备份</string>
+    <string name="vip_text_51">本地备份</string>
+    <string name="vip_text_511">账本数据加密守护，安全存于手机本地</string>
+    <string name="vip_text_511_enter">主页侧边栏 - 数据备份与恢复</string>
+    <string name="vip_text_6">"账本数据加密守护，安全存于个人云盘
+
+未激活用户不支持使用云备份与恢复，可使用本地备份与恢复"</string>
+    <string name="vip_text_6_enter">主页侧边栏 - 数据备份与恢复</string>
+    <string name="vip_text_7">账单导出</string>
+    <string name="vip_text_8">"无时间和容量限制，误删的数据随时找回
+
+未激活用户不支持使用数据还原功能"</string>
+    <string name="vip_text_8_enter">主页侧边栏 - 回收站</string>
+    <string name="vip_text_account_msg">"各类账户轻松管理，资产数据一目了然
+
+未激活用户可免费创建%d个账户"</string>
+    <string name="vip_text_app_widget">桌面小组件</string>
+    <string name="vip_text_app_widget_msg">"无需启动应用，桌面便捷展示统计数据
+
+未激活用户不支持自定义小组件数据与样式"</string>
+    <string name="vip_text_app_widget_msg_enter">"
+1.在手机系统桌面上添加小组件/小部件
+2.在主页侧边栏 - 设置 - 桌面小组件设置中可以调整小组件显示数据与样式。MIUI小部件直接长按桌面上的小部件即可编辑。"</string>
+    <string name="vip_text_auto">"支付场景自动识别，一键记账避免遗忘
+
+未激活用户可免费试用%d次自动记账"</string>
+    <string name="vip_text_auto_enter">主页侧边栏 - 自动记账</string>
+    <string name="vip_text_book">多账本</string>
+    <string name="vip_text_book_msg">"多套账本独立管理，收纳数据井井有条
+
+未激活用户不支持切换和编辑账本"</string>
+    <string name="vip_text_book_msg_enter">应用首页点击顶部标题（账本名称） - 进入账本界面 - 点击右上角的添加按钮可以创建账本，点击账本列表中的编辑按钮可以编辑账本</string>
+    <string name="vip_text_borrow_date">"借入借出支持设置还款日与收款日提醒
+
+未激活用户可免费试用%d次"</string>
+    <string name="vip_text_borrow_date_title">借贷提醒</string>
+    <string name="vip_text_budget">"预设支出额度，消费不超纲
+
+未激活用户暂不支持使用自定义预算"</string>
+    <string name="vip_text_budget_balance">"敲定结余预期，积累不费力
+
+未激活用户暂不支持使用结余目标"</string>
+    <string name="vip_text_budget_enter">应用首页 - 点击【预算与目标】入口 - 创建预算与目标</string>
+    <string name="vip_text_budget_income">"锁定收入目标，进度实时见
+
+未激活用户暂不支持使用收入目标"</string>
+    <string name="vip_text_bx">"报销数据专类管理，待报已报一目了然
+
+未激活用户可免费试用%d次"</string>
+    <string name="vip_text_bx_enter">在记录支出明细时可以勾选明细界面上的【报销】选项将明细设置为待报销状态。后续收到报销款后可在主页侧边栏 - 报销管理中报销</string>
+    <string name="vip_text_cycle">"定期收支，分期付款，一键设定自动入账
+
+未激活用户可免费试用%d个周期或分期任务"</string>
+    <string name="vip_text_cycle_enter">主页侧边栏 - 周期记账</string>
+    <string name="vip_text_date_picker">自定义查询时间</string>
+    <string name="vip_text_date_picker_enter">"
+1.应用首页 - 查看更多明细 - 点击底部日期 - 自定义；
+2.报表首页 - 点击标题栏日期 - 自定义"</string>
+    <string name="vip_text_date_picker_sub">"明细列表、报表统计灵活设置时间范围
+
+未激活用户不支持使用部分自定义选项"</string>
+    <string name="vip_text_dynamic">动态主题</string>
+    <string name="vip_text_dynamic_text">"跟随系统主题自动切换应用配色
+
+未激活用户不支持开启"</string>
+    <string name="vip_text_dynamic_text_enter">主页侧边栏 - 设置 - 主题与显示</string>
+    <string name="vip_text_export">"一键导出Excel，对账更加专业与方便
+
+未激活用户在明细数量少于%d笔时可免费试用"</string>
+    <string name="vip_text_export_enter">主页侧边栏 - 账单导入与导出 - 账单导出</string>
+    <string name="vip_text_icon">自定义图标</string>
+    <string name="vip_text_icon_sub">"收支类别、账户图标自定义修改
+
+未激活用户不支持自定义账户图标"</string>
+    <string name="vip_text_image">"明细备注添加图片，记录内容更加丰富
+
+未激活用户可免费试用%d次"</string>
+    <string name="vip_text_image_enter">创建明细界面 - 点击备注栏右侧的相机按钮</string>
+    <string name="vip_text_image_title">账单图片</string>
+    <string name="vip_text_import">账单导入</string>
+    <string name="vip_text_import_sub">"一键导入微信、支付宝、模板账单
+
+未激活用户可免费试用%d次微信、支付宝账单导入"</string>
+    <string name="vip_text_import_sub_enter">主页侧边栏 - 账单导入与导出 - 账单导入</string>
+    <string name="vip_text_member">"角色金额分别设，精准统计更清晰
+
+未激活用户不支持修改金额，默认为平均分配"</string>
+    <string name="vip_text_member_enter">应用首页 - 创建明细 - 选择角色 - 使用多角色 - 修改每个角色的金额</string>
+    <string name="vip_text_member_error">自定义角色金额为产品高级功能，请激活产品后使用。详见：主页侧边栏-产品待激活</string>
+    <string name="vip_text_member_icon">角色头像</string>
+    <string name="vip_text_member_icon_sub">"打造专属风格，彰显独特个性
+
+未激活用户不支持自定义角色头像"</string>
+    <string name="vip_text_member_title">自定义角色金额</string>
+    <string name="vip_text_month_start">起始日设置</string>
+    <string name="vip_text_month_start_enter">主页侧边栏 - 设置 - 每月/每周起始日设置</string>
+    <string name="vip_text_month_start_msg">"自定义修改每月/周起始日，统计数据更加灵活
+
+未激活用户不支持修改，默认为每月1号/周一"</string>
+    <string name="vip_text_pre">"应收款项统一管理，应得应收不再遗忘
+
+未激活用户共可免费试用%d次应收/应付款"</string>
+    <string name="vip_text_pre_enter">在记录未来的收入与支出明细时可以勾选明细界面上的【应收款/应付款】选项。后续可在主页侧边栏 - 应收应付内进行收款和付款</string>
+    <string name="vip_text_pre_speeding">"应付款项统一管理，轻松记录待付款项
+
+未激活用户共可免费试用%d次应收/应付款"</string>
+    <string name="vip_text_quick_enter">"首页添加快捷入口，常用功能一键直达
+
+未激活用户可免费试用30天。若无需使用可在「自定义首页」关闭「显示快捷入口」"</string>
+    <string name="vip_text_shop">"明细关联商家信息，收支去向更加清晰
+
+未激活用户可免费创建%d个商家"</string>
+    <string name="vip_text_shop_group">商家分组</string>
+    <string name="vip_text_shop_group_sub">"账单商家分组管理，数据归纳更加清晰
+
+未激活用户不支持创建商家分组"</string>
+    <string name="vip_text_shop_title">账单商家</string>
+    <string name="vip_text_tag">"明细备注添加标签，统计筛选更加方便
+
+未激活用户可免费创建%d个标签"</string>
+    <string name="vip_text_tag_group">标签分组</string>
+    <string name="vip_text_tag_group_sub">"账单标签分组管理，数据归纳更加清晰
+
+未激活用户不支持创建标签分组"</string>
+    <string name="vip_text_tag_title">账单标签</string>
+    <string name="vip_text_voice">"长按记账按钮，语音识别快速记账
+
+未激活用户可免费试用%d次"</string>
+    <string name="vip_text_voice2" formatted="false">"长按记账按钮，语音识别快速记账
+
+未激活可免费试用%d次，激活后每日上限%d次（上限次数会根据语音识别成本动态调整）"</string>
+    <string name="vip_text_voice_enter">长按应用首页的记账按钮（如果长按后为模板记账，可在主页侧边栏-设置-记账设置中修改长按操作为语音记账）</string>
+    <string name="vip_tip_title2">已购买的用户请使用密钥激活</string>
+    <string name="vip_title">激活</string>
+    <string name="vip_title2">免除广告</string>
+    <string name="vip_title4">更多权益</string>
+    <string name="vip_total">金额：</string>
+    <string name="vip_up_btn">重置</string>
+    <string name="vip_up_label">升级为账号绑定</string>
+    <string name="vip_up_label2">永久激活</string>
+    <string name="vip_up_tip">"亲爱的用户，若您希望直接购买永久激活方案，请点击【重置】按钮恢复至未激活状态。
+
+重置后，您依旧可使用当前的包月密钥再次激活产品。"</string>
+    <string name="vip_verify">正在校验您的密钥</string>
+    <string name="vip_verify_failure">密钥校验失败，请确保您的密钥有效，稍后再试</string>
+    <string name="vip_verify_failure_net">密钥校验失败：当前网络不可用</string>
+    <string name="vip_verify_failure_order">密钥校验失败：密钥对应的激活订单无效</string>
+    <string name="vip_verify_failure_time">密钥校验失败：密钥已过有效期</string>
+    <string name="vip_wiki">激活常见问题</string>
+    <string name="vip_wx_tip">购买后您将获得一个与您微信/支付宝绑定的专属产品密钥，后续可在其他设备上登录账号并使用密钥激活产品，无设备数量限制。</string>
+    <string name="warn">注意</string>
+    <string name="wed">三</string>
+    <string name="widget_common">通用</string>
+    <string name="widget_label">数据统计</string>
+    <string name="widget_label2">数据统计与封面</string>
+    <string name="x_recycler_click_load_more">点击加载更多</string>
+    <string name="x_recycler_data_empty">暂时没有数据</string>
+    <string name="x_recycler_load_error">加载出错啦，请稍后重试</string>
+    <string name="x_recycler_load_more_message">正在加载更多数据，请稍后</string>
+    <string name="x_recycler_more_not">没有更多数据啦</string>
+    <string name="account_icon_failed">图片读取失败</string>
+    <string name="auto_confirm_title">识别到一笔账单</string>
+    <string name="auto_confirm_subtitle">请确认后保存</string>
+    <string name="auto_confirm_from">来自 %1$s</string>
+    <string name="auto_confirm_book">账本 · %1$s</string>
+    <string name="auto_confirm_no_remark">无备注</string>
+    <string name="auto_confirm_type_title">选择类别</string>
+    <string name="auto_confirm_account_title">选择账户</string>
+    <string name="auto_confirm_account2_title">选择转入账户</string>
+    <string name="auto_confirm_type_only">仅一级分类</string>
+    <string name="auto_confirm_close">关闭</string>
+    <string name="auto_confirm_checked">已选</string>
+    <string name="auto_confirm_saving">正在保存…</string>
+    <string name="auto_confirm_save_failed">保存失败，请重试</string>
+    <string name="auto_confirm_overlay_tip">未开启悬浮窗权限，已改用确认页；开启后可直接在账单页面确认</string>
+    <string name="auto_confirm_notify_channel">自动记账确认</string>
+    <string name="auto_confirm_notify_channel_desc">识别到账单时提醒确认，避免漏记</string>
+    <string name="auto_confirm_notify_title">识别到一笔账单</string>
+    <string name="auto_confirm_notify_text">%1$s · %2$s，点击确认</string>
+    <string name="auto_confirm_channel_type">%1$s · %2$s</string>
+    <string name="auto_confirm_type_speeding">支出</string>
+    <string name="auto_confirm_type_income">收入</string>
+    <string name="auto_confirm_type_transfer">转账</string>
+    <string name="auto_confirm_switch_title">保存前确认</string>
+    <string name="auto_confirm_switch_sub_title">识别到账单时先弹面板确认，关闭后直接入账</string>
+
+    <string name="setting_update_check">检查更新</string>
+    <string name="setting_update_checking">正在检查更新…</string>
+    <string name="setting_update_no_browser">无法打开浏览器</string>
+    <string name="setting_update_github">可在 GitHub 发布页查看更新说明和下载 APK。</string>
+    <string name="setting_update_check_failed">检查更新失败，请检查网络后重试</string>
+</resources>

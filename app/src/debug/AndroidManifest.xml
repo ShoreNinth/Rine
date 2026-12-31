@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 仅 debug 构建：给 adb 广播留一个触发自动记账确认面板的测试入口。 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application>
+        <receiver
+            android:name="dev.shoreninth.rine.auto.AutoConfirmTestReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="dev.shoreninth.rine.action.TEST_AUTO_CONFIRM" />
+                <action android:name="dev.shoreninth.rine.action.TEST_AUTO_DUMP" />
+                <action android:name="dev.shoreninth.rine.action.TEST_SMS" />
+            </intent-filter>
+        </receiver>
+        <!-- 仅 debug：把设备上的账单文件直接送进真实导入链路做真机验证。 -->
+        <receiver
+            android:name="dev.shoreninth.rine.transfer.ImportTestReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="dev.shoreninth.rine.action.TEST_IMPORT" />
+            </intent-filter>
+        </receiver>
+        <!-- 仅 debug：用广播跑一次真实的备份恢复，验证恢复与首页刷新。 -->
+        <receiver
+            android:name="dev.shoreninth.rine.transfer.backup.BackupTestReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="dev.shoreninth.rine.action.TEST_RESTORE" />
+                <action android:name="dev.shoreninth.rine.action.TEST_BACKUP" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="dev.shoreninth.rine.bx.BxTestReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="dev.shoreninth.rine.action.TEST_BX_SAVE" />
+                <action android:name="dev.shoreninth.rine.action.TEST_BX_SETTLE" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="dev.shoreninth.rine.appwidget.WidgetDumpReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="dev.shoreninth.rine.action.TEST_WIDGET" />
+                <action android:name="dev.shoreninth.rine.action.TEST_WIDGET_TAP" />
+                <action android:name="dev.shoreninth.rine.action.TEST_WIDGET_RENDER" />
+            </intent-filter>
+        </receiver>
+        <!-- 仅 debug：直接打开语音弹层看文案与状态机（模拟器没有麦克风，识别走不通）。 -->
+        <activity
+            android:name="dev.shoreninth.rine.voice.VoiceEntryActivity"
+            android:exported="true"
+            tools:replace="android:exported" />
+        <!-- 仅 debug：把一句「假装的语音识别结果」注入真实语音记账链路（模拟器没有麦克风）。 -->
+        <receiver
+            android:name="dev.shoreninth.rine.voice.VoiceTestReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="dev.shoreninth.rine.action.TEST_VOICE" />
+            </intent-filter>
+        </receiver>
+        <!-- 仅 debug：让 adb 能直接打开「分类管理」页做真机验证。 -->
+        <activity
+            android:name="dev.shoreninth.rine.manage.CategoryManageActivity"
+            android:exported="true"
+            tools:replace="android:exported" />
+        <!-- 仅 debug：让 adb 能直接打开「导入管理」页做真机验证。 -->
+        <activity
+            android:name="dev.shoreninth.rine.transfer.import.ImportManageActivity"
+            android:exported="true"
+            tools:replace="android:exported" />
+        <!-- 仅 debug：让 adb 能直接打开「关于」页做真机验证。 -->
+        <activity
+            android:name="dev.shoreninth.rine.setting.AboutActivity"
+            android:exported="true"
+            tools:replace="android:exported" />
+        <!-- 仅 debug：让 adb 能直接打开「周期记账」页做真机验证。 -->
+        <activity
+            android:name="dev.shoreninth.rine.budget.CycleListActivity"
+            android:exported="true"
+            tools:replace="android:exported" />
+        <!-- 仅 debug：模板、日历、商家、标签、账本管理页真机验证入口。 -->
+        <activity
+            android:name="dev.shoreninth.rine.scheme.SchemeActivity"
+            android:exported="true"
+            tools:replace="android:exported" />
+        <activity
+            android:name="dev.shoreninth.rine.misc.DetailCalendarActivity"
+            android:exported="true"
+            tools:replace="android:exported" />
+        <activity
+            android:name="dev.shoreninth.rine.manage.ShopManageActivity"
+            android:exported="true"
+            tools:replace="android:exported" />
+        <activity
+            android:name="dev.shoreninth.rine.manage.TagManageActivity"
+            android:exported="true"
+            tools:replace="android:exported" />
+        <activity
+            android:name="dev.shoreninth.rine.manage.BookManageActivity"
+            android:exported="true"
+            tools:replace="android:exported" />
+        <activity
+            android:name="dev.shoreninth.rine.manage.MemberManageActivity"
+            android:exported="true"
+            tools:replace="android:exported" />
+        <!-- 仅 debug：分类编辑页（验证收入「所属大类」行随收入大类开关显隐）。 -->
+        <activity
+            android:name="dev.shoreninth.rine.manage.CategoryEditActivity"
+            android:exported="true"
+            tools:replace="android:exported" />
+        <!-- 仅 debug：选择所属大类整页（验证分类编辑的「所属大类」入口）。 -->
+        <activity
+            android:name="dev.shoreninth.rine.manage.BigTypeSelectActivity"
+            android:exported="true"
+            tools:replace="android:exported" />
+        <!-- 仅 debug：大图查看页（验证单击沉浸 / 长按分享）。 -->
+        <activity
+            android:name="dev.shoreninth.rine.misc.DetailPhotoActivity"
+            android:exported="true"
+            tools:replace="android:exported" />
+        <receiver
+        android:name="dev.shoreninth.rine.extra.SearchFilterTestReceiver"
+        android:exported="true" />
+    <activity
+        android:name="dev.shoreninth.rine.extra.SearchFilterSelectActivity"
+        android:exported="true"
+        tools:replace="android:exported" />
+        <!-- 仅 debug：报表明细页允许 adb 直达，便于验证图表类型切换 -->
+        <activity
+            android:name="dev.shoreninth.rine.chart.ChartListActivity"
+            android:exported="true"
+            tools:replace="android:exported" />
+    </application>
+</manifest>

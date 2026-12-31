@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.card.MaterialCardView style="@style/OenTapFormCard">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="4dp">
+            <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/tv_account" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="@string/detail_filter_account" />
+            <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/tv_type" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="@string/cycle_family_type" />
+            <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/tv_date" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="@string/cycle_family_time" />
+            <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/tv_amount" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="@string/cycle_family_amount" app:value_is_amount="true" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <dev.shoreninth.rine.widget.CommonTextTipView android:id="@id/tv_edit_tip" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="16dp" android:layout_marginVertical="8dp" app:text_tip_cancelable="false" app:tip_icon="@drawable/ot_cycle" />
+</LinearLayout>

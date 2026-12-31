@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="37dp"
+    android:paddingStart="2dp"
+    android:paddingEnd="2dp"
+    android:gravity="center"
+    android:background="@drawable/ot_category_chip"
+    android:foreground="?selectableItemBackground"
+    android:orientation="horizontal">
+
+    <ImageView
+        android:id="@id/img_icon"
+        android:layout_width="17dp"
+        android:layout_height="17dp"
+        android:layout_marginEnd="3dp"
+        android:importantForAccessibility="no" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@id/tv_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textSize="13sp"
+        app:autoSizeTextType="uniform"
+        app:autoSizeMinTextSize="10sp"
+        app:autoSizeMaxTextSize="13sp"
+        app:autoSizeStepGranularity="1sp" />
+</LinearLayout>

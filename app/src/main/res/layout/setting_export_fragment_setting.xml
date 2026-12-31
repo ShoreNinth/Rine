@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingBottom="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.bottomsheet.BottomSheetDragHandleView android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    <dev.shoreninth.rine.widget.CommonTextTipView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/content_margin" android:layout_marginRight="@dimen/content_margin" android:layout_marginBottom="16.0dip" app:config_key="setting_export_fragment_dialog_tip" app:text_tip_text="@string/setting_export_dialog" />
+    <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/tv_element" android:layout_width="fill_parent" android:layout_height="wrap_content" app:ct_tip_text="@string/setting_export_element_tip" app:title_text="@string/setting_export_element" />
+    <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/tv_export_img" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="@string/setting_export_image" />
+    <dev.shoreninth.rine.widget.CommonTextTipView android:id="@id/tv_export_img_tip" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="16dp" android:layout_marginVertical="8dp" app:text_tip_cancelable="false" app:text_tip_text="@string/setting_export_image_tip" />
+</LinearLayout>

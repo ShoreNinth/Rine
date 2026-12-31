@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:icon="@drawable/ic_local_export" android:id="@id/action_backup_local" android:orderInCategory="100" android:title="@string/setting_backup_local_start" app:showAsAction="always" />
+    <item android:icon="@drawable/ic_web_export" android:id="@id/action_backup_web" android:orderInCategory="100" android:title="@string/setting_backup_local_web" app:showAsAction="always" />
+    <item android:icon="@drawable/ic_menu_setting" android:id="@id/action_manage" android:orderInCategory="100" android:title="@string/menu_setting" app:showAsAction="always" />
+</menu>

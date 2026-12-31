@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.card.MaterialCardView android:id="@id/layout_top" style="@style/OenTapFormCard">
+        <include android:id="@id/layout_detail" android:visibility="gone" layout="@layout/detail_list_item" />
+        <LinearLayout android:orientation="vertical" android:id="@id/layout_account" android:visibility="visible" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/tv_installment_account" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="@string/cycle_installment_repay_account" />
+            <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/tv_installment_amount" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="@string/cycle_installment_repay_amount" app:value_is_amount="true" />
+        </LinearLayout>
+        <TextView android:textSize="@dimen/text_normal" android:textColor="?colorPrimary" android:gravity="center" android:id="@id/tv_empty" android:background="?selectableItemBackground" android:layout_width="fill_parent" android:layout_height="@dimen/item_height" android:text="@string/cycle_detail_empty_installment" />
+    </com.google.android.material.card.MaterialCardView>
+    <dev.shoreninth.rine.widget.CommonTextTipView android:id="@id/tv_edit_tip" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="16dp" android:layout_marginVertical="8dp" app:text_tip_cancelable="false" app:tip_icon="@drawable/ot_calc" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="入账计划" style="@style/OenTapFormTitle" />
+    <com.google.android.material.card.MaterialCardView style="@style/OenTapFormCard">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="4dp">
+            <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/tv_start_time" android:layout_width="fill_parent" android:layout_height="wrap_content" app:ct_tip_text="@string/cycle_installment_start_time_tip" app:ct_tip_title="@string/cycle_installment_start_time" app:title_text="@string/cycle_start_time" />
+            <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/tv_count" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="@string/cycle_installment_count" />
+            <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/tv_add_count" android:layout_width="fill_parent" android:layout_height="wrap_content" app:ct_tip_text="@string/cycle_installment_count_add_tip" app:ct_tip_title="@string/cycle_installment_count_add" app:title_text="@string/cycle_installment_count_add" />
+            <dev.shoreninth.rine.widget.CommonSettingSwitch android:id="@id/switch_include_all" android:layout_width="fill_parent" android:layout_height="wrap_content" app:cs_title="@string/cycle_installment_include" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="手续费与尾差" style="@style/OenTapFormTitle" />
+    <com.google.android.material.card.MaterialCardView style="@style/OenTapFormCard">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="4dp">
+            <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/tv_handling_fee" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="@string/cycle_installment_handle_fee" app:value_is_amount="true" />
+            <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/tv_handling_fee_type" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="@string/cycle_installment_handle_fee_type" />
+            <dev.shoreninth.rine.widget.CommonSettingSwitch android:id="@id/switch_include" android:layout_width="fill_parent" android:layout_height="wrap_content" app:cs_title="@string/cycle_installment_handle_fee_in_limit" />
+            <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/tv_recent_type" android:layout_width="fill_parent" android:layout_height="wrap_content" app:ct_tip_text="@string/cycle_installment_recent_type_tip" app:ct_tip_title="@string/cycle_installment_recent_type" app:title_text="@string/cycle_installment_recent_type" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

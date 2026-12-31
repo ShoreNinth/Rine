@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  FileProvider 路径声明（供导入导出、备份分享使用）。
+  需要在 AndroidManifest.xml 注册（由 Lead 完成）：
+
+  <provider
+      android:name="androidx.core.content.FileProvider"
+      android:authorities="${applicationId}.fileprovider"
+      android:exported="false"
+      android:grantUriPermissions="true">
+      <meta-data
+          android:name="android.support.FILE_PROVIDER_PATHS"
+          android:resource="@xml/transfer_file_paths" />
+  </provider>
+-->
+<paths>
+    <external-files-path
+        name="transfer_export"
+        path="账单导出/" />
+    <external-files-path
+        name="transfer_backup"
+        path="数据备份/" />
+    <external-files-path
+        name="transfer_template"
+        path="模板文件/" />
+    <cache-path
+        name="transfer_cache"
+        path="." />
+</paths>

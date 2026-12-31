@@ -1,0 +1,14 @@
+.gradle/
+.kotlin/
+.idea/
+local.properties
+**/build/
+*.jks
+*.keystore
+*.lch
+!app/src/test/resources/ledger.lch
+build-run.log
+build-release-*.log
+dist/
+*.iml
+app/src/main/assets/s

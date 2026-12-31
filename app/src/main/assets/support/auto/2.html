@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>实现原理和隐私安全 · 一点记使用手册</title>
+<link rel="stylesheet" href="../styles/website.css">
+
+</head>
+<body>
+<nav><a href="../index.html">手册目录</a> <span>›</span> <a href="index.html">自动记账</a></nav>
+<main>
+<h1>实现原理和隐私安全</h1>
+<h3>自动记账的实现原理和隐私安全</h3>
+<h4>自动记账的实现原理</h4>
+<p>基于Android系统的无障碍服务，在用户主动打开特定应用的特定界面时，自动调用系统接口获取一次界面数据。数据经过本地算法识别整理后，通过悬浮窗展示在用户面前，方便用户一键记账。</p>
+<h4>短信识别的实现原理</h4>
+<p>系统在收到新短信时，会向所有应用发送广播通知，应用可以根据需要进行获取。当一点记收到系统发送的短信通知时，会在本地对短信内容进行一次识别，如果内容符合银行短信规则，将会整理数据并通知用户，方便用户一键记账。</p>
+<h4>隐私安全</h4>
+<p>账单和短信识别在手机本地完成。可在自动记账设置中选择要识别的应用、管理短信识别和通知权限。</p>
+</main>
+</body>
+</html>

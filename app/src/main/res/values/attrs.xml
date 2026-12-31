@@ -1,0 +1,493 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="AbsCustomSlider">
+        <attr name="inVerticalOrientation" format="boolean" />
+    </declare-styleable>
+    <declare-styleable name="ActionBarLayout">
+        <attr name="layout_gravity" />
+    </declare-styleable>
+    <declare-styleable name="AmountTextView">
+        <attr name="lightFont" format="boolean" />
+    </declare-styleable>
+    <declare-styleable name="AnimatedStateListDrawableCompat">
+        <attr name="dither" />
+        <attr name="visible" />
+        <attr name="variablePadding" />
+        <attr name="constantSize" />
+        <attr name="enterFadeDuration" />
+        <attr name="exitFadeDuration" />
+    </declare-styleable>
+    <declare-styleable name="AnimatedStateListDrawableItem">
+        <attr name="id" />
+        <attr name="drawable" />
+    </declare-styleable>
+    <declare-styleable name="AnimatedStateListDrawableTransition">
+        <attr name="drawable" />
+        <attr name="toId" />
+        <attr name="fromId" />
+        <attr name="reversible" />
+    </declare-styleable>
+    <declare-styleable name="AppCompatTextHelper">
+        <attr name="textAppearance" />
+        <attr name="drawableTop" />
+        <attr name="drawableBottom" />
+        <attr name="drawableLeft" />
+        <attr name="drawableRight" />
+        <attr name="drawableStart" />
+        <attr name="drawableEnd" />
+    </declare-styleable>
+    <declare-styleable name="CalendarLayout">
+        <attr name="calendar_content_view_id" format="integer" />
+        <attr name="calendar_show_mode">
+            <enum name="both_month_week_view" value="0" />
+            <enum name="only_week_view" value="1" />
+            <enum name="only_month_view" value="2" />
+        </attr>
+        <attr name="default_status">
+            <enum name="expand" value="0" />
+            <enum name="shrink" value="1" />
+        </attr>
+        <attr name="gesture_mode">
+            <enum name="default_mode" value="0" />
+            <enum name="disabled" value="2" />
+        </attr>
+    </declare-styleable>
+    <declare-styleable name="CalendarView">
+        <attr name="calendar_height" format="dimension" />
+        <attr name="calendar_match_parent" format="boolean" />
+        <attr name="calendar_padding" format="dimension" />
+        <attr name="calendar_padding_left" format="dimension" />
+        <attr name="calendar_padding_right" format="dimension" />
+        <attr name="current_day_lunar_text_color" format="color" />
+        <attr name="current_day_text_color" format="color" />
+        <attr name="current_month_lunar_text_color" format="color" />
+        <attr name="current_month_text_color" format="color" />
+        <attr name="day_text_size" format="dimension" />
+        <attr name="lunar_text_size" format="dimension" />
+        <attr name="max_multi_select_size" format="integer" />
+        <attr name="max_select_range" format="integer" />
+        <attr name="max_year" format="integer" />
+        <attr name="max_year_day" format="integer" />
+        <attr name="max_year_month" format="integer" />
+        <attr name="min_select_range" format="integer" />
+        <attr name="min_year" format="integer" />
+        <attr name="min_year_day" format="integer" />
+        <attr name="min_year_month" format="integer" />
+        <attr name="month_view" format="string" />
+        <attr name="month_view_auto_select_day">
+            <enum name="first_day_of_month" value="0" />
+            <enum name="last_select_day" value="1" />
+            <enum name="last_select_day_ignore_current" value="2" />
+        </attr>
+        <attr name="month_view_scrollable" format="boolean" />
+        <attr name="month_view_show_mode">
+            <enum name="mode_all" value="0" />
+            <enum name="mode_only_current" value="1" />
+            <enum name="mode_fix" value="2" />
+        </attr>
+        <attr name="other_month_lunar_text_color" format="color" />
+        <attr name="other_month_text_color" format="color" />
+        <attr name="scheme_lunar_text_color" format="color" />
+        <attr name="scheme_month_text_color" format="color" />
+        <attr name="scheme_text" format="string" />
+        <attr name="scheme_text_color" format="color" />
+        <attr name="scheme_theme_color" format="color" />
+        <attr name="select_mode">
+            <enum name="default_mode" value="0" />
+            <enum name="single_mode" value="1" />
+            <enum name="range_mode" value="2" />
+            <enum name="multi_mode" value="3" />
+        </attr>
+        <attr name="selected_lunar_text_color" format="color" />
+        <attr name="selected_text_color" format="color" />
+        <attr name="selected_theme_color" format="color" />
+        <attr name="week_background" format="color" />
+        <attr name="week_bar_height" format="dimension" />
+        <attr name="week_bar_view" format="string" />
+        <attr name="week_line_background" format="color" />
+        <attr name="week_line_margin" format="dimension" />
+        <attr name="week_start_with">
+            <enum name="sun" value="1" />
+            <enum name="mon" value="2" />
+            <enum name="sat" value="7" />
+        </attr>
+        <attr name="week_text_color" format="color" />
+        <attr name="week_text_size" format="dimension" />
+        <attr name="week_view" format="string" />
+        <attr name="week_view_scrollable" format="boolean" />
+        <attr name="year_view" format="string" />
+        <attr name="year_view_background" format="color" />
+        <attr name="year_view_current_day_text_color" format="color" />
+        <attr name="year_view_day_text_color" format="color" />
+        <attr name="year_view_day_text_size" format="dimension" />
+        <attr name="year_view_month_height" format="dimension" />
+        <attr name="year_view_month_padding_bottom" format="dimension" />
+        <attr name="year_view_month_padding_left" format="dimension" />
+        <attr name="year_view_month_padding_right" format="dimension" />
+        <attr name="year_view_month_padding_top" format="dimension" />
+        <attr name="year_view_month_text_color" format="color" />
+        <attr name="year_view_month_text_size" format="dimension" />
+        <attr name="year_view_padding" format="dimension" />
+        <attr name="year_view_padding_left" format="dimension" />
+        <attr name="year_view_padding_right" format="dimension" />
+        <attr name="year_view_scheme_color" format="color" />
+        <attr name="year_view_scrollable" format="boolean" />
+        <attr name="year_view_select_text_color" format="color" />
+        <attr name="year_view_week_height" format="dimension" />
+        <attr name="year_view_week_text_color" format="color" />
+        <attr name="year_view_week_text_size" format="dimension" />
+    </declare-styleable>
+    <declare-styleable name="ColorPickerPreference">
+        <attr name="alphaSlider" format="boolean" />
+        <attr name="alphaSliderView" format="reference" />
+        <attr name="border" format="boolean" />
+        <attr name="density" format="integer" />
+        <attr name="initialColor" format="integer" />
+        <attr name="lightnessSlider" format="boolean" />
+        <attr name="lightnessSliderView" format="reference" />
+        <attr name="pickerButtonCancel" format="reference|string" />
+        <attr name="pickerButtonOk" format="reference|string" />
+        <attr name="pickerColorEdit" format="boolean" />
+        <attr name="pickerColorEditTextColor" format="integer" />
+        <attr name="pickerTitle" format="reference|string" />
+        <attr name="wheelType">
+            <enum name="FLOWER" value="0" />
+            <enum name="CIRCLE" value="1" />
+        </attr>
+    </declare-styleable>
+    <declare-styleable name="CommonErrorTipView">
+        <attr name="error_tip_cancelable" format="boolean" />
+        <attr name="error_tip_text" format="string" />
+    </declare-styleable>
+    <declare-styleable name="CommonOptionTextView">
+        <attr name="optionHint" format="string" />
+        <attr name="optionPosition">
+            <enum name="top" value="0" />
+            <enum name="center" value="1" />
+            <enum name="bottom" value="2" />
+            <enum name="single" value="3" />
+            <enum name="none" value="4" />
+        </attr>
+        <attr name="optionTitle" format="string" />
+        <attr name="optionValue" format="string" />
+        <attr name="optionValueIsAmount" format="boolean" />
+    </declare-styleable>
+    <declare-styleable name="CommonSettingSwitch">
+        <attr name="cs_click_layout" format="boolean" />
+        <attr name="cs_icon" format="reference" />
+        <attr name="cs_sub_title" format="string" />
+        <attr name="cs_switch_clickable" format="boolean" />
+        <attr name="cs_tip_text" format="string" />
+        <attr name="cs_tip_title" format="string" />
+        <attr name="cs_title" format="string" />
+    </declare-styleable>
+    <declare-styleable name="CommonSettingTextView">
+        <attr name="ct_popup_mode" format="boolean" />
+        <attr name="ct_tip_text" format="string" />
+        <attr name="ct_tip_title" format="string" />
+        <attr name="icon_padding" format="dimension" />
+        <attr name="icon_size" format="dimension" />
+        <attr name="icon_src" format="reference" />
+        <attr name="icon_tint" format="color" />
+        <attr name="show_icon" format="boolean" />
+        <attr name="sub_title_text" format="string" />
+        <attr name="title_text" format="string" />
+        <attr name="value_hint" format="string" />
+        <attr name="value_is_amount" format="boolean" />
+        <attr name="value_text" format="string" />
+    </declare-styleable>
+    <declare-styleable name="CommonTextTipView">
+        <attr name="config_key" format="string" />
+        <attr name="help_enter" format="boolean" />
+        <attr name="text_tip_cancelable" format="boolean" />
+        <attr name="text_tip_text" format="string" />
+        <attr name="tip_icon" format="reference" />
+    </declare-styleable>
+    <declare-styleable name="CommonTipView">
+        <attr name="tip_text" format="string" />
+        <attr name="tip_title" format="string" />
+    </declare-styleable>
+    <declare-styleable name="DateTimePicker">
+        <attr name="dt_dividerColor" format="color" />
+        <attr name="dt_layout" format="reference" />
+        <attr name="dt_normalTextSize" format="dimension" />
+        <attr name="dt_selectTextSize" format="dimension" />
+        <attr name="dt_selectedTextBold" format="boolean" />
+        <attr name="dt_showLabel" format="boolean" />
+        <attr name="dt_textBold" format="boolean" />
+        <attr name="dt_textColor" format="color" />
+        <attr name="dt_themeColor" format="color" />
+    </declare-styleable>
+    <declare-styleable name="EmptyView">
+        <attr name="text" format="string" />
+    </declare-styleable>
+    <declare-styleable name="GradientColor">
+        <attr name="startColor" />
+        <attr name="endColor" />
+        <attr name="type" />
+        <attr name="centerX" />
+        <attr name="centerY" />
+        <attr name="gradientRadius" />
+        <attr name="tileMode" />
+        <attr name="centerColor" />
+        <attr name="startX" />
+        <attr name="startY" />
+        <attr name="endX" />
+        <attr name="endY" />
+    </declare-styleable>
+    <declare-styleable name="HorizontalScrollBar">
+        <attr name="scrollBarBackground" format="color" />
+        <attr name="scrollBarCornerRadius" format="dimension" />
+        <attr name="scrollBarHeight" format="dimension" />
+        <attr name="scrollBarPadding" format="dimension" />
+        <attr name="scrollBarProgress" format="color" />
+    </declare-styleable>
+    <declare-styleable name="LinearLayoutCompat_Layout">
+        <attr name="layout_gravity" />
+        <attr name="layout_width" />
+        <attr name="layout_height" />
+        <attr name="layout_weight" />
+    </declare-styleable>
+    <declare-styleable name="ListItemCardView">
+        <attr name="swipeEnabled" format="boolean" />
+    </declare-styleable>
+    <declare-styleable name="ListItemCardViewStates">
+        <attr name="state_swiped" format="boolean" />
+    </declare-styleable>
+    <declare-styleable name="ListItemRevealLayout">
+        <attr name="minChildWidth" format="dimension" />
+        <attr name="primaryActionSwipeMode">
+            <enum name="disabled" value="0" />
+            <enum name="indirect" value="1" />
+            <enum name="direct" value="2" />
+        </attr>
+    </declare-styleable>
+    <declare-styleable name="ListPopupWindow">
+        <attr name="dropDownHorizontalOffset" />
+        <attr name="dropDownVerticalOffset" />
+    </declare-styleable>
+    <declare-styleable name="MaterialButtonGroup_Layout">
+        <attr name="layout_overflowIcon" format="reference|string|integer|boolean|color|float|dimension|fraction" />
+        <attr name="layout_overflowText" format="reference|string|integer|boolean|color|float|dimension|fraction" />
+    </declare-styleable>
+    <declare-styleable name="MenuGroup">
+        <attr name="enabled" />
+        <attr name="id" />
+        <attr name="visible" />
+        <attr name="menuCategory" />
+        <attr name="orderInCategory" />
+        <attr name="checkableBehavior" />
+    </declare-styleable>
+    <declare-styleable name="NumberPicker">
+        <attr name="np_accessibilityDescriptionEnabled" format="boolean" />
+        <attr name="np_divider" format="reference" />
+        <attr name="np_dividerColor" format="color" />
+        <attr name="np_dividerDistance" format="dimension" />
+        <attr name="np_dividerLength" format="dimension" />
+        <attr name="np_dividerThickness" format="dimension" />
+        <attr name="np_dividerType">
+            <enum name="side_lines" value="0" />
+            <enum name="underline" value="1" />
+        </attr>
+        <attr name="np_fadingEdgeEnabled" format="boolean" />
+        <attr name="np_fadingEdgeStrength" format="float" />
+        <attr name="np_formatter" format="string" />
+        <attr name="np_height" format="dimension" />
+        <attr name="np_hideWheelUntilFocused" format="boolean" />
+        <attr name="np_itemSpacing" format="dimension" />
+        <attr name="np_lineSpacingMultiplier" format="float" />
+        <attr name="np_max" format="integer" />
+        <attr name="np_maxFlingVelocityCoefficient" format="integer" />
+        <attr name="np_min" format="integer" />
+        <attr name="np_order">
+            <enum name="ascending" value="0" />
+            <enum name="descending" value="1" />
+        </attr>
+        <attr name="np_orientation">
+            <enum name="horizontal" value="0" />
+            <enum name="vertical" value="1" />
+        </attr>
+        <attr name="np_scrollerEnabled" format="boolean" />
+        <attr name="np_selectedTextAlign">
+            <enum name="selectedTextAlignRight" value="0" />
+            <enum name="selectedTextAlignCenter" value="1" />
+            <enum name="selectedTextAlignLeft" value="2" />
+        </attr>
+        <attr name="np_selectedTextBold" format="boolean" />
+        <attr name="np_selectedTextColor" format="color" />
+        <attr name="np_selectedTextSize" format="dimension" />
+        <attr name="np_selectedTextStrikeThru" format="boolean" />
+        <attr name="np_selectedTextUnderline" format="boolean" />
+        <attr name="np_selectedTypeface" format="string" />
+        <attr name="np_textAlign">
+            <enum name="textAlignRight" value="0" />
+            <enum name="textAlignCenter" value="1" />
+            <enum name="textAlignLeft" value="2" />
+        </attr>
+        <attr name="np_textBold" format="boolean" />
+        <attr name="np_textColor" format="color" />
+        <attr name="np_textSize" format="dimension" />
+        <attr name="np_textStrikeThru" format="boolean" />
+        <attr name="np_textUnderline" format="boolean" />
+        <attr name="np_typeface" format="string" />
+        <attr name="np_value" format="integer" />
+        <attr name="np_wheelItemCount" format="integer" />
+        <attr name="np_width" format="dimension" />
+        <attr name="np_wrapSelectorWheel" format="boolean" />
+    </declare-styleable>
+    <declare-styleable name="OverflowLinearLayout">
+        <attr name="overflowButtonIcon" format="reference|string|integer|boolean|color|float|dimension|fraction" />
+    </declare-styleable>
+    <declare-styleable name="OverflowLinearLayout_Layout">
+        <attr name="layout_overflowIcon" />
+        <attr name="layout_overflowText" />
+    </declare-styleable>
+    <declare-styleable name="PageIndicatorView">
+        <attr name="piv_animationDuration" format="integer" />
+        <attr name="piv_animationType">
+            <enum name="none" value="0" />
+            <enum name="color" value="1" />
+            <enum name="scale" value="2" />
+            <enum name="worm" value="3" />
+            <enum name="slide" value="4" />
+            <enum name="fill" value="5" />
+            <enum name="thinWorm" value="6" />
+            <enum name="drop" value="7" />
+            <enum name="swap" value="8" />
+            <enum name="scale_down" value="9" />
+        </attr>
+        <attr name="piv_autoVisibility" format="boolean" />
+        <attr name="piv_count" format="integer" />
+        <attr name="piv_dynamicCount" format="boolean" />
+        <attr name="piv_fadeOnIdle" format="boolean" />
+        <attr name="piv_idleDuration" format="integer" />
+        <attr name="piv_interactiveAnimation" format="boolean" />
+        <attr name="piv_orientation">
+            <enum name="horizontal" value="0" />
+            <enum name="vertical" value="1" />
+        </attr>
+        <attr name="piv_padding" format="dimension" />
+        <attr name="piv_radius" format="dimension" />
+        <attr name="piv_rtl_mode">
+            <enum name="on" value="0" />
+            <enum name="off" value="1" />
+            <enum name="auto" value="2" />
+        </attr>
+        <attr name="piv_scaleFactor" format="float" />
+        <attr name="piv_select" format="integer" />
+        <attr name="piv_selectedColor" format="color" />
+        <attr name="piv_strokeWidth" format="dimension" />
+        <attr name="piv_unselectedColor" format="color" />
+        <attr name="piv_viewPager" format="reference" />
+    </declare-styleable>
+    <declare-styleable name="PatternLockView">
+        <attr name="aspectRatio">
+            <enum name="square" value="0" />
+            <enum name="width_bias" value="1" />
+            <enum name="height_bias" value="2" />
+        </attr>
+        <attr name="aspectRatioEnabled" format="boolean" />
+        <attr name="correctStateColor" format="color" />
+        <attr name="dotAnimationDuration" format="integer" />
+        <attr name="dotCount" format="integer" />
+        <attr name="dotNormalSize" format="dimension" />
+        <attr name="dotSelectedSize" format="dimension" />
+        <attr name="normalStateColor" format="color" />
+        <attr name="pathEndAnimationDuration" format="integer" />
+        <attr name="pathWidth" format="dimension" />
+        <attr name="wrongStateColor" format="color" />
+    </declare-styleable>
+    <declare-styleable name="PositionCardView">
+        <attr name="position_mode">
+            <enum name="top" value="0" />
+            <enum name="center" value="1" />
+            <enum name="bottom" value="2" />
+            <enum name="single" value="3" />
+        </attr>
+    </declare-styleable>
+    <declare-styleable name="RadiusCardView">
+        <attr name="rcv_bottomLeftRadius" format="dimension" />
+        <attr name="rcv_bottomRightRadius" format="dimension" />
+        <attr name="rcv_topLeftRadius" format="dimension" />
+        <attr name="rcv_topRightRadius" format="dimension" />
+    </declare-styleable>
+    <declare-styleable name="StateListDrawable">
+        <attr name="dither" />
+        <attr name="visible" />
+        <attr name="variablePadding" />
+        <attr name="constantSize" />
+        <attr name="enterFadeDuration" />
+        <attr name="exitFadeDuration" />
+    </declare-styleable>
+    <declare-styleable name="StateListDrawableItem">
+        <attr name="drawable" />
+    </declare-styleable>
+    <declare-styleable name="SwipeMenuLayout">
+        <attr name="contentViewId" format="reference|integer" />
+        <attr name="leftViewId" format="reference|integer" />
+        <attr name="rightViewId" format="reference|integer" />
+    </declare-styleable>
+    <declare-styleable name="ViewPager2">
+        <attr name="orientation" />
+    </declare-styleable>
+    <attr name="adaptiveMaxWidthEnabled" format="boolean" />
+    <attr name="behavior_multipleScrollingChildrenSupported" format="boolean" />
+    <attr name="continuousModeTickCount" format="integer" />
+    <attr name="dividerVisible" format="boolean" />
+    <attr name="grid_columnWeights" format="string" />
+    <attr name="grid_columns" format="integer" />
+    <attr name="grid_horizontalGaps" format="dimension" />
+    <attr name="grid_orientation">
+            <enum name="horizontal" value="0" />
+            <enum name="vertical" value="1" />
+        </attr>
+    <attr name="grid_rowWeights" format="string" />
+    <attr name="grid_rows" format="integer" />
+    <attr name="grid_skips" format="string" />
+    <attr name="grid_spans" format="string" />
+    <attr name="grid_useRtl" format="boolean" />
+    <attr name="grid_validateInputs" format="boolean" />
+    <attr name="grid_verticalGaps" format="dimension" />
+    <attr name="listItemCardViewSegmentedStyle" format="reference" />
+    <attr name="listItemCardViewStyle" format="reference" />
+    <attr name="listItemLayoutStyle" format="reference" />
+    <attr name="listItemRevealLayoutStyle" format="reference" />
+    <attr name="listItemShapeAppearanceChecked" format="reference" />
+    <attr name="listItemShapeAppearanceFirst" format="reference" />
+    <attr name="listItemShapeAppearanceLast" format="reference" />
+    <attr name="listItemShapeAppearanceMiddle" format="reference" />
+    <attr name="listItemShapeAppearanceSingle" format="reference" />
+    <attr name="materialButtonGroupOverflowButtonStyle" format="reference" />
+    <attr name="materialButtonGroupPopupMenuStyle" format="reference" />
+    <attr name="numberPickerStyle" format="reference" />
+    <attr name="overflowLinearLayoutOverflowButtonStyle" format="reference" />
+    <attr name="overflowLinearLayoutPopupMenuStyle" format="reference" />
+    <attr name="overflowLinearLayoutStyle" format="reference" />
+    <attr name="overflowMode">
+            <enum name="none" value="0" />
+            <enum name="menu" value="1" />
+            <enum name="wrap" value="2" />
+        </attr>
+    <attr name="secondaryIcon" format="reference" />
+    <attr name="secondaryIconGravity">
+            <flag name="start" value="0x00000001" />
+            <flag name="textStart" value="0x00000002" />
+            <flag name="end" value="0x00000003" />
+            <flag name="textEnd" value="0x00000004" />
+            <flag name="top" value="0x00000010" />
+            <flag name="textTop" value="0x00000020" />
+        </attr>
+    <attr name="secondaryIconTint" format="color" />
+    <attr name="secondaryIconTintMode">
+            <enum name="src_over" value="3" />
+            <enum name="src_in" value="5" />
+            <enum name="src_atop" value="9" />
+            <enum name="multiply" value="14" />
+            <enum name="screen" value="15" />
+        </attr>
+    <attr name="snackbarCloseButtonStyle" format="reference" />
+    <attr name="stateLabels" format="string" />
+    <attr name="toolbarNavigationButtonCircleColor" format="color" />
+    <attr name="waveAmplitudeRampProgressMax" format="float" />
+    <attr name="waveAmplitudeRampProgressMin" format="float" />
+</resources>

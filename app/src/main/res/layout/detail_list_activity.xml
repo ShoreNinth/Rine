@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@id/root" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.appbar.AppBarLayout android:id="@id/app_bar_layout" android:fitsSystemWindows="true" android:layout_width="fill_parent" android:layout_height="wrap_content" app:liftOnScrollTargetViewId="@id/rv_list">
+        <com.google.android.material.appbar.MaterialToolbar android:id="@id/toolbar" android:layout_width="fill_parent" android:layout_height="wrap_content" style="@style/CommonToolbarStyle" />
+    </com.google.android.material.appbar.AppBarLayout>
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        <dev.shoreninth.rine.core.widget.EmptySwipeRecyclerView android:id="@id/rv_list" android:paddingBottom="@dimen/has_batch_list_bottom_margin" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" />
+        <FrameLayout android:id="@id/empty_layout" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+            <dev.shoreninth.rine.widget.EmptyView android:id="@id/empty_view" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/empty_view_margin" android:layout_marginBottom="@dimen/empty_view_margin" app:text="@string/detail_empty_tip" />
+        </FrameLayout>
+        <androidx.compose.ui.platform.ComposeView android:id="@id/layout_time"
+            android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <include android:id="@id/layout_edit" layout="@layout/detail_batch_edit_layout" />
+    <FrameLayout android:layout_gravity="bottom" android:id="@id/custom_bottom_layout" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    <com.google.android.material.floatingactionbutton.FloatingActionButton android:layout_gravity="end|bottom|center" android:id="@id/fab" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16.0dip" android:layout_marginRight="16.0dip" android:layout_marginBottom="20dp" app:backgroundTint="?colorPrimary" app:tint="?colorOnPrimary" android:contentDescription="@string/action_add" app:shapeAppearanceOverlay="@style/OenTapRoundFab" app:srcCompat="@drawable/ot_add" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

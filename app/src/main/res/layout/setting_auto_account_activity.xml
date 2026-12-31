@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:paddingBottom="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <dev.shoreninth.rine.widget.CommonTextTipView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="16dp" android:layout_marginVertical="8dp" app:text_tip_cancelable="false" app:tip_icon="@drawable/ot_info" app:text_tip_text="@string/auto_account_default_tip" />
+        <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/tv_account" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="@string/auto_account_default" app:value_text="@string/auto_account_default_none" />
+        <com.google.android.material.button.MaterialButton android:layout_gravity="right" android:id="@id/tv_clear" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/auto_account_default_clear" style="@style/Widget.Material3Expressive.Button.TextButton" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

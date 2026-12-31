@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@id/action_edit" android:orderInCategory="100" android:title="@string/action_edit" app:showAsAction="always" />
+    <item android:id="@id/action_search" android:orderInCategory="100" android:title="@string/account_edit" app:showAsAction="never" />
+    <item android:id="@id/action_reconciliation" android:orderInCategory="100" android:title="@string/account_reconciliation" app:showAsAction="never" />
+    <item android:id="@id/action_balance_tip" android:orderInCategory="100" android:title="@string/account_balance_tip" app:showAsAction="never" />
+    <item android:id="@id/action_expire_tip" android:orderInCategory="100" android:title="@string/account_create_expire_title" app:showAsAction="never" />
+    <item android:id="@id/action_credit_fee" android:orderInCategory="100" android:title="@string/credit_fee_label" app:showAsAction="never" />
+    <item android:id="@id/action_installment" android:orderInCategory="100" android:title="@string/cycle_add_installment_manage" app:showAsAction="never" />
+    <item android:id="@id/action_mask" android:orderInCategory="100" android:title="@string/account_credit_repay_mark" app:showAsAction="never" />
+    <item android:id="@id/action_hide" android:orderInCategory="100" android:title="@string/account_hidden" app:showAsAction="never" />
+    <item android:id="@id/action_delete" android:orderInCategory="100" android:title="@string/action_delete" app:showAsAction="never" />
+</menu>

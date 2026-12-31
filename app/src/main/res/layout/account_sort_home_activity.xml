@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/account_group" style="@style/Text.Category" />
+    <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/tv_group_sort" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="自定义类型顺序" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/menu_account" style="@style/Text.Category" />
+    <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/tv_sort_type" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="@string/account_sort_manage_type" />
+    <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/tv_sort" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="自定义账户顺序" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/account_credit_sort_auto_title" style="@style/Text.Category" />
+    <dev.shoreninth.rine.widget.CommonSettingSwitch android:id="@id/ckb_credit" android:layout_width="fill_parent" android:layout_height="wrap_content" app:cs_sub_title="@string/account_credit_sort_auto2" app:cs_title="@string/account_credit_sort_auto" />
+    <dev.shoreninth.rine.widget.CommonSettingSwitch android:id="@id/ckb_credit_amount" android:layout_width="fill_parent" android:layout_height="wrap_content" app:cs_sub_title="@string/account_credit_sort_auto_amount2" app:cs_title="@string/account_credit_sort_auto_amount" />
+</LinearLayout>

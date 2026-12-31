@@ -1,0 +1,641 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="account_create_expire_ckb">
+        <item>始终显示</item>
+        <item>仅在距离到期日100天内时显示</item>
+    </string-array>
+    <string-array name="account_create_expire_ckb_simple">
+        <item>始终显示</item>
+        <item>100天内</item>
+    </string-array>
+    <string-array name="account_reconciliation">
+        <item>显示未核对明细</item>
+        <item>显示已核对明细</item>
+        <item>显示全部明细</item>
+        <item>全部标记为已核对</item>
+        <item>全部标记为未核对</item>
+    </string-array>
+    <string-array name="account_reconciliation_title">
+        <item>未核对的明细</item>
+        <item>已核对的明细</item>
+        <item>全部明细</item>
+    </string-array>
+    <string-array name="account_type_edit">
+        <item>@string/action_edit</item>
+        <item>@string/action_delete</item>
+    </string-array>
+    <string-array name="account_type_name">
+        <item>现金</item>
+        <item>储蓄卡</item>
+        <item>信用账户</item>
+        <item>网络账户</item>
+        <item>投资账户</item>
+        <item>储值卡</item>
+        <item>虚拟账户</item>
+        <item>借贷</item>
+    </string-array>
+    <string-array name="account_type_sub_name">
+        <item></item>
+        <item>银行储蓄卡、借记卡</item>
+        <item>银行信用卡、花呗、美团月付等</item>
+        <item>支付宝、微信钱包、QQ钱包等</item>
+        <item>理财、基金、股票等</item>
+        <item>购物卡、餐卡、加油卡等</item>
+        <item>积分、游戏币等虚拟资产</item>
+        <item>借款还款、债务债权、押金等</item>
+    </string-array>
+    <string-array name="auto_def_type">
+        <item>清除类别</item>
+        <item>修改类别</item>
+    </string-array>
+    <string-array name="auto_notify_style">
+        <item>原生样式</item>
+        <item>经典样式</item>
+    </string-array>
+    <string-array name="auto_notify_type2">
+        <item>显示统计数据</item>
+        <item>显示账户余额</item>
+        <item>今日支付推荐（免息最长的信用账户）</item>
+        <item>不显示</item>
+    </string-array>
+    <string-array name="auto_remark">
+        <item>商户或商品说明</item>
+        <item>空</item>
+        <item>同商户记忆上次所填</item>
+    </string-array>
+    <string-array name="auto_tag">
+        <item>@string/auto_book_default</item>
+        <item>空</item>
+    </string-array>
+    <string-array name="base_week_arr">
+        <item>周日</item>
+        <item>周一</item>
+        <item>周二</item>
+        <item>周三</item>
+        <item>周四</item>
+        <item>周五</item>
+        <item>周六</item>
+    </string-array>
+    <string-array name="batch_budget_items">
+        <item>@string/batch_no_change</item>
+        <item>计入预算</item>
+        <item>不计入预算</item>
+    </string-array>
+    <string-array name="batch_bx_items">
+        <item>@string/batch_no_change</item>
+        <item>非报销</item>
+        <item>待报销</item>
+    </string-array>
+    <string-array name="batch_check">
+        <item>@string/batch_no_change</item>
+        <item>@string/account_reconciliation_checked</item>
+        <item>@string/account_reconciliation_uncheck</item>
+    </string-array>
+    <string-array name="batch_include_items">
+        <item>@string/batch_no_change</item>
+        <item>@string/detail_include_speeding</item>
+        <item>@string/detail_not_include_speeding</item>
+    </string-array>
+    <string-array name="batch_member">
+        <item>新增角色</item>
+        <item>修改角色</item>
+        <item>替换角色</item>
+    </string-array>
+    <string-array name="batch_refund_items">
+        <item>@string/batch_no_change</item>
+        <item>无退款</item>
+        <item>全额退款</item>
+    </string-array>
+    <string-array name="batch_remark">
+        <item>追加备注</item>
+        <item>修改备注</item>
+        <item>替换备注</item>
+    </string-array>
+    <string-array name="batch_tag">
+        <item>新增标签</item>
+        <item>修改标签</item>
+        <item>替换标签</item>
+    </string-array>
+    <string-array name="book_cover_text">
+        <item>浅色</item>
+        <item>深色</item>
+    </string-array>
+    <string-array name="branch_string_array">
+        <item>酉</item>
+        <item>戌</item>
+        <item>亥</item>
+        <item>子</item>
+        <item>丑</item>
+        <item>寅</item>
+        <item>卯</item>
+        <item>辰</item>
+        <item>巳</item>
+        <item>午</item>
+        <item>未</item>
+        <item>申</item>
+    </string-array>
+    <string-array name="budget_create">
+        <item>支出预算</item>
+        <item>收入目标</item>
+        <item>结余目标</item>
+    </string-array>
+    <string-array name="budget_create_repeat">
+        <item>每月</item>
+        <item>每年</item>
+        <item>每周</item>
+        <item>自定义</item>
+    </string-array>
+    <string-array name="budget_op">
+        <item>取消在首页显示</item>
+    </string-array>
+    <string-array name="credit_fee_type">
+        <item>累计交易次数</item>
+        <item>累计交易金额</item>
+        <item>累计交易月数</item>
+    </string-array>
+    <string-array name="cycle_create">
+        <item>周期任务</item>
+        <item>信用卡消费分期</item>
+        <item>信用卡账单分期</item>
+        <item>亲情卡余额重置</item>
+    </string-array>
+    <string-array name="cycle_create2">
+        <item>消费分期</item>
+        <item>账单分期</item>
+    </string-array>
+    <string-array name="cycle_end_mode">
+        <item>永不结束</item>
+        <item>设置结束日期</item>
+        <item>设置执行次数</item>
+    </string-array>
+    <string-array name="cycle_family_type">
+        <item>每月</item>
+        <item>每天</item>
+    </string-array>
+    <string-array name="cycle_installment_handle_fee">
+        <item>按月均摊</item>
+        <item>首期全额收取</item>
+    </string-array>
+    <string-array name="cycle_installment_recent">
+        <item>首期</item>
+        <item>末期</item>
+        <item>首期（月均金额四舍五入）</item>
+        <item>末期（月均金额四舍五入）</item>
+    </string-array>
+    <string-array name="cycle_installment_save">
+        <item>预览/编辑每期金额</item>
+        <item>直接保存</item>
+    </string-array>
+    <string-array name="cycle_op">
+        <item>提前执行下期任务</item>
+        <item>@string/action_edit</item>
+        <item>@string/action_sort</item>
+        <item>@string/action_delete</item>
+    </string-array>
+    <string-array name="cycle_op2">
+        <item>@string/action_edit</item>
+        <item>@string/action_sort</item>
+        <item>@string/action_delete</item>
+    </string-array>
+    <string-array name="cycle_type">
+        <item>每天</item>
+        <item>每周</item>
+        <item>每月</item>
+        <item>每季度</item>
+        <item>每年</item>
+        <item>每周一至周五</item>
+        <item>法定工作日</item>
+        <item>自定义</item>
+    </string-array>
+    <string-array name="detail_action_name">
+        <item>日期</item>
+        <item>时间</item>
+        <item>角色</item>
+        <item>标签</item>
+        <item>商家</item>
+        <item>优惠/手续费/利息</item>
+        <item>借贷收款/还款日</item>
+        <item>币种</item>
+        <item>报销</item>
+        <item>退款</item>
+        <item>分期</item>
+        <item>应收应付</item>
+        <item>计入收支与预算</item>
+        <item>自动记账-记为报销款</item>
+        <item>自动记账-记为退款</item>
+        <item>自动记账-记为应收/应付结算</item>
+    </string-array>
+    <string-array name="detail_borrow_date">
+        <item>清除日期</item>
+        <item>修改日期</item>
+    </string-array>
+    <string-array name="detail_check">
+        <item>标记为已核对</item>
+        <item>标记为未核对</item>
+    </string-array>
+    <string-array name="detail_include_setting">
+        <item>不计入收支</item>
+        <item>不计入预算</item>
+    </string-array>
+    <string-array name="detail_list_sort">
+        <item>时间最新优先</item>
+        <item>时间最早优先</item>
+        <item>金额从高到低</item>
+        <item>金额从低到高</item>
+    </string-array>
+    <string-array name="detail_location">
+        <item>在地图中查看</item>
+        <item>显示完整地址</item>
+        <item>编辑地址</item>
+        <item>删除（保存后生效）</item>
+    </string-array>
+    <string-array name="detail_location2">
+        <item>在地图中查看</item>
+        <item>编辑地址</item>
+        <item>删除（保存后生效）</item>
+    </string-array>
+    <string-array name="detail_member_action">
+        <item>批量操作（跨账本复制、删除）</item>
+        <item>设为默认角色</item>
+        <item>@string/detail_type_manage_show_detail</item>
+        <item>@string/detail_type_manage_move_detail</item>
+        <item>@string/action_edit</item>
+        <item>@string/action_delete</item>
+    </string-array>
+    <string-array name="detail_photo_select_items">
+        <item>拍照</item>
+        <item>从相册中选择</item>
+    </string-array>
+    <string-array name="detail_photo_share">
+        <item>分享</item>
+        <item>保存至相册</item>
+    </string-array>
+    <string-array name="detail_shop_icon">
+        <item>使用首字图标</item>
+        <item>从相册中选择</item>
+    </string-array>
+    <string-array name="export_config">
+        <item>账本</item>
+        <item>日期</item>
+        <item>大类</item>
+        <item>小类</item>
+        <item>金额</item>
+        <item>账户</item>
+        <item>优惠</item>
+        <item>退款</item>
+        <item>币种</item>
+        <item>商家</item>
+        <item>角色</item>
+        <item>报销</item>
+        <item>收支统计设置</item>
+        <item>预算统计设置</item>
+        <item>标签</item>
+        <item>备注</item>
+        <item>图片名</item>
+        <item>关联标记</item>
+    </string-array>
+    <string-array name="export_image">
+        <item>不导出</item>
+        <item>嵌入Excel表格</item>
+        <item>导出至Zip文件</item>
+    </string-array>
+    <string-array name="export_image2">
+        <item>不导出</item>
+        <item>嵌入Excel表格（速度慢，方便预览）</item>
+        <item>导出至Zip文件（速度快，导出原图）</item>
+    </string-array>
+    <string-array name="fab_position">
+        <item>右侧</item>
+        <item>居中</item>
+        <item>左侧</item>
+    </string-array>
+    <string-array name="home_voice_tip">
+        <item>“收到” 红包6块，零钱通</item>
+        <item>利息 “收入” 100，余额宝</item>
+        <item>租金 “收入” 2000，微信钱包</item>
+        <item>工资 “收入” 5000，XX储蓄卡</item>
+        <item>晚餐 “支出” 20，XX信用卡</item>
+        <item>电费 “支出” 100，XX信用卡</item>
+        <item>XX储蓄卡 “转” 零钱通，1000</item>
+    </string-array>
+    <string-array name="image_quality">
+        <item>标清</item>
+        <item>高清</item>
+    </string-array>
+    <string-array name="image_quality_selector">
+        <item>标清（适合日常拍照，节省存储空间）</item>
+        <item>高清（适合发票账单，确保文字清晰）</item>
+    </string-array>
+    <string-array name="import_other">
+        <item>挖财记账</item>
+        <item>一木记账</item>
+        <item>钱迹</item>
+        <item>薄荷记账</item>
+        <item>微记账</item>
+    </string-array>
+    <string-array name="lunar_first_of_month">
+        <item>春节</item>
+        <item>二月</item>
+        <item>三月</item>
+        <item>四月</item>
+        <item>五月</item>
+        <item>六月</item>
+        <item>七月</item>
+        <item>八月</item>
+        <item>九月</item>
+        <item>十月</item>
+        <item>冬月</item>
+        <item>腊月</item>
+    </string-array>
+    <string-array name="lunar_str">
+        <item>初一</item>
+        <item>初二</item>
+        <item>初三</item>
+        <item>初四</item>
+        <item>初五</item>
+        <item>初六</item>
+        <item>初七</item>
+        <item>初八</item>
+        <item>初九</item>
+        <item>初十</item>
+        <item>十一</item>
+        <item>十二</item>
+        <item>十三</item>
+        <item>十四</item>
+        <item>十五</item>
+        <item>十六</item>
+        <item>十七</item>
+        <item>十八</item>
+        <item>十九</item>
+        <item>二十</item>
+        <item>廿一</item>
+        <item>廿二</item>
+        <item>廿三</item>
+        <item>廿四</item>
+        <item>廿五</item>
+        <item>廿六</item>
+        <item>廿七</item>
+        <item>廿八</item>
+        <item>廿九</item>
+        <item>三十</item>
+    </string-array>
+    <string-array name="month_string_array">
+        <item>1月</item>
+        <item>2月</item>
+        <item>3月</item>
+        <item>4月</item>
+        <item>5月</item>
+        <item>6月</item>
+        <item>7月</item>
+        <item>8月</item>
+        <item>9月</item>
+        <item>10月</item>
+        <item>11月</item>
+        <item>12月</item>
+    </string-array>
+    <string-array name="restart_config">
+        <item>金额</item>
+        <item>备注</item>
+        <item>图片</item>
+        <item>日期</item>
+        <item>标签</item>
+        <item>角色</item>
+        <item>商家</item>
+    </string-array>
+    <string-array name="setting_amount_color">
+        <item>@string/setting_theme_color_speeding_red</item>
+        <item>@string/setting_theme_color_speeding_green</item>
+    </string-array>
+    <string-array name="setting_backup_count">
+        <item>自动保留最近 10 份备份文件</item>
+        <item>自动保留最近 20 份备份文件</item>
+        <item>自动保留最近 30 份备份文件</item>
+        <item>自动保留最近 40 份备份文件</item>
+        <item>自动保留最近 50 份备份文件</item>
+        <item>关闭自动管理</item>
+    </string-array>
+    <string-array name="setting_backup_export">
+        <item>备份数据至本地</item>
+        <item>备份数据至云盘</item>
+    </string-array>
+    <string-array name="setting_backup_hour">
+        <item>3</item>
+        <item>6</item>
+        <item>12</item>
+        <item>24</item>
+        <item>48</item>
+    </string-array>
+    <string-array name="setting_bottom_bar">
+        <item>首页-账户-报表</item>
+        <item>首页-报表-账户</item>
+        <item>账户-首页-报表</item>
+    </string-array>
+    <string-array name="setting_font">
+        <item>内置字体（推荐）</item>
+        <item>@string/setting_theme_dark_system</item>
+    </string-array>
+    <string-array name="setting_home_order">
+        <item>明细列表</item>
+        <item></item>
+        <item>预算</item>
+        <item>快捷入口</item>
+        <item>支出报表</item>
+        <item>收入报表</item>
+        <item>对比统计</item>
+        <item>报表小结</item>
+        <item>今日统计（日历入口）</item>
+    </string-array>
+    <string-array name="setting_keyboard_large">
+        <item>默认</item>
+        <item>大</item>
+    </string-array>
+    <string-array name="setting_long_click">
+        <item>@string/home_voice</item>
+        <item>@string/template_label</item>
+    </string-array>
+    <string-array name="setting_notify_create_time">
+        <item>0:00</item>
+        <item>1:00</item>
+        <item>2:00</item>
+        <item>3:00</item>
+        <item>4:00</item>
+        <item>5:00</item>
+        <item>6:00</item>
+        <item>7:00</item>
+        <item>8:00</item>
+        <item>9:00</item>
+        <item>10:00</item>
+        <item>11:00</item>
+        <item>12:00</item>
+        <item>13:00</item>
+        <item>14:00</item>
+        <item>15:00</item>
+        <item>16:00</item>
+        <item>17:00</item>
+        <item>18:00</item>
+        <item>19:00</item>
+        <item>20:00</item>
+        <item>21:00</item>
+        <item>22:00</item>
+        <item>23:00</item>
+    </string-array>
+    <string-array name="setting_refresh">
+        <item>刷新界面</item>
+        <item>数据备份与恢复</item>
+        <item>立即自动备份</item>
+        <item>记一笔</item>
+        <item>查看更多明细</item>
+    </string-array>
+    <string-array name="setting_share_items">
+        <item>微信好友</item>
+        <item>朋友圈</item>
+        <item>复制链接</item>
+    </string-array>
+    <string-array name="setting_style_widget">
+        <item>浅色</item>
+        <item>深色</item>
+        <item>跟随系统</item>
+    </string-array>
+    <string-array name="setting_theme_dark">
+        <item>@string/setting_theme_dark_system</item>
+        <item>@string/setting_theme_dark_force_light</item>
+        <item>@string/setting_theme_dark_force_dark</item>
+    </string-array>
+    <string-array name="solar_festival">
+        <item>0101元旦</item>
+        <item>0214情人节</item>
+        <item>0308妇女节</item>
+        <item>0312植树节</item>
+        <item>0315消权日</item>
+        <item>0401愚人节</item>
+        <item>0422地球日</item>
+        <item>0501劳动节</item>
+        <item>0504青年节</item>
+        <item>0601儿童节</item>
+        <item>0701建党节</item>
+        <item>0801建军节</item>
+        <item>0910教师节</item>
+        <item>1001国庆节</item>
+        <item>1031万圣节</item>
+        <item>1111光棍节</item>
+        <item>1224平安夜</item>
+        <item>1225圣诞节</item>
+    </string-array>
+    <string-array name="solar_term">
+        <item>春分</item>
+        <item>清明</item>
+        <item>谷雨</item>
+        <item>立夏</item>
+        <item>小满</item>
+        <item>芒种</item>
+        <item>夏至</item>
+        <item>小暑</item>
+        <item>大暑</item>
+        <item>立秋</item>
+        <item>处暑</item>
+        <item>白露</item>
+        <item>秋分</item>
+        <item>寒露</item>
+        <item>霜降</item>
+        <item>立冬</item>
+        <item>小雪</item>
+        <item>大雪</item>
+        <item>冬至</item>
+        <item>小寒</item>
+        <item>大寒</item>
+        <item>立春</item>
+        <item>雨水</item>
+        <item>惊蛰</item>
+    </string-array>
+    <string-array name="sort_type">
+        <item>自定义顺序</item>
+        <item>余额从高到低</item>
+        <item>余额从低到高</item>
+    </string-array>
+    <string-array name="special_festivals">
+        <item>母亲节</item>
+        <item>父亲节</item>
+        <item>感恩节</item>
+    </string-array>
+    <string-array name="template_op">
+        <item>编辑</item>
+        <item>排序</item>
+        <item>删除</item>
+    </string-array>
+    <string-array name="tradition_festival">
+        <item>除夕</item>
+        <item>0101春节</item>
+        <item>0115元宵</item>
+        <item>0505端午</item>
+        <item>0707七夕</item>
+        <item>0815中秋</item>
+        <item>0909重阳</item>
+    </string-array>
+    <integer-array name="trunk_integer_array">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>10</item>
+    </integer-array>
+    <string-array name="trunk_string_array">
+        <item>辛</item>
+        <item>壬</item>
+        <item>癸</item>
+        <item>甲</item>
+        <item>乙</item>
+        <item>丙</item>
+        <item>丁</item>
+        <item>戊</item>
+        <item>己</item>
+        <item>庚</item>
+    </string-array>
+    <string-array name="type_manage_group_action">
+        <item>@string/detail_type_manage_show_detail</item>
+        <item>@string/action_edit</item>
+        <item>@string/action_delete</item>
+    </string-array>
+    <string-array name="type_manage_item_action">
+        <item>批量操作（跨账本复制、删除）</item>
+        <item>@string/detail_type_manage_show_detail</item>
+        <item>@string/detail_type_manage_move_detail</item>
+        <item>@string/action_edit</item>
+        <item>@string/action_delete</item>
+    </string-array>
+    <string-array name="vip_login">
+        <item>刷新账号信息</item>
+        <item>退出账号</item>
+    </string-array>
+    <string-array name="week_arr">
+        <item>周一</item>
+        <item>周二</item>
+        <item>周三</item>
+        <item>周四</item>
+        <item>周五</item>
+        <item>周六</item>
+        <item>周日</item>
+    </string-array>
+    <string-array name="week_string_array">
+        <item>日</item>
+        <item>一</item>
+        <item>二</item>
+        <item>三</item>
+        <item>四</item>
+        <item>五</item>
+        <item>六</item>
+    </string-array>
+    <string-array name="year_view_week_string_array">
+        <item>日</item>
+        <item>一</item>
+        <item>二</item>
+        <item>三</item>
+        <item>四</item>
+        <item>五</item>
+        <item>六</item>
+    </string-array>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <dev.shoreninth.rine.widget.CommonTextTipView
+        android:id="@id/tv_tip"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        app:text_tip_text="@string/setting_commonly_type_tip" />
+
+    <dev.shoreninth.rine.core.widget.EmptySwipeRecyclerView
+        android:id="@id/rv_item"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipToOutline="true"
+        android:background="@drawable/ot_manage_card" />
+
+    <dev.shoreninth.rine.widget.EmptyView
+        android:id="@id/empty_view"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/empty_view_margin"
+        app:text="@string/setting_commonly_type_empty" />
+</LinearLayout>

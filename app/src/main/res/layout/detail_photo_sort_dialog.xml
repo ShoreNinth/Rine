@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.bottomsheet.BottomSheetDragHandleView android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    <dev.shoreninth.rine.widget.CommonTextTipView android:id="@id/tv_tip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/content_margin" android:layout_marginRight="@dimen/content_margin" android:layout_marginBottom="@dimen/card_margin" app:text_tip_text="@string/detail_photo_dialog_tip" />
+    <com.yanzhenjie.recyclerview.SwipeRecyclerView android:id="@id/rv_list" android:paddingLeft="2.0dip" android:paddingTop="2.0dip" android:paddingBottom="16.0dip" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+</LinearLayout>

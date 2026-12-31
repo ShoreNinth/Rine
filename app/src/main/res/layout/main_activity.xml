@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.drawerlayout.widget.DrawerLayout android:id="@id/drawer_layout" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <androidx.compose.ui.platform.ComposeView android:id="@+id/ledger_shell"
+            android:layout_width="match_parent" android:layout_height="match_parent" />
+        <androidx.compose.ui.platform.ComposeView android:id="@id/left_nav_view"
+            android:layout_width="334dp" android:layout_height="match_parent" android:layout_gravity="start" />
+    </androidx.drawerlayout.widget.DrawerLayout>
+    <FrameLayout android:gravity="center" android:orientation="vertical" android:id="@id/layout_lock" android:background="?colorSurface" android:focusable="true" android:visibility="gone" android:clickable="true" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <com.google.android.material.button.MaterialButton android:layout_gravity="center" android:id="@id/btn_unlock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="点击解锁" app:icon="@drawable/ic_lock_outline" />
+    </FrameLayout>
+</FrameLayout>

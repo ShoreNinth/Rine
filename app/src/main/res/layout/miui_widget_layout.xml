@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@android:id/background" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/img_bg" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/bg_miui_widget" />
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="16.0dip" android:layout_marginTop="14.0dip" android:layout_marginRight="16.0dip">
+            <ImageView android:layout_width="13.0dip" android:layout_height="13.0dip" android:layout_marginRight="8.0dip" android:src="@mipmap/oentap" android:contentDescription="@string/app_name" />
+            <TextView android:textSize="12.0dip" android:textColor="@color/miui_widget_text" android:ellipsize="end" android:id="@id/tv_book" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/app_name" android:maxLines="1" android:layout_weight="1.0" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_marginTop="8.0dip" android:layout_weight="1.0">
+            <TextView android:textSize="11.0dip" android:textColor="@color/miui_widget_title" android:gravity="bottom" android:id="@id/tv_left_title" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16.0dip" android:layout_marginRight="16.0dip" android:maxLines="1" />
+            <LinearLayout android:gravity="bottom" android:orientation="horizontal" android:id="@id/layout_left_value" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="16.0dip" android:layout_marginTop="1.0dip" android:layout_marginRight="16.0dip">
+                <TextView android:textSize="17.0dip" android:textStyle="bold" android:textColor="@color/miui_widget_text" android:id="@id/tv_left_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:maxLines="1" />
+                <TextView android:textSize="12.0dip" android:textStyle="bold" android:textColor="@color/miui_widget_text" android:id="@id/tv_left_value2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=".00" android:maxLines="1" />
+            </LinearLayout>
+            <ImageView android:layout_gravity="bottom" android:id="@id/empty1" android:background="@drawable/bg_miui_widget_empty" android:visibility="visible" android:layout_width="fill_parent" android:layout_height="29.0dip" android:layout_marginLeft="16.0dip" android:layout_marginRight="16.0dip" />
+        </LinearLayout>
+        <TextView android:textSize="11.0dip" android:textColor="@color/miui_widget_title" android:id="@id/tv_center_title" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16.0dip" android:layout_marginRight="16.0dip" android:maxLines="1" />
+        <LinearLayout android:gravity="bottom" android:orientation="horizontal" android:id="@id/layout_center_value" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="16.0dip" android:layout_marginTop="1.0dip" android:layout_marginRight="16.0dip" android:layout_marginBottom="16.0dip">
+            <TextView android:textSize="17.0dip" android:textStyle="bold" android:textColor="@color/miui_widget_text" android:id="@id/tv_center_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:maxLines="1" />
+            <TextView android:textSize="12.0dip" android:textStyle="bold" android:textColor="@color/miui_widget_text" android:id="@id/tv_center_value2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=".00" android:maxLines="1" />
+        </LinearLayout>
+        <ImageView android:layout_gravity="bottom" android:id="@id/empty2" android:background="@drawable/bg_miui_widget_empty" android:visibility="visible" android:layout_width="fill_parent" android:layout_height="29.0dip" android:layout_marginLeft="16.0dip" android:layout_marginRight="16.0dip" android:layout_marginBottom="16.0dip" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@id/layout_click" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" android:baselineAligned="false">
+        <FrameLayout android:id="@id/layout_left" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" />
+        <FrameLayout android:id="@id/layout_right" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" />
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>URL Scheme · 一点记使用手册</title>
+<link rel="stylesheet" href="styles/website.css">
+
+</head>
+<body>
+<nav><a href="index.html">手册目录</a></nav>
+<main>
+<h1>URL Scheme</h1>
+<p>一点记的 Android 包名是 <code>com.oentap.ledger</code>，链接前缀为 <code>oentap://</code>。通过 Android 的 ACTION_VIEW 打开链接时，可指定这个包名。请对参数值进行 UTF-8 百分号编码。</p>
+<p>功能入口：主页侧边栏 - 设置 - 扩展功能</p>
+<p>在调用接口前，请先在【扩展功能】中开启 URL Scheme 选项。</p>
+<h2>接口参数</h2>
+<h3>1 记账</h3>
+<p>打开记账页并填入分类、账户和金额，核对后点「保存」入账。</p>
+<h6>接口</h6>
+<pre><code>oentap://api/create?参数…
+</code></pre><h6>支出示例</h6>
+<pre><code>oentap://api/create?type=支出&amp;parent=餐饮&amp;child=午餐&amp;amount=10.21&amp;account=余额宝&amp;remark=备注
+</code></pre><h6>收入示例</h6>
+<pre><code>oentap://api/create?type=收入&amp;child=红包&amp;amount=10.21&amp;account=余额宝&amp;remark=备注
+</code></pre><h6>转账示例</h6>
+<pre><code>oentap://api/create?type=转账&amp;child=账户互转&amp;amount=10.21&amp;account=余额宝&amp;account2=零钱通&amp;remark=余额宝转零钱通
+</code></pre><h6>借贷示例</h6>
+<pre><code>oentap://api/create?type=借贷&amp;child=借入&amp;amount=10.21&amp;account=张三&amp;account2=零钱通&amp;remark=向张三借钱
+</code></pre><pre><code>oentap://api/create?type=借贷&amp;child=还款&amp;amount=10.21&amp;account=零钱通&amp;account2=张三&amp;remark=还钱给张三
+</code></pre><h6>完整参数示例</h6>
+<pre><code>oentap://api/create?type=支出&amp;parent=餐饮&amp;child=早餐&amp;amount=10.21&amp;account=余额宝&amp;remark=备注&amp;book=我的账本&amp;tag=标签1,标签2&amp;member=自己,孩子&amp;shop=商家&amp;currency=人民币&amp;time=2024-12-31 19:00:00
+</code></pre><h6>参数</h6>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>名称</th>
+<th>必填</th>
+<th>参数说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>book</td>
+<td>账本</td>
+<td>否</td>
+<td>可填入已有的账本名称，不填则默认记在当前账本</td>
+</tr>
+<tr>
+<td>type</td>
+<td>类型</td>
+<td>是</td>
+<td>必填：支出、收入、转账、借贷</td>
+</tr>
+<tr>
+<td>time</td>
+<td>时间</td>
+<td>否</td>
+<td>时间格式为yyyy-MM-dd HH:mm:ss，不填则默认使用当前时间</td>
+</tr>
+<tr>
+<td>parent</td>
+<td>大类</td>
+<td>否</td>
+<td>填入已有的大类名称。支出类型必填（如果有开启收入大类功能，收入类型也必填），转账与借贷无需填写</td>
+</tr>
+<tr>
+<td>child</td>
+<td>小类</td>
+<td>是</td>
+<td>需填入已有的小类名称。如早餐、红包、账户互转、借入等</td>
+</tr>
+<tr>
+<td>amount</td>
+<td>金额</td>
+<td>是</td>
+<td>填入数字</td>
+</tr>
+<tr>
+<td>account</td>
+<td>账户</td>
+<td>是</td>
+<td>填入已有的账户名称</td>
+</tr>
+<tr>
+<td>account2</td>
+<td>账户2</td>
+<td>否</td>
+<td>转账与借贷需要填入已有的账户名称，支出与收入无需填写</td>
+</tr>
+<tr>
+<td>remark</td>
+<td>备注</td>
+<td>否</td>
+<td>可填入明细备注</td>
+</tr>
+<tr>
+<td>member</td>
+<td>角色</td>
+<td>否</td>
+<td>填写已有的角色名称，多个角色用英文逗号分隔。分摊金额可在记账页调整。</td>
+</tr>
+<tr>
+<td>tag</td>
+<td>标签</td>
+<td>否</td>
+<td>填写已有的标签名称，多个标签用英文逗号分隔。</td>
+</tr>
+<tr>
+<td>shop</td>
+<td>商家</td>
+<td>否</td>
+<td>可填入商家名称</td>
+</tr>
+<tr>
+<td>currency</td>
+<td>币种</td>
+<td>否</td>
+<td>默认为人民币，如需填写，请填入【币种管理】中币种的中文名称</td>
+</tr>
+</tbody>
+</table>
+<h3>2 唤起自动记账弹窗</h3>
+<p>通过该接口可实现直接唤起一点记的自动记账弹窗，在弹窗中选择类别、账户等信息后即可保存明细。</p>
+<p>可传入商家、渠道和账户，由一点记匹配分类。请在确认面板核对金额和分类后保存。</p>
+<p><strong>调用该接口时，自动记账服务需处于运行中状态。</strong></p>
+<h6>接口</h6>
+<pre><code>oentap://api/dialog?参数…
+</code></pre><h6>示例</h6>
+<pre><code>oentap://api/dialog?type=支出&amp;amount=10.21&amp;account=余额宝&amp;remark=备注&amp;shop=测试商店
+</code></pre><h6>完整参数示例</h6>
+<pre><code>oentap://api/dialog?type=转账&amp;shop=招商银行转账&amp;amount=10.21&amp;account=招商银行储蓄卡&amp;account2=浦发银行储蓄卡&amp;remark=备注&amp;channel=招商银行&amp;time=2024-12-31 19:00:00
+</code></pre><h6>参数</h6>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>名称</th>
+<th>必填</th>
+<th>参数说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>type</td>
+<td>类型</td>
+<td>否</td>
+<td>可填入：支出、收入、转账、借贷，默认为支出</td>
+</tr>
+<tr>
+<td>time</td>
+<td>时间</td>
+<td>否</td>
+<td>可填写毫秒时间戳或 yyyy-MM-dd HH:mm:ss，默认使用当前时间</td>
+</tr>
+<tr>
+<td>amount</td>
+<td>金额</td>
+<td>是</td>
+<td>填写大于 0 的金额</td>
+</tr>
+<tr>
+<td>shop</td>
+<td>商户</td>
+<td>否</td>
+<td>任意商户名称，建议填写，同一商户名称会记忆上次所选的类别、商家、标签等信息</td>
+</tr>
+<tr>
+<td>account</td>
+<td>账户</td>
+<td>否</td>
+<td>任意账户名称，建议填写，同一账户名称会记忆上次所选的账户</td>
+</tr>
+<tr>
+<td>account2</td>
+<td>账户</td>
+<td>否</td>
+<td>同上，转账与借贷可填入</td>
+</tr>
+<tr>
+<td>remark</td>
+<td>备注</td>
+<td>否</td>
+<td></td>
+</tr>
+<tr>
+<td>channel</td>
+<td>渠道</td>
+<td>否</td>
+<td>渠道名称，可以标记交易渠道，与自动记账中的「自动添加交易渠道标签」对应</td>
+</tr>
+</tbody>
+</table>
+</main>
+</body>
+</html>

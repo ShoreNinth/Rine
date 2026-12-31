@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.yanzhenjie.recyclerview.SwipeRecyclerView android:id="@id/rv_list" android:paddingBottom="@dimen/has_fab_list_bottom_margin" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <androidx.appcompat.widget.AppCompatButton android:gravity="center" android:id="@id/tv_photo" android:background="@drawable/ot_glass_pill" android:backgroundTint="@null" app:backgroundTint="@null" android:paddingTop="0dp" android:paddingBottom="0dp" android:paddingStart="16dp" android:paddingEnd="18dp" android:drawableStart="@drawable/ot_camera" android:drawablePadding="8dp" android:drawableTint="?colorOnSurface" android:text="@string/vip_text_icon" android:textColor="?colorOnSurface" android:textSize="14sp" android:fontFamily="sans-serif-medium" android:textAllCaps="false" android:minWidth="0dp" android:minHeight="0dp" android:stateListAnimator="@null" android:layout_gravity="bottom|end" android:layout_width="wrap_content" android:layout_height="48dp" android:layout_margin="@dimen/fab_margin" />
+</FrameLayout>

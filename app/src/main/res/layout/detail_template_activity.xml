@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@id/toolbar" android:layout_width="fill_parent" android:layout_height="wrap_content" app:menu="@menu/common_action_menu_add_outline" app:navigationIcon="@drawable/ic_action_back" app:navigationIconTint="?colorControlNormal" app:title="@string/template_title" app:titleCentered="false" style="@style/CommonToolbarStyle" />
+    <dev.shoreninth.rine.core.widget.EmptySwipeRecyclerView android:id="@id/rv_list" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <dev.shoreninth.rine.widget.EmptyView android:id="@id/empty_view" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/empty_view_margin" android:layout_marginBottom="@dimen/empty_view_margin" app:text="@string/template_empty" />
+</LinearLayout>

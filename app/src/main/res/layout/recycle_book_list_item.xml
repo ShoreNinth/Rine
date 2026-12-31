@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView android:id="@id/root" android:layout_width="fill_parent" android:layout_height="@dimen/item_height" android:layout_marginLeft="@dimen/content_margin" android:layout_marginRight="@dimen/content_margin"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="4.0dip" android:layout_width="fill_parent" android:layout_height="@dimen/item_height">
+        <CheckBox android:id="@id/checkbox" android:background="@null" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:id="@id/tv_name" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.Normal.SingleLine" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

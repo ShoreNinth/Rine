@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingBottom="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="通知" style="@style/Text.Category" />
+    <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/layout_notify" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="@string/auto_notify_label" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="提醒" style="@style/Text.Category" />
+    <dev.shoreninth.rine.widget.CommonSettingSwitch android:id="@id/layout_notify_create" android:background="?selectableItemBackground" android:layout_width="fill_parent" android:layout_height="wrap_content" app:cs_click_layout="false" app:cs_sub_title="20:00" app:cs_title="@string/setting_notify_create" />
+    <dev.shoreninth.rine.widget.CommonSettingSwitch android:id="@id/switch_notify_credit" android:background="?selectableItemBackground" android:layout_width="fill_parent" android:layout_height="wrap_content" app:cs_click_layout="false" app:cs_sub_title="6:00" app:cs_title="@string/setting_notify_credit" />
+    <dev.shoreninth.rine.widget.CommonSettingSwitch android:id="@id/switch_notify_borrow" android:background="?selectableItemBackground" android:layout_width="fill_parent" android:layout_height="wrap_content" app:cs_click_layout="false" app:cs_sub_title="6:00" app:cs_title="@string/setting_notify_borrow" />
+</LinearLayout>

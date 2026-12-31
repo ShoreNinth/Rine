@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingBottom="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="记账" style="@style/Text.Category" />
+    <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/layout_default_tab" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="@string/setting_feature_default_tab" />
+    <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/layout_type_count" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="@string/setting_feature_type_count" />
+    <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/tv_remark" android:layout_width="fill_parent" android:layout_height="wrap_content" app:sub_title_text="历史备注、常用备注设置" app:title_text="备注设置" />
+    <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/layout_detail_action" android:layout_width="fill_parent" android:layout_height="wrap_content" app:sub_title_text="@string/detail_action_title_sub" app:title_text="@string/detail_action_title" />
+    <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/layout_restart" android:layout_width="fill_parent" android:layout_height="wrap_content" app:sub_title_text="@string/setting_create_restart_sub" app:title_text="@string/setting_create_restart" />
+    <dev.shoreninth.rine.widget.CommonSettingSwitch android:id="@id/layout_copy" android:layout_width="fill_parent" android:layout_height="wrap_content" app:cs_sub_title="「复制」明细时，日期与时间保持不变" app:cs_title="复制保留时间" />
+    <dev.shoreninth.rine.widget.CommonSettingSwitch android:id="@id/layout_tag" android:layout_width="fill_parent" android:layout_height="wrap_content" app:cs_sub_title="@string/setting_tag_multi_sub" app:cs_title="@string/setting_tag_multi" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="图片" style="@style/Text.Category" />
+    <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/layout_image_quality" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="@string/setting_create_image_quality" />
+    <dev.shoreninth.rine.widget.CommonSettingSwitch android:id="@id/layout_image_delete" android:layout_width="fill_parent" android:layout_height="wrap_content" app:cs_sub_title="从相册添加账单图片后，自动删除相册原图" app:cs_title="自动删除相册图片" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="记忆" style="@style/Text.Category" />
+    <dev.shoreninth.rine.widget.CommonSettingSwitch android:id="@id/layout_change_account" android:layout_width="fill_parent" android:layout_height="wrap_content" app:cs_sub_title="新建明细选择类别后，自动切换上次使用的账户" app:cs_title="自动记忆账户" />
+    <dev.shoreninth.rine.widget.CommonSettingSwitch android:id="@id/layout_change_member" android:layout_width="fill_parent" android:layout_height="wrap_content" app:cs_sub_title="新建明细选择类别后，自动切换上次使用的角色" app:cs_title="自动记忆角色" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setting_keyboard" style="@style/Text.Category" />
+    <dev.shoreninth.rine.widget.CommonSettingSwitch android:id="@id/switch_haptic" android:layout_width="fill_parent" android:layout_height="wrap_content" app:cs_title="@string/setting_select_haptic" />
+    <dev.shoreninth.rine.widget.CommonSettingSwitch android:id="@+id/switch_show_calculate" android:layout_width="fill_parent" android:layout_height="wrap_content" app:cs_title="默认显示+-×÷按钮" />
+    <dev.shoreninth.rine.widget.CommonSettingSwitch android:id="@id/switch_keyboard_desc" android:layout_width="fill_parent" android:layout_height="wrap_content" app:cs_title="@string/setting_keyboard_desc" />
+    <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/tvKeyboardSize" android:layout_width="fill_parent" android:layout_height="wrap_content" app:ct_popup_mode="true" app:title_text="@string/setting_keyboard_large" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="定位" style="@style/Text.Category" />
+    <dev.shoreninth.rine.widget.CommonSettingSwitch android:id="@id/layout_location" android:layout_width="fill_parent" android:layout_height="wrap_content" app:cs_tip_text="@string/setting_location" app:cs_title="@string/setting_location" />
+</LinearLayout>

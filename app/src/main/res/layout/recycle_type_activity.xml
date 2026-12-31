@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingLeft="16.0dip" android:paddingRight="16.0dip" android:paddingBottom="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.card.MaterialCardView android:id="@id/layout_book" android:layout_width="fill_parent" android:layout_height="64.0dip">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="16.0dip" android:paddingRight="16.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <TextView android:gravity="center_vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/book" android:drawablePadding="16.0dip" android:layout_weight="1.0" app:drawableLeftCompat="@drawable/ic_book_outline" app:drawableTint="?colorOnSurfaceVariant" style="@style/Text.SettingItemTitle" />
+            <TextView android:id="@id/tv_count_book" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.SettingItemValue" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <com.google.android.material.card.MaterialCardView android:id="@id/layout_account" android:layout_width="fill_parent" android:layout_height="64.0dip" android:layout_marginTop="@dimen/card_recycle_line">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="16.0dip" android:paddingRight="16.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <TextView android:gravity="center_vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/menu_account" android:drawablePadding="16.0dip" android:layout_weight="1.0" app:drawableLeftCompat="@drawable/ic_account_outline" app:drawableTint="?colorOnSurfaceVariant" style="@style/Text.SettingItemTitle" />
+            <TextView android:id="@id/tv_count_account" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.SettingItemValue" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <com.google.android.material.card.MaterialCardView android:id="@id/layout_detail" android:layout_width="fill_parent" android:layout_height="64.0dip" android:layout_marginTop="@dimen/card_recycle_line">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="16.0dip" android:paddingRight="16.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <TextView android:gravity="center_vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/new_detail_label" android:drawablePadding="16.0dip" android:layout_weight="1.0" app:drawableLeftCompat="@drawable/ic_detail" app:drawableTint="?colorOnSurfaceVariant" style="@style/Text.SettingItemTitle" />
+            <TextView android:id="@id/tv_count_detail" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Text.SettingItemValue" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <TextView android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" android:text="@string/recycle_tip" style="@style/Text.EmptyTip" />
+</LinearLayout>

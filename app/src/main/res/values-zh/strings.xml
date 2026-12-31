@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alipay_standard_sdk_loading">正在加载</string>
+    <string name="alipay_standard_sdk_loading_go_auth">去支付宝授权</string>
+    <string name="alipay_standard_sdk_loading_go_pay">去支付宝付款</string>
+    <string name="fri">五</string>
+    <string name="mon">一</string>
+    <string name="sat">六</string>
+    <string name="sun">日</string>
+    <string name="thu">四</string>
+    <string name="tue">二</string>
+    <string name="ucrop_crop">裁剪</string>
+    <string name="ucrop_label_edit_photo">裁剪</string>
+    <string name="ucrop_label_original">原始比例</string>
+    <string name="ucrop_menu_crop">裁剪</string>
+    <string name="ucrop_rotate">旋转</string>
+    <string name="ucrop_scale">缩放</string>
+    <string name="wed">三</string>
+</resources>

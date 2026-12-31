@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="drawable" name="material_ic_keyboard_arrow_next_black_24dp">@drawable/material_ic_keyboard_arrow_right_black_24dp</item>
+    <item type="drawable" name="material_ic_keyboard_arrow_previous_black_24dp">@drawable/material_ic_keyboard_arrow_left_black_24dp</item>
+    <item type="drawable" name="notification_template_icon_bg">#3333b5e5</item>
+    <item type="drawable" name="notification_template_icon_low_bg">#0cffffff</item>
+    <!-- 旧账户可能直接保存 drawable 的整数 ID，替换图标时保留原资源名和排序。 -->
+    <item type="drawable" name="ic_logo">@drawable/oentap_logo</item>
+    <item type="drawable" name="ic_notify_logo">@drawable/oentap_logo</item>
+    <item type="drawable" name="ic_action_eco">@drawable/oentap_mark</item>
+    <item type="drawable" name="ic_auto_notify_add">@drawable/ot_add</item>
+    <item type="drawable" name="ic_auto_notify_template">@drawable/ot_template</item>
+    <item type="drawable" name="ot_new_entry">@drawable/ot_add</item>
+</resources>

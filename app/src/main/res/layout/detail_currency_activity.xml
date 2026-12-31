@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/layout_currency_amount" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="@string/currency_detail_currency_amount" app:value_is_amount="true" />
+    <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/layout_currency" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="@string/detail_filter_currency" />
+    <LinearLayout android:orientation="vertical" android:id="@id/layout_amount_root" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/layout_amount" android:layout_width="fill_parent" android:layout_height="wrap_content" app:sub_title_text="@string/currency_detail_amount_tip" app:value_is_amount="true" />
+        <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/layout_account_amount" android:layout_width="fill_parent" android:layout_height="wrap_content" app:sub_title_text="@string/currency_detail_amount_tip" app:value_is_amount="true" />
+        <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/layout_account_amount2" android:layout_width="fill_parent" android:layout_height="wrap_content" app:sub_title_text="@string/currency_detail_amount_tip" app:value_is_amount="true" />
+    </LinearLayout>
+    <com.google.android.material.button.MaterialButton android:id="@id/btn_save" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="16.0dip" android:layout_marginTop="24.0dip" android:layout_marginRight="16.0dip" android:text="@string/action_confirm" />
+</LinearLayout>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:background="?selectableItemBackground" android:paddingLeft="16.0dip" android:layout_width="fill_parent" android:layout_height="56.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.checkbox.MaterialCheckBox android:id="@id/ckb" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="8.0dip" android:minWidth="0.0dip" android:minHeight="0.0dip" app:centerIfNoTextEnabled="false" style="@style/CheckBoxOnlyShow" />
+    <ImageView android:id="@id/img_move" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="8.0dip" android:src="@drawable/ic_arrow_right" />
+    <TextView android:id="@id/tv_name" android:paddingLeft="0.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:drawablePadding="16.0dip" app:drawableLeftCompat="@drawable/ic_sy_yyf" style="@style/DetailSelectItem" />
+</LinearLayout>
