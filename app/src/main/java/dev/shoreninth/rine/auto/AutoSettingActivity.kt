@@ -60,7 +60,7 @@ class AutoSettingActivity : GlassPage() {
                 LedgerCard(group.padding(top = 10.dp)) {
                     SwitchPreference(title = getString(R.string.notify_channel_auto_create2),
                         summary = if (autoEnabled) "无障碍服务已开启" else "识别所选应用中的收支账单",
-                        startAction = { Image(painterResource(R.drawable.oentap_logo), null,
+                        startAction = { Image(painterResource(R.drawable.rine_logo), null,
                             Modifier.padding(end = 6.dp).size(42.dp)) },
                         checked = autoEnabled, onCheckedChange = { onAutoRowClick() })
                     ArrowPreference(title = getString(R.string.auto_config_label),

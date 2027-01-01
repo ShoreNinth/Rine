@@ -258,7 +258,7 @@ object NotifyReminder {
             android.app.PendingIntent.FLAG_UPDATE_CURRENT or android.app.PendingIntent.FLAG_IMMUTABLE
         )
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.oentap_notify)
+            .setSmallIcon(R.drawable.rine_notify)
             .setContentTitle(context.getString(R.string.setting_notify_create_title))
             .setContentText(context.getString(R.string.setting_notify_create_content))
             .setAutoCancel(true)

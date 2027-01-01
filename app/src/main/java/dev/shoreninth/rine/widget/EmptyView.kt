@@ -23,7 +23,7 @@ class EmptyView @JvmOverloads constructor(
         gravity = Gravity.CENTER
         val size = WidgetUtils.dp(context, 144f)
         addView(ImageView(context).apply {
-            setImageResource(R.drawable.oentap_empty)
+            setImageResource(R.drawable.rine_empty)
             importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
             scaleType = ImageView.ScaleType.FIT_CENTER
         }, LayoutParams(size, size))

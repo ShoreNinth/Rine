@@ -43,7 +43,7 @@ object TableReader {
     }
 
     private fun copyToTemp(context: Context, bytes: ByteArray, suffix: String): File {
-        val file = File.createTempFile("oentap_import_", suffix, context.cacheDir)
+        val file = File.createTempFile("rine_import_", suffix, context.cacheDir)
         file.writeBytes(bytes)
         return file
     }

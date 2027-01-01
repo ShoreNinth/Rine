@@ -126,7 +126,7 @@ object AutoNotifyManager {
         val title = context.getString(R.string.notify_channel_auto_create) +
             if (paused) "（已暂停）" else ""
         val builder = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.oentap_mark)
+            .setSmallIcon(R.drawable.rine_mark)
             .setContentTitle(title)
             .setOngoing(true)
             .setShowWhen(false)

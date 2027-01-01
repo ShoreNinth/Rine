@@ -48,7 +48,7 @@ class AboutActivity : GlassPage() {
             item {
                 Column(Modifier.fillMaxWidth().padding(vertical = 30.dp),
                     horizontalAlignment = Alignment.CenterHorizontally) {
-                    Image(painterResource(R.drawable.oentap_logo), "Rine",
+                    Image(painterResource(R.drawable.rine_logo), "Rine",
                         Modifier.size(82.dp).combinedClickable(
                             onLongClick = ::copyVersion,
                             onClick = {

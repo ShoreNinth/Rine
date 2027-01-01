@@ -28,8 +28,8 @@ flowchart LR
 ### 0.1 更换应用名与包名（彻底重构）
 > 目标标识：
 > - 新应用名：`Rine`（原：`一点记` / `OenTap`）
-> - 新包名（`applicationId` / `namespace` / Kotlin 包路径）：`dev.shoreninth.rine`（原：`com.oentap.ledger`）
-> - 新深链接 Scheme：`rine://`（原：`oentap://`，保留 `xxjz://` 兼容）
+> - 新包名（`applicationId` / `namespace` / Kotlin 包路径）：`dev.shoreninth.rine`
+> - 新深链接 Scheme：`rine://`（保留 `xxjz://` 兼容）
 
 - [x] 修改 `app/build.gradle.kts` 中的 `applicationId` 与 `namespace`，以及 `settings.gradle.kts` 中的 `rootProject.name`。
 - [x] 更新默认及多语言 `strings.xml`（`values`、`values-zh`、`values-zh-rCN`、`values-zh-rHK`、`values-zh-rTW`）中的 `app_name`。

@@ -59,10 +59,10 @@ object ExtraBookCover {
     // 旧账本仍可能保存 home1..home17，统一映射到新的玻璃封面。
     val list = listOf("", "home_savings", "home_columns", "c")
 
-    fun artwork(key: String?, default: Int = R.drawable.oentap_azure): Int? = when (key) {
+    fun artwork(key: String?, default: Int = R.drawable.rine_azure): Int? = when (key) {
         null, "", "home0" -> default
-        "home_savings" -> R.drawable.oentap_savings
-        "home_columns" -> R.drawable.oentap_columns
+        "home_savings" -> R.drawable.rine_savings
+        "home_columns" -> R.drawable.rine_columns
         else -> legacyArtwork(key)
     }
 
@@ -71,9 +71,9 @@ object ExtraBookCover {
         if (!key.startsWith("home")) return null
         val index = key.removePrefix("home").toIntOrNull() ?: return null
         return when (index % 3) {
-            0 -> R.drawable.oentap_azure
-            1 -> R.drawable.oentap_savings
-            else -> R.drawable.oentap_columns
+            0 -> R.drawable.rine_azure
+            1 -> R.drawable.rine_savings
+            else -> R.drawable.rine_columns
         }
     }
 

@@ -299,7 +299,7 @@ object WidgetRenderer {
         if (bitmap != null) {
             views.setImageViewBitmap(R.id.img, bitmap)
         } else {
-            views.setImageViewResource(R.id.img, R.drawable.oentap_azure)
+            views.setImageViewResource(R.id.img, R.drawable.rine_azure)
         }
     }
 

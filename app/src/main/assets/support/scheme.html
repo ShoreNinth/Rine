@@ -12,25 +12,25 @@
 <nav><a href="index.html">手册目录</a></nav>
 <main>
 <h1>URL Scheme</h1>
-<p>一点记的 Android 包名是 <code>com.oentap.ledger</code>，链接前缀为 <code>oentap://</code>。通过 Android 的 ACTION_VIEW 打开链接时，可指定这个包名。请对参数值进行 UTF-8 百分号编码。</p>
+<p>一点记的 Android 包名是 <code>dev.shoreninth.rine</code>，链接前缀为 <code>rine://</code>。通过 Android 的 ACTION_VIEW 打开链接时，可指定这个包名。请对参数值进行 UTF-8 百分号编码。</p>
 <p>功能入口：主页侧边栏 - 设置 - 扩展功能</p>
 <p>在调用接口前，请先在【扩展功能】中开启 URL Scheme 选项。</p>
 <h2>接口参数</h2>
 <h3>1 记账</h3>
 <p>打开记账页并填入分类、账户和金额，核对后点「保存」入账。</p>
 <h6>接口</h6>
-<pre><code>oentap://api/create?参数…
+<pre><code>rine://api/create?参数…
 </code></pre><h6>支出示例</h6>
-<pre><code>oentap://api/create?type=支出&amp;parent=餐饮&amp;child=午餐&amp;amount=10.21&amp;account=余额宝&amp;remark=备注
+<pre><code>rine://api/create?type=支出&amp;parent=餐饮&amp;child=午餐&amp;amount=10.21&amp;account=余额宝&amp;remark=备注
 </code></pre><h6>收入示例</h6>
-<pre><code>oentap://api/create?type=收入&amp;child=红包&amp;amount=10.21&amp;account=余额宝&amp;remark=备注
+<pre><code>rine://api/create?type=收入&amp;child=红包&amp;amount=10.21&amp;account=余额宝&amp;remark=备注
 </code></pre><h6>转账示例</h6>
-<pre><code>oentap://api/create?type=转账&amp;child=账户互转&amp;amount=10.21&amp;account=余额宝&amp;account2=零钱通&amp;remark=余额宝转零钱通
+<pre><code>rine://api/create?type=转账&amp;child=账户互转&amp;amount=10.21&amp;account=余额宝&amp;account2=零钱通&amp;remark=余额宝转零钱通
 </code></pre><h6>借贷示例</h6>
-<pre><code>oentap://api/create?type=借贷&amp;child=借入&amp;amount=10.21&amp;account=张三&amp;account2=零钱通&amp;remark=向张三借钱
-</code></pre><pre><code>oentap://api/create?type=借贷&amp;child=还款&amp;amount=10.21&amp;account=零钱通&amp;account2=张三&amp;remark=还钱给张三
+<pre><code>rine://api/create?type=借贷&amp;child=借入&amp;amount=10.21&amp;account=张三&amp;account2=零钱通&amp;remark=向张三借钱
+</code></pre><pre><code>rine://api/create?type=借贷&amp;child=还款&amp;amount=10.21&amp;account=零钱通&amp;account2=张三&amp;remark=还钱给张三
 </code></pre><h6>完整参数示例</h6>
-<pre><code>oentap://api/create?type=支出&amp;parent=餐饮&amp;child=早餐&amp;amount=10.21&amp;account=余额宝&amp;remark=备注&amp;book=我的账本&amp;tag=标签1,标签2&amp;member=自己,孩子&amp;shop=商家&amp;currency=人民币&amp;time=2024-12-31 19:00:00
+<pre><code>rine://api/create?type=支出&amp;parent=餐饮&amp;child=早餐&amp;amount=10.21&amp;account=余额宝&amp;remark=备注&amp;book=我的账本&amp;tag=标签1,标签2&amp;member=自己,孩子&amp;shop=商家&amp;currency=人民币&amp;time=2024-12-31 19:00:00
 </code></pre><h6>参数</h6>
 <table>
 <thead>
@@ -127,11 +127,11 @@
 <p>可传入商家、渠道和账户，由一点记匹配分类。请在确认面板核对金额和分类后保存。</p>
 <p><strong>调用该接口时，自动记账服务需处于运行中状态。</strong></p>
 <h6>接口</h6>
-<pre><code>oentap://api/dialog?参数…
+<pre><code>rine://api/dialog?参数…
 </code></pre><h6>示例</h6>
-<pre><code>oentap://api/dialog?type=支出&amp;amount=10.21&amp;account=余额宝&amp;remark=备注&amp;shop=测试商店
+<pre><code>rine://api/dialog?type=支出&amp;amount=10.21&amp;account=余额宝&amp;remark=备注&amp;shop=测试商店
 </code></pre><h6>完整参数示例</h6>
-<pre><code>oentap://api/dialog?type=转账&amp;shop=招商银行转账&amp;amount=10.21&amp;account=招商银行储蓄卡&amp;account2=浦发银行储蓄卡&amp;remark=备注&amp;channel=招商银行&amp;time=2024-12-31 19:00:00
+<pre><code>rine://api/dialog?type=转账&amp;shop=招商银行转账&amp;amount=10.21&amp;account=招商银行储蓄卡&amp;account2=浦发银行储蓄卡&amp;remark=备注&amp;channel=招商银行&amp;time=2024-12-31 19:00:00
 </code></pre><h6>参数</h6>
 <table>
 <thead>

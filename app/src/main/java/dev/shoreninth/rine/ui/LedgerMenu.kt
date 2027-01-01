@@ -57,9 +57,9 @@ internal fun LedgerMenu(days: Int, onChoose: (Int) -> Unit) {
         item {
             Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 16.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                Image(painterResource(R.drawable.oentap_logo), null, Modifier.size(56.dp))
+                Image(painterResource(R.drawable.rine_logo), null, Modifier.size(56.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(stringResource(R.string.oen_brand), color = colors.onSurface,
+                    Text(stringResource(R.string.rine_brand), color = colors.onSurface,
                         fontWeight = FontWeight.SemiBold, fontSize = 21.sp)
                     Text(stringResource(R.string.user_use_day, days), Modifier.padding(top = 3.dp),
                         color = colors.onSurfaceVariant, fontSize = 14.sp)

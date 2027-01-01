@@ -120,7 +120,7 @@ Rine（`dev.shoreninth.rine`，原 OenTap / 一点记）是一个以本地优先
 - **暂留（功能型库）**：
   - `MPAndroidChart`（报表图表）、`Glide`（图片加载）、`uCrop`（图片裁剪）——跨平台迁移已暂停，暂不评估替换
   - 其余功能型库（Room、WorkManager、OkHttp、Gson、zip4j、simple-xml、jxl 等）不在 UI 改造范围内，保持现状
-- **兼容约束**：备份格式标识 `oentap-backup`、备份扩展名 `.oentapbak`、`xxjz://` 深链接、`bookId = 0L/1L` 等历史标识属于兼容契约，不随去品牌化一起改。
+- **兼容约束**：备份格式标识 `rine-backup`、备份扩展名 `.rinebak`、`xxjz://` 深链接、`bookId = 0L/1L` 等历史标识属于兼容契约，不随去品牌化一起改。
 
 ### 当前状态与工作重心（2027-01-01，Phase 2 已通过，进入 Android 试用打磨期）
 

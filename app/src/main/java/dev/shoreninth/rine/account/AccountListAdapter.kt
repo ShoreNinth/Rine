@@ -214,7 +214,7 @@ class AccountListAdapter(
                         if (settings.clickCoverToBook && !settings.hideBookBar) {
                             context.startActivity(dev.shoreninth.rine.manage.BookManageActivity.create(context))
                         } else onEyeClick()
-                    }, cover = cover, darkText = darkText, artwork = R.drawable.oentap_savings)
+                    }, cover = cover, darkText = darkText, artwork = R.drawable.rine_savings)
                 }
             }
         }

@@ -239,7 +239,7 @@ object AutoConfirmHost {
             val amount = AmountUtils.plain(Math.abs(model.entity.amount))
             val text = context.getString(R.string.auto_confirm_notify_text, channel, amount)
             val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-                .setSmallIcon(R.drawable.oentap_mark)
+                .setSmallIcon(R.drawable.rine_mark)
                 .setContentTitle(context.getString(R.string.auto_confirm_notify_title))
                 .setContentText(text)
                 .setCategory(NotificationCompat.CATEGORY_REMINDER)

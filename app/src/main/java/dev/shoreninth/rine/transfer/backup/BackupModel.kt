@@ -80,7 +80,7 @@ data class BackupSnapshot(
     val detailCount: Int get() = details.size + deletedDetails.size
 
     companion object {
-        const val FORMAT = "oentap-backup"
+        const val FORMAT = "rine-backup"
         const val PREVIOUS_FORMAT = "xxjz-beta-backup"
 
         /**

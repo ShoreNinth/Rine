@@ -13,7 +13,7 @@ import kotlinx.coroutines.withContext
  * 云盘（WebDAV）备份：复用 [BackupManager] 打包的 ZIP（数据 + 图片），上传到配置的远端目录。
  *
  * 规则对齐原版：
- * - 备份文件名与本地一致（OenTap_版本_本机_时间.oentapbak）
+ * - 备份文件名与本地一致（OenTap_版本_本机_时间.rinebak）
  * - 自动保留最近 N 份（读不到远端列表时跳过清理，不阻塞备份）
  * - 仅 WiFi / 时间间隔由调用方（[BackupActivity] / [BackupWorker]）决定
  */

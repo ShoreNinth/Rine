@@ -164,7 +164,7 @@ internal fun AccountHeader(onMenu: () -> Unit, onBook: (() -> Unit)?, onAction: 
 }
 
 @Composable
-internal fun BookArtwork(cover: String?, modifier: Modifier, fallback: Int = R.drawable.oentap_azure) {
+internal fun BookArtwork(cover: String?, modifier: Modifier, fallback: Int = R.drawable.rine_azure) {
     AndroidView(factory = { ImageView(it).apply { scaleType = ImageView.ScaleType.CENTER_CROP } },
         update = { image ->
             val art = ExtraBookCover.artwork(cover, fallback)
@@ -182,7 +182,7 @@ fun BalanceCard(
     onOpen: () -> Unit,
     cover: String? = null,
     darkText: Boolean = !isSystemInDarkTheme(),
-    artwork: Int = R.drawable.oentap_azure
+    artwork: Int = R.drawable.rine_azure
 ) {
     val light = darkText
     val text = if (light) Color(0xFF0C2551) else Color.White
@@ -239,7 +239,7 @@ fun FirstEntry(onCreate: () -> Unit, onImport: () -> Unit) {
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(colors.surfaceContainer)) {
         Row(Modifier.fillMaxWidth().clickable(onClick = onCreate).padding(horizontal = 18.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            Image(painterResource(R.drawable.oentap_logo), null, Modifier.size(46.dp))
+            Image(painterResource(R.drawable.rine_logo), null, Modifier.size(46.dp))
             Column(Modifier.weight(1f)) {
                 Text("记下第一笔", color = colors.onSurface, fontSize = 18.sp, fontWeight = FontWeight.Medium)
                 Text("记录收入、支出或转账", color = colors.onSurfaceVariant, fontSize = 14.sp)

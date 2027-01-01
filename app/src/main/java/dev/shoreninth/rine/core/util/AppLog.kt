@@ -11,12 +11,12 @@ import java.util.Locale
  * 运行日志（原版「连续点 7 次 logo 开启日志输出」对应的落地）。
  *
  * - 只有 [Settings.writeLog] 打开时才写；关闭时零开销；
- * - 写到外部私有目录 oentap.log，超过 2MB 自动轮转；
+ * - 写到外部私有目录 rine.log，超过 2MB 自动轮转；
  * - 全部包在 runCatching 里：日志本身永远不该影响主流程。
  */
 object AppLog {
 
-    private const val FILE_NAME = "oentap.log"
+    private const val FILE_NAME = "rine.log"
     private const val MAX_BYTES = 2L * 1024 * 1024
 
     private val timeFormat = SimpleDateFormat("MM-dd HH:mm:ss.SSS", Locale.US)

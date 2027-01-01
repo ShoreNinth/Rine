@@ -284,7 +284,7 @@ object DueNotify {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         val notification = NotificationCompat.Builder(context, channelId)
-            .setSmallIcon(R.drawable.oentap_notify)
+            .setSmallIcon(R.drawable.rine_notify)
             .setContentTitle(title)
             .setContentText(text)
             .setAutoCancel(true)

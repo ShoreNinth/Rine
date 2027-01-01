@@ -63,7 +63,7 @@ internal class AutoConfirmOverlay(
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.START
-            title = "oentap-auto-confirm"
+            title = "rine-auto-confirm"
         }
         return try {
             stateController.performRestore(null)
