@@ -15,7 +15,7 @@ Rine（`dev.shoreninth.rine`，原 OenTap / 一点记）是一个以本地优先
 ## 2. 构建、工具链与命令
 
 - **Gradle**：`9.7.1`（`gradle/wrapper/gradle-wrapper.properties`）
-- **AGP**：`9.2.1` | **Kotlin**：`2.5.0` | **KSP**：`2.3.16` | **Compose Compiler**：`2.5.0`
+- **AGP**：`9.5.3` | **Kotlin**：`2.5.0` | **KSP**：`2.3.16` | **Compose Compiler**：`2.5.0`
 - **JVM 目标**：Java 17
 - **SDK**：`compileSdk = 37`（`minorApiLevel = 2`），`minSdk = 24`，`targetSdk = 36`
 - **构建类型**：
