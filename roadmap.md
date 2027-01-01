@@ -1,18 +1,22 @@
-# Rine（原 OenTap / 一点记）MD3E 化 & 跨平台演进 Roadmap
+# Rine（原 OenTap / 一点记）Android MD3E 演进 Roadmap
 
-本路线图面向从零起步的改造过程，目标分两步走：
-1. **视觉与交互统一**：移除设计语言类第三方 UI 依赖，重构为纯 **Material 3 Expressive (MD3E)** Compose 应用。
-2. **架构解耦与跨平台**：逐步拆出 **纯 Kotlin 内核（Core）+ 平台外壳（Shell）**，为后续移植 Windows / macOS（KMP + Compose Multiplatform）铺平道路。
+> **当前状态（2027-01-01）**：**Phase 0–2 已完成并通过验证**，目前进入 **Android 平台试用与打磨期**。
+> **跨平台迁移（Phase 4 / Phase 5）已暂停**；近期只聚焦 Android 端试用中发现的问题修复、UI/交互不协调处打磨，以及必要的局部改进。新会话无需为多平台/KMP 提前做架构拆分或兼容约束，待后续明确重启时再推进。
+
+本路线图记录已完成改造及后续备选方向：
+1. **视觉与交互统一（已完成基础层与旧库清理）**：移除设计语言类第三方 UI 依赖，重构为 **Material 3 Expressive (MD3E)** Compose 基础层，并在 Android 端持续打磨体验。
+2. **架构解耦与跨平台（已暂停）**：后续如需移植 Windows / macOS，再启动 **纯 Kotlin 内核（Core）+ 平台外壳（Shell）**。
 
 > **推进原则**：小步快跑、每阶段都保持 App 可编译可运行（`.\gradlew.bat testDebugUnitTest` 与 `.\gradlew.bat assembleDebug` 通过），不一次性推倒重来。
 
 ```mermaid
 flowchart LR
-    P0["Phase 0\n改名换包与基线准备"] --> P1["Phase 1\n剥离 Miuix 与液态玻璃\n(纯 MD3E 基础层)"]
-    P1 --> P2["Phase 2\n替换老旧第三方 View\n(调整局部交互)"]
-    P2 --> P3["Phase 3\nXML 页面迁往 Compose\n(消灭跨平台障碍)"]
-    P3 --> P4["Phase 4\n拆分 Core 内核模块\n(去 Android 化)"]
-    P4 --> P5["Phase 5\n接入 Windows / macOS\n(Compose Multiplatform)"]
+    P0["Phase 0\n改名换包与基线准备\n(已完成)"] --> P1["Phase 1\n剥离 Miuix 与液态玻璃\n(已完成)"]
+    P1 --> P2["Phase 2\n替换老旧第三方 View\n(已完成)"]
+    P2 --> TRIAL["当前：Android 试用与打磨\n修 Bug / 调体验 / 消除不协调"]
+    TRIAL -. "按需重启" .-> P3["Phase 3\nXML 页面迁往 Compose\n(暂缓)"]
+    P3 -. "已暂停" .-> P4["Phase 4\n拆分 Core 内核模块\n(已暂停)"]
+    P4 -. "已暂停" .-> P5["Phase 5\n接入 Windows / macOS\n(已暂停)"]
 ```
 
 ---
@@ -155,22 +159,34 @@ flowchart LR
 
 ---
 
-## Phase 3：XML 页面分批迁往 Compose（为跨平台扫清障碍）
+## 当前阶段：Android 平台试用与打磨
 
-**目标**：逐步消灭无法在桌面端运行的 XML/ViewBinding 页面，同时引入响应式布局思维。
+**目标**：在 Android 真机/日常使用中验证 Phase 0–2 改造效果，集中修复发现的问题并优化 UI/交互不协调的地方。
+
+- [ ] **功能与兼容性回归**：日常使用记账、账户、图表、自动记账、语音、报销/预收支、预算周期、备份恢复、小组件与手势锁/日历等核心链路。
+- [ ] **视觉与交互一致性排查**：梳理 MD3E Compose 页面与剩余 XML 页面之间的配色、字体、间距、动画、深浅色、弹窗、导航及 insets 不协调处，按影响优先级逐项修复。
+- [ ] **稳定性与性能**：留意闪退、异常刷新、R8/preview 包与 debug 包行为差异，必要时补回归单测。
+
+---
+
+## Phase 3：XML 页面分批迁往 Compose（暂缓 / 按需推进）
+
+> **状态**：暂缓。试用期内不主动启动大规模 XML → Compose 迁移；仅在某个页面因修 Bug 或体验改造确实需要重写时，再顺手迁到 MD3E Compose。
+
+**目标**：后续如决定继续推进，可逐步消灭剩余 XML/ViewBinding 页面，统一 Android 端 UI 技术栈。
 
 按“从简单到复杂”的顺序分批迁移（每迁完一个包就删除对应的 XML 和 RecyclerView Adapter）：
 1. **第一批（静态/表单为主）**：`setting/`（设置页）、`manage/`（分类/标签/商家/成员/账本管理）。
 2. **第二批（列表与卡片）**：`budget/`（预算与周期）、`bx/`（报销与预收支）、`account/`（账户页与详情）。
 3. **第三批（核心高频页）**：`detail/`（明细列表、搜索、回收站）、`chart/`（报表页）、`main/`（`HomeFragment` 与记一笔 `DetailCreateFragment`）。
 
-- [ ] **布局适配习惯**：在迁移 Compose 页面时，避免写死固定宽度或仅限竖屏的排版，预留 `WindowSizeClass`（紧凑屏 / 展开屏）扩展点。
-
 **阶段验收**：核心主流程（看账、记账、查账户、看报表、设置）全部由纯 Compose MD3E 驱动。
 
 ---
 
-## Phase 4：拆出「内核 + 外壳」架构（去 Android 化）
+## Phase 4：拆出「内核 + 外壳」架构【已暂停】
+
+> **状态**：已暂停，当前 Android 试用期内**不要执行**。待用户明确重启跨平台计划后，再恢复评估以下方案。
 
 **目标**：在项目内建立独立的多平台内核模块 `:core`，确保业务逻辑与 Android 解耦。
 
@@ -188,7 +204,9 @@ flowchart LR
 
 ---
 
-## Phase 5：接入 Windows / macOS 桌面外壳（Compose Multiplatform）
+## Phase 5：接入 Windows / macOS 桌面外壳【已暂停】
+
+> **状态**：已暂停，当前 Android 试用期内**不要执行**。
 
 **目标**：复用 `:core` 和共享 Compose MD3E UI，产出桌面端应用。
 
@@ -204,10 +222,11 @@ flowchart LR
 
 ---
 
-## 新手执行建议
+## 执行建议
 
 | 阶段 | 建议投入重点 | 预期收获 |
 | --- | --- | --- |
-| **Phase 0 → 1** | 优先完成 | 完成改名换包并立刻看到纯 MD3E 效果，熟悉 Compose 主题与组件体系 |
-| **Phase 2 → 3** | 边用边改，按模块逐个推进 | 彻底掌握 Compose 状态管理与列表交互，消除 XML 历史包袱 |
-| **Phase 4 → 5** | Android 版稳定后再启动 | 顺理成章切入 KMP 与桌面端，避免前期被多平台配置劝退 |
+| **Phase 0 → 2** | 已完成 | 完成改名换包、纯 MD3E 基础层与旧第三方 View 清理 |
+| **当前：Android 试用打磨** | 当前唯一重点 | 发现并修复真实使用中的 Bug 与视觉/交互不协调处，稳固 Android 体验 |
+| **Phase 3（暂缓）** | 按需推进 | 后续有明确需要时再把剩余 XML 页面迁往 Compose |
+| **Phase 4 → 5（已暂停）** | 暂不考虑 | 仅在明确决定重启跨平台计划时再评估启动 |

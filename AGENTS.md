@@ -117,17 +117,18 @@ Rine（`dev.shoreninth.rine`，原 OenTap / 一点记）是一个以本地优先
   - `top.yukonga.miuix.*`（`miuix-glass`、`miuix-preference`、`miuix-icons-symbol`）——全仓已无引用，依赖已从 `app/build.gradle.kts` 删除
   - `io.github.kyant0:backdrop`、`io.github.kyant0:shapes`——全仓已无引用，依赖已删除（`NOTICE` 署名保留）
   - `com.yanzhenjie`（侧滑列表）、`com.loper7`（日期滚轮）、`com.rd`（指示器）、`com.haibin`（日历）、`com.andrognito`（手势锁）、`com.ogaclejapan`——已于 Phase 2 删除源码、死布局与对应资源属性
-- **建议暂留（功能型库，Phase 4/5 跨平台时再评估替换）**：
-  - `MPAndroidChart`（报表图表）、`Glide`（图片加载，后续可评估 Coil 3）、`uCrop`（图片裁剪）
+- **暂留（功能型库）**：
+  - `MPAndroidChart`（报表图表）、`Glide`（图片加载）、`uCrop`（图片裁剪）——跨平台迁移已暂停，暂不评估替换
   - 其余功能型库（Room、WorkManager、OkHttp、Gson、zip4j、simple-xml、jxl 等）不在 UI 改造范围内，保持现状
 - **兼容约束**：备份格式标识 `oentap-backup`、备份扩展名 `.oentapbak`、`xxjz://` 深链接、`bookId = 0L/1L` 等历史标识属于兼容契约，不随去品牌化一起改。
 
-### 当前迁移状态（2027-01-01，Phase 2 构建与代码审查通过）
+### 当前状态与工作重心（2027-01-01，Phase 2 已通过，进入 Android 试用打磨期）
 
-- Phase 1–2 已完成换行符清理、代码审查修复，并已验证 `testDebugUnitTest`、`assembleDebug`、`assemblePreview`（含 R8 混淆与资源压缩）全部通过。
-- 构建环境：JDK 17 + Android SDK（`platforms;android-37.2`、`build-tools;37.0.0`、`platform-tools`、`cmdline-tools;latest`）。`gradle.properties` 默认 `-Xmx6g -XX:MaxMetaspaceSize=3g`，8GB 内存机器上容易 OOM/daemon 崩溃，可临时调低或加 `--no-daemon`。
-- Phase 2 清理与替代：`andrognito`/`haibin`/`loper7`/`ogaclejapan`/`rd`/`yanzhenjie` 6 个 vendored 目录及 `DetailCalendarMonthView.kt`、8 个旧布局与 `proguard-rules.pro` 的 `haibin` 规则已删除；替换为 `ui/GesturePattern.kt`（Compose Canvas 九宫格，兼容原「列+行」编码）、`core/util/LunarCalendar.kt`（农历/节气/节日计算，含单测）、`core/widget/PageIndicatorView.kt`（原生指示器）以及标准 `RecyclerView` + `ItemTouchHelper`。
-- 后续阶段（Phase 3 及以后）不要重新引入上述已移除库；新页面一律用 `LedgerTheme`/`GlassPage`/`LedgerPreference`/`LedgerSegments` 这套 MD3E 组件。
+- **Phase 0–2 已完成并通过验证**：换行符清理、代码审查修复及 `testDebugUnitTest`、`assembleDebug`、`assemblePreview`（含 R8 混淆与资源压缩）全部通过。
+- **跨平台迁移已暂停**：`roadmap.md` 中的 Phase 4（`:core` 内核拆分）与 Phase 5（`:desktopApp`）已暂停，Phase 3（大规模 XML → Compose 迁移）暂缓。**新会话只需聚焦 Android 端问题修复、UI/交互不协调处打磨与局部优化**；不要为了 KMP/桌面端提前拆分模块、替换功能型库或强加 `WindowSizeClass` 等多平台约束，除非用户明确重新开启该目标。
+- **构建环境**：JDK 17 + Android SDK（`platforms;android-37.2`、`build-tools;37.0.0`、`platform-tools`、`cmdline-tools;latest`）。`gradle.properties` 默认 `-Xmx6g -XX:MaxMetaspaceSize=3g`，8GB 内存机器上容易 OOM/daemon 崩溃，可临时调低或加 `--no-daemon`。
+- **Phase 2 清理与替代**：`andrognito`/`haibin`/`loper7`/`ogaclejapan`/`rd`/`yanzhenjie` 6 个 vendored 目录及 `DetailCalendarMonthView.kt`、8 个旧布局与 `proguard-rules.pro` 的 `haibin` 规则已删除；替换为 `ui/GesturePattern.kt`（Compose Canvas 九宫格，兼容原「列+行」编码）、`core/util/LunarCalendar.kt`（农历/节气/节日计算，含单测）、`core/widget/PageIndicatorView.kt`（原生指示器）以及标准 `RecyclerView` + `ItemTouchHelper`。
+- **UI 约束**：不要重新引入已移除库；新增或顺手重构的 Compose 页面一律使用 `LedgerTheme`/`GlassPage`/`LedgerPreference`/`LedgerSegments` 这套 MD3E 组件。
 
 ### 自动记账（`auto/`、`sms/`、`voice/`）
 - 所有自动条目来源（无障碍、通知监听、短信）都汇聚到 `AutoPipeline.submit(...)`。
