@@ -1,6 +1,8 @@
 # Rine
 
-Rine 取意小溪、细水长流，是开源的记账项目。
+Rine：细水长流的个人账本。
+
+Record Income, Note Expense.
 
 # 致谢
 
