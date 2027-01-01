@@ -30,9 +30,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import dev.shoreninth.rine.ui.LedgerHolder
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
@@ -423,14 +423,14 @@ class SearchFilterSelectActivity : XxActivity() {
     @Composable
     private fun FilterRow(title: String, checked: Boolean, click: () -> Unit, expanded: Boolean? = null,
         toggle: (() -> Unit)? = null) {
-        val colors = MiuixTheme.colorScheme
+        val colors = MaterialTheme.colorScheme
         val tint = if (checked) colors.primary else colors.onSurface
         Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
             .background(if (checked && expanded == null) colors.primary.copy(.08f) else colors.surfaceContainer)
             .clickable(onClick = click).padding(start = 16.dp, end = 4.dp).heightIn(min = 54.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
             if (expanded != null) Icon(painterResource(if (expanded) R.drawable.ot_down else R.drawable.ot_arrow),
-                if (expanded) "收起" else "展开", Modifier.size(17.dp), tint = colors.onSurfaceVariantSummary)
+                if (expanded) "收起" else "展开", Modifier.size(17.dp), tint = colors.onSurfaceVariant)
             Text(title, Modifier.weight(1f), fontSize = 16.sp, maxLines = 2, overflow = TextOverflow.Ellipsis,
                 color = tint, fontWeight = if (expanded == null) FontWeight.Normal else FontWeight.SemiBold)
             Box(Modifier.size(48.dp).semantics { this.selected = checked }.clickable(onClick = toggle ?: click),

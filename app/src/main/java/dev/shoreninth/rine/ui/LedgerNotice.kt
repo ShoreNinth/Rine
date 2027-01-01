@@ -1,13 +1,20 @@
 package dev.shoreninth.rine.ui
 
+import android.app.Activity
 import android.content.Context
+import android.util.TypedValue
+import android.view.Gravity
+import android.view.ViewGroup
+import android.widget.TextView
+import androidx.appcompat.widget.LinearLayoutCompat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -20,15 +27,10 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.materialswitch.MaterialSwitch
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.core.widget.WidgetConfig
-import top.yukonga.miuix.kmp.basic.ButtonDefaults
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.basic.TextButton
-import top.yukonga.miuix.kmp.preference.SwitchPreference
-import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable
 internal fun LedgerNotice(
@@ -41,7 +43,7 @@ internal fun LedgerNotice(
     onDismiss: (() -> Unit)? = null
 ) {
     if (message.isBlank()) return
-    val colors = MiuixTheme.colorScheme
+    val colors = MaterialTheme.colorScheme
     val tint = if (error) colors.error else colors.primary
     val fill = Brush.horizontalGradient(listOf(tint.copy(.105f), tint.copy(.05f)))
     val click = if (onOpen == null) Modifier else Modifier.clickable(role = Role.Button, onClick = onOpen)
@@ -76,6 +78,9 @@ internal fun DismissibleNotice(key: String, message: String, modifier: Modifier 
     })
 }
 
+private fun Context.canShowLedgerDialog(): Boolean =
+    !(this is Activity && (isFinishing || isDestroyed))
+
 internal fun Context.showLedgerMessage(
     title: CharSequence?,
     message: CharSequence?,
@@ -86,27 +91,18 @@ internal fun Context.showLedgerMessage(
     onCancel: (() -> Unit)? = null,
     onConfirm: (() -> Unit)? = null
 ) {
-    showLedgerPicker(onCancel = onCancel, cancelable = cancelable) { close ->
-        val closeLabel = when {
-            onConfirm != null || onCancel != null -> "取消"
-            cancelable -> "关闭"
-            else -> null
-        }
-        PickerPanel(title?.toString() ?: getString(R.string.tip), { close(); onCancel?.invoke() }, closeLabel) {
-            if (!message.isNullOrBlank()) {
-                Text(message.toString(), Modifier.fillMaxWidth().weight(1f, fill = false)
-                    .verticalScroll(rememberScrollState()).padding(horizontal = 6.dp, vertical = 8.dp),
-                    fontSize = 16.sp, lineHeight = 24.sp, color = MiuixTheme.colorScheme.onSurface)
-            }
-            Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                if (other != null && onOther != null) {
-                    TextButton(text = other.toString(), modifier = Modifier.weight(1f), onClick = { close(); onOther() })
-                }
-                TextButton(text = positive.toString(), modifier = Modifier.weight(1f),
-                    colors = ButtonDefaults.textButtonColorsPrimary(), onClick = { close(); onConfirm?.invoke() })
-            }
-        }
+    if (!canShowLedgerDialog()) return
+    val builder = MaterialAlertDialogBuilder(this)
+        .setTitle(title?.toString() ?: getString(R.string.tip))
+        .setPositiveButton(positive) { _, _ -> onConfirm?.invoke() }
+        .setCancelable(cancelable)
+        .setOnCancelListener { onCancel?.invoke() }
+    if (!message.isNullOrBlank()) builder.setMessage(message.toString())
+    if (other != null && onOther != null) builder.setNeutralButton(other) { _, _ -> onOther() }
+    if (onConfirm != null || onCancel != null) {
+        builder.setNegativeButton("取消") { _, _ -> onCancel?.invoke() }
     }
+    builder.show()
 }
 
 internal fun Context.confirmWithOption(
@@ -117,14 +113,32 @@ internal fun Context.confirmWithOption(
     message: String? = null,
     onConfirm: (Boolean) -> Unit
 ) {
-    showLedgerPicker { close ->
-        var enabled by remember { mutableStateOf(checked) }
-        PickerPanel(title, close) {
-            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
-                if (message != null) Text(message, Modifier.padding(horizontal = 6.dp, vertical = 12.dp), fontSize = 16.sp)
-                Card { SwitchPreference(title = option, checked = enabled, onCheckedChange = { enabled = it }) }
-            }
-            PickerConfirm(positive) { close(); onConfirm(enabled) }
+    if (!canShowLedgerDialog()) return
+    val density = resources.displayMetrics.density
+    val row = LinearLayoutCompat(this).apply {
+        orientation = LinearLayoutCompat.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        setPadding((24 * density).toInt(), (8 * density).toInt(), (24 * density).toInt(), (8 * density).toInt())
+        layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+        val ripple = TypedValue()
+        if (theme.resolveAttribute(android.R.attr.selectableItemBackground, ripple, true)) {
+            setBackgroundResource(ripple.resourceId)
         }
     }
+    val label = TextView(this, null, 0, R.style.Text_SettingItemTitle).apply {
+        text = option
+        layoutParams = LinearLayoutCompat.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+    }
+    val toggle = MaterialSwitch(this).apply { isChecked = checked }
+    row.addView(label)
+    row.addView(toggle)
+    row.setOnClickListener { toggle.toggle() }
+    val builder = MaterialAlertDialogBuilder(this)
+        .setTitle(title)
+        .setView(row)
+        .setPositiveButton(positive) { _, _ -> onConfirm(toggle.isChecked) }
+        .setNegativeButton("取消", null)
+        .setCancelable(true)
+    if (!message.isNullOrBlank()) builder.setMessage(message)
+    builder.show()
 }

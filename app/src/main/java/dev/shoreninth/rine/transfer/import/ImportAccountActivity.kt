@@ -25,13 +25,13 @@ import dev.shoreninth.rine.data.AppDatabase
 import dev.shoreninth.rine.data.entity.AccountEntity
 import dev.shoreninth.rine.data.entity.AutoAccountMapEntity
 import dev.shoreninth.rine.transfer.TransferUi
+import dev.shoreninth.rine.ui.ArrowPreference
 import dev.shoreninth.rine.ui.FormButtons
 import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerCard
+import dev.shoreninth.rine.ui.SmallTitle
 import dev.shoreninth.rine.ui.chooseOne
 import kotlinx.coroutines.launch
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.SmallTitle
-import top.yukonga.miuix.kmp.preference.ArrowPreference
 
 /** XLS 只在确认导入时创建所选明细用到的账户。 */
 class ImportAccountActivity : GlassPage() {
@@ -101,7 +101,7 @@ class ImportAccountActivity : GlassPage() {
                     linked == null -> AccountTypes.nameOf(this@ImportAccountActivity, account.type) + " · 导入时新建"
                     else -> AccountTypes.nameOf(this@ImportAccountActivity, account.type) + " · 已关联 " + account.name
                 }
-                Card(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 3.dp)) {
+                LedgerCard(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 3.dp)) {
                     ArrowPreference(
                         title = if (key.borrowTarget) getString(R.string.import_borrow_target, key.name) else key.name,
                         summary = summary,

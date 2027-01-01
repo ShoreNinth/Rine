@@ -17,6 +17,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.*
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
@@ -30,11 +32,9 @@ import androidx.compose.ui.unit.sp
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.account.AccountEditActivity
 import dev.shoreninth.rine.core.base.XxActivity
+import dev.shoreninth.rine.ui.BasicComponent
+import dev.shoreninth.rine.ui.LedgerCard
 import dev.shoreninth.rine.ui.ledgerContent
-import top.yukonga.miuix.kmp.basic.BasicComponent
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 /** 添加账户时选择银行或网络账户，搜索词也可以直接作为自定义名称。 */
 class AccountBankSelectActivity : XxActivity() {
@@ -91,13 +91,13 @@ class AccountBankSelectActivity : XxActivity() {
                 items(sections, key = { it.first?.toString() ?: "other" }) { (letter, banks) ->
                     if (indexed && letter != null) {
                         Text(letter.toString(), Modifier.padding(start = 12.dp, top = 10.dp, bottom = 6.dp),
-                            color = MiuixTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
+                            color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
                     } else {
                         Spacer(Modifier.height(10.dp))
                     }
-                    Card { banks.forEach { BankRow(it) } }
+                    LedgerCard { banks.forEach { BankRow(it) } }
                 }
-                item { Card(Modifier.padding(top = 12.dp)) { BankRow(all.last()) } }
+                item { LedgerCard(Modifier.padding(top = 12.dp)) { BankRow(all.last()) } }
             }
             if (indexed) {
                 // 末尾几组可能无法滚到顶部，优先高亮用户实际点中的字母。
@@ -156,7 +156,7 @@ class AccountBankSelectActivity : XxActivity() {
 
 @Composable
 private fun BoxScope.BankIndex(positions: Map<Char, Int>, current: Char?, jump: (Int) -> Unit) {
-    val colors = MiuixTheme.colorScheme
+    val colors = MaterialTheme.colorScheme
     var pressed by remember { mutableStateOf<Char?>(null) }
     val letters = 'A'..'Z'
     Column(

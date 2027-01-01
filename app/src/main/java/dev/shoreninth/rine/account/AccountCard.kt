@@ -21,18 +21,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import dev.shoreninth.rine.R
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import dev.shoreninth.rine.ui.LedgerCard
 
 @Composable
 internal fun AccountCard(row: AccountRow, balance: String, code: String, hidden: Boolean, masked: Boolean,
     onClick: () -> Unit, onLongClick: () -> Unit) {
-    val colors = MiuixTheme.colorScheme
+    val colors = MaterialTheme.colorScheme
     val context = LocalContext.current
     val account = row.account
-    val muted = colors.onSurfaceVariantSummary
+    val muted = colors.onSurfaceVariant
     val credit = AccountTypes.isCredit(account.type)
     val reminder = AccountSubTitle.expire(context, account, colors.error.toArgb(), muted.toArgb())
     val extra = when {
@@ -41,7 +41,7 @@ internal fun AccountCard(row: AccountRow, balance: String, code: String, hidden:
         AccountTypes.isBorrow(account.type) -> AccountSubTitle.borrow(context, row.balance, code)
         else -> null
     }
-    Card(modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
+    LedgerCard(modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
         Row(Modifier.fillMaxWidth().combinedClickable(onClick = onClick, onLongClick = onLongClick)
             .padding(horizontal = 15.dp, vertical = 14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically) {
@@ -50,8 +50,8 @@ internal fun AccountCard(row: AccountRow, balance: String, code: String, hidden:
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(account.name, Modifier.weight(1f), fontSize = 16.sp, fontWeight = FontWeight.Medium,
-                        maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(account.name, Modifier.weight(1f), fontSize = 16.sp, color = colors.onSurface,
+                        fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     if (!hidden) AmountLabel(balance, Modifier.weight(1f), color = if (account.isRecordNetAssets)
                         colors.onSurface else muted, align = TextAlign.End)
                 }

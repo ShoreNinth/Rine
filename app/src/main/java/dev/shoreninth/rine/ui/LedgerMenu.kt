@@ -6,6 +6,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -17,10 +21,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.shoreninth.rine.R
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable
 internal fun MenuGlyph(icon: Int, accent: Color) {
@@ -30,8 +30,15 @@ internal fun MenuGlyph(icon: Int, accent: Color) {
 }
 
 @Composable
+private fun MenuCard(content: @Composable ColumnScope.() -> Unit) {
+    Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surfaceContainer) {
+        Column(Modifier.fillMaxWidth()) { content() }
+    }
+}
+
+@Composable
 internal fun LedgerMenu(days: Int, onChoose: (Int) -> Unit) {
-    val colors = MiuixTheme.colorScheme
+    val colors = MaterialTheme.colorScheme
     val blue = Color(0xFF2975F4)
     val iris = Color(0xFF7764DF)
     val teal = Color(0xFF0DA38B)
@@ -41,7 +48,7 @@ internal fun LedgerMenu(days: Int, onChoose: (Int) -> Unit) {
         Row(Modifier.fillMaxWidth().clickable { onChoose(id) }.padding(horizontal = 15.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(13.dp)) {
             MenuGlyph(icon, accent)
-            Text(stringResource(label), Modifier.weight(1f), fontSize = 16.sp)
+            Text(stringResource(label), Modifier.weight(1f), color = colors.onSurface, fontSize = 16.sp)
         }
     }
     LazyColumn(Modifier.fillMaxSize().clip(RoundedCornerShape(topEnd = 30.dp, bottomEnd = 30.dp))
@@ -52,14 +59,15 @@ internal fun LedgerMenu(days: Int, onChoose: (Int) -> Unit) {
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 Image(painterResource(R.drawable.oentap_logo), null, Modifier.size(56.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(stringResource(R.string.oen_brand), fontWeight = FontWeight.SemiBold, fontSize = 21.sp)
+                    Text(stringResource(R.string.oen_brand), color = colors.onSurface,
+                        fontWeight = FontWeight.SemiBold, fontSize = 21.sp)
                     Text(stringResource(R.string.user_use_day, days), Modifier.padding(top = 3.dp),
-                        color = colors.onSurfaceVariantSummary, fontSize = 14.sp)
+                        color = colors.onSurfaceVariant, fontSize = 14.sp)
                 }
             }
         }
         item {
-            Card {
+            MenuCard {
                 Entry(R.id.navigation_auto, R.string.notify_channel_auto_create, R.drawable.ot_bolt, blue)
                 Entry(R.id.navigation_cycle, R.string.cycle_title, R.drawable.ot_cycle, iris)
                 Entry(R.id.navigation_bx, R.string.bx_action_name, R.drawable.ot_receipt, teal)
@@ -67,14 +75,14 @@ internal fun LedgerMenu(days: Int, onChoose: (Int) -> Unit) {
             }
         }
         item {
-            Card {
+            MenuCard {
                 Entry(R.id.navigation_export, R.string.menu_export, R.drawable.ot_archive, blue)
                 Entry(R.id.navigation_backup, R.string.menu_backup, R.drawable.ot_cloud, teal)
                 Entry(R.id.navigation_recycle, R.string.menu_recycle, R.drawable.ot_trash, Color(0xFF74849F))
             }
         }
         item {
-            Card {
+            MenuCard {
                 Entry(R.id.navigation_setting, R.string.menu_setting, R.drawable.ot_tune, Color(0xFF607493))
                 Entry(R.id.navigation_feedback, R.string.menu_feedback, R.drawable.ot_help, iris)
                 Entry(R.id.navigation_vip, R.string.menu_vip_active, R.drawable.ot_info, blue)

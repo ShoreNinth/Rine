@@ -4,11 +4,22 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.compose.foundation.layout.*
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.Text
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.lifecycleScope
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.account.AccountRepository
@@ -18,6 +29,9 @@ import dev.shoreninth.rine.core.Settings
 import dev.shoreninth.rine.data.AppDatabase
 import dev.shoreninth.rine.data.entity.DetailEntity
 import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerCard
+import dev.shoreninth.rine.ui.SwitchPreference
+import dev.shoreninth.rine.ui.WindowDropdownPreference
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -25,13 +39,6 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.TextButton
-import top.yukonga.miuix.kmp.glass.GlassIconButton
-import top.yukonga.miuix.kmp.preference.SwitchPreference
-import top.yukonga.miuix.kmp.preference.WindowDropdownPreference
-import top.yukonga.miuix.kmp.window.WindowBottomSheet
 
 internal data class BalancePoint(val date: String, val sum: Double, val change: Double)
 internal data class AccountShare(val name: String, val type: String, val amount: Double)
@@ -70,13 +77,14 @@ class AccountChartActivity : GlassPage() {
         lifecycleScope.launch { ExtraConfig.putBoolean(database, key, enabled) }
     }
 
+    @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     override fun Content() {
         val data = report
         var settingsOpen by rememberSaveable { mutableStateOf(false) }
         val hidden = Settings.get(this).hideAmount
         Page(getString(R.string.account_chart_label), actions = {
-            GlassIconButton(onClick = { if (data != null) settingsOpen = true }) {
+            IconButton(onClick = { if (data != null) settingsOpen = true }) {
                 Icon(painterResource(R.drawable.ot_tune), "报表设置", Modifier.size(24.dp))
             }
         }) {
@@ -100,26 +108,35 @@ class AccountChartActivity : GlassPage() {
                 }
             }
         }
-        WindowBottomSheet(show = settingsOpen && data != null, title = "报表设置",
-            onDismissRequest = { settingsOpen = false }) {
-            Card {
-                SwitchPreference(title = "资产构成", checked = showAssets, onCheckedChange = {
-                    showAssets = it
-                    saveOption(ExtraKeys.CHART_SHOW_ASSETS, it)
-                })
-                SwitchPreference(title = "负债构成", checked = showDebt, onCheckedChange = {
-                    showDebt = it
-                    saveOption(ExtraKeys.CHART_SHOW_DEBT, it)
-                })
-                WindowDropdownPreference(title = "环图最多显示", items = (5..10).map { "$it 项" },
-                    selectedIndex = pieCount - 5, onSelectedIndexChange = { index ->
-                        val count = index + 5
-                        pieCount = count
-                        lifecycleScope.launch { ExtraConfig.putInt(database, ExtraKeys.CHART_PIE_COUNT, count) }
+        if (settingsOpen && data != null) {
+            val sheetState = rememberBottomSheetState(
+                initialValue = SheetValue.Hidden,
+                enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded)
+            )
+            ModalBottomSheet(onDismissRequest = { settingsOpen = false }, sheetState = sheetState) {
+                Text("报表设置", Modifier.padding(start = 24.dp, end = 24.dp, bottom = 8.dp),
+                    color = MaterialTheme.colorScheme.onSurface, fontSize = 18.sp, fontWeight = FontWeight.Medium)
+                LedgerCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+                    SwitchPreference(title = "资产构成", checked = showAssets, onCheckedChange = {
+                        showAssets = it
+                        saveOption(ExtraKeys.CHART_SHOW_ASSETS, it)
                     })
+                    SwitchPreference(title = "负债构成", checked = showDebt, onCheckedChange = {
+                        showDebt = it
+                        saveOption(ExtraKeys.CHART_SHOW_DEBT, it)
+                    })
+                    WindowDropdownPreference(title = "环图最多显示", items = (5..10).map { "$it 项" },
+                        selectedIndex = pieCount - 5, onSelectedIndexChange = { index ->
+                            val count = index + 5
+                            pieCount = count
+                            lifecycleScope.launch { ExtraConfig.putInt(database, ExtraKeys.CHART_PIE_COUNT, count) }
+                        })
+                }
+                FilledTonalButton(onClick = { settingsOpen = false },
+                    modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 12.dp)) {
+                    Text("完成", fontWeight = FontWeight.SemiBold)
+                }
             }
-            TextButton(text = "完成", modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(vertical = 12.dp),
-                onClick = { settingsOpen = false })
         }
     }
 

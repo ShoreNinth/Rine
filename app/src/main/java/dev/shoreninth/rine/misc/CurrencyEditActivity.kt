@@ -20,9 +20,9 @@ import dev.shoreninth.rine.core.Settings
 import dev.shoreninth.rine.data.entity.CurrencyEntity
 import dev.shoreninth.rine.manage.ManageEditActivity
 import dev.shoreninth.rine.manage.toast
+import dev.shoreninth.rine.ui.LedgerCard
+import dev.shoreninth.rine.ui.SwitchPreference
 import dev.shoreninth.rine.ui.showLedgerMessage
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.preference.SwitchPreference
 
 /** 内置币种可切换自动汇率，自定义币种另有名称、符号和删除操作。 */
 class CurrencyEditActivity : ManageEditActivity() {
@@ -81,7 +81,7 @@ class CurrencyEditActivity : ManageEditActivity() {
                 }
             } else {
                 item {
-                    Card(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
+                    LedgerCard(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
                         SwitchPreference(title = getString(R.string.currency_auto), checked = auto,
                             onCheckedChange = { auto = it })
                     }

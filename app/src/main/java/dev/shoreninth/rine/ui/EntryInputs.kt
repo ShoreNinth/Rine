@@ -7,6 +7,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
@@ -28,8 +30,6 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable
 internal fun RemarkPanel(initial: String, close: () -> Unit, save: (String) -> Unit) {
@@ -48,14 +48,14 @@ internal fun RemarkPanel(initial: String, close: () -> Unit, save: (String) -> U
         (common + recent).asSequence().filter { it.isNotBlank() && it != keyword && it.contains(keyword, true) }
             .distinct().take(15).toList()
     }
-    val colors = MiuixTheme.colorScheme
+    val colors = MaterialTheme.colorScheme
     PickerPanel("备注", close, actions = { PickerLink("清空") { value = TextFieldValue() } }) {
         BasicTextField(value, { value = it }, modifier = Modifier.fillMaxWidth()
             .background(colors.surfaceContainer, RoundedCornerShape(18.dp)).padding(16.dp),
             minLines = 2, maxLines = 4, cursorBrush = SolidColor(colors.primary),
             textStyle = TextStyle(color = colors.onSurface, fontSize = 16.sp), decorationBox = { field ->
                 Box {
-                    if (value.text.isEmpty()) Text("填写备注", color = colors.onSurfaceVariantSummary, fontSize = 16.sp)
+                    if (value.text.isEmpty()) Text("填写备注", color = colors.onSurfaceVariant, fontSize = 16.sp)
                     field()
                 }
             })
@@ -63,7 +63,7 @@ internal fun RemarkPanel(initial: String, close: () -> Unit, save: (String) -> U
             items(suggestions) { text ->
                 Text(text, Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable {
                     value = TextFieldValue(text, TextRange(text.length))
-                }.padding(horizontal = 14.dp, vertical = 12.dp), fontSize = 15.sp,
+                }.padding(horizontal = 14.dp, vertical = 12.dp), color = colors.onSurface, fontSize = 15.sp,
                     maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
@@ -115,7 +115,7 @@ internal fun <T : Any> NumberInputPanel(
     parse: (String) -> T?,
     save: (T) -> Unit
 ) {
-    val colors = MiuixTheme.colorScheme
+    val colors = MaterialTheme.colorScheme
     var value by remember { mutableStateOf(TextFieldValue(initial, TextRange(0, initial.length))) }
     var invalid by remember { mutableStateOf(false) }
     fun submit() {
@@ -141,7 +141,7 @@ internal fun <T : Any> NumberInputPanel(
             keyboardActions = KeyboardActions(onDone = { submit() }),
             textStyle = TextStyle(color = colors.onSurface, fontSize = 24.sp), decorationBox = { field ->
                 Box {
-                    if (value.text.isEmpty()) Text(hint, color = colors.onSurfaceVariantSummary, fontSize = 17.sp)
+                    if (value.text.isEmpty()) Text(hint, color = colors.onSurfaceVariant, fontSize = 17.sp)
                     field()
                 }
             })
@@ -156,7 +156,7 @@ internal fun android.content.Context.inputLedgerText(
 ) {
     showLedgerPicker { close ->
         var value by remember { mutableStateOf(TextFieldValue(initial.orEmpty(), TextRange(initial?.length ?: 0))) }
-        val colors = MiuixTheme.colorScheme
+        val colors = MaterialTheme.colorScheme
         fun submit() {
             close()
             save(value.text.trim())
@@ -169,7 +169,7 @@ internal fun android.content.Context.inputLedgerText(
                 keyboardActions = KeyboardActions(onDone = { submit() }),
                 textStyle = TextStyle(color = colors.onSurface, fontSize = 17.sp), decorationBox = { field ->
                     Box {
-                        if (value.text.isEmpty()) Text(hint?.toString() ?: "请输入内容", color = colors.onSurfaceVariantSummary)
+                        if (value.text.isEmpty()) Text(hint?.toString() ?: "请输入内容", color = colors.onSurfaceVariant, fontSize = 17.sp)
                         field()
                     }
                 })
@@ -180,10 +180,10 @@ internal fun android.content.Context.inputLedgerText(
 
 @Composable
 internal fun MoneyField(label: String, value: String, maxLength: Int = 15, onChange: (String) -> Unit) {
-    val colors = MiuixTheme.colorScheme
+    val colors = MaterialTheme.colorScheme
     Row(Modifier.fillMaxWidth().background(colors.surfaceContainer, RoundedCornerShape(16.dp)).padding(16.dp),
         verticalAlignment = Alignment.CenterVertically) {
-        Text(label, fontSize = 16.sp)
+        Text(label, color = colors.onSurface, fontSize = 16.sp)
         BasicTextField(value, { next ->
             if (next.length <= maxLength && next.count { it == '.' } <= 1 && next.all { it.isDigit() || it == '.' }) onChange(next)
         }, Modifier.weight(1f).padding(start = 8.dp), singleLine = true,

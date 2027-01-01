@@ -18,6 +18,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -33,8 +35,6 @@ import dev.shoreninth.rine.misc.PhotoPickHelper
 import dev.shoreninth.rine.ui.PickerConfirm
 import dev.shoreninth.rine.ui.PickerPanel
 import dev.shoreninth.rine.ui.showLedgerPicker
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 class MemberEditActivity : ManageEditActivity() {
     private val memberId by lazy { intent.getLongExtra(EXTRA_MEMBER_ID, 0L) }
@@ -69,7 +69,7 @@ class MemberEditActivity : ManageEditActivity() {
 
     @Composable
     override fun Content() {
-        val colors = MiuixTheme.colorScheme
+        val colors = MaterialTheme.colorScheme
         val focus = LocalFocusManager.current
         val editing = memberId > 0L
         Editor(if (editing) "编辑角色" else "新增角色", if (editing) "保存修改" else "添加角色") {
@@ -104,7 +104,7 @@ class MemberEditActivity : ManageEditActivity() {
     private fun showIconPicker() {
         showLedgerPicker { close ->
             PickerPanel(getString(R.string.detail_member_icon_title), close) {
-                val colors = MiuixTheme.colorScheme
+                val colors = MaterialTheme.colorScheme
                 Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).selectableGroup()
                     .background(colors.surfaceContainer, RoundedCornerShape(20.dp)).padding(8.dp)) {
                     photos.chunked(3).forEach { row ->

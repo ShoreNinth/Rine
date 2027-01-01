@@ -8,6 +8,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.*
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -22,14 +25,11 @@ import dev.shoreninth.rine.manage.BookEditActivity
 import dev.shoreninth.rine.ui.DismissibleNotice
 import dev.shoreninth.rine.ui.GlassPage
 import dev.shoreninth.rine.ui.RoundAction
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 class BookTemplateActivity : GlassPage() {
     @Composable
     override fun Content() {
-        val colors = MiuixTheme.colorScheme
+        val colors = MaterialTheme.colorScheme
         Page("选择账本模板", actions = {
             RoundAction(R.drawable.ot_help, "账本帮助", ::showHelp)
         }) {
@@ -45,7 +45,7 @@ class BookTemplateActivity : GlassPage() {
                     4 -> R.drawable.ot_gift to Color(0xFFDF6744)
                     5 -> R.drawable.ot_heart to Color(0xFFDB658E)
                     6 -> R.drawable.ot_car to Color(0xFF8968DC)
-                    else -> R.drawable.ot_add to colors.onSurfaceVariantSummary
+                    else -> R.drawable.ot_add to colors.onSurfaceVariant
                 }
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)
                     .clip(RoundedCornerShape(21.dp)).background(colors.surfaceContainer)
@@ -54,11 +54,11 @@ class BookTemplateActivity : GlassPage() {
                     Icon(painterResource(icon), null, Modifier.size(46.dp).background(tint.copy(.12f), RoundedCornerShape(16.dp))
                         .padding(10.dp), tint = tint)
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(template.name, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
-                        Text(template.subName, fontSize = 13.sp, color = colors.onSurfaceVariantSummary,
+                        Text(template.name, fontSize = 17.sp, color = colors.onSurface, fontWeight = FontWeight.SemiBold)
+                        Text(template.subName, fontSize = 13.sp, color = colors.onSurfaceVariant,
                             maxLines = 2, overflow = TextOverflow.Ellipsis)
                     }
-                    Icon(painterResource(R.drawable.ot_arrow), null, Modifier.size(18.dp), tint = colors.onSurfaceVariantSummary)
+                    Icon(painterResource(R.drawable.ot_arrow), null, Modifier.size(18.dp), tint = colors.onSurfaceVariant)
                 }
             }
             item { Spacer(Modifier.height(14.dp)) }

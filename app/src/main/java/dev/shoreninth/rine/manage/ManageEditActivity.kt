@@ -24,15 +24,15 @@ import dev.shoreninth.rine.R
 import dev.shoreninth.rine.data.AppDatabase
 import dev.shoreninth.rine.ui.Choice
 import dev.shoreninth.rine.ui.ChoicePanel
-import dev.shoreninth.rine.ui.showLedgerPicker
+import dev.shoreninth.rine.ui.ArrowPreference
 import dev.shoreninth.rine.ui.FormButtons
 import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerCard
+import dev.shoreninth.rine.ui.showLedgerPicker
 import kotlinx.coroutines.launch
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.basic.TextButton
-import top.yukonga.miuix.kmp.preference.ArrowPreference
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 
 /** 账本管理下的表单统一处理加载、名称输入和底部提交。 */
 abstract class ManageEditActivity : GlassPage() {
@@ -75,11 +75,15 @@ abstract class ManageEditActivity : GlassPage() {
             if (ready) FormButtons(if (saving) "正在保存…" else button,
                 delete = if (saving) null else onDelete,
                 secondaryButton = {
-                    if (onPickIcon != null) TextButton(text = getString(R.string.vip_text_icon),
-                        modifier = Modifier.weight(1.7f), onClick = {
+                    if (onPickIcon != null) FilledTonalButton(
+                        onClick = {
                             focus.clearFocus()
                             onPickIcon()
-                        })
+                        },
+                        modifier = Modifier.weight(1.7f)
+                    ) {
+                        Text(getString(R.string.vip_text_icon))
+                    }
                 }) {
                 focus.clearFocus()
                 submit { save(name.trim()) }
@@ -122,15 +126,15 @@ abstract class ManageEditActivity : GlassPage() {
         keyboardOptions: KeyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
         preview: @Composable (() -> Unit)? = null
     ) {
-        val colors = MiuixTheme.colorScheme
+        val colors = MaterialTheme.colorScheme
         val focus = LocalFocusManager.current
         val requester = remember { FocusRequester() }
-        Card(Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth()) {
+        LedgerCard(Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth()) {
             Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 preview?.invoke()
                 Column(Modifier.weight(1f)) {
-                    Text(label, color = colors.onSurfaceVariantSummary, fontSize = 14.sp)
+                    Text(label, color = colors.onSurfaceVariant, fontSize = 14.sp)
                     BasicTextField(
                         value = value,
                         onValueChange = onValueChange,
@@ -143,7 +147,7 @@ abstract class ManageEditActivity : GlassPage() {
                         textStyle = TextStyle(fontSize = 19.sp, fontWeight = FontWeight.Medium, color = colors.onSurface),
                         decorationBox = { field ->
                             Box {
-                                if (value.isEmpty()) Text("请输入$label", fontSize = 17.sp, color = colors.onSurfaceVariantSummary)
+                                if (value.isEmpty()) Text("请输入$label", fontSize = 17.sp, color = colors.onSurfaceVariant)
                                 field()
                             }
                         }
@@ -175,9 +179,9 @@ abstract class ManageEditActivity : GlassPage() {
     @Composable
     protected fun GroupCard(title: String, value: String, onClick: () -> Unit) {
         val focus = LocalFocusManager.current
-        Card(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
+        LedgerCard(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
             ArrowPreference(title = title, endActions = {
-                Text(value, Modifier.widthIn(max = 154.dp).padding(end = 6.dp), color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+                Text(value, Modifier.widthIn(max = 154.dp).padding(end = 6.dp), color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1, overflow = TextOverflow.Ellipsis, fontSize = 15.sp)
             }, onClick = {
                 focus.clearFocus()

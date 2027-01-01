@@ -20,31 +20,30 @@ import androidx.viewpager2.widget.ViewPager2
 import androidx.activity.addCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import dev.shoreninth.rine.ui.LedgerAction
 import dev.shoreninth.rine.ui.showLedgerActions
-import com.kyant.backdrop.backdrops.layerBackdrop
-import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import dev.shoreninth.rine.R
-import dev.shoreninth.rine.ui.glass.GlassBottomTab
-import dev.shoreninth.rine.ui.glass.GlassBottomTabs
-import dev.shoreninth.rine.ui.glass.GlassButton
 import dev.shoreninth.rine.ui.LedgerMenu
 import dev.shoreninth.rine.ui.ledgerContent
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.theme.MiuixTheme
 import dev.shoreninth.rine.core.Settings
 import dev.shoreninth.rine.account.AccountFragment
 import dev.shoreninth.rine.auto.AutoConfirmHost
@@ -203,23 +202,13 @@ class MainActivity : AppCompatActivity() {
 
     @Composable
     private fun LedgerShell() {
-        val backdrop = rememberLayerBackdrop()
         Box(Modifier.fillMaxSize()) {
             val centered = addPosition == 1
-            val extraSpace = if (centered && showNavigation) 74.dp else 0.dp
-            Box(Modifier.fillMaxSize().layerBackdrop(backdrop).background(colorResource(R.color.md_theme_background))) {
+            val extraSpace = if (centered && showNavigation) 92.dp else 0.dp
+            Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
                 // Keep the status inset on the shell when ViewPager2 recycles a page.
                 AndroidView(factory = ::newPager,
                     modifier = Modifier.fillMaxSize().statusBarsPadding().padding(bottom = extraSpace))
-            }
-            @Composable fun AddButton() {
-                GlassButton(
-                    onClick = { startActivity(Intent(this@MainActivity, dev.shoreninth.rine.main.entry.DetailCreateActivity::class.java)) },
-                    onLongClick = ::longPressAdd,
-                    backdrop = backdrop, modifier = Modifier.size(64.dp), surfaceColor = Color(0xF5176BFA)
-                ) {
-                    Icon(painterResource(R.drawable.ot_add), "记一笔", Modifier.size(34.dp), tint = Color.White)
-                }
             }
             if (centered) {
                 Box(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 12.dp + extraSpace)) {
@@ -231,26 +220,66 @@ class MainActivity : AppCompatActivity() {
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 if (addPosition == 2) AddButton()
                 if (showNavigation) {
-                    val labels = listOf("首页", "账户", "报表")
-                    val icons = listOf(R.drawable.ot_home, R.drawable.ot_wallet, R.drawable.ot_stats)
-                    key(tabOrder) {
-                        GlassBottomTabs(
-                            selectedTabIndex = { tabOrder.indexOf(currentPage) },
-                            onTabSelected = { pager.setCurrentItem(tabOrder[it], false) },
-                            backdrop = backdrop, tabsCount = tabOrder.size, modifier = Modifier.weight(1f)
-                        ) {
-                            tabOrder.forEach { page ->
-                                GlassBottomTab(onClick = { pager.setCurrentItem(page, false) },
-                                    modifier = Modifier.semantics { selected = currentPage == page }) {
-                                    val tint = MiuixTheme.colorScheme.onSurface
-                                    Icon(painterResource(icons[page]), null, Modifier.size(24.dp), tint = tint)
-                                    Text(labels[page], color = tint, fontSize = 12.sp)
-                                }
-                            }
-                        }
-                    }
+                    BottomTabs(Modifier.weight(1f))
                 } else Spacer(Modifier.weight(1f))
                 if (addPosition == 0) AddButton()
+            }
+        }
+    }
+
+    /** 新增按钮：点击记账，长按按设置打开语音/模板或选择长按行为。 */
+    @Composable
+    private fun AddButton() {
+        Surface(
+            modifier = Modifier.size(64.dp),
+            shape = CircleShape,
+            color = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
+            shadowElevation = 6.dp
+        ) {
+            Box(
+                modifier = Modifier.fillMaxSize().clip(CircleShape).combinedClickable(
+                    role = Role.Button,
+                    onClickLabel = "记一笔",
+                    onLongClickLabel = "长按加号",
+                    onClick = { startActivity(Intent(this@MainActivity, dev.shoreninth.rine.main.entry.DetailCreateActivity::class.java)) },
+                    onLongClick = ::longPressAdd
+                ),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(painterResource(R.drawable.ot_add), contentDescription = "记一笔", modifier = Modifier.size(32.dp))
+            }
+        }
+    }
+
+    /** 底部导航：标准 MD3 NavigationBar，顺序遵循 tabOrder 设置。 */
+    @Composable
+    private fun BottomTabs(modifier: Modifier = Modifier) {
+        val labels = listOf("首页", "账户", "报表")
+        val icons = listOf(R.drawable.ot_home, R.drawable.ot_wallet, R.drawable.ot_stats)
+        Surface(
+            modifier = modifier,
+            shape = RoundedCornerShape(28.dp),
+            color = MaterialTheme.colorScheme.surfaceContainer,
+            shadowElevation = 4.dp
+        ) {
+            NavigationBar(
+                containerColor = androidx.compose.ui.graphics.Color.Transparent,
+                tonalElevation = 0.dp,
+                windowInsets = WindowInsets(0, 0, 0, 0)
+            ) {
+                tabOrder.forEach { page ->
+                    key(page) {
+                        NavigationBarItem(
+                            selected = currentPage == page,
+                            onClick = { pager.setCurrentItem(page, false) },
+                            icon = {
+                                Icon(painterResource(icons[page]), contentDescription = labels[page], modifier = Modifier.size(24.dp))
+                            },
+                            label = { Text(labels[page], fontSize = 12.sp) }
+                        )
+                    }
+                }
             }
         }
     }

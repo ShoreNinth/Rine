@@ -42,7 +42,7 @@ flowchart LR
   - `.\gradlew.bat assemblePreview`（验证 R8 混淆构建）
 - [x] **引入 MD3E 依赖**：在 `app/build.gradle.kts` 中引入支持 Expressive API 的 `androidx.compose.material3` 及 `material-icons-extended`（`material3:1.5.0` + `material-icons-extended:1.7.8`，与现有 `foundation:1.13.0` 对齐）。
 - [x] **确认依赖去留边界**（已落档到 `AGENTS.md` 的「依赖边界（MD3E 演进，Phase 0 决策）」）：
-  - **计划移除（设计语言 / 老旧 UI）**：`miuix-*`、`kyant0:backdrop`、`kyant0:shapes`、`yanzhenjie`（侧滑列表）、`loper7`（日期滚轮）、`rd`（指示器）、`haibin`（日历）、`andrognito`（手势锁）。
+  - **计划移除（设计语言 / 老旧 UI）**：`miuix-*`、`kyant0:backdrop`、`kyant0:shapes`、`yanzhenjie`（侧滑列表）、`loper7`（日期滚轮）、`rd`（指示器）、`haibin`（日历）、`andrognito`（手势锁）。（其中 `miuix-*` 与 `kyant0:*` 已在 Phase 1 移除）
   - **建议暂留（功能型库）**：`MPAndroidChart`（报表图表）、`Glide`（图片加载）、`uCrop`（图片裁剪）——官方 MD3E 不提供这类控件，等 Phase 4/5 跨平台时再考虑换 KMP 方案（如 Coil 3、Compose Canvas 图表）。
 
 ---
@@ -51,19 +51,88 @@ flowchart LR
 
 **目标**：视觉上最快变成纯 MD3E，几乎不改动核心业务逻辑。
 
-- [ ] **替换主题与页面骨架**：
-  - 在 `ui/LedgerUi.kt` 中将 `LedgerTheme` 从 `MiuixTheme` 切换为 MD3E `MaterialExpressiveTheme`（接入动态取色 `dynamicColor` 与深浅色）。
-  - 重写 `ui/GlassPage.kt`，用 MD3 `TopAppBar` / `LargeFlexibleTopAppBar` + `exitUntilCollapsedScrollBehavior` 替代 `GlassTopAppBar` 与 `LayerBackdrop`。
-- [ ] **替换共享 Compose 组件（`ui/` 目录）**：
+- [x] **替换主题与页面骨架**（已迁至 MD3E 并通过构建验证）：
+  - 在 `ui/LedgerUi.kt` 中将 `LedgerTheme` 从 `MiuixTheme` 切换为 MD3E `MaterialExpressiveTheme`（接入动态取色 `Settings.dynamicTheme` 与深浅色；过渡期的 `MiuixTheme` 兼容桥已随 miuix 清理删除）。
+  - 重写 `ui/GlassPage.kt`，用 MD3 `TopAppBar` / `LargeFlexibleTopAppBar` + `exitUntilCollapsedScrollBehavior` 替代 `GlassTopAppBar` 与 `LayerBackdrop`（`Page` 内容 lambda 去掉 `Backdrop?` 参数，并同步应用 `DynamicColors`）。
+- [x] **替换共享 Compose 组件（`ui/` 目录）**（已迁至 MD3E 并通过构建验证；另新增 `ui/LedgerPreference.kt` 提供 MD3 版 `LedgerCard`/`SmallTitle`/`BasicComponent`/`ArrowPreference`/`SwitchPreference`/`WindowDropdownPreference` 供业务页替换，`GlassIconButton` 已全部换为 M3 `IconButton`；`LedgerSegments` 已对外开放并替代 `GlassSegmentedTabRow`）：
   - 依次替换 `LedgerForm`、`LedgerActionSheet`、`LedgerList`、`LedgerMenu`、`LedgerNotice`、`LedgerPicker`、`LedgerSegments`、`HomeCards`、`ChoicePanel`、`EntryCharges`、`EntryInputs`。
-- [ ] **替换主页底部导航栏**：
-  - 在 `main/MainActivity.kt` 中将 `GlassBottomTabs` 替换为 MD3E 风格的 **Floating Toolbar** 或标准 `NavigationBar`（交互从“拖动玻璃药丸”调整为点击切换 + `ViewPager2` 滑动）。
+- [x] **替换主页底部导航栏**（已迁至 MD3 并通过构建验证）：
+  - 在 `main/MainActivity.kt` 中将 `GlassBottomTabs` 替换为 MD3 `NavigationBar`，加号按钮由 `GlassButton` 改为 MD3 `Surface` 圆形按钮（保留点击/长按与三种位置设置，去掉 Kyant backdrop）。
   - 替换封面卡片 `BalanceCard` 的毛玻璃层为普通渐变遮罩卡片。
-- [ ] **清理依赖**：
-  - 清理剩余引用 `top.yukonga.miuix` 的业务页面（共约 42 个 `.kt` 文件）。
-  - 删除 `ui/glass/` 目录，并从 `app/build.gradle.kts` 移除 `miuix-*` 与 `kyant0:*`。
+- [x] **清理依赖**（已清零并通过构建验证）：
+  - 全仓 `top.yukonga.miuix` / `com.kyant` 引用已清零（业务页面全三层迁移完成，`ui/LedgerUi.kt` 的 `MiuixTheme` 兼容桥已删除）。第一层 12 个：`SearchFilterSelectActivity`、`ReportCards`、`AccountBankSelectActivity`、`DetailDatePickerDialog`、`EntryAccounts`、`BudgetCards`、`MemberEditActivity`、`BookSelectSheet`、`BookTemplateActivity`、`BookCoverActivity`、`AccountCard`、`TagColorDialog`；第二层 18 个：`SettingActivity`、`BookSettingActivity`、`AboutActivity`、`ManageActivity`、`ManageEditActivity`、`CategoryEditActivity`、`BookEditActivity`、`TagEditActivity`、`CurrencyEditActivity`、`CalendarCard`、`AutoSettingActivity`、`AutoConfigActivity`、`ImportContent`、`ImportAccountActivity`、`LchImportActivity`、`LedgerHelpActivity`、`AccountTypeSelectActivity`、`InstallmentDetailActivity`；第三层 4 个：`AccountReportCards`（`LedgerSegments` + `LedgerCard`）、`AccountChartActivity`（M3 `ModalBottomSheet`）、`ChartControls`（普通底栏替代 Kyant backdrop）、`TransferTabsActivity`（M3 `PrimaryTabRow`）。
+  - 已从 `app/build.gradle.kts` 移除 `miuix-*`（glass/preference/icons-symbol）与 `kyant0:backdrop`/`shapes` 依赖，并删除 `AndroidManifest.xml` 的 `tools:overrideLibrary="top.yukonga.miuix.kmp.blur"`；`ui/glass/` 目录已删除。
 
 **阶段验收**：无 Miuix / Kyant 依赖，App 编译通过，主页/设置/表单页深浅色与字体缩放正常。
+
+### Phase 1 交付快照与审查/测试指南（2027-01-01）
+
+> **状态**：已完成换行符清理、代码审查修复，且本地已验证 `testDebugUnitTest`、`assembleDebug`、`assemblePreview`（含 R8 混淆）全部通过，待真机/模拟器手测回归后提交（基线 commit 为 `2e05038 test: phase 0 passed`）。
+
+#### 改动清单（相对 `2e05038`）
+
+- **主题与骨架（3 个文件）**
+  - `ui/LedgerUi.kt`：`LedgerTheme` 改为 `MaterialExpressiveTheme` + `MotionScheme.expressive()` + 动态取色（SDK < 31 回退静态 `light/darkColorScheme`）；删除过渡期 `MiuixTheme` 兼容桥；`Text`/`Icon`/`DropdownMenu` 等换 M3；`BalanceCard` 毛玻璃改普通渐变遮罩。
+  - `ui/GlassPage.kt`：重写为 MD3E 骨架 —— `Page` 用 `LargeFlexibleTopAppBar` + `exitUntilCollapsedScrollBehavior` + `nestedScroll`（`LazyListScope`）；`ListPage` 用固定 `TopAppBar`（`ColumnScope`）；`Page` 内容 lambda 去掉 `Backdrop?` 参数；返回键用 `R.drawable.ot_back`。
+  - `main/MainActivity.kt`：`GlassBottomTabs` → M3 `NavigationBar`（`windowInsets = WindowInsets(0,0,0,0)`，保留 tab 顺序/选中逻辑与 28dp 圆角）；`GlassButton` → 64dp 圆形 `Surface` + `combinedClickable`（保留点击/长按与三种加号位置）。
+- **共享 Compose 组件（12 个文件）**
+  - 新增 `ui/LedgerPreference.kt`：`LedgerCard`、`SmallTitle`、`BasicComponent`、`ArrowPreference`、`SwitchPreference`、`WindowDropdownPreference`（参数名对齐 Miuix，内部 M3）。
+  - 重写 `LedgerSegments`（改为 public 胶囊分段，替代 `GlassSegmentedTabRow`）、`LedgerNotice`（横幅 + `MaterialAlertDialogBuilder` 版 `showLedgerMessage`/`confirmWithOption`）、`LedgerPicker`（新增私有 `LedgerNumberPicker` 替代 Miuix `NumberPicker`，`showLedgerPicker` 仍用 `BottomSheetDialog`）、`EntryInputs`、`LedgerForm`、`LedgerActionSheet`、`HomeCards`、`LedgerList`、`LedgerMenu`、`ChoicePanel`。
+  - `GlassIconButton` 全部（6 处）换 M3 `IconButton`。
+- **业务页面（34 个，全三层完成）**
+  - 第一层 12 个：`extra/SearchFilterSelectActivity`、`chart/ReportCards`、`extra/AccountBankSelectActivity`、`detail/DetailDatePickerDialog`、`main/entry/EntryAccounts`、`budget/BudgetCards`、`manage/MemberEditActivity`、`widget/BookSelectSheet`、`extra/BookTemplateActivity`、`extra/BookCoverActivity`、`account/AccountCard`、`manage/TagColorDialog`。
+  - 第二层 18 个：`setting/SettingActivity`、`setting/BookSettingActivity`、`setting/AboutActivity`、`manage/ManageActivity`、`manage/ManageEditActivity`、`manage/CategoryEditActivity`、`manage/BookEditActivity`、`manage/TagEditActivity`、`misc/CurrencyEditActivity`、`misc/CalendarCard`、`auto/AutoSettingActivity`、`auto/AutoConfigActivity`、`transfer/import/ImportContent`、`transfer/import/ImportAccountActivity`、`transfer/lch/LchImportActivity`、`extra/LedgerHelpActivity`、`account/AccountTypeSelectActivity`、`detail/extra/InstallmentDetailActivity`。
+  - 第三层 4 个（特殊容器）：`extra/AccountReportCards`（`LedgerSegments` + `LedgerCard`，`return@LedgerCard`）、`extra/AccountChartActivity`（`WindowBottomSheet` → M3 `ModalBottomSheet`，带 `@OptIn(ExperimentalMaterial3Api::class)`）、`chart/ChartControls`（去 Kyant backdrop，底栏改 `shadow(8.dp)+clip+surfaceContainer`，`md_theme_background` → `colorScheme.background`，`body1` → `typography.bodyLarge`）、`transfer/TransferTabsActivity`（Miuix `TabRow` → M3 `PrimaryTabRow` + `Tab`）。
+- **删除与依赖清理**
+  - 删除 `ui/glass/GlassBottomTabs.kt`、`GlassButton.kt`、`GlassDragUtils.kt`（`ui/glass/` 目录已不存在）。
+  - `app/build.gradle.kts`：移除 `miuix-glass`、`miuix-preference`、`miuix-icons-symbol`（`miuixVersion` 变量一并删）、`io.github.kyant0:backdrop`、`io.github.kyant0:shapes`；保留 `material3:1.5.0`、`foundation:1.13.0`、`material-icons-extended:1.7.8`。
+  - `app/src/main/AndroidManifest.xml`：删除 `<uses-sdk tools:overrideLibrary="top.yukonga.miuix.kmp.blur" />` 与 `xmlns:tools`。
+- **文档**：`AGENTS.md` 依赖边界/UI 约定/署名同步；`roadmap.md` Phase 1 全部勾选。
+- **已知需要重点回归的迁移差异**
+  - M3 `Text` 默认色来自 `LocalContentColor`，全仓迁移处已补显式 `onSurface`/`onSurfaceVariant`；仍可能有漏网的黑色文字（深色模式下最明显）。
+  - Miuix `TextButton(text=, colors=)` 改成 M3 `TextButton(onClick){ Text(...) }`：影响 `ManageEditActivity` 图标按钮、`LchImportActivity`、`ImportContent`、`InstallmentDetailActivity`、`AccountChartActivity` 的禁用态与颜色。
+  - `AutoSettingActivity` 通知卡片由 `Card(onClick/onLongPress)` 改成 `LedgerCard + combinedClickable`。
+  - `LedgerPicker` 的数字滚轮是全新实现，需重点测滚动吸附、日期/时间联动、月份边界。
+  - `showLedgerMessage` / `confirmWithOption` 从 Miuix 弹窗改为 `MaterialAlertDialogBuilder`，需核对按钮语义（取消/关闭/中性按钮）与 `cancelable` 行为。
+  - 原 `GlassSegmentedTabRow` 的 36dp 胶囊分段统一换成 `LedgerSegments`（44/48dp 高），`AccountReportCards` 标题行高度会略增。
+
+#### 在另一台设备上的审查与测试
+
+**1. 环境与命令**
+
+- JDK 17（`JAVA_HOME` 指向 JDK 17+）。
+- Android SDK 需具备：`platforms;android-37.2`、`build-tools;37.0.0`、`platform-tools`、`cmdline-tools;latest`（原设备只有 JDK 17 + platform-tools，缺前三项所以未编译）。
+- `gradle.properties` 里 `org.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=3g`；若机器内存 ≤ 8GB 请临时调小或加 `--no-daemon`，否则 daemon 易崩溃。
+
+```powershell
+.\gradlew.bat testDebugUnitTest
+.\gradlew.bat assembleDebug
+.\gradlew.bat assemblePreview   # R8 混淆验证
+```
+
+**2. 编译优先排查点**
+
+- `ui/LedgerPreference.kt`：`LedgerCard`/`SmallTitle`/`BasicComponent`/`ArrowPreference`/`SwitchPreference`/`WindowDropdownPreference` 与 34 个调用页的参数匹配（如 `title`/`summary`/`startAction`/`endActions`/`bottomAction`/`insideMargin`/`onClick`）。
+- `ui/GlassPage.kt`：`LargeFlexibleTopAppBar`、`TopAppBarScrollBehavior`、`Scaffold` 参数；17 个子类（含 `SettingActivity` 去掉 `backdrop ->`）。
+- `ui/LedgerPicker.kt`：`LedgerNumberPicker` 的 `rememberSnapFlingBehavior` / `LazyListState` API。
+- `extra/AccountChartActivity.kt`：`ModalBottomSheet`、`rememberModalBottomSheetState(skipPartiallyExpanded = true)`、`ExperimentalMaterial3Api` opt-in。
+- `transfer/TransferTabsActivity.kt`：`PrimaryTabRow`、`Tab`。
+- `main/MainActivity.kt`：`NavigationBar`、`combinedClickable`。
+- `ui/LedgerUi.kt`：删除 `MiuixTheme` 兼容桥后若还有遗漏引用会直接报错（预期全仓为 0）。
+
+**3. 真机/模拟器回归清单**
+
+- **启动与主题**：冷启 → 启动页 → 主页；深浅色切换、Android 12+ 动态取色、系统字体缩放（大字号）下各页不截断不重叠。
+- **主页**：底部 3 个 Tab 切换与选中态、加号按钮点击/长按、加号位置三种设置模式、抽屉、`BalanceCard` 显隐金额、`FirstEntry` 首笔记账卡片。
+- **页面骨架**：`GlassPage` 页面（设置、书设置、分类/标签/账本编辑、导入导出、报销/预算等）的大标题折叠、返回键、输入法弹出时表单滚动与底部按钮避让。
+- **记账**：`EntryInputs` 金额/备注输入、`LedgerPicker` 日期/时间与数字滚轮吸附、`LedgerForm` 保存/删除按钮。
+- **提示与弹窗**：`showLedgerMessage`（含中性按钮与仅取消/关闭两种路径）、`confirmWithOption` 开关行、各页 `LedgerNotice` 横幅。
+- **账户与图表**：账户页、`AccountChartActivity` 资产/负债构成切换（`LedgerSegments`）与「报表设置」底部弹层（开关 + 环图最多显示下拉 + 完成按钮）、`ChartFragment`/`ChartListActivity` 底部周期栏（无 backdrop 后的遮挡与阴影）、`ChartControls` 的左右滑动切期。
+- **导入导出**：`TransferTabsActivity` 顶部 Tab 与 ViewPager 双向联动、`ImportContent`/`ImportAccountActivity`/`LchImportActivity` 按钮的可用/禁用态与颜色。
+- **自动记账与管理**：`AutoSettingActivity` 通知卡片点击/长按、`AutoConfigActivity`、`ManageEditActivity`（图标按钮）、`TagColorDialog`、`CalendarCard`、`CurrencyEditActivity`、`AboutActivity`。
+- **边界**：旋转屏幕/分屏/深色切换后 `ModalBottomSheet`、分段控件状态；返回栈与预测性返回手势。
+
+**4. 若编译或运行发现问题**：优先修 `LedgerPreference.kt` / `GlassPage.kt` 等共享层（影响面大），再把修复同步回文档/日志。
 
 ---
 

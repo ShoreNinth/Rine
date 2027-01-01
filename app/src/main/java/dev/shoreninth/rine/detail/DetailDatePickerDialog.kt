@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.*
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -14,8 +16,6 @@ import androidx.compose.ui.unit.sp
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.core.util.DateUtils
 import dev.shoreninth.rine.ui.*
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.theme.MiuixTheme
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -85,7 +85,7 @@ object DetailDatePickerDialog {
                                 else decade = (decade - 10).coerceAtLeast(1970)
                             }
                             Text(if (months) "${displayYear}年" else "$decade – ${decade + 9}年",
-                                fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+                                fontSize = 18.sp, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.SemiBold)
                             RoundAction(R.drawable.ot_arrow, if (months) "下一年" else "后十年") {
                                 if (months) displayYear++ else decade += 10
                             }
@@ -117,7 +117,7 @@ object DetailDatePickerDialog {
                             listOf(true, false).forEach { from ->
                                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                     Text(if (from) "起始日期" else "截止日期", fontSize = 13.sp,
-                                        color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant)
                                     val time = if (from) first else last
                                     val label = when {
                                         time > 0 -> formatDay(time)
@@ -129,7 +129,7 @@ object DetailDatePickerDialog {
                             }
                         }
                         if (last > 0 && first > last) {
-                            Text("截止日期应晚于或等于起始日期", color = MiuixTheme.colorScheme.error, fontSize = 14.sp)
+                            Text("截止日期应晚于或等于起始日期", color = MaterialTheme.colorScheme.error, fontSize = 14.sp)
                         }
                     }
                 }

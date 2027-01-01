@@ -39,16 +39,16 @@ import dev.shoreninth.rine.detail.DetailFormat
 import dev.shoreninth.rine.detail.DetailGrouping
 import dev.shoreninth.rine.detail.DetailRepay
 import dev.shoreninth.rine.ui.AmountLabel
+import dev.shoreninth.rine.ui.LedgerCard
 import dev.shoreninth.rine.ui.LedgerSegments
 import dev.shoreninth.rine.ui.PickerConfirm
 import dev.shoreninth.rine.ui.PickerPanel
+import dev.shoreninth.rine.ui.SwitchPreference
 import java.util.Calendar
 import kotlin.math.abs
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.preference.SwitchPreference
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 
 internal class CalendarDay(val items: List<DetailEntity>) {
     val income = DetailGrouping.totalIncome(items)
@@ -98,7 +98,7 @@ internal fun CalendarCard(
     shift: (Int) -> Unit, select: (Int) -> Unit
 ) {
     val context = LocalContext.current
-    val colors = MiuixTheme.colorScheme
+    val colors = MaterialTheme.colorScheme
     val income = Color(DetailFormat.amountColor(context, DetailEntity.TYPE_INCOME, DetailEntity.BX_NONE, false))
     val expense = Color(DetailFormat.amountColor(context, DetailEntity.TYPE_SPEEDING, DetailEntity.BX_NONE, false))
     val first = remember(year, month) { Calendar.getInstance().apply { clear(); set(year, month, 1) } }
@@ -136,7 +136,7 @@ internal fun CalendarCard(
                 repeat(7) { column ->
                     val index = (weekStart + column) % 7
                     Text("日一二三四五六"[index].toString(), Modifier.weight(1f), textAlign = TextAlign.Center,
-                        fontSize = 13.sp, color = if (index == 0 || index == 6) colors.primary else colors.onSurfaceVariantSummary)
+                        fontSize = 13.sp, color = if (index == 0 || index == 6) colors.primary else colors.onSurfaceVariant)
                 }
             }
             // 先按月首偏移补空格，再按周逐行测量，列表重绑或切换热力图时高度始终由整月内容决定。
@@ -167,11 +167,11 @@ internal fun CalendarCard(
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Text((index + 1).toString(), color = if (selected || time == today) colors.primary else colors.onSurface,
                                         fontSize = 16.sp, fontWeight = if (selected || time == today) FontWeight.Bold else FontWeight.Medium)
-                                    if (due != null) Text("还", fontSize = 9.sp, color = if (due.total > 0) expense else colors.onSurfaceVariantSummary)
+                                    if (due != null) Text("还", fontSize = 9.sp, color = if (due.total > 0) expense else colors.onSurfaceVariant)
                                 }
                                 val tag = tags[index]
                                 if (tag.isNotEmpty()) CellLabel(tag, if (tag == "休") income else colors.primary)
-                                else if (index in labels.indices) CellLabel(labels[index], colors.onSurfaceVariantSummary)
+                                else if (index in labels.indices) CellLabel(labels[index], colors.onSurfaceVariant)
                                 if (marks && day != null) {
                                     if (mode == 0) {
                                         if (day.income > 0) CellLabel(AmountUtils.compact(day.income), income)
@@ -192,7 +192,7 @@ internal fun CalendarCard(
 @Composable
 private fun RowScope.CalendarTotal(label: String, value: String, color: Color) {
     Column(Modifier.weight(1f).padding(horizontal = 2.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(label, fontSize = 13.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
+        Text(label, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         AmountLabel(value, Modifier.fillMaxWidth().padding(top = 3.dp), 17.sp, color, TextAlign.Center)
     }
 }
@@ -213,9 +213,9 @@ internal fun CalendarOptions(initialWeek: Int, initialLunar: Boolean, initialAmo
     PickerPanel("日历设置", close) {
         Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
             Text("每周起始日", Modifier.padding(start = 6.dp, bottom = 10.dp), fontSize = 14.sp,
-                color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
             LedgerSegments(listOf("周一", "周六", "周日"), starts.indexOf(week), Modifier.padding(bottom = 12.dp)) { week = starts[it] }
-            Card {
+            LedgerCard {
                 SwitchPreference(title = "显示农历和节气", checked = lunar, onCheckedChange = { lunar = it })
                 SwitchPreference(title = "显示每日金额", checked = amounts, onCheckedChange = { amounts = it })
             }

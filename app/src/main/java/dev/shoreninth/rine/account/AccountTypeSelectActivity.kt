@@ -15,7 +15,7 @@ import dev.shoreninth.rine.extra.AccountTypeCreateActivity
 import dev.shoreninth.rine.extra.ExtraAccountTypes
 import dev.shoreninth.rine.ui.GlassPage
 import kotlinx.coroutines.launch
-import top.yukonga.miuix.kmp.glass.GlassIconButton
+import androidx.compose.material3.IconButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -30,10 +30,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.shoreninth.rine.R
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import dev.shoreninth.rine.ui.LedgerCard
 
 class AccountTypeSelectActivity : GlassPage() {
     private val editMode by lazy { intent.getBooleanExtra(EXTRA_EDIT_MODE, false) }
@@ -52,8 +52,8 @@ class AccountTypeSelectActivity : GlassPage() {
     override fun Content() {
         val defaults = AccountTypes.items(this)
         Page(if (editMode) "选择账户类型" else "添加账户", actions = {
-            GlassIconButton(onClick = { AccountTypeCreateActivity.start(this@AccountTypeSelectActivity) }) {
-                Icon(painterResource(R.drawable.ot_add), "添加自定义类型", Modifier.size(24.dp), tint = MiuixTheme.colorScheme.onSurface)
+            IconButton(onClick = { AccountTypeCreateActivity.start(this@AccountTypeSelectActivity) }) {
+                Icon(painterResource(R.drawable.ot_add), "添加自定义类型", Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onSurface)
             }
         }) {
             val sections = listOf("日常账户" to defaults.take(4), "其他账户" to defaults.drop(4), "自定义" to custom)
@@ -61,7 +61,7 @@ class AccountTypeSelectActivity : GlassPage() {
                 if (section.isNotEmpty()) {
                     item {
                         Text(title, Modifier.padding(start = 24.dp, top = 12.dp, bottom = 8.dp),
-                            fontSize = 14.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
+                            fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     items(section, key = { it.type }) { option -> TypeCard(option) }
                 }
@@ -72,7 +72,7 @@ class AccountTypeSelectActivity : GlassPage() {
 
     @Composable
     private fun TypeCard(option: AccountTypeItem) {
-        val colors = MiuixTheme.colorScheme
+        val colors = MaterialTheme.colorScheme
         val (icon, tint) = when (option.type) {
             AccountEntity.TYPE_CASH -> R.drawable.ot_coin to Color(0xff299b79)
             AccountEntity.TYPE_DEBIT -> R.drawable.ot_card to colors.primary
@@ -84,17 +84,17 @@ class AccountTypeSelectActivity : GlassPage() {
             AccountEntity.TYPE_BORROW -> R.drawable.ot_loan to Color(0xff319993)
             else -> R.drawable.ot_wallet to colors.primary
         }
-        Card(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 3.dp)) {
+        LedgerCard(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 3.dp)) {
             Row(Modifier.fillMaxWidth().clickable { select(option) }.padding(horizontal = 15.dp, vertical = 13.dp),
                 horizontalArrangement = Arrangement.spacedBy(13.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(painterResource(icon), null, Modifier.size(42.dp).background(tint.copy(.11f), CircleShape)
                     .padding(9.dp), tint = tint)
                 Column(Modifier.weight(1f)) {
-                    Text(option.name, fontSize = 17.sp, fontWeight = FontWeight.Medium)
+                    Text(option.name, fontSize = 17.sp, color = colors.onSurface, fontWeight = FontWeight.Medium)
                     if (option.subName.isNotBlank()) Text(option.subName, Modifier.padding(top = 3.dp),
-                        fontSize = 13.sp, color = colors.onSurfaceVariantSummary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
-                Icon(painterResource(R.drawable.ot_arrow), null, Modifier.size(17.dp), tint = colors.onSurfaceVariantSummary)
+                Icon(painterResource(R.drawable.ot_arrow), null, Modifier.size(17.dp), tint = colors.onSurfaceVariant)
             }
         }
     }

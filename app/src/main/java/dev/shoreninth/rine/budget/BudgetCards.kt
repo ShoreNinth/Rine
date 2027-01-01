@@ -28,16 +28,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import dev.shoreninth.rine.R
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import dev.shoreninth.rine.ui.LedgerCard
 
 @Composable
 internal fun BudgetCard(item: BudgetItemEntity, summary: BudgetItemSummary, onClick: () -> Unit,
     onLongClick: (() -> Unit)? = null) {
-    val colors = MiuixTheme.colorScheme
+    val colors = MaterialTheme.colorScheme
     val negative = item.detailType == BudgetCalc.DETAIL_TYPE_BALANCE && summary.total < 0
     val expense = item.detailType == 0 || negative
     val remaining = if (negative) -summary.remain else summary.remain
@@ -48,7 +48,7 @@ internal fun BudgetCard(item: BudgetItemEntity, summary: BudgetItemSummary, onCl
         expense -> "超支"
         else -> "超额"
     }
-    Card(modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
+    LedgerCard(modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
         Column(Modifier.fillMaxWidth().combinedClickable(onClick = onClick, onLongClick = onLongClick)
             .padding(horizontal = 16.dp, vertical = 14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -58,26 +58,27 @@ internal fun BudgetCard(item: BudgetItemEntity, summary: BudgetItemSummary, onCl
                 Column(Modifier.weight(1f)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(item.name, Modifier.weight(1f, fill = false), fontSize = 16.sp,
+                            color = colors.onSurface,
                             fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         if (item.showHome && onLongClick == null) Icon(painterResource(R.drawable.ot_home),
-                            "已在首页显示", Modifier.padding(start = 5.dp).size(14.dp), tint = colors.onSurfaceVariantSummary)
+                            "已在首页显示", Modifier.padding(start = 5.dp).size(14.dp), tint = colors.onSurfaceVariant)
                     }
                     if (!item.isRepeat) Text(BudgetPeriod.formatRange(summary.start, summary.end),
-                        color = colors.onSurfaceVariantSummary, fontSize = 12.sp)
+                        color = colors.onSurfaceVariant, fontSize = 12.sp)
                 }
                 Column(horizontalAlignment = Alignment.End, modifier = Modifier.widthIn(max = 148.dp)) {
-                    Text(label, color = colors.onSurfaceVariantSummary, fontSize = 12.sp)
+                    Text(label, color = colors.onSurfaceVariant, fontSize = 12.sp)
                     AmountLabel(AmountUtils.compactGrouped(abs(remaining)), size = 21.sp, color = accent)
                 }
             }
             BudgetTrack(summary.progress, summary.start, summary.end, active, accent)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 val ratio = AmountUtils.grouped(summary.used) + " / " + AmountUtils.grouped(summary.total)
-                Text(ratio, Modifier.weight(1f), fontSize = 13.sp, color = colors.onSurfaceVariantSummary)
+                Text(ratio, Modifier.weight(1f), fontSize = 13.sp, color = colors.onSurfaceVariant)
                 if (active) {
                     val daily = remaining.coerceAtLeast(0.0) / BudgetPeriod.dayRemain(summary.start, summary.end).coerceAtLeast(1)
                     Text("剩余日均 " + AmountUtils.grouped(daily), Modifier.weight(1f),
-                        fontSize = 13.sp, textAlign = TextAlign.End, color = colors.onSurfaceVariantSummary)
+                        fontSize = 13.sp, textAlign = TextAlign.End, color = colors.onSurfaceVariant)
                 }
             }
         }
@@ -87,14 +88,14 @@ internal fun BudgetCard(item: BudgetItemEntity, summary: BudgetItemSummary, onCl
 @Composable
 private fun budgetTint(expense: Boolean, remaining: Double): Color = when {
     expense && remaining < 0 -> colorResource(R.color.amount_red)
-    expense -> MiuixTheme.colorScheme.primary
+    expense -> MaterialTheme.colorScheme.primary
     else -> colorResource(R.color.amount_green)
 }
 
 @Composable
 private fun BudgetTrack(progress: Int, start: Long, end: Long, active: Boolean, accent: Color) {
-    val track = MiuixTheme.colorScheme.onSurface.copy(.08f)
-    val marker = MiuixTheme.colorScheme.onSurfaceVariantSummary
+    val track = MaterialTheme.colorScheme.onSurface.copy(.08f)
+    val marker = MaterialTheme.colorScheme.onSurfaceVariant
     Canvas(Modifier.fillMaxWidth().padding(vertical = 8.dp).height(14.dp)) {
         val width = 7.dp.toPx()
         val left = Offset(width / 2, center.y)
@@ -112,7 +113,7 @@ private fun BudgetTrack(progress: Int, start: Long, end: Long, active: Boolean, 
 @Composable
 internal fun BudgetOverview(data: BudgetDetailUi, totalDays: Int, active: Boolean,
     edit: () -> Unit, transfer: () -> Unit, chart: () -> Unit) {
-    val colors = MiuixTheme.colorScheme
+    val colors = MaterialTheme.colorScheme
     val summary = data.summary
     val negative = data.detailType == BudgetCalc.DETAIL_TYPE_BALANCE && summary.total < 0
     val remaining = if (negative) -summary.remain else summary.remain
@@ -124,11 +125,11 @@ internal fun BudgetOverview(data: BudgetDetailUi, totalDays: Int, active: Boolea
         expense -> "预算剩余"
         else -> "目标剩余"
     }
-    Card(modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+    LedgerCard(modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
         Column(Modifier.padding(18.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(title, Modifier.weight(1f), color = accent, fontSize = 15.sp)
-                Text(data.dateText, fontSize = 13.sp, color = colors.onSurfaceVariantSummary)
+                Text(data.dateText, fontSize = 13.sp, color = colors.onSurfaceVariant)
             }
             Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 AmountLabel(AmountUtils.compactGrouped(abs(remaining)), Modifier.weight(1f), 30.sp)
@@ -138,10 +139,10 @@ internal fun BudgetOverview(data: BudgetDetailUi, totalDays: Int, active: Boolea
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 @Composable fun RowScope.metric(label: String, value: Double, days: Int) {
                     Column(Modifier.weight(1f)) {
-                        Text(label, fontSize = 13.sp, color = colors.onSurfaceVariantSummary)
+                        Text(label, fontSize = 13.sp, color = colors.onSurfaceVariant)
                         AmountLabel(AmountUtils.grouped(value), Modifier.padding(vertical = 3.dp), 19.sp)
                         Text("日均 " + AmountUtils.grouped(value / days.coerceAtLeast(1)),
-                            fontSize = 12.sp, color = colors.onSurfaceVariantSummary)
+                            fontSize = 12.sp, color = colors.onSurfaceVariant)
                     }
                 }
                 metric(if (data.detailType == 0) "总预算" else "总目标", abs(summary.total), totalDays)
@@ -163,7 +164,7 @@ internal fun BudgetOverview(data: BudgetDetailUi, totalDays: Int, active: Boolea
                         .height(44.dp), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
                         verticalAlignment = Alignment.CenterVertically) {
                         Icon(painterResource(icon), null, Modifier.size(17.dp), tint = colors.primary)
-                        Text(name, fontSize = 14.sp)
+                        Text(name, fontSize = 14.sp, color = colors.onSurface)
                     }
                 }
             }

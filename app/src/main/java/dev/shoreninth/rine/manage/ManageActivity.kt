@@ -22,9 +22,9 @@ import dev.shoreninth.rine.ui.GlassPage
 import dev.shoreninth.rine.ui.LedgerNotice
 import dev.shoreninth.rine.ui.PickerSearch
 import dev.shoreninth.rine.ui.chooseOne
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.glass.GlassIconButton
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 
 /** 列表复用设置页的导航与搜索框，保留 RecyclerView 的长按排序及分组选择。 */
 abstract class ManageActivity : GlassPage() {
@@ -57,18 +57,18 @@ abstract class ManageActivity : GlassPage() {
         }
         ListPage(pageTitle, actions = {
             if (searchable) {
-                GlassIconButton(onClick = ::toggleSearch) {
+                IconButton(onClick = ::toggleSearch) {
                     Icon(painterResource(R.drawable.ot_search), if (searching) "关闭搜索" else "搜索",
-                        Modifier.size(23.dp), tint = MiuixTheme.colorScheme.onSurface)
+                        Modifier.size(23.dp), tint = MaterialTheme.colorScheme.onSurface)
                 }
             }
             val options = pageActions
             if (options.isNotEmpty()) {
-                GlassIconButton(onClick = {
+                IconButton(onClick = {
                     chooseOne("更多操作", options.map { it.first }, -1) { options[it].second() }
                 }) {
                     Icon(painterResource(R.drawable.ot_more), "更多操作", Modifier.size(23.dp),
-                        tint = MiuixTheme.colorScheme.onSurface)
+                        tint = MaterialTheme.colorScheme.onSurface)
                 }
             }
         }) {

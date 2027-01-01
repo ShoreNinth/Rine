@@ -16,10 +16,10 @@ import dev.shoreninth.rine.BuildConfig
 import dev.shoreninth.rine.core.Settings
 import dev.shoreninth.rine.transfer.TransferEntry
 import dev.shoreninth.rine.ui.GlassPage
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.SmallTitle
-import top.yukonga.miuix.kmp.glass.GlassDropdownPreference
-import top.yukonga.miuix.kmp.preference.ArrowPreference
+import dev.shoreninth.rine.ui.ArrowPreference
+import dev.shoreninth.rine.ui.LedgerCard
+import dev.shoreninth.rine.ui.SmallTitle
+import dev.shoreninth.rine.ui.WindowDropdownPreference
 
 class SettingActivity : GlassPage() {
     private fun open(activity: Class<*>) = startActivity(Intent(this, activity))
@@ -34,10 +34,11 @@ class SettingActivity : GlassPage() {
         val teal = Color(0xFF0DA38B)
         val coral = Color(0xFFEB704F)
         val slate = Color(0xFF607493)
-        Page("设置") { backdrop ->
+        Page("设置") {
             item {
-                Card(Modifier.padding(12.dp)) {
-                    GlassDropdownPreference(title = "外观模式", backdrop = backdrop,
+                LedgerCard(Modifier.padding(12.dp)) {
+                    // 窗口级下拉框：不依赖 Miuix Scaffold 的弹层宿主，适配 M3 页面骨架。
+                    WindowDropdownPreference(title = "外观模式",
                         startAction = { MenuGlyph(R.drawable.ot_moon, iris) },
                         items = listOf("跟随系统", "浅色", "深色"), selectedIndex = mode,
                         onSelectedIndexChange = {
@@ -53,7 +54,7 @@ class SettingActivity : GlassPage() {
             }
             item {
                 SmallTitle("账本")
-                Card(group) {
+                LedgerCard(group) {
                     ArrowPreference(title = "账本管理", startAction = { MenuGlyph(R.drawable.ot_book, blue) },
                         onClick = { open(BookSettingActivity::class.java) })
                     ArrowPreference(title = "记账设置", startAction = { MenuGlyph(R.drawable.ot_edit, teal) },
@@ -66,7 +67,7 @@ class SettingActivity : GlassPage() {
             }
             item {
                 SmallTitle("数据与隐私")
-                Card(group) {
+                LedgerCard(group) {
                     ArrowPreference(title = "账单导入与导出", startAction = { MenuGlyph(R.drawable.ot_archive, blue) },
                         onClick = { TransferEntry.openImportExport(this@SettingActivity) })
                     ArrowPreference(title = "数据备份与恢复", startAction = { MenuGlyph(R.drawable.ot_cloud, teal) },
@@ -76,7 +77,7 @@ class SettingActivity : GlassPage() {
                 }
             }
             item {
-                Card(group) {
+                LedgerCard(group) {
                     ArrowPreference(title = "扩展功能", startAction = { MenuGlyph(R.drawable.ot_grid, slate) },
                         onClick = { open(MoreSettingActivity::class.java) })
                     ArrowPreference(title = "关于 Rine", startAction = { MenuGlyph(R.drawable.ot_info, blue) },

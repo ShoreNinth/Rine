@@ -14,6 +14,9 @@ import dev.shoreninth.rine.core.util.AmountUtils
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.*
@@ -27,9 +30,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.shoreninth.rine.R
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 internal data class Choice(val id: Long, val name: String, val group: Long = 0L)
 
@@ -58,7 +58,7 @@ internal fun ChoicePanel(
     onManage: (() -> Unit)? = null,
     onPick: (List<Long>, Map<Long, Double>) -> Unit
 ) {
-    val colors = MiuixTheme.colorScheme
+    val colors = MaterialTheme.colorScheme
     var multiple by remember { mutableStateOf(multi) }
     var query by remember { mutableStateOf("") }
     var group by remember { mutableLongStateOf(initialGroup.takeIf { id -> groups.any { it.id == id } } ?: 0) }
@@ -106,7 +106,7 @@ internal fun ChoicePanel(
             .clip(shape).background(colors.surfaceContainer), contentPadding = PaddingValues(6.dp)) {
             if (visible.isEmpty()) item {
                 Text(if (query.isNotBlank()) "没有匹配项" else "暂无$title", Modifier.padding(15.dp),
-                    fontSize = 15.sp, color = colors.onSurfaceVariantSummary)
+                    fontSize = 15.sp, color = colors.onSurfaceVariant)
             }
             items(visible, key = { it.id }) { item ->
                 val checked = item.id in ids
@@ -145,7 +145,7 @@ internal fun ChoicePanel(
                 val total = amounts.values.sum()
                 Text("已分配 " + AmountUtils.plain(total) + " / " + AmountUtils.plain(split.total),
                     Modifier.padding(start = 6.dp, top = 10.dp), fontSize = 14.sp,
-                    color = if (kotlin.math.abs(total - split.total) > .005) colors.error else colors.onSurfaceVariantSummary)
+                    color = if (kotlin.math.abs(total - split.total) > .005) colors.error else colors.onSurfaceVariant)
             }
             PickerConfirm(if (chosen.isEmpty()) "确定" else "确定（${chosen.size}）") { submit(chosen) }
         }
@@ -173,16 +173,16 @@ internal fun Context.chooseMany(title: CharSequence, options: List<CharSequence>
 
 @Composable
 internal fun PickerSearch(title: String, query: String, fieldModifier: Modifier = Modifier, update: (String) -> Unit) {
-    val colors = MiuixTheme.colorScheme
+    val colors = MaterialTheme.colorScheme
     Row(Modifier.fillMaxWidth().padding(bottom = 10.dp).background(colors.surfaceContainer, CircleShape)
         .padding(horizontal = 15.dp), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-        Icon(painterResource(R.drawable.ot_search), null, Modifier.size(19.dp), tint = colors.onSurfaceVariantSummary)
+        Icon(painterResource(R.drawable.ot_search), null, Modifier.size(19.dp), tint = colors.onSurfaceVariant)
         BasicTextField(value = query, onValueChange = update, singleLine = true,
             textStyle = TextStyle(fontSize = 16.sp, color = colors.onSurface), cursorBrush = SolidColor(colors.primary),
             modifier = fieldModifier.weight(1f).padding(vertical = 13.dp), decorationBox = { field ->
                 Box {
-                    if (query.isEmpty()) Text("搜索$title", color = colors.onSurfaceVariantSummary, fontSize = 15.sp)
+                    if (query.isEmpty()) Text("搜索$title", color = colors.onSurfaceVariant, fontSize = 15.sp)
                     field()
                 }
             })

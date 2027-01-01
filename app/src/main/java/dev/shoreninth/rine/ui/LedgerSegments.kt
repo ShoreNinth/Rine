@@ -1,79 +1,107 @@
 package dev.shoreninth.rine.ui
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import dev.shoreninth.rine.R
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.blur.layerBackdrop
-import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
-import top.yukonga.miuix.kmp.glass.GlassSegmentedTabRow
 
+/**
+ * 胶囊分段选择器（MD3 配色 + 滑动指示块）。
+ *
+ * 轨道使用 `surfaceContainer → surfaceContainerHigh` 渐变，选中块为 `primary`，
+ * 文字/图标按选中态做颜色过渡；整行宽度均分，文字过长时在 11–15sp 间自动收窄。
+ */
 @Composable
-internal fun LedgerSegments(
+fun LedgerSegments(
     tabs: List<String>,
     selectedMode: Int,
     modifier: Modifier = Modifier,
     icons: List<Int>? = null,
     onSelect: (Int) -> Unit
 ) {
-    val track = colorResource(R.color.md_theme_surfaceContainerHigh)
-    val surface = colorResource(R.color.md_theme_surfaceContainer)
-    val backdrop = rememberLayerBackdrop(backgroundColor = colorResource(R.color.md_theme_background))
-
-    Box(modifier.fillMaxWidth()) {
-        // Sample just the rail so the moving indicator never feeds back into the glass.
+    if (tabs.isEmpty()) return
+    val colors = MaterialTheme.colorScheme
+    val trackHeight = if (icons == null) 44.dp else 48.dp
+    val inset = 3.dp
+    val selected = selectedMode.coerceIn(0, tabs.lastIndex)
+    BoxWithConstraints(
+        modifier.fillMaxWidth().height(trackHeight)
+            .clip(CircleShape)
+            .background(Brush.verticalGradient(listOf(colors.surfaceContainer, colors.surfaceContainerHigh)))
+    ) {
+        val itemWidth = (maxWidth - inset * 2) / tabs.size
+        val indicatorOffset by animateDpAsState(
+            targetValue = inset + itemWidth * selected,
+            label = "segmentIndicator"
+        )
         Box(
-            Modifier.matchParentSize()
+            Modifier.offset { IntOffset(indicatorOffset.roundToPx(), inset.roundToPx()) }
+                .width(itemWidth).height(trackHeight - inset * 2)
                 .clip(CircleShape)
-                .layerBackdrop(backdrop)
-                .background(Brush.verticalGradient(listOf(surface, track)))
+                .background(colors.primary)
         )
-        GlassSegmentedTabRow(
-            tabs = tabs,
-            selectedIndex = selectedMode,
-            onSelect = onSelect,
-            backdrop = backdrop,
-            modifier = Modifier.fillMaxWidth(),
-            height = if (icons == null) 44.dp else 48.dp,
-            trackColor = track,
-            indicatorColor = colorResource(R.color.md_theme_primary),
-            selectedContentColor = Color.Transparent,
-            contentColor = Color.Transparent
-        )
-        // Miuix 0.9.5-rc06 的分段栏只接受字符串。手势和无障碍标签由原栏处理。
-        Row(Modifier.matchParentSize().padding(horizontal = 3.dp).clearAndSetSemantics {},
-            verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            Modifier.matchParentSize().padding(horizontal = inset),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             tabs.forEachIndexed { index, label ->
-                val selected = index == selectedMode
-                val tint = colorResource(if (selected) R.color.md_theme_onPrimary else R.color.md_theme_onSurfaceVariant)
-                Row(Modifier.weight(1f).padding(horizontal = 4.dp),
+                val isSelected = index == selected
+                val contentColor by animateColorAsState(
+                    targetValue = if (isSelected) colors.onPrimary else colors.onSurfaceVariant,
+                    label = "segmentContent"
+                )
+                Row(
+                    Modifier.weight(1f).fillMaxHeight().clip(CircleShape)
+                        .selectable(selected = isSelected, onClick = { onSelect(index) }, role = Role.Tab)
+                        .padding(horizontal = 4.dp),
                     horizontalArrangement = Arrangement.spacedBy(5.dp, Alignment.CenterHorizontally),
-                    verticalAlignment = Alignment.CenterVertically) {
-                    if (icons != null) Icon(painterResource(icons[index]), null, Modifier.size(18.dp), tint = tint)
-                    BasicText(label, maxLines = 1,
-                        style = TextStyle(color = tint, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium),
-                        autoSize = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = 15.sp))
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    if (icons != null) {
+                        Icon(
+                            painter = painterResource(icons[index]),
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp),
+                            tint = contentColor
+                        )
+                    }
+                    BasicText(
+                        text = label,
+                        maxLines = 1,
+                        style = MaterialTheme.typography.labelLarge.copy(
+                            color = contentColor,
+                            fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium
+                        ),
+                        autoSize = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = 15.sp)
+                    )
                 }
             }
         }

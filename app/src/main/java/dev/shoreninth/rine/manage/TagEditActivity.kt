@@ -22,11 +22,11 @@ import androidx.room.withTransaction
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.data.entity.TagEntity
 import dev.shoreninth.rine.data.entity.TagGroupEntity
+import dev.shoreninth.rine.ui.ArrowPreference
 import dev.shoreninth.rine.ui.Choice
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.SmallTitle
-import top.yukonga.miuix.kmp.preference.ArrowPreference
+import dev.shoreninth.rine.ui.LedgerCard
+import dev.shoreninth.rine.ui.SmallTitle
+import androidx.compose.material3.Icon
 
 class TagEditActivity : ManageEditActivity() {
     private val tagId by lazy { intent.getLongExtra(EXTRA_TAG_ID, 0L) }
@@ -71,7 +71,7 @@ class TagEditActivity : ManageEditActivity() {
             item { GroupPicker(groups.map { Choice(it.id, it.name) }, groupId) { groupId = it } }
             item {
                 SmallTitle("颜色")
-                Card(Modifier.padding(horizontal = 16.dp)) {
+                LedgerCard(Modifier.padding(horizontal = 16.dp)) {
                     LazyRow(Modifier.fillMaxWidth(), contentPadding = PaddingValues(10.dp)) {
                         items(8) { index ->
                             val id = index + 1

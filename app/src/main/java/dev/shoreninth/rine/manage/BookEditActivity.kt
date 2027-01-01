@@ -37,13 +37,11 @@ import dev.shoreninth.rine.extra.ExtraBookTemplates
 import dev.shoreninth.rine.misc.CurrencyManageActivity
 import dev.shoreninth.rine.misc.CurrencySupport
 import dev.shoreninth.rine.ui.*
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.preference.SwitchPreference
-import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 class BookEditActivity : GlassPage() {
     private val db by lazy { AppDatabase.get(this) }
@@ -101,7 +99,7 @@ class BookEditActivity : GlassPage() {
 
     @Composable
     override fun Content() {
-        val colors = MiuixTheme.colorScheme
+        val colors = MaterialTheme.colorScheme
         val focus = LocalFocusManager.current
         val label = if (isEdit) "编辑账本" else "创建账本"
         Page(label, bottomBar = {
@@ -117,11 +115,11 @@ class BookEditActivity : GlassPage() {
             if (!ready) return@Page
             item { CoverPreview() }
             item {
-                Card(modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth()) {
+                LedgerCard(modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth()) {
                     Column(Modifier.fillMaxWidth().padding(18.dp)) {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Text("账本名称", Modifier.weight(1f), fontSize = 15.sp, color = colors.onSurfaceVariantSummary)
-                            Text("${bookName.length}/$MAX_NAME", fontSize = 13.sp, color = colors.onSurfaceVariantSummary)
+                            Text("账本名称", Modifier.weight(1f), fontSize = 15.sp, color = colors.onSurfaceVariant)
+                            Text("${bookName.length}/$MAX_NAME", fontSize = 13.sp, color = colors.onSurfaceVariant)
                         }
                         BasicTextField(bookName, { value ->
                             if (value.length <= MAX_NAME) {
@@ -135,7 +133,7 @@ class BookEditActivity : GlassPage() {
                             textStyle = TextStyle(fontSize = 20.sp, fontWeight = FontWeight.Medium, color = colors.onSurface),
                             decorationBox = { input ->
                                 Box {
-                                    if (bookName.isEmpty()) Text("输入账本名称", fontSize = 18.sp, color = colors.onSurfaceVariantSummary)
+                                    if (bookName.isEmpty()) Text("输入账本名称", fontSize = 18.sp, color = colors.onSurfaceVariant)
                                     input()
                                 }
                             })
@@ -146,19 +144,19 @@ class BookEditActivity : GlassPage() {
                 LedgerNotice(message, Modifier.padding(horizontal = 16.dp, vertical = 4.dp), error = true)
             } }
             item {
-                Card(modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth()) {
+                LedgerCard(modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth()) {
                     Row(Modifier.fillMaxWidth().padding(start = 18.dp, end = 14.dp, top = 11.dp, bottom = 8.dp),
                         verticalAlignment = Alignment.CenterVertically) {
-                        Text("封面文字", Modifier.weight(1f), fontSize = 17.sp)
+                        Text("封面文字", Modifier.weight(1f), fontSize = 17.sp, color = colors.onSurface)
                         LedgerSegments(listOf("浅色", "深色"), if (darkText) 1 else 0, Modifier.fillMaxWidth(.54f)) { darkText = it == 1 }
                     }
                     Row(Modifier.fillMaxWidth().clickable { focus.clearFocus(); chooseCurrency() }
                         .padding(horizontal = 18.dp, vertical = 17.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text("本位币", fontSize = 17.sp)
+                        Text("本位币", fontSize = 17.sp, color = colors.onSurface)
                         Spacer(Modifier.weight(1f))
                         Text(currencyLabel, Modifier.widthIn(max = 180.dp), fontSize = 15.sp, color = colors.primary,
                             maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Icon(painterResource(R.drawable.ot_arrow), null, Modifier.size(18.dp), tint = colors.onSurfaceVariantSummary)
+                        Icon(painterResource(R.drawable.ot_arrow), null, Modifier.size(18.dp), tint = colors.onSurfaceVariant)
                     }
                     SwitchPreference(title = "隐藏账本", checked = hidden, onCheckedChange = { hidden = it })
                 }

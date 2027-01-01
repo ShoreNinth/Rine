@@ -9,6 +9,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -21,11 +26,6 @@ import androidx.compose.ui.unit.sp
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import dev.shoreninth.rine.R
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.basic.TextButton
-import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 internal class LedgerAction(
     val label: String,
@@ -47,7 +47,7 @@ internal fun Activity.showLedgerActions(
     val content = ComposeView(sheet.context)
     content.setContent {
         LedgerTheme {
-            val colors = MiuixTheme.colorScheme
+            val colors = MaterialTheme.colorScheme
             Column(Modifier.fillMaxWidth().background(colors.surface, RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
                 .navigationBarsPadding().padding(horizontal = 16.dp).padding(bottom = 12.dp)) {
                 Spacer(Modifier.padding(top = 9.dp).align(Alignment.CenterHorizontally).size(36.dp, 4.dp)
@@ -55,45 +55,50 @@ internal fun Activity.showLedgerActions(
                 Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 16.dp),
                     verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text(title, fontSize = 20.sp, fontWeight = FontWeight.SemiBold,
+                        Text(title, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurface,
                             maxLines = 1, overflow = TextOverflow.Ellipsis)
                         if (!subtitle.isNullOrEmpty()) {
                             Text(subtitle, Modifier.padding(top = 4.dp), fontSize = 13.sp,
-                                color = colors.onSurfaceVariantSummary)
+                                color = colors.onSurfaceVariant)
                         }
                     }
                     if (amount != null) Text(amount, Modifier.padding(start = 10.dp), fontSize = 19.sp,
-                        fontWeight = FontWeight.SemiBold, color = amountColor)
+                        fontWeight = FontWeight.SemiBold,
+                        color = if (amountColor == Color.Unspecified) colors.onSurface else amountColor)
                 }
                 Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     actions.groupBy { it.destructive }.forEach { (destructive, group) ->
                         val tint = if (destructive) colors.error else colors.primary
-                        Card {
-                            group.forEach { item ->
-                                Row(Modifier.fillMaxWidth().clickable {
-                                    if (sheet.isShowing) {
-                                        sheet.dismiss()
-                                        item.run()
-                                    }
-                                }.heightIn(min = 54.dp).padding(horizontal = 16.dp, vertical = 8.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                                    Icon(painterResource(item.icon), null, Modifier.size(32.dp)
-                                        .background(tint.copy(alpha = .09f), CircleShape).padding(6.dp), tint = tint)
-                                    Text(item.label, Modifier.weight(1f), fontSize = 16.sp,
-                                        color = if (destructive) tint else colors.onSurface)
-                                    if (item.icon == R.drawable.ot_more) {
-                                        Icon(painterResource(R.drawable.ot_arrow), null, Modifier.size(17.dp),
-                                            tint = colors.onSurfaceVariantSummary)
+                        Surface(shape = RoundedCornerShape(20.dp), color = colors.surfaceContainer) {
+                            Column(Modifier.fillMaxWidth()) {
+                                group.forEach { item ->
+                                    Row(Modifier.fillMaxWidth().clickable {
+                                        if (sheet.isShowing) {
+                                            sheet.dismiss()
+                                            item.run()
+                                        }
+                                    }.heightIn(min = 54.dp).padding(horizontal = 16.dp, vertical = 8.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                                        Icon(painterResource(item.icon), null, Modifier.size(32.dp)
+                                            .background(tint.copy(alpha = .09f), CircleShape).padding(6.dp), tint = tint)
+                                        Text(item.label, Modifier.weight(1f), fontSize = 16.sp,
+                                            color = if (destructive) tint else colors.onSurface)
+                                        if (item.icon == R.drawable.ot_more) {
+                                            Icon(painterResource(R.drawable.ot_arrow), null, Modifier.size(17.dp),
+                                                tint = colors.onSurfaceVariant)
+                                        }
                                     }
                                 }
                             }
                         }
                     }
                 }
-                TextButton(text = getString(R.string.action_cancel), modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
-                    onClick = { sheet.dismiss() })
+                FilledTonalButton(onClick = { sheet.dismiss() },
+                    modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
+                    Text(getString(R.string.action_cancel))
+                }
             }
         }
     }

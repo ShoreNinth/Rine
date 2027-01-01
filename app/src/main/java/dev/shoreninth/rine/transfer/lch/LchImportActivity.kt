@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.lifecycleScope
@@ -29,18 +30,18 @@ import dev.shoreninth.rine.main.MainActivity
 import dev.shoreninth.rine.transfer.ExportImportActivity
 import dev.shoreninth.rine.transfer.backup.LocalBackupStore
 import dev.shoreninth.rine.transfer.import.TableReader
+import dev.shoreninth.rine.ui.ArrowPreference
 import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerCard
+import dev.shoreninth.rine.ui.SmallTitle
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import top.yukonga.miuix.kmp.basic.ButtonDefaults
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.SmallTitle
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.basic.TextButton
-import top.yukonga.miuix.kmp.preference.ArrowPreference
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 
 class LchImportActivity : GlassPage() {
     private var uri: Uri? = null
@@ -91,11 +92,11 @@ class LchImportActivity : GlassPage() {
     @Composable
     override fun Content() {
         val data = preview
-        val colors = MiuixTheme.colorScheme
+        val colors = MaterialTheme.colorScheme
         val group = Modifier.padding(horizontal = 12.dp).padding(bottom = 12.dp)
         Page(getString(dev.shoreninth.rine.R.string.import_lch)) {
             item {
-                Card(Modifier.padding(12.dp)) {
+                LedgerCard(Modifier.padding(12.dp)) {
                     ArrowPreference(title = if (name.isBlank()) "选择备份文件" else "重新选择文件",
                         summary = name.ifBlank { "从本机或云盘选取 .lch 文件" }, enabled = !busy,
                         onClick = { picker.launch(arrayOf("*/*")) })
@@ -111,7 +112,7 @@ class LchImportActivity : GlassPage() {
                                     .semantics { contentDescription = "备份密码" })
                             Text("仅当备份使用了其他密码时需要填写。",
                                 modifier = Modifier.padding(top = 8.dp),
-                                color = colors.onSurfaceVariantSummary, fontSize = 14.sp)
+                                color = colors.onSurfaceVariant, fontSize = 14.sp)
                         }
                     }
                 }
@@ -119,7 +120,7 @@ class LchImportActivity : GlassPage() {
             if (data != null) {
                 item {
                     SmallTitle("将新增 "+ data.books.size + " 个账本，共 " + data.count + " 笔")
-                    Card(group) {
+                    LedgerCard(group) {
                         for ((id, rows) in data.books) {
                             Row(Modifier.fillMaxWidth().padding(16.dp)) {
                                 Text(data.name(id), Modifier.weight(1f))
@@ -127,39 +128,56 @@ class LchImportActivity : GlassPage() {
                             }
                         }
                     }
-                    if (data.deleted > 0) Text("已跳过回收站中的 " + data.deleted + " 笔记录", group.padding(6.dp))
+                    if (data.deleted > 0) {
+                        Text("已跳过回收站中的 " + data.deleted + " 笔记录", group.padding(6.dp),
+                            color = colors.onSurfaceVariant, fontSize = 14.sp)
+                    }
                 }
             }
             item {
                 if (data != null) {
                     Text("账单、分类和关联账户将写入新账本。已有账本会保留。图片、短信、预算和周期规则需另行迁移。",
-                        group.padding(horizontal = 8.dp), color = colors.onSurfaceVariantSummary, fontSize = 14.sp)
+                        group.padding(horizontal = 8.dp), color = colors.onSurfaceVariant, fontSize = 14.sp)
                 }
                 error?.let { Text(it, group.padding(horizontal = 8.dp),
-                    color = if (encrypted && !enterPassword) colors.onSurfaceVariantSummary else colors.error) }
+                    color = if (encrypted && !enterPassword) colors.onSurfaceVariant else colors.error) }
                 if (encrypted && data == null && !busy) {
-                    TextButton(text = "改用小星记账 .xls 导入", modifier = group.fillMaxWidth(),
-                        colors = if (enterPassword) ButtonDefaults.textButtonColors() else ButtonDefaults.textButtonColorsPrimary(),
-                        onClick = {
-                            startActivity(Intent(this@LchImportActivity, ExportImportActivity::class.java)
-                                .putExtra(ExportImportActivity.EXTRA_XLS, true))
-                            finish()
-                        })
+                    val openXls = {
+                        startActivity(Intent(this@LchImportActivity, ExportImportActivity::class.java)
+                            .putExtra(ExportImportActivity.EXTRA_XLS, true))
+                        finish()
+                    }
+                    if (enterPassword) {
+                        FilledTonalButton(onClick = openXls, modifier = group.fillMaxWidth()) {
+                            Text("改用小星记账 .xls 导入")
+                        }
+                    } else {
+                        Button(onClick = openXls, modifier = group.fillMaxWidth()) {
+                            Text("改用小星记账 .xls 导入")
+                        }
+                    }
                     if (!enterPassword) {
-                        TextButton(text = "我有备份密码", modifier = group.fillMaxWidth(), onClick = {
+                        FilledTonalButton(onClick = {
                             error = null
                             enterPassword = true
-                        })
+                        }, modifier = group.fillMaxWidth()) {
+                            Text("我有备份密码")
+                        }
                     }
                 }
                 if (name.isNotBlank() && (busy || data != null || !encrypted || enterPassword)) {
-                    TextButton(text = when {
-                        busy && data != null -> "正在导入…"
-                        busy -> "正在读取…"
-                        data == null -> "读取并预览"
-                        else -> "确认导入 " + data.count + " 笔"
-                    }, modifier = group.fillMaxWidth(), enabled = !busy && (data != null || !enterPassword || password.text.isNotEmpty()),
-                        colors = ButtonDefaults.textButtonColorsPrimary(), onClick = { submit(data) })
+                    Button(
+                        onClick = { submit(data) },
+                        modifier = group.fillMaxWidth(),
+                        enabled = !busy && (data != null || !enterPassword || password.text.isNotEmpty())
+                    ) {
+                        Text(when {
+                            busy && data != null -> "正在导入…"
+                            busy -> "正在读取…"
+                            data == null -> "读取并预览"
+                            else -> "确认导入 " + data.count + " 笔"
+                        }, fontWeight = FontWeight.SemiBold)
+                    }
                 }
             }
         }

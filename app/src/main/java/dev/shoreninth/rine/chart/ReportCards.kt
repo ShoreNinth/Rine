@@ -27,10 +27,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.core.util.AmountUtils
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.Text
 import java.util.Locale
 import kotlin.math.abs
 
@@ -43,8 +44,9 @@ internal fun DetailLegend(rows: List<Pair<String, String>>, palette: IntArray) {
         rows.forEachIndexed { index, (name, label) ->
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
                 Spacer(Modifier.size(8.dp).background(Color(palette[index]), CircleShape))
-                Text(name, Modifier.weight(1f), fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(label, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                Text(name, Modifier.weight(1f), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(label, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Medium)
             }
         }
     }
@@ -58,7 +60,7 @@ internal fun DetailTrend(labels: List<String>, series: List<TrendSeries>, hidden
                 series.forEach { line ->
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                         Spacer(Modifier.size(8.dp).background(line.color, CircleShape))
-                        Text(line.name, fontSize = 13.sp)
+                        Text(line.name, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)
                     }
                 }
             }
@@ -71,13 +73,13 @@ internal fun DetailTrend(labels: List<String>, series: List<TrendSeries>, hidden
 @Composable
 private fun ReportCard(content: @Composable ColumnScope.() -> Unit) {
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp))
-        .background(colorResource(R.color.md_theme_surfaceContainerLow)).padding(vertical = 10.dp), content = content)
+        .background(MaterialTheme.colorScheme.surfaceContainerLow).padding(vertical = 10.dp), content = content)
 }
 
 @Composable
 private fun DimensionTabs(options: List<ChartDimension>, selected: ChartDimension, onSelect: (ChartDimension) -> Unit) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp).clip(CircleShape)
-        .background(colorResource(R.color.md_theme_surfaceContainer)).padding(3.dp).selectableGroup()) {
+        .background(MaterialTheme.colorScheme.surfaceContainer).padding(3.dp).selectableGroup()) {
         options.forEach { item ->
             val label = when (item) {
                 ChartDimension.ITEM_TYPE -> R.string.detail_select_item_type
@@ -88,12 +90,12 @@ private fun DimensionTabs(options: List<ChartDimension>, selected: ChartDimensio
                 ChartDimension.ACCOUNT -> R.string.menu_account
             }
             val active = item == selected
-            val background = if (active) colorResource(R.color.md_theme_surfaceContainerLow) else Color.Transparent
+            val background = if (active) MaterialTheme.colorScheme.surfaceContainerLow else Color.Transparent
             Box(Modifier.weight(1f).heightIn(min = 32.dp).clip(CircleShape).background(background)
                 .selectable(active, role = Role.Tab) { onSelect(item) }, Alignment.Center) {
                 Text(stringResource(label), fontSize = 14.sp, maxLines = 1,
                     fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
-                    color = colorResource(if (active) R.color.md_theme_primary else R.color.md_theme_onSurfaceVariant))
+                    color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
@@ -101,7 +103,7 @@ private fun DimensionTabs(options: List<ChartDimension>, selected: ChartDimensio
 
 @Composable
 internal fun ReportRing(slices: List<PieSlice>, palette: IntArray, modifier: Modifier) {
-    val track = colorResource(R.color.md_theme_surfaceContainerHigh)
+    val track = MaterialTheme.colorScheme.surfaceContainerHigh
     val total = slices.sumOf { it.amount }
     Canvas(modifier) {
         val thickness = size.minDimension * .116f
@@ -140,9 +142,9 @@ internal fun FlowReport(
             Box(Modifier.fillMaxWidth(.36f).wrapContentWidth().widthIn(max = 124.dp).aspectRatio(1f), Alignment.Center) {
                 ReportRing(slices, palette, Modifier.fillMaxSize())
                 Column(Modifier.fillMaxWidth(.66f), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("总$title", fontSize = 12.sp, color = colorResource(R.color.md_theme_onSurfaceVariant))
+                    Text("总$title", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     BasicText(reportMoney(total, hidden), maxLines = 1,
-                        style = TextStyle(color = colorResource(R.color.md_theme_onSurface), fontWeight = FontWeight.SemiBold),
+                        style = TextStyle(color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.SemiBold),
                         autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 19.sp))
                 }
             }
@@ -153,8 +155,8 @@ internal fun FlowReport(
                         daily == null -> "共 $count 笔"
                         else -> "共 $count 笔  ·  日均 " + reportMoney(daily, hidden)
                     }
-                    Text(summary, Modifier.weight(1f), fontSize = 12.sp, color = colorResource(R.color.md_theme_onSurfaceVariant))
-                    Icon(painterResource(R.drawable.ot_arrow), null, Modifier.size(15.dp), tint = colorResource(R.color.md_theme_onSurfaceVariant))
+                    Text(summary, Modifier.weight(1f), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Icon(painterResource(R.drawable.ot_arrow), null, Modifier.size(15.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 slices.forEachIndexed { index, slice ->
                     val fraction = slice.amount / total
@@ -162,10 +164,11 @@ internal fun FlowReport(
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                         Spacer(Modifier.size(8.dp).background(Color(palette[index]), CircleShape))
-                        Text(slice.name, Modifier.weight(1f), fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text(percent, fontSize = 11.sp, color = colorResource(R.color.md_theme_onSurfaceVariant))
+                        Text(slice.name, Modifier.weight(1f), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(percent, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         BasicText(reportMoney(slice.amount, hidden), Modifier.widthIn(max = 72.dp), maxLines = 1,
-                            style = TextStyle(color = colorResource(R.color.md_theme_onSurface), fontWeight = FontWeight.Medium),
+                            style = TextStyle(color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Medium),
                             autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 14.sp))
                     }
                 }
@@ -202,13 +205,13 @@ internal fun BalanceReport(
             rows.forEach { (label, amount, color) ->
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text(stringResource(label), fontSize = 13.sp)
+                    Text(stringResource(label), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)
                     Box(Modifier.weight(1f).height(9.dp).clip(CircleShape).background(color.copy(alpha = .12f))) {
                         if (peak > 0) Spacer(Modifier.fillMaxHeight().fillMaxWidth((abs(amount) / peak).toFloat()).background(color, CircleShape))
                     }
                     Box(Modifier.width(86.dp), Alignment.CenterEnd) {
                         BasicText(reportMoney(amount, hidden), maxLines = 1,
-                            style = TextStyle(color = colorResource(R.color.md_theme_onSurface), fontWeight = FontWeight.Medium),
+                            style = TextStyle(color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Medium),
                             autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 14.sp))
                     }
                 }
@@ -222,10 +225,10 @@ internal fun BalanceReport(
 @Composable
 private fun SectionTitle(title: String, note: String) {
     Row(Modifier.fillMaxWidth().padding(vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(title, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+        Text(title, fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.weight(1f))
-        Text(note, fontSize = 12.sp, color = colorResource(R.color.md_theme_onSurfaceVariant))
-        Icon(painterResource(R.drawable.ot_arrow), null, Modifier.size(16.dp), tint = colorResource(R.color.md_theme_onSurfaceVariant))
+        Text(note, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Icon(painterResource(R.drawable.ot_arrow), null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -235,7 +238,7 @@ private fun TrendSection(title: String, trend: List<TrendPoint>, series: TrendSe
     val total = series.values.sum()
     val average = if (averageMonths != null && total > 0) total / averageMonths else null
     Column(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp)) {
-        Spacer(Modifier.fillMaxWidth().height(1.dp).background(colorResource(R.color.md_theme_surfaceContainer)))
+        Spacer(Modifier.fillMaxWidth().height(1.dp).background(MaterialTheme.colorScheme.surfaceContainer))
         Spacer(Modifier.height(5.dp))
         SectionTitle(title, if (average == null) "" else stringResource(R.string.chart_avg, reportMoney(average, hidden)))
         TrendPlot(trend.map { "${it.month + 1}月" }, listOf(series), hidden, average, Modifier.fillMaxWidth().height(118.dp))

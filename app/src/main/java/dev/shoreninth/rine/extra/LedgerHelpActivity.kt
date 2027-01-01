@@ -7,10 +7,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import dev.shoreninth.rine.main.entry.DetailCreateActivity
 import dev.shoreninth.rine.transfer.TransferEntry
+import dev.shoreninth.rine.ui.ArrowPreference
 import dev.shoreninth.rine.ui.GlassPage
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.SmallTitle
-import top.yukonga.miuix.kmp.preference.ArrowPreference
+import dev.shoreninth.rine.ui.LedgerCard
+import dev.shoreninth.rine.ui.SmallTitle
 
 class LedgerHelpActivity : GlassPage() {
     @Composable
@@ -19,7 +19,7 @@ class LedgerHelpActivity : GlassPage() {
         Page("使用帮助") {
             item {
                 SmallTitle("Rine")
-                Card(group) {
+                LedgerCard(group) {
                     ArrowPreference(title = "记一笔",
                         summary = "点首页的加号，选择收支类型和分类，输入金额后保存。点左上角账本名可切换账本。",
                         onClick = { startActivity(Intent(this@LedgerHelpActivity, DetailCreateActivity::class.java)) })
@@ -27,7 +27,7 @@ class LedgerHelpActivity : GlassPage() {
             }
             item {
                 SmallTitle("迁移账单")
-                Card(group) {
+                LedgerCard(group) {
                     ArrowPreference(title = "导入 .lch 备份",
                         summary = "打开「账单导入」，选择 .lch 备份后会自动解密并预览。核对账本和笔数后确认导入。",
                         onClick = { TransferEntry.openImport(this@LedgerHelpActivity) })
@@ -38,7 +38,7 @@ class LedgerHelpActivity : GlassPage() {
             }
             item {
                 SmallTitle("数据管理")
-                Card(group) {
+                LedgerCard(group) {
                     ArrowPreference(title = "备份与恢复",
                         summary = "点「立即备份」保存 Rine 数据。换机前将备份复制到新设备，或在两台设备上设置同一云盘。",
                         onClick = { TransferEntry.openBackup(this@LedgerHelpActivity) })

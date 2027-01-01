@@ -69,19 +69,12 @@ kotlin {
     }
 }
 
-val miuixVersion = "0.9.5-rc06"
-
 dependencies {
     implementation("org.jetbrains.kotlin:kotlin-stdlib:2.5.0")
     implementation("androidx.compose.foundation:foundation:1.13.0")
     implementation("androidx.compose.material3:material3:1.5.0")
     implementation("androidx.compose.material:material-icons-extended:1.7.8")
     implementation("androidx.activity:activity-compose:1.12.4")
-    implementation("top.yukonga.miuix.kmp:miuix-glass-android:$miuixVersion")
-    implementation("top.yukonga.miuix.kmp:miuix-preference-android:$miuixVersion")
-    implementation("top.yukonga.miuix.kmp:miuix-icons-symbol-android:$miuixVersion")
-    implementation("io.github.kyant0:backdrop:2.0.1")
-    implementation("io.github.kyant0:shapes:1.2.1")
     implementation("net.lingala.zip4j:zip4j:2.11.5")
     testImplementation("junit:junit:4.13.2")
     implementation("androidx.room:room-runtime:2.8.5")

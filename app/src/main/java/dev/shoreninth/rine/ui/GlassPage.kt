@@ -1,48 +1,57 @@
 package dev.shoreninth.rine.ui
 
 import android.content.Context
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.compose.foundation.layout.Box
+import com.google.android.material.color.DynamicColors
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LargeFlexibleTopAppBar
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import dev.shoreninth.rine.R
+import dev.shoreninth.rine.core.Settings
 import dev.shoreninth.rine.core.util.FontScaleHelper
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
-import top.yukonga.miuix.kmp.basic.Scaffold
-import top.yukonga.miuix.kmp.basic.ScrollBehavior
-import top.yukonga.miuix.kmp.blur.Backdrop
-import top.yukonga.miuix.kmp.blur.layerBackdrop
-import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
-import top.yukonga.miuix.kmp.glass.GlassIconButton
-import top.yukonga.miuix.kmp.glass.GlassTopAppBar
-import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.symbol.ChevronBackward
-import top.yukonga.miuix.kmp.material.isRuntimeShaderSupported
-import top.yukonga.miuix.kmp.symbol.rememberSymbolPainter
-import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.utils.overScrollVertical
 
+/**
+ * Compose 页面骨架（Material 3 Expressive）。
+ *
+ * 类名沿用历史 `GlassPage`，不再依赖 Miuix / Kyant 的玻璃与模糊能力：
+ * 顶部为大标题折叠栏（[LargeFlexibleTopAppBar]）或普通小标题栏（[TopAppBar]），
+ * 底部操作区由 [Scaffold] 负责 inset 分发。
+ */
 abstract class GlassPage : AppCompatActivity() {
     override fun attachBaseContext(newBase: Context) = super.attachBaseContext(FontScaleHelper.wrap(newBase))
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && Settings.get(this).dynamicTheme) {
+            DynamicColors.applyToActivityIfAvailable(this)
+        }
         enableEdgeToEdge()
         setContent { LedgerTheme { Content() } }
     }
@@ -50,37 +59,49 @@ abstract class GlassPage : AppCompatActivity() {
     @Composable
     protected abstract fun Content()
 
+    /** 可滚动的 Lazy 列表页：大标题会随内容滚动折叠。 */
     @Composable
     protected fun Page(
         title: String,
         actions: @Composable RowScope.() -> Unit = {},
         bottomBar: @Composable () -> Unit = {},
-        content: LazyListScope.(Backdrop?) -> Unit
+        content: LazyListScope.() -> Unit
     ) {
-        PageLayout(title, actions, bottomBar) { padding, behavior, backdrop ->
-            val onOffsetChanged: (Float) -> Unit = remember(behavior) {
-                { behavior.state.overscrollOffset = it }
-            }
+        val behavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+        PageLayout(
+            topBar = { LargeTopBar(title, actions, behavior) },
+            bottomBar = bottomBar
+        ) { padding ->
             LazyColumn(
-                modifier = Modifier.fillMaxSize().imePadding()
-                    .overScrollVertical(onOffsetChanged = onOffsetChanged)
+                modifier = Modifier.fillMaxSize()
+                    .consumeWindowInsets(padding)
+                    .imePadding()
                     .nestedScroll(behavior.nestedScrollConnection),
-                contentPadding = padding, overscrollEffect = null
-            ) { content(backdrop) }
+                contentPadding = padding
+            ) { content() }
         }
     }
 
-    /** RecyclerView 自己处理滚动与拖动排序，避免外层滚动容器拦截手势。 */
+    /**
+     * 由 Android View / RecyclerView 自己处理滚动与拖动排序的页面：
+     * 内层不产生 Compose 嵌套滚动事件，因此使用固定的小标题栏，避免大标题长期占位。
+     */
     @Composable
     protected fun ListPage(
         title: String,
         actions: @Composable RowScope.() -> Unit = {},
         content: @Composable ColumnScope.() -> Unit
     ) {
-        PageLayout(title, actions, {}) { padding, behavior, _ ->
+        PageLayout(
+            topBar = { SmallTopBar(title, actions) },
+            bottomBar = {}
+        ) { padding ->
             Column(
-                modifier = Modifier.fillMaxSize().imePadding().nestedScroll(behavior.nestedScrollConnection)
-                    .padding(padding).padding(horizontal = 12.dp, vertical = 10.dp),
+                modifier = Modifier.fillMaxSize()
+                    .consumeWindowInsets(padding)
+                    .imePadding()
+                    .padding(padding)
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
                 content = content
             )
         }
@@ -88,34 +109,57 @@ abstract class GlassPage : AppCompatActivity() {
 
     @Composable
     private fun PageLayout(
+        topBar: @Composable () -> Unit,
+        bottomBar: @Composable () -> Unit,
+        content: @Composable (PaddingValues) -> Unit
+    ) {
+        Scaffold(
+            topBar = topBar,
+            bottomBar = bottomBar,
+            content = content
+        )
+    }
+
+    @Composable
+    private fun LargeTopBar(
         title: String,
         actions: @Composable RowScope.() -> Unit,
-        bottomBar: @Composable () -> Unit,
-        content: @Composable (PaddingValues, ScrollBehavior, Backdrop?) -> Unit
+        scrollBehavior: TopAppBarScrollBehavior
     ) {
-        val behavior = MiuixScrollBehavior()
-        val backdrop = if (isRuntimeShaderSupported()) {
-            rememberLayerBackdrop(backgroundColor = MiuixTheme.colorScheme.surface)
-        } else null
-        Scaffold(bottomBar = bottomBar, topBar = {
-            GlassTopAppBar(
-                title = title,
-                backdrop = backdrop,
-                progressiveBlur = backdrop != null,
-                scrollBehavior = behavior,
-                actions = actions,
-                navigationIcon = {
-                    GlassIconButton(onClick = { onBackPressedDispatcher.onBackPressed() }) {
-                        Icon(painter = rememberSymbolPainter(MiuixIcons.Symbol.ChevronBackward),
-                            contentDescription = "返回", modifier = Modifier.size(28.dp),
-                            tint = MiuixTheme.colorScheme.onSurface)
-                    }
-                }
+        LargeFlexibleTopAppBar(
+            title = { BarTitle(title) },
+            navigationIcon = { BackButton() },
+            actions = actions,
+            scrollBehavior = scrollBehavior
+        )
+    }
+
+    @Composable
+    private fun SmallTopBar(
+        title: String,
+        actions: @Composable RowScope.() -> Unit
+    ) {
+        TopAppBar(
+            title = { BarTitle(title) },
+            navigationIcon = { BackButton() },
+            actions = actions
+        )
+    }
+
+    @Composable
+    private fun BarTitle(title: String) {
+        Text(text = title, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+
+    @Composable
+    private fun BackButton() {
+        IconButton(onClick = { onBackPressedDispatcher.onBackPressed() }) {
+            Icon(
+                painter = painterResource(R.drawable.ot_back),
+                contentDescription = "返回",
+                modifier = Modifier.size(24.dp),
+                tint = MaterialTheme.colorScheme.onSurface
             )
-        }) { padding ->
-            Box(if (backdrop != null) Modifier.layerBackdrop(backdrop) else Modifier) {
-                content(padding, behavior, backdrop)
-            }
         }
     }
 }

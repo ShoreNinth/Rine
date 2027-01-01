@@ -24,14 +24,14 @@ import dev.shoreninth.rine.core.Settings
 import dev.shoreninth.rine.core.util.AppLog
 import dev.shoreninth.rine.core.util.UpdateChecker
 import dev.shoreninth.rine.extra.HelpActivity
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import dev.shoreninth.rine.ui.ArrowPreference
 import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerCard
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.preference.ArrowPreference
-import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 class AboutActivity : GlassPage() {
     private val settings by lazy { Settings.get(this) }
@@ -39,7 +39,7 @@ class AboutActivity : GlassPage() {
 
     @Composable
     override fun Content() {
-        val colors = MiuixTheme.colorScheme
+        val colors = MaterialTheme.colorScheme
         var logging by remember { mutableStateOf(settings.writeLog) }
         var checking by remember { mutableStateOf(false) }
         val scope = rememberCoroutineScope()
@@ -60,14 +60,14 @@ class AboutActivity : GlassPage() {
                                 }
                             }
                         ))
-                    Text("Rine", Modifier.padding(top = 16.dp),
+                    Text("Rine", Modifier.padding(top = 16.dp), color = colors.onSurface,
                         fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
                     Text("版本 " + BuildConfig.VERSION_NAME + " (" + BuildConfig.VERSION_CODE + ")",
-                        Modifier.padding(top = 6.dp), color = colors.onSurfaceVariantSummary, fontSize = 15.sp)
+                        Modifier.padding(top = 6.dp), color = colors.onSurfaceVariant, fontSize = 15.sp)
                 }
             }
             item {
-                Card(group) {
+                LedgerCard(group) {
                     ArrowPreference(
                         title = getString(R.string.setting_update_check),
                         summary = if (checking) getString(R.string.setting_update_checking) else null,
@@ -93,12 +93,12 @@ class AboutActivity : GlassPage() {
                     val tail by produceState("") {
                         value = withContext(Dispatchers.IO) { AppLog.tail(applicationContext) }
                     }
-                    Card(group) {
+                    LedgerCard(group) {
                         ArrowPreference(title = "关闭日志输出", onClick = {
                             setLogging(false)
                             logging = false
                         })
-                        if (tail.isNotBlank()) Text(tail, Modifier.padding(16.dp), fontSize = 13.sp)
+                        if (tail.isNotBlank()) Text(tail, Modifier.padding(16.dp), fontSize = 13.sp, color = colors.onSurfaceVariant)
                     }
                 }
             }

@@ -32,10 +32,9 @@ import dev.shoreninth.rine.detail.DetailFormat
 import dev.shoreninth.rine.detail.DetailListActivity
 import dev.shoreninth.rine.ui.*
 import kotlinx.coroutines.launch
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.basic.TextButton
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 
 /** 预览和已保存分期共用一份期次数据。金额修改先在预览里汇总，确认后再交给创建页。 */
 class InstallmentDetailActivity : GlassPage() {
@@ -80,7 +79,7 @@ class InstallmentDetailActivity : GlassPage() {
 
     @Composable
     override fun Content() {
-        val colors = MiuixTheme.colorScheme
+        val colors = MaterialTheme.colorScheme
         val entries = items.toList()
         Page(getString(R.string.cycle_installment_detail), actions = {
             if (!preview && cycle != null) RoundAction(R.drawable.ot_edit, "编辑分期") {
@@ -91,10 +90,11 @@ class InstallmentDetailActivity : GlassPage() {
         }) {
             if (entries.isEmpty()) return@Page
             item {
-                Card(modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth()) {
+                LedgerCard(modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth()) {
                     Column(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 16.dp)) {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Text(if (repay) "账单分期" else "消费分期", fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
+                            Text(if (repay) "账单分期" else "消费分期", fontWeight = FontWeight.SemiBold,
+                                fontSize = 17.sp, color = colors.onSurface)
                             Spacer(Modifier.weight(1f))
                             Text("共 " + entries.size + " 期", color = colors.primary, fontSize = 14.sp)
                         }
@@ -103,12 +103,16 @@ class InstallmentDetailActivity : GlassPage() {
                             Totals("已入账", entries.take(addCount))
                             Totals("未入账", entries.drop(addCount))
                             Row(Modifier.fillMaxWidth().padding(top = 15.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                TextButton("查看明细", onClick = {
+                                FilledTonalButton(onClick = {
                                     DetailListActivity.startForCycle(this@InstallmentDetailActivity, cycleId, installment = true)
-                                }, modifier = Modifier.weight(1f))
+                                }, modifier = Modifier.weight(1f)) {
+                                    Text("查看明细")
+                                }
                                 val current = cycle
                                 if (current != null && !CycleSchedule.isFinished(current)) {
-                                    TextButton("提前结清", onClick = ::confirmRepay, modifier = Modifier.weight(1f))
+                                    FilledTonalButton(onClick = ::confirmRepay, modifier = Modifier.weight(1f)) {
+                                        Text("提前结清")
+                                    }
                                 }
                             }
                         }
@@ -135,16 +139,17 @@ class InstallmentDetailActivity : GlassPage() {
                     .clip(RoundedCornerShape(19.dp)).background(colors.surfaceContainer).then(click)
                     .padding(horizontal = 16.dp, vertical = 12.dp)) {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Text("第 " + (index + 1) + " 期", fontSize = 16.sp, fontWeight = FontWeight.Medium)
+                        Text("第 " + (index + 1) + " 期", fontSize = 16.sp, fontWeight = FontWeight.Medium,
+                            color = colors.onSurface)
                         if (status.isNotEmpty()) Text(status, Modifier.padding(start = 8.dp), fontSize = 12.sp,
-                            color = if (posted || entry.hasCustom) colors.primary else colors.onSurfaceVariantSummary)
+                            color = if (posted || entry.hasCustom) colors.primary else colors.onSurfaceVariant)
                         AmountLabel("-" + money(entry.total), Modifier.weight(1f).padding(start = 8.dp), 18.sp, color, TextAlign.End)
                     }
                     Row(Modifier.fillMaxWidth().padding(top = 4.dp)) {
-                        Text(ExtraUi.dateText(entry.time), fontSize = 13.sp, color = colors.onSurfaceVariantSummary)
+                        Text(ExtraUi.dateText(entry.time), fontSize = 13.sp, color = colors.onSurfaceVariant)
                         val fee = if (entry.handlingFee > 0) "手续费 " + money(entry.handlingFee) else "无手续费"
                         Text("本金 " + money(entry.amount) + "  ·  " + fee, Modifier.weight(1f).padding(start = 6.dp),
-                            textAlign = TextAlign.End, fontSize = 13.sp, color = colors.onSurfaceVariantSummary)
+                            textAlign = TextAlign.End, fontSize = 13.sp, color = colors.onSurfaceVariant)
                     }
                 }
             }
@@ -154,7 +159,7 @@ class InstallmentDetailActivity : GlassPage() {
 
     @Composable
     private fun Totals(label: String, entries: List<InstallmentItem>) {
-        val colors = MiuixTheme.colorScheme
+        val colors = MaterialTheme.colorScheme
         val principal = ExtraRounding.round(entries.sumOf { it.amount })
         val fee = ExtraRounding.round(entries.sumOf { it.handlingFee })
         Row(Modifier.fillMaxWidth().padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -167,7 +172,7 @@ class InstallmentDetailActivity : GlassPage() {
     @Composable
     private fun RowScope.Metric(label: String, value: Double, tint: Color) {
         Column(Modifier.weight(1f)) {
-            Text(label, color = MiuixTheme.colorScheme.onSurfaceVariantSummary, fontSize = 13.sp)
+            Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
             AmountLabel(money(value), Modifier.fillMaxWidth().padding(top = 4.dp), 21.sp, tint)
         }
     }
@@ -201,7 +206,7 @@ class InstallmentDetailActivity : GlassPage() {
                     MoneyField("本金", principal) { principal = it }
                     MoneyField("手续费", fee) { fee = it }
                     if (amount == null || charge == null) {
-                        Text("请输入有效的本金和手续费", color = MiuixTheme.colorScheme.error)
+                        Text("请输入有效的本金和手续费", color = MaterialTheme.colorScheme.error)
                     }
                 }
                 PickerConfirm("保存本期") {

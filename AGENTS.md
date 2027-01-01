@@ -6,7 +6,7 @@
 
 Rine（`dev.shoreninth.rine`，原 OenTap / 一点记）是一个以本地优先的 Android 个人财务与记账应用，主要使用 Kotlin 编写。其特性包括：
 - 多账本、多币种记账（支出、收入、转账、借入/借出、系统/退款/分期条目）
-- 混合 UI：**Jetpack Compose + Miuix Glass / Liquid Glass Backdrop** 与 **Android Views / ViewBinding** 并存
+- 混合 UI：**Jetpack Compose + Material 3 Expressive（material3 1.5.0）** 与 **Android Views / ViewBinding** 并存（Phase 1 已完成并通过构建验收：Miuix 与 Kyant 依赖已移除）
 - 通过 **Room SQLite**（`xxjz.db`）进行本地持久化
 - 通过 AccessibilityService、NotificationListenerService 和短信解析实现**自动记账**，配有悬浮/Activity 确认面板和草稿箱
 - **语音记账**、**预算与周期循环**、**报销与预收入/预支出**、**图表/报表**，以及 **Android / MIUI 桌面小组件**
@@ -46,10 +46,10 @@ Rine（`dev.shoreninth.rine`，原 OenTap / 一点记）是一个以本地优先
 | --- | --- |
 | `app` | `App`（`Application` 子类）：初始化夜间模式、全局 `WidgetConfig` 标志、`AmountTextView` 字体、缓存（`MemberNamesCache`、`LocationAddressCache`）以及到期通知 |
 | `startup` | `StartupActivity`：写入默认数据库数据与币种、修复导入的账户、运行周期调度器、设置自动备份、处理应用锁（密码/手势/生物识别），然后启动 `MainActivity` |
-| `main` | `MainActivity`（3 个标签页的 `ViewPager2`：首页 / 账户 / 图表 + Compose Liquid Glass 底部导航 + 抽屉），`HomeFragment`，以及 `main/entry/`（`DetailCreateActivity`、`DetailCreateFragment`、分类/账户选择器） |
+| `main` | `MainActivity`（3 个标签页的 `ViewPager2`：首页 / 账户 / 图表 + MD3 `NavigationBar` 底部导航 + 抽屉），`HomeFragment`，以及 `main/entry/`（`DetailCreateActivity`、`DetailCreateFragment`、分类/账户选择器） |
 | `data` | `AppDatabase`（`xxjz.db`）、`DefaultData`、`Converters`、`dao/`、`entity/` 和 `repo/`（`LedgerRepository`、`EntryRepository`） |
 | `core` | `Settings`（全局 `SharedPreferences`）、`AppShortcuts`、`base/`（`BaseActivity`、`XxActivity`、`XxSettingActivity`、`XxFragment`）、`util/`、`widget/`、`view/`、`webview/` |
-| `ui` | Compose UI 系统：`GlassPage` 基础 Activity、`LedgerTheme`（Miuix）、共享 Compose 组件（`LedgerUi`、`LedgerForm`、`LedgerList`、`LedgerActionSheet`、`HomeCards` 等），以及 `ui/glass/`（Liquid Glass 组件） |
+| `ui` | Compose UI 系统：`GlassPage` 基础 Activity（MD3E 顶栏骨架）、`LedgerTheme`（MD3E）、`LedgerPreference`（M3 版偏好组件）、共享 Compose 组件（`LedgerUi`、`LedgerForm`、`LedgerPicker`、`LedgerSegments`、`LedgerList`、`LedgerActionSheet`、`LedgerNotice`、`EntryInputs`、`EntryCharges`、`HomeCards`、`LedgerMenu`、`ChoicePanel` 等）；原 `ui/glass/` 已删除 |
 | `detail` | 交易列表、分组、格式化、可见性过滤、批量编辑、回收站、`detail/search/`、`detail/extra/`（退款、拆分、分期、家庭卡） |
 | `account` | 账户概览（`AccountFragment`）、账户详情、创建/编辑、银行/类型选择、`AccountRepository` |
 | `chart` | 报表（`ChartFragment`、`ChartListActivity`、`TrendPlot`、`ReportCards`、周期/汇总/类型选择器），使用 MPAndroidChart + Compose |
@@ -89,12 +89,22 @@ Rine（`dev.shoreninth.rine`，原 OenTap / 一点记）是一个以本地优先
 - **响应式刷新**：`MainActivity` 观察 `AppDatabase.invalidationTracker.createFlow("detail")`，以对处于 resumed 状态的 `XxFragment` 调用 `onShow()`，并监听 `BackupManager.ACTION_DATA_RESTORED`，在恢复后 `recreate()`。
 
 ### UI 层（Compose + XML 混合）
-- **Compose 页面**继承 `GlassPage`（`ui/GlassPage.kt`），使用 `LedgerTheme`（包装 `MiuixTheme`），并将 `rememberLayerBackdrop` / `GlassTopAppBar` 渐进模糊置于 `isRuntimeShaderSupported()` 保护之下。
+- **Compose 页面**继承 `GlassPage`（`ui/GlassPage.kt`，类名沿用历史名称）。`LedgerTheme` 提供 MD3E 主题：`MaterialExpressiveTheme` + `MotionScheme.expressive()` + `dynamicLight/DarkColorScheme`（SDK < 31 回退 `lightColorScheme()`/`darkColorScheme()`），并在 `onCreate` 中 `enableEdgeToEdge()`。
+  - `Page(title, actions, bottomBar) { ... }`：`LargeFlexibleTopAppBar` + `exitUntilCollapsedScrollBehavior` + `nestedScroll`，内容 lambda 为 `LazyListScope`，顶部栏随内容折叠。
+  - `ListPage(title, actions) { ... }`：用于由 Android View / RecyclerView 自己处理滚动的页面，使用固定小 `TopAppBar`，内容 lambda 为 `ColumnScope`。
+  - `Page` 内容 lambda 不再有 `Backdrop?` 参数；不要再引入 Miuix / Kyant backdrop。
+- **共享 Compose 组件约定**：
+  - 偏好类组件统一用 `ui/LedgerPreference.kt`：`LedgerCard`、`SmallTitle`、`BasicComponent`、`ArrowPreference`、`SwitchPreference`、`WindowDropdownPreference`（参数名对齐原 Miuix 组件，内部为 M3，`WindowDropdownPreference` 用 `DropdownMenu`）。
+  - 分段选择统一用 `LedgerSegments`（`ui/LedgerSegments.kt`，已为 public）：胶囊指示块 + `selectable(Role.Tab)`，替代原 `GlassSegmentedTabRow`。
+  - 弹窗：Compose 内用 M3 `ModalBottomSheet`（需 `@OptIn(ExperimentalMaterial3Api::class)`）/ `AlertDialog`；`Context` 扩展 `showLedgerMessage` / `confirmWithOption` 用 `MaterialAlertDialogBuilder`。
+  - 颜色：用 `MaterialTheme.colorScheme`；原 `MiuixTheme.colorScheme.onSurfaceVariantSummary` 映射为 `onSurfaceVariant`。M3 `Text` 默认取 `LocalContentColor`（不是 Miuix 默认色），迁移后的 `Text` 应显式传 `color = colors.onSurface` / `onSurfaceVariant`（在 `LedgerCard` 的 `Surface` 内可继承但建议显式）。
+  - 底部导航：`MainActivity` 的 `NavigationBar` 传 `windowInsets = WindowInsets(0, 0, 0, 0)` 避免双倍底部留白；加号为 64dp 圆形 `Surface` + `combinedClickable`（保留点击/长按）。
+  - 由 XML 页面内嵌 Compose 时继续用 `View.ledgerContent { ... }`（`ui/LedgerUi.kt`），它内部已包 `LedgerTheme`。
 - **XML/ViewBinding 页面**继承 `BaseActivity`、`XxActivity`、`XxSettingActivity` 或 `XxFragment<VB>`。
   - `BaseActivity` 中的生命周期顺序：`initTheme` → `initContentView` → `initStatusBar` → `initView` → `initActionBar`。
   - **Insets 陷阱**：`XxActivity` 和 `XxSettingActivity` 已在 `AppBarLayout` 上设置 `fitsSystemWindows="true"`。不要给内部内容容器添加重复的顶部状态栏 padding。
 - **字体缩放**：每个 `Activity`（包括 `GlassPage`、`BaseActivity`、`MainActivity`、`StartupActivity`）都用 `FontScaleHelper.wrap(newBase)` 包装 `attachBaseContext`。
-- **署名**：`ui/glass/` 改编自 Kyant0 的 `Backdrop` / `Shapes` 的 Apache-2.0 代码；请保留 `NOTICE` 不变。
+- **署名**：`ui/glass/`（改编自 Kyant0 的 `Backdrop` / `Shapes` 的 Apache-2.0 代码）已在 Phase 1 删除；`NOTICE` 与 `LICENSE` 请保留。
 
 ### 依赖边界（MD3E 演进，Phase 0 决策）
 
@@ -103,15 +113,24 @@ Rine（`dev.shoreninth.rine`，原 OenTap / 一点记）是一个以本地优先
 - **MD3E 基础依赖（已引入，Phase 0）**：
   - `androidx.compose.material3:material3:1.5.0`（含 `MaterialExpressiveTheme`、`MotionScheme`、`MaterialShapes` 等 Expressive API），与项目现有 `foundation:1.13.0` 对齐；**不要**升到 `1.6.0-alpha*`，那会把 Compose 基线拖到 `1.14.0-alpha*`。
   - `androidx.compose.material:material-icons-extended:1.7.8`（官方已冻结在该版本，仅提供 `ImageVector` 图标，可继续使用）。
-- **计划移除（设计语言 / 老旧 UI，Phase 1–2 清理，不要再新增引用）**：
-  - `top.yukonga.miuix.*`（`miuix-glass`、`miuix-preference`、`miuix-icons-symbol`）
-  - `io.github.kyant0:backdrop`、`io.github.kyant0:shapes`
+- **已移除（Phase 1 完成，不要再引入）**：
+  - `top.yukonga.miuix.*`（`miuix-glass`、`miuix-preference`、`miuix-icons-symbol`）——全仓已无引用，依赖已从 `app/build.gradle.kts` 删除
+  - `io.github.kyant0:backdrop`、`io.github.kyant0:shapes`——全仓已无引用，依赖已删除（`NOTICE` 署名保留）
+- **计划移除（老旧 UI，Phase 2 清理，不要再新增引用）**：
   - `com.yanzhenjie`（侧滑列表）、`com.loper7`（日期滚轮）、`com.rd`（指示器）、`com.haibin`（日历）、`com.andrognito`（手势锁）——均为 `app/src/main/java/com/` 下的 vendored 源码
   - 新页面/新组件一律使用 MD3E 与 Compose，不要再基于上述库开发
 - **建议暂留（功能型库，Phase 4/5 跨平台时再评估替换）**：
   - `MPAndroidChart`（报表图表）、`Glide`（图片加载，后续可评估 Coil 3）、`uCrop`（图片裁剪）
   - 其余功能型库（Room、WorkManager、OkHttp、Gson、zip4j、simple-xml、jxl 等）不在 UI 改造范围内，保持现状
 - **兼容约束**：备份格式标识 `oentap-backup`、备份扩展名 `.oentapbak`、`xxjz://` 深链接、`bookId = 0L/1L` 等历史标识属于兼容契约，不随去品牌化一起改。
+
+### 当前迁移状态（2027-01-01，Phase 1 构建与代码审查通过）
+
+- Phase 1 已完成换行符清理、代码审查修复，并已验证 `testDebugUnitTest`、`assembleDebug`、`assemblePreview`（含 R8 混淆与资源压缩）全部通过。
+- 构建环境：JDK 17 + Android SDK（`platforms;android-37.2`、`build-tools;37.0.0`、`platform-tools`、`cmdline-tools;latest`）。`gradle.properties` 默认 `-Xmx6g -XX:MaxMetaspaceSize=3g`，8GB 内存机器上容易 OOM/daemon 崩溃，可临时调低或加 `--no-daemon`。
+- 全仓 `top.yukonga` / `com.kyant` 引用已清零（仅剩注释），`ui/glass/` 已删除，`AndroidManifest.xml` 的 `tools:overrideLibrary` 与 `xmlns:tools` 已删除。
+- Phase 1 新增/关键文件：`ui/LedgerPreference.kt`（M3 偏好组件，34 个业务页面的调用方依赖其参数名，改动需同步全仓）、`ui/LedgerSegments.kt`（已 public）、`ui/LedgerPicker.kt`（内含私有 `LedgerNumberPicker`，支持循环回中与点按滚动）、`ui/GlassPage.kt`（无 `Backdrop?` 参数，同步应用 `DynamicColors`）、`ui/LedgerUi.kt`（`LedgerTheme` 遵循 `Settings.dynamicTheme` 开关）、`main/MainActivity.kt`（MD3 `NavigationBar` + 圆形 `Surface` 加号）。
+- 后续阶段（Phase 2 及以后）不要重新引入 `miuix-*`、`kyant0:*`；新页面一律用 `LedgerTheme`/`GlassPage`/`LedgerPreference`/`LedgerSegments` 这套 MD3E 组件。
 
 ### 自动记账（`auto/`、`sms/`、`voice/`）
 - 所有自动条目来源（无障碍、通知监听、短信）都汇聚到 `AutoPipeline.submit(...)`。

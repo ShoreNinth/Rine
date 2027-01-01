@@ -25,15 +25,18 @@ import dev.shoreninth.rine.sms.SmsActivity
 import dev.shoreninth.rine.sms.SmsFilterActivity
 import dev.shoreninth.rine.sms.SmsPermission
 import kotlinx.coroutines.launch
-import top.yukonga.miuix.kmp.basic.BasicComponent
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.SmallTitle
-import top.yukonga.miuix.kmp.glass.GlassIconButton
-import top.yukonga.miuix.kmp.preference.ArrowPreference
-import top.yukonga.miuix.kmp.preference.SwitchPreference
-import top.yukonga.miuix.kmp.preference.WindowDropdownPreference
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.draw.clip
+import dev.shoreninth.rine.ui.ArrowPreference
+import dev.shoreninth.rine.ui.BasicComponent
+import dev.shoreninth.rine.ui.LedgerCard
+import dev.shoreninth.rine.ui.SmallTitle
+import dev.shoreninth.rine.ui.SwitchPreference
+import dev.shoreninth.rine.ui.WindowDropdownPreference
 
 class AutoSettingActivity : GlassPage() {
     private val settings by lazy { AutoSettings.get(this) }
@@ -49,12 +52,12 @@ class AutoSettingActivity : GlassPage() {
     override fun Content() {
         val group = Modifier.padding(horizontal = 12.dp).padding(bottom = 12.dp)
         Page("自动记账", actions = {
-            GlassIconButton(onClick = { openHelp("index") }) {
+            IconButton(onClick = { openHelp("index") }) {
                 Icon(painterResource(R.drawable.ot_help), "使用手册", Modifier.size(24.dp))
             }
         }) {
             item {
-                Card(group.padding(top = 10.dp)) {
+                LedgerCard(group.padding(top = 10.dp)) {
                     SwitchPreference(title = getString(R.string.notify_channel_auto_create2),
                         summary = if (autoEnabled) "无障碍服务已开启" else "识别所选应用中的收支账单",
                         startAction = { Image(painterResource(R.drawable.oentap_logo), null,
@@ -69,7 +72,7 @@ class AutoSettingActivity : GlassPage() {
                 if (!isSimplifiedChinese()) SmallTitle(getString(R.string.auto_no_simple_chinese))
             }
             item {
-                Card(group) {
+                LedgerCard(group) {
                     ArrowPreference(title = getString(R.string.auto_draft),
                         summary = if (drafts > 0) getString(R.string.auto_draft_home_tip, drafts) else null,
                         startAction = { EntryIcon(R.drawable.ot_archive) },
@@ -80,7 +83,7 @@ class AutoSettingActivity : GlassPage() {
             }
             item {
                 SmallTitle("权限与通知")
-                Card(group) {
+                LedgerCard(group) {
                     ArrowPreference(title = "悬浮窗权限",
                         summary = if (overlayGranted) "已允许在付款后显示确认面板" else "允许在微信等应用上方显示确认面板",
                         onClick = { AutoStarter.openOverlaySettings(this@AutoSettingActivity) })
@@ -90,18 +93,19 @@ class AutoSettingActivity : GlassPage() {
                     ArrowPreference(title = getString(R.string.auto_wiki2), onClick = { openHelp("16") })
                     ArrowPreference(title = getString(R.string.auto_wiki), onClick = { openHelp("index") })
                 }
-                Card(modifier = group, showIndication = true,
+                LedgerCard(modifier = group.clip(RoundedCornerShape(16.dp)).combinedClickable(
                     onClick = { AutoNotifySettingActivity.start(this@AutoSettingActivity) },
-                    onLongPress = ::openNotificationAccess) {
+                    onLongClick = ::openNotificationAccess
+                )) {
                     BasicComponent(title = getString(R.string.auto_notify_label2),
                         summary = "设置通知内容和快捷操作", startAction = { EntryIcon(R.drawable.ot_bell) },
                         endActions = { Icon(painterResource(R.drawable.ot_arrow), null, Modifier.size(18.dp),
-                            tint = MiuixTheme.colorScheme.onSurfaceVariantSummary) })
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant) })
                 }
             }
             item {
                 SmallTitle("短信识别")
-                Card(group) {
+                LedgerCard(group) {
                     SwitchPreference(title = getString(R.string.sms_title), checked = smsEnabled,
                         onCheckedChange = { onSmsRowClick() })
                     ArrowPreference(title = getString(R.string.sms_list),
@@ -113,7 +117,7 @@ class AutoSettingActivity : GlassPage() {
             }
             item {
                 SmallTitle("默认填写")
-                Card(group) {
+                LedgerCard(group) {
                     ArrowPreference(title = getString(R.string.auto_account_book_setting), summary = bookName,
                         onClick = ::pickBook)
                     ArrowPreference(title = getString(R.string.auto_type_setting),
@@ -132,7 +136,7 @@ class AutoSettingActivity : GlassPage() {
             }
             item {
                 SmallTitle("显示与提醒")
-                Card(group) {
+                LedgerCard(group) {
                     Toggle("显示常用类别", settings::commonType)
                     Toggle("余额不足提示", settings::balanceTip, "当账户余额不足以覆盖交易金额时显示提示")
                     Toggle(getString(R.string.auto_switch_setting), settings::checkOnLaunch,
@@ -147,7 +151,7 @@ class AutoSettingActivity : GlassPage() {
 
     @Composable
     private fun EntryIcon(icon: Int) {
-        Icon(painterResource(icon), null, Modifier.padding(end = 6.dp).size(23.dp), tint = MiuixTheme.colorScheme.primary)
+        Icon(painterResource(icon), null, Modifier.padding(end = 6.dp).size(23.dp), tint = MaterialTheme.colorScheme.primary)
     }
 
     @Composable

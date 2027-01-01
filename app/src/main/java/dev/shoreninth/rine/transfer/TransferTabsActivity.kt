@@ -2,15 +2,19 @@ package dev.shoreninth.rine.transfer
 
 import android.os.Bundle
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.PrimaryTabRow
+import androidx.compose.material3.Tab
+import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.Fragment
 import androidx.viewpager.widget.ViewPager
 import dev.shoreninth.rine.ui.ledgerContent
-import top.yukonga.miuix.kmp.basic.TabRow
 import androidx.fragment.app.FragmentPagerAdapter
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.core.base.BaseActivity
@@ -20,7 +24,7 @@ import dev.shoreninth.rine.extra.HelpActivity
 
 /**
  * 「账单导入 / 账单导出」Tab 外壳（原版 `setting/export/ExportImportHomeActivity`，
- * 布局 setting_backup_activity.xml：toolbar + Miuix TabRow + ViewPager）。
+ * 布局 setting_backup_activity.xml：toolbar + M3 PrimaryTabRow + ViewPager）。
  *
  * 与原版一致：
  * - Tab 顺序：账单导入（0）/ 账单导出（1）；
@@ -63,12 +67,26 @@ abstract class TransferTabsActivity : BaseActivity() {
             override fun onPageSelected(position: Int) { selectedTab = position }
         })
         binding.tabs.ledgerContent {
-            TabRow(
-                tabs = items.map { it.title },
+            PrimaryTabRow(
                 selectedTabIndex = selectedTab,
-                onTabSelected = { binding.viewpager.setCurrentItem(it, true) },
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
-            )
+            ) {
+                items.forEachIndexed { index, item ->
+                    Tab(
+                        selected = index == selectedTab,
+                        onClick = { binding.viewpager.setCurrentItem(index, true) },
+                        text = {
+                            Text(
+                                text = item.title,
+                                color = if (index == selectedTab) MaterialTheme.colorScheme.primary
+                                else MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    )
+                }
+            }
         }
         InsetsUtils.setNavigationBarPadding(binding.viewpager)
         binding.toolbar.inflateMenu(R.menu.common_action_menu_info_circle)

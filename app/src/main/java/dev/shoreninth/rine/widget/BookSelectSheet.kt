@@ -8,6 +8,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.*
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -24,9 +27,6 @@ import dev.shoreninth.rine.data.entity.AccountBookEntity
 import dev.shoreninth.rine.extra.BookTemplateActivity
 import dev.shoreninth.rine.manage.BookManageActivity
 import dev.shoreninth.rine.ui.*
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 object BookSelectSheet {
     fun show(
@@ -42,7 +42,7 @@ object BookSelectSheet {
             var query by remember { mutableStateOf("") }
             val keyword = query.trim()
             val visible = remember(keyword) { books.filter { it.name.contains(keyword, ignoreCase = true) } }
-            val colors = MiuixTheme.colorScheme
+            val colors = MaterialTheme.colorScheme
             PickerPanel(title, close, actions = {
                 PickerLink("管理") {
                     close()
@@ -59,7 +59,7 @@ object BookSelectSheet {
                         BookRow(book, book.id in selectedIds) { close(); onSelect(book) }
                     }
                     if (visible.isEmpty() && keyword.isNotEmpty()) item {
-                        Text("没有匹配的账本", Modifier.padding(16.dp), fontSize = 15.sp, color = colors.onSurfaceVariantSummary)
+                        Text("没有匹配的账本", Modifier.padding(16.dp), fontSize = 15.sp, color = colors.onSurfaceVariant)
                     }
                 }
                 PickerConfirm("创建账本") {
@@ -72,7 +72,7 @@ object BookSelectSheet {
 
     @Composable
     private fun BookRow(book: AccountBookEntity?, checked: Boolean, pick: () -> Unit) {
-        val colors = MiuixTheme.colorScheme
+        val colors = MaterialTheme.colorScheme
         val enabled = book?.disable != true
         Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(15.dp)).alpha(if (enabled) 1f else .45f)
             .background(if (checked) colors.primary.copy(.09f) else colors.surfaceContainer)

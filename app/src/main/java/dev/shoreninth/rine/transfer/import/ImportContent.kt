@@ -6,6 +6,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -18,15 +22,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.shoreninth.rine.R
-import top.yukonga.miuix.kmp.basic.ButtonDefaults
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.SmallTitle
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.basic.TextButton
-import top.yukonga.miuix.kmp.preference.ArrowPreference
-import top.yukonga.miuix.kmp.preference.SwitchPreference
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import dev.shoreninth.rine.ui.ArrowPreference
+import dev.shoreninth.rine.ui.LedgerCard
+import dev.shoreninth.rine.ui.SmallTitle
+import dev.shoreninth.rine.ui.SwitchPreference
 
 private val sources = listOf(ImportSource.WECHAT, ImportSource.ALIPAY, ImportSource.LCH,
     ImportSource.XXJZ, ImportSource.OTHER, ImportSource.CUSTOM)
@@ -45,13 +44,13 @@ internal fun ImportContent(
     onTemplate: () -> Unit,
     onManage: () -> Unit
 ) {
-    val colors = MiuixTheme.colorScheme
+    val colors = MaterialTheme.colorScheme
     val isBackup = source == ImportSource.LCH
     val group = Modifier.padding(horizontal = 14.dp).fillMaxWidth()
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 28.dp)) {
         item {
             SmallTitle("账单来源")
-            Card(group) {
+            LedgerCard(group) {
                 Column(Modifier.selectableGroup().padding(6.dp)) {
                     for (item in sources) {
                         SourceRow(item, item == source, !parsing) { onSource(item) }
@@ -61,13 +60,13 @@ internal fun ImportContent(
         }
         item {
             Text(stringResource(source.tipRes), group.padding(horizontal = 7.dp, vertical = 13.dp),
-                color = colors.onSurfaceVariantSummary, fontSize = 14.sp, lineHeight = 20.sp)
+                color = colors.onSurfaceVariant, fontSize = 14.sp, lineHeight = 20.sp)
             if (!isBackup) {
                 if (externalName != null) {
                     Text(stringResource(R.string.import_uri_tip, externalName), group.padding(bottom = 10.dp),
                         color = colors.primary, fontSize = 15.sp)
                 }
-                Card(group) {
+                LedgerCard(group) {
                     ArrowPreference(title = "导入至", summary = bookName, enabled = !parsing, onClick = onBook)
                     if (source == ImportSource.WECHAT || source == ImportSource.ALIPAY) {
                         SwitchPreference(title = stringResource(R.string.import_only_type), checked = onlyIncomeExpense,
@@ -80,9 +79,10 @@ internal fun ImportContent(
                 }
                 Spacer(Modifier.height(14.dp))
             }
-            TextButton(text = stringResource(source.buttonRes), modifier = group,
-                colors = ButtonDefaults.textButtonColorsPrimary(), enabled = !parsing, onClick = onImport)
-            Card(group.padding(top = 14.dp)) {
+            Button(onClick = onImport, modifier = group, enabled = !parsing) {
+                Text(stringResource(source.buttonRes), fontWeight = FontWeight.SemiBold)
+            }
+            LedgerCard(group.padding(top = 14.dp)) {
                 ArrowPreference(title = stringResource(R.string.import_manage_title), onClick = onManage)
             }
         }
@@ -91,7 +91,7 @@ internal fun ImportContent(
 
 @Composable
 private fun SourceRow(source: ImportSource, selected: Boolean, enabled: Boolean, onClick: () -> Unit) {
-    val colors = MiuixTheme.colorScheme
+    val colors = MaterialTheme.colorScheme
     val (icon, tint) = when (source) {
         ImportSource.WECHAT -> R.drawable.ot_chat to Color(0xFF15AA68)
         ImportSource.ALIPAY -> R.drawable.ot_wallet to Color(0xFF2889FC)

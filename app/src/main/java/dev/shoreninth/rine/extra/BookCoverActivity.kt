@@ -11,6 +11,9 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.*
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -25,9 +28,6 @@ import dev.shoreninth.rine.misc.PhotoPickHelper
 import dev.shoreninth.rine.ui.BookArtwork
 import dev.shoreninth.rine.ui.GlassPage
 import java.io.File
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 class BookCoverActivity : GlassPage() {
     private lateinit var photoPicker: PhotoPickHelper
@@ -41,7 +41,7 @@ class BookCoverActivity : GlassPage() {
 
     @Composable
     override fun Content() {
-        val colors = MiuixTheme.colorScheme
+        val colors = MaterialTheme.colorScheme
         val current = intent.getStringExtra(EXTRA_CURRENT).orEmpty().let { if (it == "home0") "" else it }
         val names = listOf("晴空", "储蓄罐", "光影立柱")
         Page("账本封面") {
@@ -52,8 +52,8 @@ class BookCoverActivity : GlassPage() {
                     Row(frame.clickable { photoPicker.pickFromGallery() }.padding(17.dp),
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Icon(painterResource(R.drawable.ot_camera), null, Modifier.size(24.dp), tint = colors.primary)
-                        Text("从相册选择", Modifier.weight(1f), fontSize = 16.sp)
-                        Icon(painterResource(R.drawable.ot_arrow), null, Modifier.size(18.dp), tint = colors.onSurfaceVariantSummary)
+                        Text("从相册选择", Modifier.weight(1f), fontSize = 16.sp, color = colors.onSurface)
+                        Icon(painterResource(R.drawable.ot_arrow), null, Modifier.size(18.dp), tint = colors.onSurfaceVariant)
                     }
                 } else {
                     Box(frame.clickable { save(key) }.height(138.dp)) {

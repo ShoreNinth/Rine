@@ -24,17 +24,17 @@ import dev.shoreninth.rine.manage.TagManageActivity
 import dev.shoreninth.rine.manage.forBook
 import dev.shoreninth.rine.misc.CurrencyManageActivity
 import dev.shoreninth.rine.misc.CurrencySupport
+import dev.shoreninth.rine.ui.ArrowPreference
 import dev.shoreninth.rine.ui.Choice
 import dev.shoreninth.rine.ui.ChoicePanel
 import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerCard
 import dev.shoreninth.rine.ui.MenuGlyph
+import dev.shoreninth.rine.ui.SmallTitle
 import dev.shoreninth.rine.ui.showLedgerPicker
 import kotlinx.coroutines.launch
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.SmallTitle
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.preference.ArrowPreference
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 
 class BookSettingActivity : GlassPage() {
     private val settings by lazy { Settings.get(this) }
@@ -59,7 +59,7 @@ class BookSettingActivity : GlassPage() {
         Page(getString(R.string.setting_book)) {
             item {
                 SmallTitle("类别管理")
-                Card(group) {
+                LedgerCard(group) {
                     Entry("支出", R.drawable.ot_expense, coral, counts.categories[0]) { openCategory(0) }
                     Entry("收入", R.drawable.ot_income, teal, counts.categories[1]) { openCategory(1) }
                     Entry("转账", R.drawable.ot_swap, blue, counts.categories[2]) { openCategory(2) }
@@ -70,7 +70,7 @@ class BookSettingActivity : GlassPage() {
             if (settings.showTag || settings.showMember || settings.showShop) {
                 item {
                     SmallTitle("记账信息")
-                    Card(group) {
+                    LedgerCard(group) {
                         if (settings.showTag) Entry("标签", R.drawable.ot_tag, iris, counts.tags) {
                             startActivity(TagManageActivity.create(this@BookSettingActivity, bookId))
                         }
@@ -85,7 +85,7 @@ class BookSettingActivity : GlassPage() {
             }
             item {
                 SmallTitle("账本币种")
-                Card(group) {
+                LedgerCard(group) {
                     Entry("本位币", R.drawable.ot_coin, coral, currencyName, ::pickBaseCurrency)
                 }
             }
@@ -96,7 +96,7 @@ class BookSettingActivity : GlassPage() {
     private fun Entry(title: String, icon: Int, accent: Color, value: String, onClick: () -> Unit) {
         ArrowPreference(title = title, startAction = { MenuGlyph(icon, accent) }, endActions = {
             Text(value, Modifier.widthIn(max = 150.dp).padding(end = 6.dp), fontSize = 15.sp,
-                color = MiuixTheme.colorScheme.onSurfaceVariantSummary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }, onClick = onClick)
     }
 

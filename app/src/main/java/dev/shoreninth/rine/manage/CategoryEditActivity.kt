@@ -34,14 +34,14 @@ import dev.shoreninth.rine.data.entity.CategoryEntity
 import dev.shoreninth.rine.data.entity.SubCategoryEntity
 import dev.shoreninth.rine.extra.TypeIconCatalog
 import dev.shoreninth.rine.misc.PhotoPickHelper
+import dev.shoreninth.rine.ui.LedgerCard
 import dev.shoreninth.rine.ui.LedgerNotice
+import dev.shoreninth.rine.ui.SmallTitle
+import dev.shoreninth.rine.ui.SwitchPreference
 import kotlinx.coroutines.launch
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.SmallTitle
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.preference.SwitchPreference
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 
 /** 一级和二级分类共用名称、颜色、内置图标及相册入口。 */
 open class CategoryEditActivity : ManageEditActivity() {
@@ -117,7 +117,7 @@ open class CategoryEditActivity : ManageEditActivity() {
 
     @Composable
     override fun Content() {
-        val colors = MiuixTheme.colorScheme
+        val colors = MaterialTheme.colorScheme
         val focus = LocalFocusManager.current
         val showParent = !isCategory && (detailType == 0 || (detailType == 1 && Settings.get(this).showIncomeBig))
         Editor(if (creating) "新增类别" else "编辑类别", if (creating) "添加类别" else "保存修改",
@@ -135,7 +135,7 @@ open class CategoryEditActivity : ManageEditActivity() {
             }
             if (detailType == 0 || detailType == 1) item {
                 SmallTitle("颜色")
-                Card(Modifier.padding(horizontal = 16.dp)) {
+                LedgerCard(Modifier.padding(horizontal = 16.dp)) {
                     ColorPalette()
                     if (categoryId > 0L) SwitchPreference(title = getString(R.string.detail_type_icon_bg_all),
                         checked = applyToChildren, onCheckedChange = { applyToChildren = it })
@@ -157,7 +157,7 @@ open class CategoryEditActivity : ManageEditActivity() {
                                 iconKey = key
                             }, Alignment.Center) {
                             Icon(painterResource(ManageIcons.categoryRes(key)), "图标 "+ (row * 5 + column + 1),
-                                Modifier.size(25.dp), tint = if (selected) colors.primary else colors.onSurfaceVariantSummary)
+                                Modifier.size(25.dp), tint = if (selected) colors.primary else colors.onSurfaceVariant)
                         }
                     }
                     repeat(5 - icons[row].size) { Spacer(Modifier.weight(1f)) }
@@ -185,7 +185,7 @@ open class CategoryEditActivity : ManageEditActivity() {
 
     @Composable
     private fun ColorPalette() {
-        val colors = MiuixTheme.colorScheme
+        val colors = MaterialTheme.colorScheme
         val focus = LocalFocusManager.current
         val scroll = rememberLazyListState(initialFirstVisibleItemIndex = (tint - 1).coerceAtLeast(0))
         LaunchedEffect(parentName) { scroll.scrollToItem((tint - 1).coerceAtLeast(0)) }
@@ -201,7 +201,7 @@ open class CategoryEditActivity : ManageEditActivity() {
                 }.semantics { contentDescription = if (index == 0) "自动" else "颜色 $index" }
                     .padding(3.dp).border(2.dp, ring, CircleShape).padding(4.dp).background(fill, CircleShape),
                     Alignment.Center) {
-                    if (index == 0) Text("自动", fontSize = 12.sp)
+                    if (index == 0) Text("自动", fontSize = 12.sp, color = colors.onSurfaceVariant)
                     else if (selected) Icon(painterResource(R.drawable.ot_check), null, Modifier.size(18.dp),
                         tint = Color(ManageColors.content(this@CategoryEditActivity, detailType, index)))
                 }

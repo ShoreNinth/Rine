@@ -16,13 +16,13 @@ import dev.shoreninth.rine.auto.data.AutoSettings
 import dev.shoreninth.rine.auto.data.AutoSourceConfig
 import dev.shoreninth.rine.auto.data.AutoSourceMeta
 import dev.shoreninth.rine.extra.HelpActivity
+import dev.shoreninth.rine.ui.ArrowPreference
 import dev.shoreninth.rine.ui.GlassPage
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.SmallTitle
-import top.yukonga.miuix.kmp.glass.GlassIconButton
-import top.yukonga.miuix.kmp.preference.ArrowPreference
-import top.yukonga.miuix.kmp.preference.SwitchPreference
+import dev.shoreninth.rine.ui.LedgerCard
+import dev.shoreninth.rine.ui.SmallTitle
+import dev.shoreninth.rine.ui.SwitchPreference
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import kotlin.reflect.KMutableProperty0
 
 class AutoConfigActivity : GlassPage() {
@@ -43,12 +43,12 @@ class AutoConfigActivity : GlassPage() {
         var bankNotifications by remember { mutableStateOf(config.bankNotifications) }
         val group = Modifier.padding(horizontal = 12.dp).padding(bottom = 12.dp)
         Page(getString(R.string.auto_config_label), actions = {
-            GlassIconButton(onClick = ::saveAndClose) {
+            IconButton(onClick = ::saveAndClose) {
                 Icon(painterResource(R.drawable.ot_check), "保存", Modifier.size(24.dp))
             }
         }) {
             item {
-                Card(group.padding(top = 10.dp)) {
+                LedgerCard(group.padding(top = 10.dp)) {
                     ArrowPreference(title = getString(R.string.auto_config_tip), onClick = {
                         HelpActivity.start(this@AutoConfigActivity, "file:///android_asset/support/auto/1.html")
                     })
@@ -56,7 +56,7 @@ class AutoConfigActivity : GlassPage() {
             }
             item {
                 SmallTitle("支付与金融")
-                Card(group) {
+                LedgerCard(group) {
                     Source(AutoSourceConfig.PKG_WX, config::wx)
                     ArrowPreference(title = getString(R.string.auto_config_wx_pkg), onClick = {
                         pickWxPkg.launch(AutoCustomPkgActivity.create(this@AutoConfigActivity,
@@ -77,7 +77,7 @@ class AutoConfigActivity : GlassPage() {
             }
             item {
                 SmallTitle("购物与生活")
-                Card(group) {
+                LedgerCard(group) {
                     Source(AutoSourceConfig.PKG_TB, config::taobao)
                     Source(AutoSourceConfig.PKG_TM, config::tmall)
                     Source(AutoSourceConfig.PKG_JD, config::jd)
@@ -91,7 +91,7 @@ class AutoConfigActivity : GlassPage() {
             }
             item {
                 SmallTitle("短视频与商城")
-                Card(group) {
+                LedgerCard(group) {
                     Source(AutoSourceConfig.PKG_DY, config::dy)
                     Source(AutoSourceConfig.PKG_DYJS, config::dyjs)
                     Source(AutoSourceConfig.PKG_DYHS, config::dyhs)

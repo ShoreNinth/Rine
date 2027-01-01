@@ -5,6 +5,9 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.viewinterop.AndroidView
@@ -32,9 +35,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.shoreninth.rine.R
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 private const val KEY_STYLE = "account_style"
 private const val KEY_BALANCE = "account_select_show_amount"
@@ -54,7 +54,7 @@ internal fun EntryAccounts(
     emptyText: String = stringResource(R.string.auto_no_account),
     fixedTotal: Boolean = false
 ) {
-    val colors = MiuixTheme.colorScheme
+    val colors = MaterialTheme.colorScheme
     val context = LocalContext.current
     val db = remember { AppDatabase.get(context) }
     val scope = rememberCoroutineScope()
@@ -127,7 +127,7 @@ internal fun EntryAccounts(
             Row(Modifier.fillMaxWidth().padding(bottom = 8.dp).horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 if (parts.isEmpty()) Text(stringResource(R.string.account_multi_none), Modifier.padding(8.dp),
-                    fontSize = 13.sp, color = colors.onSurfaceVariantSummary)
+                    fontSize = 13.sp, color = colors.onSurfaceVariant)
                 parts.forEach { part ->
                     val name = accounts.firstOrNull { it.id == part.accountId }?.name.orEmpty()
                     PickerChip(name + " " + AmountUtils.display(part.amount, false) + " ×", true) { update(parts - part) }
@@ -144,7 +144,7 @@ internal fun EntryAccounts(
                 if (visible.isEmpty()) item {
                     Text(if (query.isBlank()) emptyText else "没有匹配项", Modifier.fillMaxWidth()
                         .clickable(enabled = onAdd != null) { close(); onAdd?.invoke() }.padding(18.dp),
-                        color = colors.onSurfaceVariantSummary, fontSize = 15.sp)
+                        color = colors.onSurfaceVariant, fontSize = 15.sp)
                 }
                 val separated = query.isBlank() && !twoPane
                 val sections = if (separated) groups else listOf(Int.MIN_VALUE)

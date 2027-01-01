@@ -9,6 +9,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.*
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -21,8 +23,6 @@ import dev.shoreninth.rine.core.widget.HsvColorPickerView
 import dev.shoreninth.rine.ui.PickerConfirm
 import dev.shoreninth.rine.ui.PickerPanel
 import dev.shoreninth.rine.ui.showLedgerPicker
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 /**
  * 标签自定义颜色取色器。
@@ -38,7 +38,7 @@ internal object TagColorDialog {
         context.showLedgerPicker { close ->
             var value by remember { mutableStateOf(hexOf(initialColor)) }
             val color = parseHex(value)
-            val colors = MiuixTheme.colorScheme
+            val colors = MaterialTheme.colorScheme
             PickerPanel(context.getString(R.string.detail_tag_color_custom_title), close) {
                 Column(Modifier.fillMaxWidth().weight(1f, fill = false).verticalScroll(rememberScrollState())
                     .background(colors.surfaceContainer, RoundedCornerShape(20.dp)).padding(16.dp)) {
