@@ -80,12 +80,12 @@ object BookSelectSheet {
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             val thumbnail = Modifier.size(62.dp, 40.dp).clip(RoundedCornerShape(11.dp))
             if (book != null) BookArtwork(book.icon, thumbnail)
-            else Icon(painterResource(R.drawable.ot_layers), null, thumbnail.background(colors.primary.copy(.09f))
+            else Icon(painterResource(R.drawable.ic_ui_layers), null, thumbnail.background(colors.primary.copy(.09f))
                 .padding(8.dp), tint = colors.primary)
             Text(book?.name ?: "全部账本", Modifier.weight(1f), fontSize = 16.sp, maxLines = 2, overflow = TextOverflow.Ellipsis,
                 color = if (checked) colors.primary else colors.onSurface,
                 fontWeight = if (checked) FontWeight.SemiBold else FontWeight.Normal)
-            if (checked) Icon(painterResource(R.drawable.ot_check), "已选择", Modifier.size(22.dp), tint = colors.primary)
+            if (checked) Icon(painterResource(R.drawable.ic_ui_check), "已选择", Modifier.size(22.dp), tint = colors.primary)
         }
     }
 }

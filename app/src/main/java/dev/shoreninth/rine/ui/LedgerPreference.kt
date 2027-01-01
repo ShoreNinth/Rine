@@ -167,7 +167,7 @@ fun ArrowPreference(
         endActions = {
             if (endActions != null) endActions.invoke(this)
             Icon(
-                painter = painterResource(R.drawable.ot_arrow),
+                painter = painterResource(R.drawable.ic_ui_arrow),
                 contentDescription = null,
                 modifier = Modifier.padding(start = 4.dp).size(18.dp),
                 tint = arrowTint,
@@ -262,7 +262,7 @@ fun WindowDropdownPreference(
                     }
                 }
                 Icon(
-                    painter = painterResource(R.drawable.ot_down),
+                    painter = painterResource(R.drawable.ic_ui_down),
                     contentDescription = null,
                     modifier = Modifier.size(18.dp).rotate(if (expanded) 180f else 0f),
                     tint = arrowTint,

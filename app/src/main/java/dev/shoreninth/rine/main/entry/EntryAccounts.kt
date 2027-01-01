@@ -105,16 +105,16 @@ internal fun EntryAccounts(
         else -> accounts
     }
     PickerPanel("账户", close, closeLabel = if (onCombo == null) "取消" else "关闭", actions = {
-        RoundAction(if (showBalance) R.drawable.ot_eye_off else R.drawable.ot_eye,
+        RoundAction(if (showBalance) R.drawable.ic_ui_eye_off else R.drawable.ic_ui_eye,
             if (showBalance) "隐藏余额" else "显示余额") {
             showBalance = !showBalance
             scope.launch { db.appConfigDao().put(AppConfigEntity(key = KEY_BALANCE, value = showBalance.toString())) }
         }
-        if (allowColumns && groups.size > 1) RoundAction(R.drawable.ot_grid, "切换列表样式") {
+        if (allowColumns && groups.size > 1) RoundAction(R.drawable.ic_ui_grid, "切换列表样式") {
             columns = !columns
             scope.launch { db.appConfigDao().put(AppConfigEntity(key = KEY_STYLE, value = if (columns) "1" else "0")) }
         }
-        if (onAdd != null) RoundAction(R.drawable.ot_add, "添加账户") { close(); onAdd() }
+        if (onAdd != null) RoundAction(R.drawable.ic_ui_add, "添加账户") { close(); onAdd() }
     }) {
         if (onCombo != null) {
             LedgerSegments(listOf("单选", "组合"), if (multiple) 1 else 0, Modifier.padding(bottom = 10.dp)) {
@@ -173,7 +173,7 @@ internal fun EntryAccounts(
                                 color = if (checked) colors.primary else colors.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
                             if (showBalance) AmountLabel(AmountUtils.display(account.balance, false),
                                 Modifier.widthIn(max = if (twoPane) 85.dp else 135.dp), 14.sp)
-                            if (checked) Icon(painterResource(R.drawable.ot_check), "已选择", Modifier.size(19.dp), tint = colors.primary)
+                            if (checked) Icon(painterResource(R.drawable.ic_ui_check), "已选择", Modifier.size(19.dp), tint = colors.primary)
                         }
                     }
                 }

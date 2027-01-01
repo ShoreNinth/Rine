@@ -173,10 +173,10 @@ class CycleEditActivity : XxSettingActivity() {
     private fun showDetailMenu() {
         if (!loaded) return
         showLedgerActions("设置明细", listOf(
-            LedgerAction(getString(R.string.budget_create_type), R.drawable.ot_grid, run = ::pickCategory),
-            LedgerAction(getString(R.string.budget_create_account), R.drawable.ot_wallet, run = ::pickAccount),
-            LedgerAction(AMOUNT_TITLE, R.drawable.ot_coin, run = ::pickAmount),
-            LedgerAction("备注", R.drawable.ot_edit, run = ::pickRemark)
+            LedgerAction(getString(R.string.budget_create_type), R.drawable.ic_ui_grid, run = ::pickCategory),
+            LedgerAction(getString(R.string.budget_create_account), R.drawable.ic_ui_wallet, run = ::pickAccount),
+            LedgerAction(AMOUNT_TITLE, R.drawable.ic_ui_coin, run = ::pickAmount),
+            LedgerAction("备注", R.drawable.ic_ui_edit, run = ::pickRemark)
         ))
     }
 

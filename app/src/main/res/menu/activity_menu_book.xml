@@ -2,6 +2,6 @@
 <menu
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
     <item android:id="@id/action_search" android:orderInCategory="100" android:title="@string/action_search" app:actionViewClass="androidx.appcompat.widget.SearchView" app:showAsAction="always" />
-    <item android:icon="@drawable/ot_add" android:id="@id/action_add" android:orderInCategory="100" android:title="@string/book_add" app:showAsAction="always" />
+    <item android:icon="@drawable/ic_ui_add" android:id="@id/action_add" android:orderInCategory="100" android:title="@string/book_add" app:showAsAction="always" />
     <item android:id="@id/action_show_hidden" android:orderInCategory="100" android:title="@string/book_show_hide" app:showAsAction="never" />
 </menu>

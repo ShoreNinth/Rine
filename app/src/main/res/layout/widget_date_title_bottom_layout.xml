@@ -8,5 +8,5 @@
             <ImageView android:id="@id/img_right" android:background="?actionBarItemBackground" android:padding="16.0dip" android:focusable="true" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_action_arrow_right" android:contentDescription="@string/action_right" app:tint="?colorControlNormal" />
         </LinearLayout>
     </dev.shoreninth.rine.detail.widget.SwipeFrameLayout>
-    <dev.shoreninth.rine.widget.CommonTextTipView android:id="@id/layout_tip" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="16dp" android:layout_marginVertical="8dp" app:text_tip_cancelable="false" app:tip_icon="@drawable/ot_swap" app:text_tip_text="左右滑动切换日期" />
+    <dev.shoreninth.rine.widget.CommonTextTipView android:id="@id/layout_tip" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="16dp" android:layout_marginVertical="8dp" app:text_tip_cancelable="false" app:tip_icon="@drawable/ic_ui_swap" app:text_tip_text="左右滑动切换日期" />
 </FrameLayout>

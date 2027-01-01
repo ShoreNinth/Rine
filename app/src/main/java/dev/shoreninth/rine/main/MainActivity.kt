@@ -247,7 +247,7 @@ class MainActivity : AppCompatActivity() {
                 ),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(painterResource(R.drawable.ot_add), contentDescription = "记一笔", modifier = Modifier.size(32.dp))
+                Icon(painterResource(R.drawable.ic_ui_add), contentDescription = "记一笔", modifier = Modifier.size(32.dp))
             }
         }
     }
@@ -256,7 +256,7 @@ class MainActivity : AppCompatActivity() {
     @Composable
     private fun BottomTabs(modifier: Modifier = Modifier) {
         val labels = listOf("首页", "账户", "报表")
-        val icons = listOf(R.drawable.ot_home, R.drawable.ot_wallet, R.drawable.ot_stats)
+        val icons = listOf(R.drawable.ic_ui_home, R.drawable.ic_ui_wallet, R.drawable.ic_ui_stats)
         Surface(
             modifier = modifier,
             shape = RoundedCornerShape(28.dp),
@@ -300,7 +300,7 @@ class MainActivity : AppCompatActivity() {
                         settings.longClickAction = 0
                         voice()
                     },
-                    LedgerAction(getString(R.string.template_label), R.drawable.ot_template) {
+                    LedgerAction(getString(R.string.template_label), R.drawable.ic_ui_template) {
                         settings.longClickAction = 1
                         template()
                     }

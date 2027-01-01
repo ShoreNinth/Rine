@@ -24,14 +24,14 @@ object ExtraAccountIcons {
     // ---------------- 通用 ----------------
 
     private val general: List<ExtraIcon> = listOf(
-        ExtraIcon("现金", R.drawable.ot_wallet),
-        ExtraIcon("储蓄卡", R.drawable.ot_card),
-        ExtraIcon("信用卡", R.drawable.ot_credit),
-        ExtraIcon("储值卡", R.drawable.ot_pass),
-        ExtraIcon("网络账户", R.drawable.ot_globe),
-        ExtraIcon("投资账户", R.drawable.ot_stats),
-        ExtraIcon("虚拟账户", R.drawable.ot_cloud),
-        ExtraIcon("债务", R.drawable.ot_swap),
+        ExtraIcon("现金", R.drawable.ic_ui_wallet),
+        ExtraIcon("储蓄卡", R.drawable.ic_ui_card),
+        ExtraIcon("信用卡", R.drawable.ic_ui_credit),
+        ExtraIcon("储值卡", R.drawable.ic_ui_pass),
+        ExtraIcon("网络账户", R.drawable.ic_ui_globe),
+        ExtraIcon("投资账户", R.drawable.ic_ui_stats),
+        ExtraIcon("虚拟账户", R.drawable.ic_ui_cloud),
+        ExtraIcon("债务", R.drawable.ic_ui_swap),
         ExtraIcon("公积金", R.drawable.ic_bank_gjj),
         ExtraIcon("医保", R.drawable.ic_bank_ylbz),
         ExtraIcon("加油", R.drawable.ic_account_jiayou),
@@ -209,8 +209,8 @@ object ExtraAccountIcons {
      */
     fun bankDrawable(type: Int, bankId: Int): Int = when (bankId) {
         0 -> when (type) {
-            AccountEntity.TYPE_CASH -> R.drawable.ot_wallet
-            AccountEntity.TYPE_BORROW -> R.drawable.ot_swap
+            AccountEntity.TYPE_CASH -> R.drawable.ic_ui_wallet
+            AccountEntity.TYPE_BORROW -> R.drawable.ic_ui_swap
             else -> R.drawable.bank_71
         }
         1 -> R.drawable.bank_35
@@ -281,7 +281,7 @@ object ExtraAccountIcons {
         1000 -> R.drawable.ic_account_alipay
         1001 -> R.drawable.ic_wx
         1002 -> R.drawable.ic_qq
-        1003 -> R.drawable.ot_globe
+        1003 -> R.drawable.ic_ui_globe
         1004 -> R.drawable.ic_ysf
         1005 -> R.drawable.ic_pdd
         1006 -> R.drawable.bank_dy
@@ -348,14 +348,14 @@ object ExtraAccountIcons {
 
     /** 账户最终展示的图标（原版 c3.a.l）。 */
     fun of(res: Resources, account: AccountEntity?): Int {
-        if (account == null) return R.drawable.ot_wallet
+        if (account == null) return R.drawable.ic_ui_wallet
         val key = account.icon
         if (!key.isNullOrEmpty()) {
             drawableOfKey(key).takeIf { it != 0 }?.let { return it }
             // 兼容「icon 里存 drawable 资源名」的写法
             val id = try {
                 if (key.startsWith("ic_") || key.startsWith("ot_") || key.startsWith("bank_") || key.startsWith("home")) {
-                    res.getIdentifier(key, "drawable", res.getResourcePackageName(R.drawable.ot_wallet))
+                    res.getIdentifier(key, "drawable", res.getResourcePackageName(R.drawable.ic_ui_wallet))
                 } else {
                     0
                 }

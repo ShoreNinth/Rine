@@ -60,7 +60,7 @@ internal fun BudgetCard(item: BudgetItemEntity, summary: BudgetItemSummary, onCl
                         Text(item.name, Modifier.weight(1f, fill = false), fontSize = 16.sp,
                             color = colors.onSurface,
                             fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        if (item.showHome && onLongClick == null) Icon(painterResource(R.drawable.ot_home),
+                        if (item.showHome && onLongClick == null) Icon(painterResource(R.drawable.ic_ui_home),
                             "已在首页显示", Modifier.padding(start = 5.dp).size(14.dp), tint = colors.onSurfaceVariant)
                     }
                     if (!item.isRepeat) Text(BudgetPeriod.formatRange(summary.start, summary.end),
@@ -158,8 +158,8 @@ internal fun BudgetOverview(data: BudgetDetailUi, totalDays: Int, active: Boolea
                         .padding(12.dp), fontSize = 14.sp, color = accent)
             }
             Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(Triple("编辑", R.drawable.ot_edit, edit), Triple("转移", R.drawable.ot_swap, transfer),
-                    Triple("报表", R.drawable.ot_stats, chart)).forEach { (name, icon, action) ->
+                listOf(Triple("编辑", R.drawable.ic_ui_edit, edit), Triple("转移", R.drawable.ic_ui_swap, transfer),
+                    Triple("报表", R.drawable.ic_ui_stats, chart)).forEach { (name, icon, action) ->
                     Row(Modifier.weight(1f).clip(CircleShape).background(colors.surface).clickable(onClick = action)
                         .height(44.dp), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
                         verticalAlignment = Alignment.CenterVertically) {

@@ -42,7 +42,7 @@
         android:layout_marginEnd="10dp"
         android:paddingHorizontal="9dp"
         android:paddingVertical="3dp"
-        android:background="@drawable/ot_manage_card"
+        android:background="@drawable/ic_manage_card"
         android:backgroundTint="?colorPrimaryContainer"
         android:text="@string/detail_member_default_use"
         android:textSize="12sp"
@@ -52,6 +52,6 @@
     <ImageView
         android:layout_width="18dp"
         android:layout_height="18dp"
-        android:src="@drawable/ot_arrow"
+        android:src="@drawable/ic_ui_arrow"
         app:tint="?colorOutline" />
 </LinearLayout>

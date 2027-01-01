@@ -68,24 +68,24 @@ internal fun LedgerMenu(days: Int, onChoose: (Int) -> Unit) {
         }
         item {
             MenuCard {
-                Entry(R.id.navigation_auto, R.string.notify_channel_auto_create, R.drawable.ot_bolt, blue)
-                Entry(R.id.navigation_cycle, R.string.cycle_title, R.drawable.ot_cycle, iris)
-                Entry(R.id.navigation_bx, R.string.bx_action_name, R.drawable.ot_receipt, teal)
-                Entry(R.id.navigation_pre, R.string.pre_title, R.drawable.ot_swap, coral)
+                Entry(R.id.navigation_auto, R.string.notify_channel_auto_create, R.drawable.ic_ui_bolt, blue)
+                Entry(R.id.navigation_cycle, R.string.cycle_title, R.drawable.ic_ui_cycle, iris)
+                Entry(R.id.navigation_bx, R.string.bx_action_name, R.drawable.ic_ui_receipt, teal)
+                Entry(R.id.navigation_pre, R.string.pre_title, R.drawable.ic_ui_swap, coral)
             }
         }
         item {
             MenuCard {
-                Entry(R.id.navigation_export, R.string.menu_export, R.drawable.ot_archive, blue)
-                Entry(R.id.navigation_backup, R.string.menu_backup, R.drawable.ot_cloud, teal)
-                Entry(R.id.navigation_recycle, R.string.menu_recycle, R.drawable.ot_trash, Color(0xFF74849F))
+                Entry(R.id.navigation_export, R.string.menu_export, R.drawable.ic_ui_archive, blue)
+                Entry(R.id.navigation_backup, R.string.menu_backup, R.drawable.ic_ui_cloud, teal)
+                Entry(R.id.navigation_recycle, R.string.menu_recycle, R.drawable.ic_ui_trash, Color(0xFF74849F))
             }
         }
         item {
             MenuCard {
-                Entry(R.id.navigation_setting, R.string.menu_setting, R.drawable.ot_tune, Color(0xFF607493))
-                Entry(R.id.navigation_feedback, R.string.menu_feedback, R.drawable.ot_help, iris)
-                Entry(R.id.navigation_vip, R.string.menu_vip_active, R.drawable.ot_info, blue)
+                Entry(R.id.navigation_setting, R.string.menu_setting, R.drawable.ic_ui_tune, Color(0xFF607493))
+                Entry(R.id.navigation_feedback, R.string.menu_feedback, R.drawable.ic_ui_help, iris)
+                Entry(R.id.navigation_vip, R.string.menu_vip_active, R.drawable.ic_ui_info, blue)
             }
         }
     }

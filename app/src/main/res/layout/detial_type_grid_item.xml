@@ -7,7 +7,7 @@
     android:paddingStart="2dp"
     android:paddingEnd="2dp"
     android:gravity="center"
-    android:background="@drawable/ot_category_chip"
+    android:background="@drawable/ic_category_chip"
     android:foreground="?selectableItemBackground"
     android:orientation="horizontal">
 

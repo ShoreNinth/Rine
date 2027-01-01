@@ -100,9 +100,9 @@ class BackupActivity : XxSettingActivity() {
     /** 备份目录说明 + 「选择目录 / 恢复默认」两个动作（SAF 选目录）。 */
     private fun showLocalPathDialog() {
         val actions = buildList {
-            add(LedgerAction(getString(R.string.backup_local_pick), R.drawable.ot_archive, run = ::pickBackupDir))
+            add(LedgerAction(getString(R.string.backup_local_pick), R.drawable.ic_ui_archive, run = ::pickBackupDir))
             if (LocalBackupStore.usesSaf(this@BackupActivity)) {
-                add(LedgerAction(getString(R.string.backup_local_reset), R.drawable.ot_cycle) {
+                add(LedgerAction(getString(R.string.backup_local_reset), R.drawable.ic_ui_cycle) {
                     LocalBackupStore.clearSafDir(this@BackupActivity)
                 })
             }
@@ -152,7 +152,7 @@ class BackupActivity : XxSettingActivity() {
         if (configured) {
             binding.tvAccount.text = config.username
             // 所有 WebDAV 账号统一使用一点记云同步图标。
-            val iconRes = R.drawable.ot_cloud
+            val iconRes = R.drawable.ic_ui_cloud
             val icon = androidx.core.content.ContextCompat.getDrawable(this, iconRes)
             icon?.setBounds(0, 0, icon.minimumWidth, icon.minimumHeight)
             binding.tvAccount.setCompoundDrawables(icon, null, null, null)

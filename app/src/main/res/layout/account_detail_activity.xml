@@ -2,6 +2,6 @@
 <androidx.coordinatorlayout.widget.CoordinatorLayout android:layout_width="fill_parent" android:layout_height="fill_parent"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
     <androidx.recyclerview.widget.RecyclerView android:id="@id/rvList" android:paddingBottom="@dimen/has_batch_list_bottom_margin" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="fill_parent" />
-    <com.google.android.material.floatingactionbutton.FloatingActionButton android:layout_gravity="end|bottom|center" android:id="@id/fab" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="@dimen/fab_margin" android:contentDescription="@string/action_add" app:backgroundTint="?colorPrimary" app:tint="?colorOnPrimary" app:shapeAppearanceOverlay="@style/OenTapRoundFab" app:srcCompat="@drawable/ot_add" />
+    <com.google.android.material.floatingactionbutton.FloatingActionButton android:layout_gravity="end|bottom|center" android:id="@id/fab" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="@dimen/fab_margin" android:contentDescription="@string/action_add" app:backgroundTint="?colorPrimary" app:tint="?colorOnPrimary" app:shapeAppearanceOverlay="@style/OenTapRoundFab" app:srcCompat="@drawable/ic_ui_add" />
     <include android:id="@id/layout_edit" layout="@layout/detail_batch_edit_layout" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

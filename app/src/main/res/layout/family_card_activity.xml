@@ -9,5 +9,5 @@
             <dev.shoreninth.rine.widget.CommonSettingTextView android:id="@id/tv_amount" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title_text="@string/cycle_family_amount" app:value_is_amount="true" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
-    <dev.shoreninth.rine.widget.CommonTextTipView android:id="@id/tv_edit_tip" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="16dp" android:layout_marginVertical="8dp" app:text_tip_cancelable="false" app:tip_icon="@drawable/ot_cycle" />
+    <dev.shoreninth.rine.widget.CommonTextTipView android:id="@id/tv_edit_tip" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="16dp" android:layout_marginVertical="8dp" app:text_tip_cancelable="false" app:tip_icon="@drawable/ic_ui_cycle" />
 </LinearLayout>

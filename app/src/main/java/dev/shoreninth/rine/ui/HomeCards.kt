@@ -23,7 +23,7 @@ import dev.shoreninth.rine.R
 
 @Composable
 internal fun BackupPrompt(onOpen: () -> Unit) {
-    LedgerNotice("自动备份未开启", icon = R.drawable.ot_cloud, action = "去设置", onOpen = onOpen)
+    LedgerNotice("自动备份未开启", icon = R.drawable.ic_ui_cloud, action = "去设置", onOpen = onOpen)
 }
 
 @Composable
@@ -37,7 +37,7 @@ internal fun TodayCard(
         verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(36.dp).background(colors.primary.copy(.11f), RoundedCornerShape(12.dp)),
             contentAlignment = Alignment.Center) {
-            Icon(painterResource(R.drawable.ot_calendar), "打开日历", Modifier.size(22.dp), tint = colors.primary)
+            Icon(painterResource(R.drawable.ic_ui_calendar), "打开日历", Modifier.size(22.dp), tint = colors.primary)
         }
         Column(Modifier.padding(start = 9.dp, end = 8.dp)) {
             Text("今天 · $count 笔", color = colors.onSurface, fontSize = 14.sp, fontWeight = FontWeight.Medium)
@@ -46,7 +46,7 @@ internal fun TodayCard(
         Spacer(Modifier.size(1.dp, 30.dp).background(colors.onSurface.copy(.09f)))
         TodayAmount("收入", income, incomeColor)
         TodayAmount("支出", expense, expenseColor)
-        Icon(painterResource(R.drawable.ot_arrow), null, Modifier.size(16.dp), tint = colors.onSurfaceVariant)
+        Icon(painterResource(R.drawable.ic_ui_arrow), null, Modifier.size(16.dp), tint = colors.onSurfaceVariant)
     }
 }
 
@@ -68,6 +68,6 @@ internal fun RecentHeader(onOpen: () -> Unit) {
         .padding(start = 6.dp, end = 4.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Text("最近明细", Modifier.weight(1f), color = colors.onSurface, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
         Text("全部明细", fontSize = 13.sp, color = colors.onSurfaceVariant)
-        Icon(painterResource(R.drawable.ot_arrow), null, Modifier.size(16.dp), tint = colors.onSurfaceVariant)
+        Icon(painterResource(R.drawable.ic_ui_arrow), null, Modifier.size(16.dp), tint = colors.onSurfaceVariant)
     }
 }

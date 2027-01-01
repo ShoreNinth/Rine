@@ -45,6 +45,6 @@
         <dev.shoreninth.rine.widget.CommonSettingSwitch android:id="@id/switch_enter_book" android:layout_width="fill_parent" android:layout_height="wrap_content" app:cs_sub_title="开启后点击封面可直接切换账本，「自定义首页」则通过「设置-主题与显示」进入" app:cs_title="点击封面切换账本" />
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/home_order_setting" style="@style/Text.Category" />
         <androidx.recyclerview.widget.RecyclerView android:id="@id/rv_list" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="16.0dip" android:layout_marginTop="8.0dip" android:layout_marginRight="16.0dip" />
-        <dev.shoreninth.rine.widget.CommonTextTipView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="16dp" android:layout_marginVertical="8dp" app:text_tip_cancelable="false" app:tip_icon="@drawable/ot_tune" app:text_tip_text="@string/home_order_setting_tip" />
+        <dev.shoreninth.rine.widget.CommonTextTipView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="16dp" android:layout_marginVertical="8dp" app:text_tip_cancelable="false" app:tip_icon="@drawable/ic_ui_tune" app:text_tip_text="@string/home_order_setting_tip" />
     </LinearLayout>
 </LinearLayout>

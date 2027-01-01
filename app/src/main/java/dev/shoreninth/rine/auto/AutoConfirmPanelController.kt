@@ -538,7 +538,7 @@ class AutoConfirmPanelController(
         val hide = settingsCore.hideBook
         w.tvBook.text = if (hide) context.getString(R.string.app_name) else (book?.name ?: context.getString(R.string.app_name))
         w.tvBook.setCompoundDrawablesRelativeWithIntrinsicBounds(
-            0, 0, if (hide) 0 else R.drawable.ot_down, 0
+            0, 0, if (hide) 0 else R.drawable.ic_ui_down, 0
         )
         w.tvBook.isClickable = !hide
     }

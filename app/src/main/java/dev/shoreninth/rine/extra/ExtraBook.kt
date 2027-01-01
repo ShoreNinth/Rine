@@ -79,7 +79,7 @@ object ExtraBookCover {
 
     /** 封面对应的 drawable；文件封面返回占位图。 */
     fun drawableOf(key: String?): Int = when {
-        key == "c" -> R.drawable.ot_cover_picker
+        key == "c" -> R.drawable.ic_ui_cover_picker
         else -> artwork(key) ?: R.drawable.ic_custom_cover
     }
 

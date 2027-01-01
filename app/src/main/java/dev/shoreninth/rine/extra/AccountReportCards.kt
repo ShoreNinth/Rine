@@ -96,7 +96,7 @@ internal fun CompositionCard(
                         Text(if (byType) "账户类型" else "账户名称", Modifier.weight(1f),
                             color = colors.onSurfaceVariant, fontSize = 12.sp)
                         Text(if (percent) "占比" else "金额", color = colors.primary, fontSize = 13.sp)
-                        Icon(painterResource(R.drawable.ot_swap), null, Modifier.padding(start = 4.dp).size(14.dp),
+                        Icon(painterResource(R.drawable.ic_ui_swap), null, Modifier.padding(start = 4.dp).size(14.dp),
                             tint = colors.primary)
                     }
                     slices.forEachIndexed { index, slice ->

@@ -202,7 +202,7 @@ open class CategoryEditActivity : ManageEditActivity() {
                     .padding(3.dp).border(2.dp, ring, CircleShape).padding(4.dp).background(fill, CircleShape),
                     Alignment.Center) {
                     if (index == 0) Text("自动", fontSize = 12.sp, color = colors.onSurfaceVariant)
-                    else if (selected) Icon(painterResource(R.drawable.ot_check), null, Modifier.size(18.dp),
+                    else if (selected) Icon(painterResource(R.drawable.ic_ui_check), null, Modifier.size(18.dp),
                         tint = Color(ManageColors.content(this@CategoryEditActivity, detailType, index)))
                 }
             }

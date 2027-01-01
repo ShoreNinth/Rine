@@ -156,7 +156,7 @@ class BookEditActivity : GlassPage() {
                         Spacer(Modifier.weight(1f))
                         Text(currencyLabel, Modifier.widthIn(max = 180.dp), fontSize = 15.sp, color = colors.primary,
                             maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Icon(painterResource(R.drawable.ot_arrow), null, Modifier.size(18.dp), tint = colors.onSurfaceVariant)
+                        Icon(painterResource(R.drawable.ic_ui_arrow), null, Modifier.size(18.dp), tint = colors.onSurfaceVariant)
                     }
                     SwitchPreference(title = "隐藏账本", checked = hidden, onCheckedChange = { hidden = it })
                 }
@@ -180,7 +180,7 @@ class BookEditActivity : GlassPage() {
                 Row(Modifier.padding(top = 12.dp).background(shade.copy(.84f), CircleShape)
                     .padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Icon(painterResource(R.drawable.ot_palette), null, Modifier.size(17.dp), tint = foreground)
+                    Icon(painterResource(R.drawable.ic_ui_palette), null, Modifier.size(17.dp), tint = foreground)
                     Text("更换封面", color = foreground, fontSize = 14.sp)
                 }
             }

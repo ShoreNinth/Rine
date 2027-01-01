@@ -51,9 +51,9 @@ class BookCoverActivity : GlassPage() {
                 if (key == "c") {
                     Row(frame.clickable { photoPicker.pickFromGallery() }.padding(17.dp),
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Icon(painterResource(R.drawable.ot_camera), null, Modifier.size(24.dp), tint = colors.primary)
+                        Icon(painterResource(R.drawable.ic_ui_camera), null, Modifier.size(24.dp), tint = colors.primary)
                         Text("从相册选择", Modifier.weight(1f), fontSize = 16.sp, color = colors.onSurface)
-                        Icon(painterResource(R.drawable.ot_arrow), null, Modifier.size(18.dp), tint = colors.onSurfaceVariant)
+                        Icon(painterResource(R.drawable.ic_ui_arrow), null, Modifier.size(18.dp), tint = colors.onSurfaceVariant)
                     }
                 } else {
                     Box(frame.clickable { save(key) }.height(138.dp)) {
@@ -61,7 +61,7 @@ class BookCoverActivity : GlassPage() {
                         Row(Modifier.fillMaxSize().background(Brush.horizontalGradient(listOf(Color(0xA9102346), Color.Transparent)))
                             .padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
                             Text(names[index], Modifier.weight(1f), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
-                            if (key == current) Icon(painterResource(R.drawable.ot_check), "已选择",
+                            if (key == current) Icon(painterResource(R.drawable.ic_ui_check), "已选择",
                                 Modifier.size(32.dp).background(colors.primary, CircleShape).padding(6.dp), tint = colors.onPrimary)
                         }
                     }

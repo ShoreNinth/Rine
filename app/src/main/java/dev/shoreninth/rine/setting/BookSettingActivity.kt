@@ -60,24 +60,24 @@ class BookSettingActivity : GlassPage() {
             item {
                 SmallTitle("类别管理")
                 LedgerCard(group) {
-                    Entry("支出", R.drawable.ot_expense, coral, counts.categories[0]) { openCategory(0) }
-                    Entry("收入", R.drawable.ot_income, teal, counts.categories[1]) { openCategory(1) }
-                    Entry("转账", R.drawable.ot_swap, blue, counts.categories[2]) { openCategory(2) }
-                    Entry("借贷", R.drawable.ot_loan, iris, counts.categories[3]) { openCategory(3) }
-                    Entry("系统", R.drawable.ot_grid, slate, counts.categories[4]) { openCategory(4) }
+                    Entry("支出", R.drawable.ic_ui_expense, coral, counts.categories[0]) { openCategory(0) }
+                    Entry("收入", R.drawable.ic_ui_income, teal, counts.categories[1]) { openCategory(1) }
+                    Entry("转账", R.drawable.ic_ui_swap, blue, counts.categories[2]) { openCategory(2) }
+                    Entry("借贷", R.drawable.ic_ui_loan, iris, counts.categories[3]) { openCategory(3) }
+                    Entry("系统", R.drawable.ic_ui_grid, slate, counts.categories[4]) { openCategory(4) }
                 }
             }
             if (settings.showTag || settings.showMember || settings.showShop) {
                 item {
                     SmallTitle("记账信息")
                     LedgerCard(group) {
-                        if (settings.showTag) Entry("标签", R.drawable.ot_tag, iris, counts.tags) {
+                        if (settings.showTag) Entry("标签", R.drawable.ic_ui_tag, iris, counts.tags) {
                             startActivity(TagManageActivity.create(this@BookSettingActivity, bookId))
                         }
                         if (settings.showMember) Entry("角色", R.drawable.ic_member_outline, blue, counts.members) {
                             startActivity(MemberManageActivity.create(this@BookSettingActivity, bookId))
                         }
-                        if (settings.showShop) Entry("商家", R.drawable.ot_store, teal, counts.shops) {
+                        if (settings.showShop) Entry("商家", R.drawable.ic_ui_store, teal, counts.shops) {
                             startActivity(ShopManageActivity.create(this@BookSettingActivity, bookId))
                         }
                     }
@@ -86,7 +86,7 @@ class BookSettingActivity : GlassPage() {
             item {
                 SmallTitle("账本币种")
                 LedgerCard(group) {
-                    Entry("本位币", R.drawable.ot_coin, coral, currencyName, ::pickBaseCurrency)
+                    Entry("本位币", R.drawable.ic_ui_coin, coral, currencyName, ::pickBaseCurrency)
                 }
             }
         }

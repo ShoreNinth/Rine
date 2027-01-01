@@ -54,10 +54,10 @@ class HelpActivity : CommonWebViewActivity() {
 
     private fun showFeedbackDialog() {
         showLedgerActions(getString(R.string.setting_feedback_title), listOf(
-            LedgerAction(getString(R.string.setting_feedback_wx), R.drawable.ot_chat) {
+            LedgerAction(getString(R.string.setting_feedback_wx), R.drawable.ic_ui_chat) {
                 showLedgerMessage(getText(R.string.setting_feedback_wx), getText(R.string.setting_feedback_wx_info))
             },
-            LedgerAction(getString(R.string.setting_feedback_coolapk), R.drawable.ot_globe) {
+            LedgerAction(getString(R.string.setting_feedback_coolapk), R.drawable.ic_ui_globe) {
                 showLedgerMessage(getText(R.string.setting_feedback_coolapk_no_install_title),
                     getText(R.string.setting_feedback_coolapk_no_install_msg))
             }

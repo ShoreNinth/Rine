@@ -80,7 +80,7 @@ internal fun ChoicePanel(
     }
     PickerPanel(title, { close(); onCancel?.invoke() }, closeLabel = if (onDraft == null) "取消" else "关闭", actions = {
         if (onManage != null) PickerLink("管理") { close(); onManage() }
-        if (onAdd != null) RoundAction(R.drawable.ot_add, "新建$title") { close(); onAdd(group) }
+        if (onAdd != null) RoundAction(R.drawable.ic_ui_add, "新建$title") { close(); onAdd(group) }
         if (clearable) PickerLink("清空") { if (multiple) update(emptySet()) else submit(emptyList()) }
     }) {
         if (switchable) {
@@ -127,14 +127,14 @@ internal fun ChoicePanel(
                         }.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
                             AmountLabel(AmountUtils.plain(amount), Modifier.widthIn(max = 106.dp), 15.sp,
                                 if (item.id in custom) colors.primary else colors.onSurface)
-                            Icon(painterResource(R.drawable.ot_edit), "修改金额", Modifier.padding(start = 5.dp).size(16.dp),
+                            Icon(painterResource(R.drawable.ic_ui_edit), "修改金额", Modifier.padding(start = 5.dp).size(16.dp),
                                 tint = colors.primary)
                         }
                     }
                     if (checked || multiple) {
                         Box(Modifier.size(22.dp).background(if (checked) colors.primary else colors.onSurface.copy(.08f),
                             if (multiple) RoundedCornerShape(7.dp) else CircleShape), contentAlignment = Alignment.Center) {
-                            if (checked) Icon(painterResource(R.drawable.ot_check), null, Modifier.size(16.dp), tint = colors.onPrimary)
+                            if (checked) Icon(painterResource(R.drawable.ic_ui_check), null, Modifier.size(16.dp), tint = colors.onPrimary)
                         }
                     }
                 }
@@ -177,7 +177,7 @@ internal fun PickerSearch(title: String, query: String, fieldModifier: Modifier 
     Row(Modifier.fillMaxWidth().padding(bottom = 10.dp).background(colors.surfaceContainer, CircleShape)
         .padding(horizontal = 15.dp), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-        Icon(painterResource(R.drawable.ot_search), null, Modifier.size(19.dp), tint = colors.onSurfaceVariant)
+        Icon(painterResource(R.drawable.ic_ui_search), null, Modifier.size(19.dp), tint = colors.onSurfaceVariant)
         BasicTextField(value = query, onValueChange = update, singleLine = true,
             textStyle = TextStyle(fontSize = 16.sp, color = colors.onSurface), cursorBrush = SolidColor(colors.primary),
             modifier = fieldModifier.weight(1f).padding(vertical = 13.dp), decorationBox = { field ->

@@ -3,7 +3,7 @@
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
     <com.google.android.material.card.MaterialCardView android:id="@id/layout_top" style="@style/OenTapFormCard">
         <include android:id="@id/layout_detail" android:visibility="gone" layout="@layout/detail_list_item" />
-        <TextView android:textSize="@dimen/text_normal" android:textColor="?colorPrimary" android:gravity="center" android:id="@id/tv_empty" android:layout_width="wrap_content" android:layout_height="76dp" android:drawablePadding="8dp" app:drawableStartCompat="@drawable/ot_add" app:drawableTint="?colorPrimary" android:layout_gravity="center" android:text="@string/cycle_detail_empty" />
+        <TextView android:textSize="@dimen/text_normal" android:textColor="?colorPrimary" android:gravity="center" android:id="@id/tv_empty" android:layout_width="wrap_content" android:layout_height="76dp" android:drawablePadding="8dp" app:drawableStartCompat="@drawable/ic_ui_add" app:drawableTint="?colorPrimary" android:layout_gravity="center" android:text="@string/cycle_detail_empty" />
     </com.google.android.material.card.MaterialCardView>
     <TextView android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/cycle_setting" style="@style/OenTapFormTitle" />
     <com.google.android.material.card.MaterialCardView style="@style/OenTapFormCard">

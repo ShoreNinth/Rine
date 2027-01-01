@@ -85,7 +85,7 @@ class AccountChartActivity : GlassPage() {
         val hidden = Settings.get(this).hideAmount
         Page(getString(R.string.account_chart_label), actions = {
             IconButton(onClick = { if (data != null) settingsOpen = true }) {
-                Icon(painterResource(R.drawable.ot_tune), "报表设置", Modifier.size(24.dp))
+                Icon(painterResource(R.drawable.ic_ui_tune), "报表设置", Modifier.size(24.dp))
             }
         }) {
             if (data == null) return@Page

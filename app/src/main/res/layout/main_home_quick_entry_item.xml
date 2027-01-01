@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout android:background="?selectableItemBackground" android:paddingBottom="10dp" android:layout_width="fill_parent" android:layout_height="wrap_content"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <ImageView android:id="@id/img_icon" android:background="@drawable/ot_tile" android:padding="7dp" android:layout_width="34dp" android:layout_height="34dp" android:layout_marginTop="10dp" android:layout_centerHorizontal="true" android:backgroundTint="?colorSurfaceVariant" app:tint="?colorOnSurfaceVariant" />
+    <ImageView android:id="@id/img_icon" android:background="@drawable/ic_tile" android:padding="7dp" android:layout_width="34dp" android:layout_height="34dp" android:layout_marginTop="10dp" android:layout_centerHorizontal="true" android:backgroundTint="?colorSurfaceVariant" app:tint="?colorOnSurfaceVariant" />
     <ImageView android:id="@id/img_mask" android:background="@drawable/bg_circle" android:padding="1.0dip" android:visibility="gone" android:layout_width="15.0dip" android:layout_height="15.0dip" android:layout_marginTop="8.0dip" android:src="@drawable/ic_cal_jian" android:layout_toRightOf="@id/img_icon" android:backgroundTint="?colorSurfaceContainerHighest" app:tint="?colorOnSurface" />
     <TextView android:textSize="11.5sp" android:ellipsize="end" android:id="@id/tv_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:maxLines="1" android:layout_below="@id/img_icon" android:layout_centerHorizontal="true" style="@style/Text.Min.Label" />
 </RelativeLayout>

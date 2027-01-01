@@ -25,6 +25,6 @@
         </LinearLayout>
         <ImageButton android:id="@id/btn_edit" android:layout_width="48dp" android:layout_height="48dp"
             android:layout_marginStart="4dp" android:background="?selectableItemBackgroundBorderless"
-            android:contentDescription="@string/action_edit" android:src="@drawable/ot_edit" app:tint="?colorPrimary" />
+            android:contentDescription="@string/action_edit" android:src="@drawable/ic_ui_edit" app:tint="?colorPrimary" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

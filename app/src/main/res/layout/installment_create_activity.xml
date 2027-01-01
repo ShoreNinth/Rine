@@ -9,7 +9,7 @@
         </LinearLayout>
         <TextView android:textSize="@dimen/text_normal" android:textColor="?colorPrimary" android:gravity="center" android:id="@id/tv_empty" android:background="?selectableItemBackground" android:layout_width="fill_parent" android:layout_height="@dimen/item_height" android:text="@string/cycle_detail_empty_installment" />
     </com.google.android.material.card.MaterialCardView>
-    <dev.shoreninth.rine.widget.CommonTextTipView android:id="@id/tv_edit_tip" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="16dp" android:layout_marginVertical="8dp" app:text_tip_cancelable="false" app:tip_icon="@drawable/ot_calc" />
+    <dev.shoreninth.rine.widget.CommonTextTipView android:id="@id/tv_edit_tip" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="16dp" android:layout_marginVertical="8dp" app:text_tip_cancelable="false" app:tip_icon="@drawable/ic_ui_calc" />
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="入账计划" style="@style/OenTapFormTitle" />
     <com.google.android.material.card.MaterialCardView style="@style/OenTapFormCard">
         <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="4dp">

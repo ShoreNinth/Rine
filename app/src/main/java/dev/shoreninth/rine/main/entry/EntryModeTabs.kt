@@ -16,7 +16,7 @@ internal fun EntryModeTabs(selectedMode: Int, onSelect: (Int) -> Unit) {
         stringResource(R.string.transfer),
         stringResource(R.string.borrow)
     )
-    val icons = listOf(R.drawable.ot_expense, R.drawable.ot_income, R.drawable.ot_swap, R.drawable.ot_loan)
+    val icons = listOf(R.drawable.ic_ui_expense, R.drawable.ic_ui_income, R.drawable.ic_ui_swap, R.drawable.ic_ui_loan)
     LedgerSegments(tabs, selectedMode,
         Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 10.dp), icons, onSelect)
 }

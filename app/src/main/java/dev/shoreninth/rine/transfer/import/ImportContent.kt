@@ -93,12 +93,12 @@ internal fun ImportContent(
 private fun SourceRow(source: ImportSource, selected: Boolean, enabled: Boolean, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val (icon, tint) = when (source) {
-        ImportSource.WECHAT -> R.drawable.ot_chat to Color(0xFF15AA68)
-        ImportSource.ALIPAY -> R.drawable.ot_wallet to Color(0xFF2889FC)
-        ImportSource.LCH -> R.drawable.ot_archive to Color(0xFF5968EA)
-        ImportSource.XXJZ -> R.drawable.ot_sheet to Color(0xFF13A49D)
-        ImportSource.OTHER -> R.drawable.ot_book to Color(0xFFF08B32)
-        ImportSource.CUSTOM -> R.drawable.ot_template to Color(0xFF8F6ADE)
+        ImportSource.WECHAT -> R.drawable.ic_ui_chat to Color(0xFF15AA68)
+        ImportSource.ALIPAY -> R.drawable.ic_ui_wallet to Color(0xFF2889FC)
+        ImportSource.LCH -> R.drawable.ic_ui_archive to Color(0xFF5968EA)
+        ImportSource.XXJZ -> R.drawable.ic_ui_sheet to Color(0xFF13A49D)
+        ImportSource.OTHER -> R.drawable.ic_ui_book to Color(0xFFF08B32)
+        ImportSource.CUSTOM -> R.drawable.ic_ui_template to Color(0xFF8F6ADE)
     }
     Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
         .background(if (selected) colors.primary.copy(alpha = 0.10f) else Color.Transparent)
@@ -111,6 +111,6 @@ private fun SourceRow(source: ImportSource, selected: Boolean, enabled: Boolean,
         Text(stringResource(source.titleRes), Modifier.weight(1f), fontSize = 16.sp,
             fontWeight = if (selected) FontWeight.Medium else FontWeight.Normal,
             color = if (selected) colors.primary else colors.onSurface)
-        if (selected) Icon(painterResource(R.drawable.ot_check), null, Modifier.size(24.dp), tint = colors.primary)
+        if (selected) Icon(painterResource(R.drawable.ic_ui_check), null, Modifier.size(24.dp), tint = colors.primary)
     }
 }

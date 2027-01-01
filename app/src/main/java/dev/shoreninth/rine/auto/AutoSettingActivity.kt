@@ -53,7 +53,7 @@ class AutoSettingActivity : GlassPage() {
         val group = Modifier.padding(horizontal = 12.dp).padding(bottom = 12.dp)
         Page("自动记账", actions = {
             IconButton(onClick = { openHelp("index") }) {
-                Icon(painterResource(R.drawable.ot_help), "使用手册", Modifier.size(24.dp))
+                Icon(painterResource(R.drawable.ic_ui_help), "使用手册", Modifier.size(24.dp))
             }
         }) {
             item {
@@ -75,10 +75,10 @@ class AutoSettingActivity : GlassPage() {
                 LedgerCard(group) {
                     ArrowPreference(title = getString(R.string.auto_draft),
                         summary = if (drafts > 0) getString(R.string.auto_draft_home_tip, drafts) else null,
-                        startAction = { EntryIcon(R.drawable.ot_archive) },
+                        startAction = { EntryIcon(R.drawable.ic_ui_archive) },
                         onClick = { AutoDraftActivity.start(this@AutoSettingActivity) })
                     ArrowPreference(title = getString(R.string.auto_detail_list),
-                        startAction = { EntryIcon(R.drawable.ot_receipt) }, onClick = ::openDetails)
+                        startAction = { EntryIcon(R.drawable.ic_ui_receipt) }, onClick = ::openDetails)
                 }
             }
             item {
@@ -98,8 +98,8 @@ class AutoSettingActivity : GlassPage() {
                     onLongClick = ::openNotificationAccess
                 )) {
                     BasicComponent(title = getString(R.string.auto_notify_label2),
-                        summary = "设置通知内容和快捷操作", startAction = { EntryIcon(R.drawable.ot_bell) },
-                        endActions = { Icon(painterResource(R.drawable.ot_arrow), null, Modifier.size(18.dp),
+                        summary = "设置通知内容和快捷操作", startAction = { EntryIcon(R.drawable.ic_ui_bell) },
+                        endActions = { Icon(painterResource(R.drawable.ic_ui_arrow), null, Modifier.size(18.dp),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant) })
                 }
             }

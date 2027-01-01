@@ -76,7 +76,7 @@ object DetailActions {
 
             val entries = mutableListOf<LedgerAction>()
             if (onBatch != null) {
-                entries.add(LedgerAction(activity.getString(R.string.batch), R.drawable.ot_grid, run = onBatch))
+                entries.add(LedgerAction(activity.getString(R.string.batch), R.drawable.ic_ui_grid, run = onBatch))
             }
             if (!isSystem) {
                 entries.add(LedgerAction(activity.getString(R.string.action_copy), R.drawable.ic_action_copy) {
@@ -85,11 +85,11 @@ object DetailActions {
             } else if (detail.itemTypeName == ITEM_TYPE_BALANCE_CHANGE ||
                 detail.itemTypeName == ITEM_TYPE_INSTALLMENT
             ) {
-                entries.add(LedgerAction(activity.getString(R.string.action_change_date), R.drawable.ot_calendar) {
+                entries.add(LedgerAction(activity.getString(R.string.action_change_date), R.drawable.ic_ui_calendar) {
                     changeDateTime(activity, detail, onChanged)
                 })
                 if (detail.itemTypeName == ITEM_TYPE_BALANCE_CHANGE) {
-                    entries.add(LedgerAction(activity.getString(R.string.action_change_type), R.drawable.ot_edit) {
+                    entries.add(LedgerAction(activity.getString(R.string.action_change_type), R.drawable.ic_ui_edit) {
                         DetailCreateActivity.startEdit(activity, detail.id)
                     })
                 }
@@ -101,12 +101,12 @@ object DetailActions {
             }
             // 原版条件：x() && !isPre && h() > Utils.DOUBLE_EPSILON（h() 是原币金额）
             if (isExpenseOrIncome && !detail.isPre && ownAmount > 1e-10) {
-                entries.add(LedgerAction(activity.getString(R.string.detail_refund), R.drawable.ot_swap) {
+                entries.add(LedgerAction(activity.getString(R.string.detail_refund), R.drawable.ic_ui_swap) {
                     ExtraEntries.refund(activity, detail)
                 })
             }
             if (detail.detailType == DetailEntity.TYPE_SPEEDING && !detail.isPre && accountType == 2) {
-                entries.add(LedgerAction(activity.getString(R.string.cycle_menu_installment), R.drawable.ot_credit) {
+                entries.add(LedgerAction(activity.getString(R.string.cycle_menu_installment), R.drawable.ic_ui_credit) {
                     ExtraEntries.installment(activity, detail)
                 })
             }
@@ -117,11 +117,11 @@ object DetailActions {
             }
             // 原版：detailType != 4 && bx != 2 才有「更多操作」
             if (!isSystem && detail.bx != DetailEntity.BX_FINISH) {
-                entries.add(LedgerAction(activity.getString(R.string.detail_option_more), R.drawable.ot_more) {
+                entries.add(LedgerAction(activity.getString(R.string.detail_option_more), R.drawable.ic_ui_more) {
                     showMoreMenu(activity, detail, ownAmount, canEnterCycle, onChanged)
                 })
             }
-            entries.add(LedgerAction(activity.getString(R.string.action_delete), R.drawable.ot_trash, destructive = true) {
+            entries.add(LedgerAction(activity.getString(R.string.action_delete), R.drawable.ic_ui_trash, destructive = true) {
                 confirmDelete(activity, detail, onChanged)
             })
 
@@ -164,14 +164,14 @@ object DetailActions {
         val entries = mutableListOf<LedgerAction>()
         when (detail.detailType) {
             DetailEntity.TYPE_SPEEDING -> if (!detail.isPre) {
-                entries.add(LedgerAction(activity.getString(R.string.detail_option_create_refund_speeding), R.drawable.ot_swap) {
+                entries.add(LedgerAction(activity.getString(R.string.detail_option_create_refund_speeding), R.drawable.ic_ui_swap) {
                     confirmRelink(activity, activity.getString(R.string.detail_relink_refund)) {
                         // 原版 detail/widget/q.java case 4：软删当前明细后，去搜索原收入账单
                         // （RefundSearchActivity INIT_DETAIL_TYPE=1）并按其生成退款。
                         relinkRefund(activity, detail, ownAmount, DetailEntity.TYPE_INCOME, onChanged)
                     }
                 })
-                entries.add(LedgerAction(activity.getString(R.string.detail_option_create_pre_speeding), R.drawable.ot_loan) {
+                entries.add(LedgerAction(activity.getString(R.string.detail_option_create_pre_speeding), R.drawable.ic_ui_loan) {
                     confirmRelink(
                         activity,
                         activity.getString(R.string.detail_relink_pre, "应付结算", "应付款")
@@ -184,13 +184,13 @@ object DetailActions {
                 })
             }
             DetailEntity.TYPE_INCOME -> if (!detail.isPre) {
-                entries.add(LedgerAction(activity.getString(R.string.detail_option_create_refund_income), R.drawable.ot_swap) {
+                entries.add(LedgerAction(activity.getString(R.string.detail_option_create_refund_income), R.drawable.ic_ui_swap) {
                     confirmRelink(activity, activity.getString(R.string.detail_relink_refund)) {
                         // 原版 detail/widget/q.java default（case 6）：搜索原支出账单并按其生成退款。
                         relinkRefund(activity, detail, ownAmount, DetailEntity.TYPE_SPEEDING, onChanged)
                     }
                 })
-                entries.add(LedgerAction(activity.getString(R.string.detail_option_create_bx), R.drawable.ot_receipt) {
+                entries.add(LedgerAction(activity.getString(R.string.detail_option_create_bx), R.drawable.ic_ui_receipt) {
                     confirmRelink(activity, activity.getString(R.string.detail_relink_bx)) {
                         // 原版 detail/widget/q.java case 0：带 BxParams 打开 BxActivity（账本取明细账本），
                         // 选中待报销明细后确认页用参数的日期/账户/初始金额。
@@ -198,7 +198,7 @@ object DetailActions {
                         softDeleteAfterRelink(activity, detail, onChanged)
                     }
                 })
-                entries.add(LedgerAction(activity.getString(R.string.detail_option_create_pre_income), R.drawable.ot_loan) {
+                entries.add(LedgerAction(activity.getString(R.string.detail_option_create_pre_income), R.drawable.ic_ui_loan) {
                     confirmRelink(
                         activity,
                         activity.getString(R.string.detail_relink_pre, "应收结算", "应收款")
@@ -211,17 +211,17 @@ object DetailActions {
                 })
             }
         }
-        entries.add(LedgerAction(activity.getString(R.string.detail_option_create_template), R.drawable.ot_template) {
+        entries.add(LedgerAction(activity.getString(R.string.detail_option_create_template), R.drawable.ic_ui_template) {
             DetailTemplateCreateActivity.startFromDetail(activity, detail.id)
         })
-        entries.add(LedgerAction(activity.getString(R.string.detail_option_create_cycle), R.drawable.ot_cycle) {
+        entries.add(LedgerAction(activity.getString(R.string.detail_option_create_cycle), R.drawable.ic_ui_cycle) {
             // 原版 CycleEditActivity.create(context, detailEntity)：以该明细预填周期模板
             CycleEditActivity.startCreateFromDetail(activity, detail.id)
         })
         // 原版：周期任务生成的明细可以跳到「编辑周期任务」；
         // 条件含任务存在且 !CycleEntity.f()（cycleType 非消费/账单分期）。
         if (canEnterCycle) {
-            entries.add(LedgerAction(activity.getString(R.string.detail_option_enter_cycle), R.drawable.ot_edit) {
+            entries.add(LedgerAction(activity.getString(R.string.detail_option_enter_cycle), R.drawable.ic_ui_edit) {
                 CycleEditActivity.start(activity, detail.cycleId)
             })
         }

@@ -85,8 +85,8 @@ internal fun Activity.showLedgerActions(
                                             .background(tint.copy(alpha = .09f), CircleShape).padding(6.dp), tint = tint)
                                         Text(item.label, Modifier.weight(1f), fontSize = 16.sp,
                                             color = if (destructive) tint else colors.onSurface)
-                                        if (item.icon == R.drawable.ot_more) {
-                                            Icon(painterResource(R.drawable.ot_arrow), null, Modifier.size(17.dp),
+                                        if (item.icon == R.drawable.ic_ui_more) {
+                                            Icon(painterResource(R.drawable.ic_ui_arrow), null, Modifier.size(17.dp),
                                                 tint = colors.onSurfaceVariant)
                                         }
                                     }

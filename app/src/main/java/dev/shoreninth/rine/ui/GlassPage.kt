@@ -155,7 +155,7 @@ abstract class GlassPage : AppCompatActivity() {
     private fun BackButton() {
         IconButton(onClick = { onBackPressedDispatcher.onBackPressed() }) {
             Icon(
-                painter = painterResource(R.drawable.ot_back),
+                painter = painterResource(R.drawable.ic_ui_back),
                 contentDescription = "返回",
                 modifier = Modifier.size(24.dp),
                 tint = MaterialTheme.colorScheme.onSurface

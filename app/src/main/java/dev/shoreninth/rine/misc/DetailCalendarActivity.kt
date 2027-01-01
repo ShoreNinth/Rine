@@ -111,10 +111,10 @@ class DetailCalendarActivity : BaseActivity() {
         binding.toolbar.ledgerContent {
             LedgerHeader(DetailFormat.monthTitle(year, month), ::finish, ::showMonthPicker, back = true) {
                 val active = filterModel?.isEmpty == false
-                RoundAction(if (active) R.drawable.ot_filter_active else R.drawable.ot_filter, "筛选") {
+                RoundAction(if (active) R.drawable.ic_ui_filter_active else R.drawable.ic_ui_filter, "筛选") {
                     SearchFilterActivity.startForResult(this@DetailCalendarActivity, filterModel, REQUEST_FILTER, SearchFilterActivity.FROM_CALENDAR)
                 }
-                RoundAction(R.drawable.ot_tune, "日历设置", ::showSettingDialog)
+                RoundAction(R.drawable.ic_ui_tune, "日历设置", ::showSettingDialog)
             }
         }
     }

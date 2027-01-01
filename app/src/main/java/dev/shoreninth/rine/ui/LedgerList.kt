@@ -55,7 +55,7 @@ internal fun LedgerGroup(title: String, count: Int, expanded: Boolean, amount: S
         Text(count.toString(), Modifier.background(colors.primary.copy(.09f), CircleShape)
             .padding(horizontal = 7.dp, vertical = 2.dp), color = colors.primary, fontSize = 12.sp)
         AmountLabel(amount, Modifier.weight(1f), 15.sp, colors.onSurfaceVariant, TextAlign.End)
-        Icon(painterResource(if (expanded) R.drawable.ot_down else R.drawable.ot_arrow),
+        Icon(painterResource(if (expanded) R.drawable.ic_ui_down else R.drawable.ic_ui_arrow),
             if (expanded) "收起" else "展开", Modifier.size(16.dp), tint = colors.onSurfaceVariant)
     }
 }

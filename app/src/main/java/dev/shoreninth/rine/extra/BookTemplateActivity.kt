@@ -31,21 +31,21 @@ class BookTemplateActivity : GlassPage() {
     override fun Content() {
         val colors = MaterialTheme.colorScheme
         Page("选择账本模板", actions = {
-            RoundAction(R.drawable.ot_help, "账本帮助", ::showHelp)
+            RoundAction(R.drawable.ic_ui_help, "账本帮助", ::showHelp)
         }) {
             item {
                 DismissibleNotice(KEY_TIP, "如何复用已有账本的分类和标签？",
-                    Modifier.padding(horizontal = 16.dp, vertical = 8.dp), R.drawable.ot_help, ::showHelp)
+                    Modifier.padding(horizontal = 16.dp, vertical = 8.dp), R.drawable.ic_ui_help, ::showHelp)
             }
             items(ExtraBookTemplates.list, key = { it.type }) { template ->
                 val (icon, tint) = when (template.type) {
-                    0 -> R.drawable.ot_home to colors.primary
-                    2 -> R.drawable.ot_store to Color(0xFF149C85)
-                    3 -> R.drawable.ot_travel to Color(0xFF178FC5)
-                    4 -> R.drawable.ot_gift to Color(0xFFDF6744)
-                    5 -> R.drawable.ot_heart to Color(0xFFDB658E)
-                    6 -> R.drawable.ot_car to Color(0xFF8968DC)
-                    else -> R.drawable.ot_add to colors.onSurfaceVariant
+                    0 -> R.drawable.ic_ui_home to colors.primary
+                    2 -> R.drawable.ic_ui_store to Color(0xFF149C85)
+                    3 -> R.drawable.ic_ui_travel to Color(0xFF178FC5)
+                    4 -> R.drawable.ic_ui_gift to Color(0xFFDF6744)
+                    5 -> R.drawable.ic_ui_heart to Color(0xFFDB658E)
+                    6 -> R.drawable.ic_ui_car to Color(0xFF8968DC)
+                    else -> R.drawable.ic_ui_add to colors.onSurfaceVariant
                 }
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)
                     .clip(RoundedCornerShape(21.dp)).background(colors.surfaceContainer)
@@ -58,7 +58,7 @@ class BookTemplateActivity : GlassPage() {
                         Text(template.subName, fontSize = 13.sp, color = colors.onSurfaceVariant,
                             maxLines = 2, overflow = TextOverflow.Ellipsis)
                     }
-                    Icon(painterResource(R.drawable.ot_arrow), null, Modifier.size(18.dp), tint = colors.onSurfaceVariant)
+                    Icon(painterResource(R.drawable.ic_ui_arrow), null, Modifier.size(18.dp), tint = colors.onSurfaceVariant)
                 }
             }
             item { Spacer(Modifier.height(14.dp)) }

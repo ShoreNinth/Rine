@@ -234,10 +234,10 @@ class DetailCreateActivity : BaseActivity(), OnKbConfirmListener, OnKbTextChange
             ) {
                 if (!forCycle) {
                     if (draft.editDetail != null && state.editingId > 0L) {
-                        RoundAction(R.drawable.ot_more, "明细操作", ::showEditActions)
+                        RoundAction(R.drawable.ic_ui_more, "明细操作", ::showEditActions)
                     }
-                    RoundAction(R.drawable.ot_template, getString(R.string.template_title)) { showTemplateSheet() }
-                    RoundAction(R.drawable.ot_tune, getString(R.string.menu_setting)) {
+                    RoundAction(R.drawable.ic_ui_template, getString(R.string.template_title)) { showTemplateSheet() }
+                    RoundAction(R.drawable.ic_ui_tune, getString(R.string.menu_setting)) {
                         startActivity(android.content.Intent(this@DetailCreateActivity,
                             dev.shoreninth.rine.setting.DetailSettingActivity::class.java))
                     }
@@ -1628,7 +1628,7 @@ class DetailCreateActivity : BaseActivity(), OnKbConfirmListener, OnKbTextChange
                 startCopy(this, id)
                 finish()
             },
-            LedgerAction(getString(R.string.action_delete), R.drawable.ot_trash, destructive = true) {
+            LedgerAction(getString(R.string.action_delete), R.drawable.ic_ui_trash, destructive = true) {
                 confirmDelete()
             }
         ))

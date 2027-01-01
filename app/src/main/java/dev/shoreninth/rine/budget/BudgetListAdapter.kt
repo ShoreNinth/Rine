@@ -99,7 +99,7 @@ class BudgetListAdapter(
 
         /** 预算图标：原版 icon 存的是图标 key（如 iw7c_155），先按资源名查，再退回分类图标表。 */
         fun budgetIcon(icon: String?): Int {
-            if (icon.isNullOrEmpty()) return R.drawable.ic_type_speeding
+            if (icon.isNullOrEmpty()) return R.drawable.ic_cat_receipt
             val direct = try {
                 R.drawable::class.java.fields.firstOrNull { it.name == icon }?.getInt(null) ?: 0
             } catch (e: Exception) {

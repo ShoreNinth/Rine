@@ -8,7 +8,7 @@
     <item type="drawable" name="ic_logo">@drawable/oentap_logo</item>
     <item type="drawable" name="ic_notify_logo">@drawable/oentap_logo</item>
     <item type="drawable" name="ic_action_eco">@drawable/oentap_mark</item>
-    <item type="drawable" name="ic_auto_notify_add">@drawable/ot_add</item>
-    <item type="drawable" name="ic_auto_notify_template">@drawable/ot_template</item>
-    <item type="drawable" name="ot_new_entry">@drawable/ot_add</item>
+    <item type="drawable" name="ic_auto_notify_add">@drawable/ic_ui_add</item>
+    <item type="drawable" name="ic_auto_notify_template">@drawable/ic_ui_template</item>
+    <item type="drawable" name="ic_ui_new_entry">@drawable/ic_ui_add</item>
 </resources>

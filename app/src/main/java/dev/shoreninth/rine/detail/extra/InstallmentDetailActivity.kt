@@ -82,7 +82,7 @@ class InstallmentDetailActivity : GlassPage() {
         val colors = MaterialTheme.colorScheme
         val entries = items.toList()
         Page(getString(R.string.cycle_installment_detail), actions = {
-            if (!preview && cycle != null) RoundAction(R.drawable.ot_edit, "编辑分期") {
+            if (!preview && cycle != null) RoundAction(R.drawable.ic_ui_edit, "编辑分期") {
                 startActivityForResult(InstallmentCreateActivity.create(this@InstallmentDetailActivity, cycleId, -1L, repay), REQUEST_EDIT)
             }
         }, bottomBar = {
@@ -121,7 +121,7 @@ class InstallmentDetailActivity : GlassPage() {
             }
             if (preview) item {
                 DismissibleNotice("show_installment_edit_tip", "点按期次可修改本金和手续费",
-                    Modifier.padding(horizontal = 16.dp, vertical = 6.dp), R.drawable.ot_edit)
+                    Modifier.padding(horizontal = 16.dp, vertical = 6.dp), R.drawable.ic_ui_edit)
             }
             itemsIndexed(entries) { index, entry ->
                 val posted = index < addCount

@@ -31,7 +31,7 @@ open class CommonTipView @JvmOverloads constructor(
         }
         val padding = WidgetUtils.dp(context, 8f)
         setPadding(padding, padding, padding, padding)
-        setImageResource(R.drawable.ot_help)
+        setImageResource(R.drawable.ic_ui_help)
         setBackgroundResource(WidgetUtils.selectableItemBackgroundBorderless(context))
     }
 

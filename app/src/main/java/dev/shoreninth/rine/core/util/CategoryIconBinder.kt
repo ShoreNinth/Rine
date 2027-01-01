@@ -64,7 +64,7 @@ object CategoryIconBinder {
         if (bind(view, key, CategoryIcon.ofOrNull(key) ?: CategoryIcon.ofSubItem(name))) return
         if (view.background == null) {
             val padding = WidgetUtils.dp(view.context, 8f)
-            view.setBackgroundResource(R.drawable.ot_tile)
+            view.setBackgroundResource(R.drawable.ic_tile)
             view.setPadding(padding, padding, padding, padding)
         }
     }

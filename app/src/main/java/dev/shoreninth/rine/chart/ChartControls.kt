@@ -48,7 +48,7 @@ internal fun ChartHeader(
     }
     Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        RoundAction(R.drawable.ot_menu, "打开菜单", onMenu)
+        RoundAction(R.drawable.ic_ui_menu, "打开菜单", onMenu)
         PeriodSelector(period.pickerTitle(), !period.isCustom, onDate, onShift, Modifier.weight(1f))
         Row(Modifier.widthIn(max = if (compact) 96.dp else 122.dp).clip(CircleShape).background(colors.surfaceContainer)
             .clickable(enabled = books.isNotEmpty(), onClickLabel = "选择统计账本") {
@@ -58,11 +58,11 @@ internal fun ChartHeader(
             .heightIn(min = 44.dp).padding(start = 11.dp, end = 8.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             if (!compact) {
-                Icon(painterResource(R.drawable.ot_book), null, Modifier.size(18.dp), tint = colors.primary)
+                Icon(painterResource(R.drawable.ic_ui_book), null, Modifier.size(18.dp), tint = colors.primary)
             }
             Text(label, Modifier.weight(1f, fill = false), color = if (compact) colors.primary else colors.onSurface,
                 fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Icon(painterResource(R.drawable.ot_down), null, Modifier.size(15.dp), tint = colors.onSurfaceVariant)
+            Icon(painterResource(R.drawable.ic_ui_down), null, Modifier.size(15.dp), tint = colors.onSurfaceVariant)
         }
     }
 
@@ -78,7 +78,7 @@ private fun PeriodSelector(
     @Composable fun Arrow(previous: Boolean) {
         Box(Modifier.size(arrowWidth, 44.dp).clip(CircleShape).clickable { onShift(if (previous) -1 else 1) },
             contentAlignment = Alignment.Center) {
-            Icon(painterResource(if (previous) R.drawable.ot_back else R.drawable.ot_arrow),
+            Icon(painterResource(if (previous) R.drawable.ic_ui_back else R.drawable.ic_ui_arrow),
                 if (previous) "上一期" else "下一期", Modifier.size(21.dp), tint = colors.onSurface)
         }
     }
@@ -87,14 +87,14 @@ private fun PeriodSelector(
         Row(Modifier.weight(1f).clip(CircleShape).clickable(onClickLabel = "选择日期", onClick = onDate)
             .heightIn(min = 44.dp), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center) {
-            if (showCalendar) Icon(painterResource(R.drawable.ot_calendar), null,
+            if (showCalendar) Icon(painterResource(R.drawable.ic_ui_calendar), null,
                 Modifier.padding(end = 8.dp).size(20.dp), tint = colors.primary)
             val longRange = label.length > 10
             BasicText(label, Modifier.weight(1f, fill = false), maxLines = if (longRange) 2 else 1,
                 style = MaterialTheme.typography.bodyLarge.copy(color = colors.onSurface, fontWeight = FontWeight.SemiBold,
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center),
                 autoSize = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = if (longRange) 14.sp else 17.sp))
-            if (showCalendar) Icon(painterResource(R.drawable.ot_down), null,
+            if (showCalendar) Icon(painterResource(R.drawable.ic_ui_down), null,
                 Modifier.padding(start = 4.dp).size(16.dp), tint = colors.onSurfaceVariant)
         }
         if (canShift) Arrow(false)
@@ -118,7 +118,7 @@ internal fun DetailPeriodBar(label: String, canShift: Boolean, showTip: Boolean,
         if (showTip && canShift) {
             DismissibleNotice("period_swipe_tip", "左右滑动切换日期",
                 Modifier.widthIn(max = 286.dp).padding(bottom = 6.dp).background(colors.surfaceContainer, RoundedCornerShape(18.dp)),
-                R.drawable.ot_swap)
+                R.drawable.ic_ui_swap)
         }
         PeriodSelector(label, canShift, onDate, onShift, Modifier.widthIn(max = 340.dp).fillMaxWidth()
             .clip(CircleShape).background(colors.surfaceContainer).then(periodSwipe(canShift, onShift)).padding(6.dp),
@@ -141,7 +141,7 @@ internal fun ChartListWithPeriodBar(
             if (showTip && canShift) {
                 DismissibleNotice("period_swipe_tip", "左右滑动切换日期",
                     Modifier.widthIn(max = 286.dp).padding(bottom = 6.dp).background(colors.surfaceContainer, RoundedCornerShape(18.dp)),
-                    R.drawable.ot_swap)
+                    R.drawable.ic_ui_swap)
             }
             PeriodSelector(label, canShift, onDate, onShift,
                 Modifier.widthIn(max = if (label.length > 10) 358.dp else 286.dp).fillMaxWidth()

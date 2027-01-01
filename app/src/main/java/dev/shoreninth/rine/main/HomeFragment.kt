@@ -425,7 +425,7 @@ class HomeFragment : XxFragment<MainHomeFragmentBinding>() {
         }
         val hide = resources.getStringArray(R.array.budget_op).first()
         requireActivity().showLedgerActions("预算", listOf(
-            LedgerAction(hide, R.drawable.ot_eye_off) {
+            LedgerAction(hide, R.drawable.ic_ui_eye_off) {
                 viewLifecycleOwner.lifecycleScope.launch {
                     try {
                         BudgetRepository.get(requireContext()).setShowHome(item.id, false)

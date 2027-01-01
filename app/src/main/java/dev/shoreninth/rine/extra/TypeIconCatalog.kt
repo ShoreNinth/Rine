@@ -1,68 +1,37 @@
 package dev.shoreninth.rine.extra
 
 /**
- * 分类图标全集，按原版 `l3.b.a(...)` 十一组的插入顺序去重（原版 TypeIconActivity.getIconData()）。
+ * 分类图标全集：统一使用 Material Symbols Rounded（FILL=1）生成的 `ic_cat_*` 矢量资源。
  * 每项是 drawable 资源名，选择后作为分类 icon 字段保存，[dev.shoreninth.rine.core.util.CategoryIcon.of] 通过反射解析。
  */
 object TypeIconCatalog {
 
     val ICON_DRAWABLES: List<String> = listOf(
-        "ic_food_zaocan", "ic_food_wucan", "ic_food_wancan", "ic_food_yexiao", "ic_food_yingliao",
-        "ic_food_tingtao", "ic_food_maicai", "ic_food_shuiguo", "ic_food_xwc", "ic_food_linshi",
-        "ic_food_youyanjiangcu", "ic_food_ckcz", "ic_food_hsf", "ic_food_wmhy", "ic_food_xiaochi",
-        "ic_food_jiushui", "ic_type_car", "ic_car_chuzuche", "ic_car_jiayou", "ic_car_chongdian",
-        "ic_car_tingchefei", "ic_car_ditie", "ic_car_huoche", "ic_car_changtuqiche", "ic_car_feiji",
-        "ic_car_zxc", "ic_car_cb", "ic_car_bywx", "ic_car_glgq", "ic_type_borrow",
-        "ic_car_ckcd", "ic_jt_chexian", "ic_jt_xiche", "ic_car_gjkcz", "ic_shop_fsxb",
-        "ic_shop_jjbh", "ic_shop_dq", "ic_shop_shyp", "ic_shop_bbyp", "ic_shop_hzhf",
-        "ic_shop_yj", "ic_shop_dzsm", "ic_action_active", "ic_shop_xncz", "ic_shop_wjwj",
-        "ic_shop_bksj", "ic_shop_zbss", "ic_shop_jjjf", "ic_shop_bjyp", "ic_shop_sywy",
-        "ic_shop_pyj", "ic_type_shopping", "ic_play_dy", "ic_play_lydj", "ic_play_wydw",
-        "ic_play_yshy", "ic_play_mjqp", "ic_play_myzy", "ic_play_ydjs", "ic_play_hncw",
-        "ic_play_jhwl", "ic_food_xiawucha", "ic_play_ktv", "ic_play_gwyc", "ic_yl_qzhd",
-        "ic_type_play", "ic_yj_ylyp", "ic_yj_ghmz", "ic_yj_ysbj", "ic_yj_ymf",
-        "ic_yj_zyf", "ic_yj_tjf", "ic_yj_cjf", "ic_yj_yly", "ic_yj_xyby",
-        "ic_yj_yzjc", "ic_yj_yf", "ic_yj_pxks", "ic_theme", "ic_yj_jjbx",
-        "ic_yj_cglx", "ic_type_medical", "ic_home_sdrq", "ic_home_zsfz", "ic_home_hf",
-        "ic_home_mfmr", "ic_home_cljc", "ic_home_fkfd", "ic_home_kdyz", "ic_home_dnkd",
-        "ic_home_zjfw", "ic_home_wyf", "ic_home_hssy", "ic_home_yhbj", "ic_income_ljk",
-        "ic_type_home", "ic_tz_bx", "ic_cash_100", "ic_tz_jj", "ic_tz_gp",
-        "ic_tz_p2p", "ic_tz_szhb", "ic_tz_lccp", "ic_tz_tzdk", "ic_tz_yhck",
-        "ic_tz_zqqh", "ic_tz_wh", "ic_tz_gjs", "ic_tz_scp", "ic_rq_rqhb",
-        "ic_rq_wp", "ic_rq_xj", "ic_rq_gy", "ic_rq_csjk", "ic_sy_rgzc",
-        "ic_sy_bgfy", "ic_sy_gcfk", "ic_sy_yyf", "ic_sy_hwf", "ic_sy_yxgg",
-        "ic_sy_dmzj", "ic_sy_zcdj", "ic_income_gzsl", "ic_yj_jzwk", "ic_yj_tkfk",
-        "ic_yj_bxk", "ic_yj_ysk", "ic_yj_shf", "ic_yj_jj", "ic_type_card",
-        "ic_type_custom1", "ic_type_custom2", "ic_type_custom3", "ic_type_custom4", "ic_type_custom5",
-        "ic_type_custom6", "ic_type_custom7", "ic_type_custom8", "ic_type_custom9", "ic_type_custom10",
-        "ic_type_custom11", "ic_type_custom12", "ic_type_custom13", "ic_type_custom14", "ic_type_custom15",
-        "ic_type_custom16", "ic_type_custom17", "ic_type_custom18", "ic_type_custom19", "ic_type_custom20",
-        "ic_type_custom21", "ic_type_custom22", "ic_type_custom23", "ic_type_custom24", "ic_type_custom25",
-        "ic_type_custom26", "ic_type_custom27", "ic_type_custom28", "ic_type_custom29", "ic_type_custom30",
-        "ic_type_custom31", "ic_type_custom32", "ic_type_custom33", "ic_type_custom34", "ic_type_custom35",
-        "ic_type_custom36", "ic_type_custom37", "ic_type_custom38", "ic_type_custom39", "ic_type_custom40",
-        "ic_type_custom41", "ic_type_custom42", "ic_type_custom43", "ic_type_custom44", "ic_type_custom45",
-        "ic_type_custom46", "ic_type_custom47", "ic_type_custom48", "ic_type_custom49", "ic_type_custom50",
-        "ic_type_custom51", "ic_type_custom52", "ic_type_custom53", "ic_type_custom54", "ic_type_custom55",
-        "ic_type_custom56", "ic_type_custom57", "ic_type_custom58", "ic_type_custom59", "ic_type_custom60",
-        "ic_type_custom61", "ic_type_custom62", "ic_type_custom63", "ic_type_custom64", "ic_type_custom65",
-        "ic_type_custom66", "ic_type_custom67", "ic_type_custom68", "ic_type_custom69", "ic_type_custom70",
-        "ic_type_custom71", "ic_type_custom72", "ic_type_custom73", "ic_type_custom74", "ic_type_custom75",
-        "ic_type_custom76", "ic_type_custom77", "ic_type_custom78", "ic_type_custom79", "ic_type_custom80",
-        "ic_type_custom81", "ic_type_custom82", "ic_type_custom83", "ic_type_custom84", "ic_type_custom85",
-        "ic_type_custom86", "ic_type_custom87", "ic_type_custom88", "ic_type_custom89", "ic_type_custom90",
-        "ic_type_custom91", "ic_type_custom92", "ic_type_custom93", "ic_type_custom94", "ic_type_custom95",
-        "ic_type_custom96", "ic_type_custom97", "ic_type_custom98", "ic_type_custom99", "ic_type_custom100",
-        "ic_type_custom101", "ic_type_custom102", "ic_type_custom103", "ic_type_custom104", "ic_type_custom105",
-        "ic_type_custom106", "ic_type_custom107", "ic_type_custom108", "ic_type_custom109", "ic_type_custom110",
-        "ic_type_custom111", "ic_type_custom112", "ic_type_custom113", "ic_type_custom114", "ic_type_custom115",
-        "ic_type_custom116", "ic_type_custom117", "ic_type_custom118", "ic_type_custom119", "ic_type_custom120",
-        "ic_type_custom121", "ic_type_custom122", "ic_type_custom123", "ic_type_custom124", "ic_type_custom125",
-        "ic_type_custom126", "ic_type_custom127", "ic_type_custom128", "ic_type_custom129", "ic_type_custom130",
-        "ic_type_custom131", "ic_type_custom132", "ic_type_custom133", "ic_type_custom134", "ic_type_custom135",
-        "ic_type_custom136", "ic_type_custom137", "ic_type_custom138", "ic_type_custom139", "ic_type_custom140",
-        "ic_type_custom141", "ic_type_custom142", "ic_type_custom143", "ic_type_custom144", "ic_type_custom145",
-        "ic_type_custom146", "ic_type_custom147", "ic_type_custom148", "ic_type_custom149", "ic_type_custom150",
-        "ic_type_custom151", "ic_type_custom152", "ic_type_custom153", "ic_type_custom154", "ic_default_budget",
+        // 餐饮
+        "ic_cat_meal", "ic_cat_toast", "ic_cat_dinner", "ic_cat_moon", "ic_cat_cafe",
+        "ic_cat_fruit", "ic_cat_fastfood", "ic_cat_ramen", "ic_cat_coffee", "ic_cat_icecream",
+        "ic_cat_wine",
+        // 交通与出行
+        "ic_cat_car", "ic_cat_train", "ic_cat_bus", "ic_cat_subway", "ic_cat_taxi",
+        "ic_cat_gas", "ic_cat_ev", "ic_cat_parking", "ic_cat_cycle", "ic_cat_travel",
+        "ic_cat_hotel", "ic_cat_archive",
+        // 购物与消费
+        "ic_cat_bag", "ic_cat_cart", "ic_cat_checkroom", "ic_cat_phone", "ic_cat_devices",
+        "ic_cat_laptop", "ic_cat_headphones", "ic_cat_watch", "ic_cat_diamond", "ic_cat_camera",
+        "ic_cat_gift", "ic_cat_store",
+        // 居家与生活
+        "ic_cat_home", "ic_cat_bolt", "ic_cat_water", "ic_cat_wifi", "ic_cat_cleaning",
+        "ic_cat_build", "ic_cat_pets", "ic_cat_child", "ic_cat_heart", "ic_cat_spa",
+        // 娱乐与学习
+        "ic_cat_play", "ic_cat_movie", "ic_cat_music", "ic_cat_ticket", "ic_cat_fitness",
+        "ic_cat_celebration", "ic_cat_learn", "ic_cat_book", "ic_cat_globe",
+        // 医疗健康
+        "ic_cat_med", "ic_cat_hospital", "ic_cat_pharmacy", "ic_cat_dentistry",
+        // 财务与收入
+        "ic_cat_pay", "ic_cat_bonus", "ic_cat_coin", "ic_cat_wallet", "ic_cat_card",
+        "ic_cat_savings", "ic_cat_loan", "ic_cat_swap", "ic_cat_income", "ic_cat_expense",
+        "ic_cat_stats", "ic_cat_pie", "ic_cat_receipt", "ic_cat_pass", "ic_cat_work",
+        // 通用
+        "ic_cat_edit", "ic_cat_tag", "ic_cat_star",
     )
 }

@@ -43,7 +43,7 @@ class AccountTypeSelectActivity : GlassPage() {
         super.onResume()
         lifecycleScope.launch {
             custom = ExtraAccountTypes.load(AppDatabase.get(this@AccountTypeSelectActivity)).map {
-                AccountTypeItem(it.id.toInt(), it.name, it.remark, R.drawable.ot_wallet)
+                AccountTypeItem(it.id.toInt(), it.name, it.remark, R.drawable.ic_ui_wallet)
             }
         }
     }
@@ -53,7 +53,7 @@ class AccountTypeSelectActivity : GlassPage() {
         val defaults = AccountTypes.items(this)
         Page(if (editMode) "选择账户类型" else "添加账户", actions = {
             IconButton(onClick = { AccountTypeCreateActivity.start(this@AccountTypeSelectActivity) }) {
-                Icon(painterResource(R.drawable.ot_add), "添加自定义类型", Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onSurface)
+                Icon(painterResource(R.drawable.ic_ui_add), "添加自定义类型", Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onSurface)
             }
         }) {
             val sections = listOf("日常账户" to defaults.take(4), "其他账户" to defaults.drop(4), "自定义" to custom)
@@ -74,15 +74,15 @@ class AccountTypeSelectActivity : GlassPage() {
     private fun TypeCard(option: AccountTypeItem) {
         val colors = MaterialTheme.colorScheme
         val (icon, tint) = when (option.type) {
-            AccountEntity.TYPE_CASH -> R.drawable.ot_coin to Color(0xff299b79)
-            AccountEntity.TYPE_DEBIT -> R.drawable.ot_card to colors.primary
-            AccountEntity.TYPE_CREDIT -> R.drawable.ot_credit to Color(0xff9366d6)
-            AccountEntity.TYPE_NET -> R.drawable.ot_pay to Color(0xff247fca)
-            AccountEntity.TYPE_INVEST -> R.drawable.ot_stats to Color(0xffdc7843)
-            AccountEntity.TYPE_STORED -> R.drawable.ot_gift to Color(0xffd45d76)
-            AccountEntity.TYPE_VIRTUAL -> R.drawable.ot_layers to Color(0xff5490be)
-            AccountEntity.TYPE_BORROW -> R.drawable.ot_loan to Color(0xff319993)
-            else -> R.drawable.ot_wallet to colors.primary
+            AccountEntity.TYPE_CASH -> R.drawable.ic_ui_coin to Color(0xff299b79)
+            AccountEntity.TYPE_DEBIT -> R.drawable.ic_ui_card to colors.primary
+            AccountEntity.TYPE_CREDIT -> R.drawable.ic_ui_credit to Color(0xff9366d6)
+            AccountEntity.TYPE_NET -> R.drawable.ic_ui_pay to Color(0xff247fca)
+            AccountEntity.TYPE_INVEST -> R.drawable.ic_ui_stats to Color(0xffdc7843)
+            AccountEntity.TYPE_STORED -> R.drawable.ic_ui_gift to Color(0xffd45d76)
+            AccountEntity.TYPE_VIRTUAL -> R.drawable.ic_ui_layers to Color(0xff5490be)
+            AccountEntity.TYPE_BORROW -> R.drawable.ic_ui_loan to Color(0xff319993)
+            else -> R.drawable.ic_ui_wallet to colors.primary
         }
         LedgerCard(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 3.dp)) {
             Row(Modifier.fillMaxWidth().clickable { select(option) }.padding(horizontal = 15.dp, vertical = 13.dp),
@@ -94,7 +94,7 @@ class AccountTypeSelectActivity : GlassPage() {
                     if (option.subName.isNotBlank()) Text(option.subName, Modifier.padding(top = 3.dp),
                         fontSize = 13.sp, color = colors.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
-                Icon(painterResource(R.drawable.ot_arrow), null, Modifier.size(17.dp), tint = colors.onSurfaceVariant)
+                Icon(painterResource(R.drawable.ic_ui_arrow), null, Modifier.size(17.dp), tint = colors.onSurfaceVariant)
             }
         }
     }

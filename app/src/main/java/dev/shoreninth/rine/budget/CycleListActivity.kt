@@ -314,10 +314,10 @@ class CycleListActivity : BaseActivity() {
     private fun showCreateMenu() {
         val accountMode = accountId > 0L
         val items = resources.getStringArray(if (accountMode) R.array.cycle_create2 else R.array.cycle_create)
-        val icons = if (accountMode) listOf(R.drawable.ot_card, R.drawable.ot_receipt)
-            else listOf(R.drawable.ot_cycle, R.drawable.ot_card, R.drawable.ot_receipt, R.drawable.ot_heart)
+        val icons = if (accountMode) listOf(R.drawable.ic_ui_card, R.drawable.ic_ui_receipt)
+            else listOf(R.drawable.ic_ui_cycle, R.drawable.ic_ui_card, R.drawable.ic_ui_receipt, R.drawable.ic_ui_heart)
         showLedgerActions(getString(R.string.action_create), items.mapIndexed { index, name ->
-            LedgerAction(name, icons.getOrElse(index) { R.drawable.ot_add }) {
+            LedgerAction(name, icons.getOrElse(index) { R.drawable.ic_ui_add }) {
                 when {
                     accountMode -> InstallmentCreateActivity.startForAccount(this, accountId, index == 1)
                     index == 0 -> CycleEditActivity.startCreate(this)
@@ -346,16 +346,16 @@ class CycleListActivity : BaseActivity() {
         if (sortMode) return
         val family = cycle.cycleType == CycleEntity.KIND_FAMILY
         val actions = buildList {
-            if (!family) add(LedgerAction("提前执行", R.drawable.ot_play) { preExecute(cycle) })
-            add(LedgerAction("编辑", R.drawable.ot_edit) {
+            if (!family) add(LedgerAction("提前执行", R.drawable.ic_ui_play) { preExecute(cycle) })
+            add(LedgerAction("编辑", R.drawable.ic_ui_edit) {
                 when {
                     family -> FamilyCardActivity.start(this@CycleListActivity, cycle.id)
                     CycleSchedule.isInstallment(cycle) -> InstallmentCreateActivity.startEdit(this@CycleListActivity, cycle.id)
                     else -> CycleEditActivity.start(this@CycleListActivity, cycle.id)
                 }
             })
-            add(LedgerAction("排序", R.drawable.ot_tune, run = ::enterSortMode))
-            add(LedgerAction("删除", R.drawable.ot_trash, destructive = true) { confirmDelete(cycle) })
+            add(LedgerAction("排序", R.drawable.ic_ui_tune, run = ::enterSortMode))
+            add(LedgerAction("删除", R.drawable.ic_ui_trash, destructive = true) { confirmDelete(cycle) })
         }
         showLedgerActions("任务操作", actions)
     }

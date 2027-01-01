@@ -149,15 +149,15 @@ internal object ManageIcons {
 
     /** 按选择器的顺序排列，沿用已有角色的存储键。 */
     val memberPhotos = listOf(
-        MemberPhoto("m3", R.drawable.ot_member_photo_3, "草莓蛋糕和咖啡"),
-        MemberPhoto("m2", R.drawable.ot_member_photo_2, "向日葵"),
-        MemberPhoto("m8", R.drawable.ot_member_photo_8, "绿植"),
-        MemberPhoto("m7", R.drawable.ot_member_photo_7, "牛角面包"),
-        MemberPhoto("m1", R.drawable.ot_member_photo_1, "海上帆船"),
-        MemberPhoto("m6", R.drawable.ot_member_photo_6, "蓝天下的房子"),
-        MemberPhoto("m5", R.drawable.ot_member_photo_5, "椰树沙滩"),
-        MemberPhoto("m4", R.drawable.ot_member_photo_4, "白色小狗"),
-        MemberPhoto("m9", R.drawable.ot_member_photo_9, "城市建筑")
+        MemberPhoto("m3", R.drawable.ic_member_photo_3, "草莓蛋糕和咖啡"),
+        MemberPhoto("m2", R.drawable.ic_member_photo_2, "向日葵"),
+        MemberPhoto("m8", R.drawable.ic_member_photo_8, "绿植"),
+        MemberPhoto("m7", R.drawable.ic_member_photo_7, "牛角面包"),
+        MemberPhoto("m1", R.drawable.ic_member_photo_1, "海上帆船"),
+        MemberPhoto("m6", R.drawable.ic_member_photo_6, "蓝天下的房子"),
+        MemberPhoto("m5", R.drawable.ic_member_photo_5, "椰树沙滩"),
+        MemberPhoto("m4", R.drawable.ic_member_photo_4, "白色小狗"),
+        MemberPhoto("m9", R.drawable.ic_member_photo_9, "城市建筑")
     )
 
     /** 当前封面候选。旧 homeN 由 [ExtraBookCover] 兼容映射。 */
@@ -205,7 +205,7 @@ internal object ManageIcons {
     }
 
     fun applyShop(view: ImageView, icon: String?) {
-        val drawable = CategoryIcon.ofOrNull(icon) ?: R.drawable.ot_store
+        val drawable = CategoryIcon.ofOrNull(icon) ?: R.drawable.ic_ui_store
         applyIcon(view, icon, drawable, 2, 0)
     }
 
@@ -287,7 +287,7 @@ internal fun bindSubCategoryRow(
 internal fun bindTagRow(binding: DetailTagListItemBinding, tag: TagEntity, selection: ManageSelection? = null) {
     binding.tvName.text = tag.name
     WidgetUtils.setCompoundDrawableStart(
-        binding.tvName, R.drawable.ot_tag, ManageColors.tagColor(binding.root.context, tag.color)
+        binding.tvName, R.drawable.ic_ui_tag, ManageColors.tagColor(binding.root.context, tag.color)
     )
     bindSelectionCheck(binding.ckb, tag.id, selection)
     binding.imgMove.visibility = View.GONE

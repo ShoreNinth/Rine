@@ -150,7 +150,6 @@ class TypeIconActivity : XxActivity() {
 
     companion object {
         private const val SPAN_COUNT = 5
-        private const val CUSTOM_PREFIX = "ic_type_custom"
 
         /** 入参：当前选中的图标 key。 */
         const val EXTRA_SELECTED = "init"

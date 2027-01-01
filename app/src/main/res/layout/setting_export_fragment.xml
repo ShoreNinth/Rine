@@ -21,6 +21,6 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
         <dev.shoreninth.rine.widget.CommonOptionTextView android:id="@id/tv_setting" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/content_margin" android:layout_marginTop="@dimen/card_margin" android:layout_marginRight="@dimen/content_margin" app:optionPosition="single" app:optionTitle="@string/setting_export_setting" />
-        <dev.shoreninth.rine.widget.CommonTextTipView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="16dp" android:layout_marginVertical="8dp" app:text_tip_cancelable="false" app:tip_icon="@drawable/ot_archive" app:text_tip_text="@string/setting_export_tip" />
+        <dev.shoreninth.rine.widget.CommonTextTipView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="16dp" android:layout_marginVertical="8dp" app:text_tip_cancelable="false" app:tip_icon="@drawable/ic_ui_archive" app:text_tip_text="@string/setting_export_tip" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

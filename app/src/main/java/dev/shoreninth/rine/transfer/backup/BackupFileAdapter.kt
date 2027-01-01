@@ -30,7 +30,7 @@ internal class BackupFileAdapter(
         val item = items[position]
         val binding = holder.binding
         binding.imgIcon.setImageResource(
-            if (item.local) R.drawable.ot_archive else R.drawable.ot_cloud
+            if (item.local) R.drawable.ic_ui_archive else R.drawable.ic_ui_cloud
         )
         binding.tvName.text = item.name
         binding.tvTime.text = if (item.time > 0) timeText(item.time) else item.sizeText()

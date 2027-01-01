@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:orientation="horizontal" android:background="@drawable/ot_manage_group" android:gravity="center_vertical" android:id="@id/root" android:layout_width="fill_parent" android:layout_height="52dp"
+<LinearLayout android:orientation="horizontal" android:background="@drawable/ic_manage_group" android:gravity="center_vertical" android:id="@id/root" android:layout_width="fill_parent" android:layout_height="52dp"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
     <ImageView android:layout_gravity="center_vertical" android:id="@id/img_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4.0dip" android:src="@drawable/ic_type_mask" />
     <com.google.android.material.checkbox.MaterialCheckBox android:id="@id/ckb" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4.0dip" android:layout_marginRight="-8.0dip" android:minWidth="0.0dip" android:minHeight="0.0dip" app:centerIfNoTextEnabled="false" style="@style/CheckBoxOnlyShow" />

@@ -35,7 +35,7 @@
             android:layout_marginEnd="10dp"
             android:padding="4dp"
             android:clipToOutline="true"
-            android:background="@drawable/ot_manage_card" />
+            android:background="@drawable/ic_manage_card" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@id/rv_item"
@@ -43,7 +43,7 @@
             android:layout_weight="1"
             android:layout_height="wrap_content"
             android:clipToOutline="true"
-            android:background="@drawable/ot_manage_card" />
+            android:background="@drawable/ic_manage_card" />
     </LinearLayout>
 
     <include android:id="@id/layout_edit" layout="@layout/detail_type_batch_edit_layout" />

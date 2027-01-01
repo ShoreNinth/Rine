@@ -31,7 +31,7 @@ open class CommonTextTipView @JvmOverloads constructor(
         val style = context.obtainStyledAttributes(attrs, R.styleable.CommonTextTipView)
         val help = style.getBoolean(R.styleable.CommonTextTipView_help_enter, false)
         icon = style.getResourceId(R.styleable.CommonTextTipView_tip_icon,
-            if (help) R.drawable.ot_help else R.drawable.ot_info)
+            if (help) R.drawable.ic_ui_help else R.drawable.ic_ui_info)
         val key = style.getString(R.styleable.CommonTextTipView_config_key)
         message = style.getString(R.styleable.CommonTextTipView_text_tip_text).orEmpty()
         dismissible = !help && style.getBoolean(R.styleable.CommonTextTipView_text_tip_cancelable, true)

@@ -7,7 +7,7 @@ import dev.shoreninth.rine.data.entity.AccountEntity
 object AccountIcons {
 
     fun of(account: AccountEntity?): Int {
-        if (account == null) return R.drawable.ot_wallet
+        if (account == null) return R.drawable.ic_ui_wallet
         // 银行图标选择结果存的是 drawable 资源 id（AccountBankSelectActivity → EXTRA_RESULT_ICON）
         if (account.iconRes != 0) return account.iconRes
         val key = account.icon
@@ -18,24 +18,24 @@ object AccountIcons {
             named[key]?.let { return it }
         }
         return when (account.type) {
-            AccountEntity.TYPE_CASH -> R.drawable.ot_wallet
-            AccountEntity.TYPE_CREDIT -> R.drawable.ot_card
-            AccountEntity.TYPE_BORROW -> R.drawable.ot_swap
-            AccountEntity.TYPE_INVEST -> R.drawable.ot_stats
-            else -> R.drawable.ot_card
+            AccountEntity.TYPE_CASH -> R.drawable.ic_ui_wallet
+            AccountEntity.TYPE_CREDIT -> R.drawable.ic_ui_card
+            AccountEntity.TYPE_BORROW -> R.drawable.ic_ui_swap
+            AccountEntity.TYPE_INVEST -> R.drawable.ic_ui_stats
+            else -> R.drawable.ic_ui_card
         }
     }
 
     private val named: Map<String, Int> = mapOf(
-        "Cash" to R.drawable.ot_wallet,
-        "Card" to R.drawable.ot_card,
-        "Credit" to R.drawable.ot_card,
-        "Borrow" to R.drawable.ot_swap,
-        "Net" to R.drawable.ot_stats,
+        "Cash" to R.drawable.ic_ui_wallet,
+        "Card" to R.drawable.ic_ui_card,
+        "Credit" to R.drawable.ic_ui_card,
+        "Borrow" to R.drawable.ic_ui_swap,
+        "Net" to R.drawable.ic_ui_stats,
         "Alipay" to R.drawable.ic_account_alipay,
-        "Cloud" to R.drawable.ot_cloud,
+        "Cloud" to R.drawable.ic_ui_cloud,
         "Chongdian" to R.drawable.ic_account_chongdian,
         "Jiayou" to R.drawable.ic_account_jiayou,
-        "Car" to R.drawable.ot_car
+        "Car" to R.drawable.ic_ui_car
     )
 }

@@ -58,7 +58,7 @@ abstract class ManageActivity : GlassPage() {
         ListPage(pageTitle, actions = {
             if (searchable) {
                 IconButton(onClick = ::toggleSearch) {
-                    Icon(painterResource(R.drawable.ot_search), if (searching) "关闭搜索" else "搜索",
+                    Icon(painterResource(R.drawable.ic_ui_search), if (searching) "关闭搜索" else "搜索",
                         Modifier.size(23.dp), tint = MaterialTheme.colorScheme.onSurface)
                 }
             }
@@ -67,7 +67,7 @@ abstract class ManageActivity : GlassPage() {
                 IconButton(onClick = {
                     chooseOne("更多操作", options.map { it.first }, -1) { options[it].second() }
                 }) {
-                    Icon(painterResource(R.drawable.ot_more), "更多操作", Modifier.size(23.dp),
+                    Icon(painterResource(R.drawable.ic_ui_more), "更多操作", Modifier.size(23.dp),
                         tint = MaterialTheme.colorScheme.onSurface)
                 }
             }

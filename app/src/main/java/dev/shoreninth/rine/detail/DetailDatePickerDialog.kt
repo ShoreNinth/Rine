@@ -80,13 +80,13 @@ object DetailDatePickerDialog {
                         val months = page == 0
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically) {
-                            RoundAction(R.drawable.ot_back, if (months) "上一年" else "前十年") {
+                            RoundAction(R.drawable.ic_ui_back, if (months) "上一年" else "前十年") {
                                 if (months) displayYear = (displayYear - 1).coerceAtLeast(1970)
                                 else decade = (decade - 10).coerceAtLeast(1970)
                             }
                             Text(if (months) "${displayYear}年" else "$decade – ${decade + 9}年",
                                 fontSize = 18.sp, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.SemiBold)
-                            RoundAction(R.drawable.ot_arrow, if (months) "下一年" else "后十年") {
+                            RoundAction(R.drawable.ic_ui_arrow, if (months) "下一年" else "后十年") {
                                 if (months) displayYear++ else decade += 10
                             }
                         }

@@ -390,8 +390,8 @@ class InstallmentCreateActivity : XxSettingActivity() {
         }
         if (saving) return
         showLedgerActions(getString(R.string.cycle_installment_setting), listOf(
-            LedgerAction("预览并编辑每期金额", R.drawable.ot_receipt, run = ::startPreview),
-            LedgerAction(if (editMode) "保存修改" else "直接保存", R.drawable.ot_check) { persist(customs) }
+            LedgerAction("预览并编辑每期金额", R.drawable.ic_ui_receipt, run = ::startPreview),
+            LedgerAction(if (editMode) "保存修改" else "直接保存", R.drawable.ic_ui_check) { persist(customs) }
         ))
     }
 

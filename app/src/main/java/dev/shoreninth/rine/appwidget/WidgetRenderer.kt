@@ -292,7 +292,7 @@ object WidgetRenderer {
             return
         }
         if (icon == "c") {
-            views.setImageViewResource(R.id.img, R.drawable.ot_cover_picker)
+            views.setImageViewResource(R.id.img, R.drawable.ic_ui_cover_picker)
             return
         }
         val bitmap = loadCoverBitmap(context, icon.orEmpty())

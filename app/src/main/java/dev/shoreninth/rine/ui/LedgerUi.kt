@@ -101,8 +101,8 @@ fun RoundAction(icon: Int, label: String, action: () -> Unit) {
 @Composable
 fun BookHeader(book: String, onMenu: () -> Unit, onBook: () -> Unit, onSearch: () -> Unit, onBackup: () -> Unit) {
     LedgerHeader(book, onMenu, onBook) {
-        RoundAction(R.drawable.ot_search, "搜索账单", onSearch)
-        RoundAction(R.drawable.ot_cloud, "备份与恢复", onBackup)
+        RoundAction(R.drawable.ic_ui_search, "搜索账单", onSearch)
+        RoundAction(R.drawable.ic_ui_cloud, "备份与恢复", onBackup)
     }
 }
 
@@ -117,8 +117,8 @@ internal fun LedgerHeader(
 ) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-        if (back) RoundAction(R.drawable.ot_back, "返回", onNavigate)
-        else RoundAction(R.drawable.ot_menu, "打开菜单", onNavigate)
+        if (back) RoundAction(R.drawable.ic_ui_back, "返回", onNavigate)
+        else RoundAction(R.drawable.ic_ui_menu, "打开菜单", onNavigate)
         val selectBook = if (onBook == null) Modifier else Modifier.clickable(onClick = onBook)
         Row(Modifier.weight(1f).clip(RoundedCornerShape(16.dp)).then(selectBook)
             .padding(horizontal = 3.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -126,7 +126,7 @@ internal fun LedgerHeader(
                 style = TextStyle(color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.SemiBold),
                 autoSize = TextAutoSize.StepBased(minFontSize = 16.sp, maxFontSize = 23.sp))
             if (showDropdown) {
-                Icon(painterResource(R.drawable.ot_down), null, Modifier.size(20.dp),
+                Icon(painterResource(R.drawable.ic_ui_down), null, Modifier.size(20.dp),
                     tint = MaterialTheme.colorScheme.onSurface)
             }
         }
@@ -137,11 +137,11 @@ internal fun LedgerHeader(
 @Composable
 internal fun AccountHeader(onMenu: () -> Unit, onBook: (() -> Unit)?, onAction: (Int) -> Unit) {
     LedgerHeader(stringResource(R.string.menu_account), onMenu, onBook) {
-        RoundAction(R.drawable.ot_add, stringResource(R.string.account_add)) { onAction(R.id.action_add) }
-        RoundAction(R.drawable.ot_pie, stringResource(R.string.account_action_show_chart)) { onAction(R.id.action_chart) }
+        RoundAction(R.drawable.ic_ui_add, stringResource(R.string.account_add)) { onAction(R.id.action_add) }
+        RoundAction(R.drawable.ic_ui_pie, stringResource(R.string.account_action_show_chart)) { onAction(R.id.action_chart) }
         var expanded by remember { mutableStateOf(false) }
         Box {
-            RoundAction(R.drawable.ot_more, "更多账户操作") { expanded = true }
+            RoundAction(R.drawable.ic_ui_more, "更多账户操作") { expanded = true }
             DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                 val items = listOf(
                     R.string.account_sort_search to R.id.action_search,
@@ -201,7 +201,7 @@ fun BalanceCard(
             Row(Modifier.padding(start = 9.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(amounts[0].first, color = text.copy(.80f), fontSize = 14.sp, fontWeight = FontWeight.Medium)
                 Box(Modifier.size(38.dp).clip(CircleShape).clickable(onClick = onToggle), Alignment.Center) {
-                    Icon(painterResource(if (hidden) R.drawable.ot_eye_off else R.drawable.ot_eye),
+                    Icon(painterResource(if (hidden) R.drawable.ic_ui_eye_off else R.drawable.ic_ui_eye),
                         if (hidden) "显示金额" else "隐藏金额", Modifier.size(19.dp), tint = text.copy(.77f))
                 }
             }
@@ -244,14 +244,14 @@ fun FirstEntry(onCreate: () -> Unit, onImport: () -> Unit) {
                 Text("记下第一笔", color = colors.onSurface, fontSize = 18.sp, fontWeight = FontWeight.Medium)
                 Text("记录收入、支出或转账", color = colors.onSurfaceVariant, fontSize = 14.sp)
             }
-            Icon(painterResource(R.drawable.ot_arrow), null, Modifier.size(18.dp), tint = colors.onSurfaceVariant)
+            Icon(painterResource(R.drawable.ic_ui_arrow), null, Modifier.size(18.dp), tint = colors.onSurfaceVariant)
         }
         Spacer(Modifier.fillMaxWidth().padding(horizontal = 18.dp).height(1.dp).background(colors.onSurface.copy(.07f)))
         Row(Modifier.fillMaxWidth().clickable(onClick = onImport).padding(horizontal = 18.dp, vertical = 13.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Icon(painterResource(R.drawable.ot_archive), null, Modifier.size(21.dp), tint = colors.primary)
+            Icon(painterResource(R.drawable.ic_ui_archive), null, Modifier.size(21.dp), tint = colors.primary)
             Text("导入账单", fontSize = 16.sp, color = colors.primary, modifier = Modifier.weight(1f))
-            Icon(painterResource(R.drawable.ot_arrow), null, Modifier.size(18.dp), tint = colors.onSurfaceVariant)
+            Icon(painterResource(R.drawable.ic_ui_arrow), null, Modifier.size(18.dp), tint = colors.onSurfaceVariant)
         }
     }
 }

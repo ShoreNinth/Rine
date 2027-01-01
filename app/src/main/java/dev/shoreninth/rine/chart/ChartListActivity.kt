@@ -207,11 +207,11 @@ class ChartListActivity : BaseActivity() {
             ) {
                 val filtered = filterModel?.isEmpty == false
                 RoundAction(
-                    icon = if (filtered) R.drawable.ot_filter_active else R.drawable.ot_filter,
+                    icon = if (filtered) R.drawable.ic_ui_filter_active else R.drawable.ic_ui_filter,
                     label = getString(R.string.search_filter),
                     action = ::showFilter
                 )
-                RoundAction(R.drawable.ot_tune, getString(R.string.menu_setting), ::showSettingDialog)
+                RoundAction(R.drawable.ic_ui_tune, getString(R.string.menu_setting), ::showSettingDialog)
             }
         }
     }

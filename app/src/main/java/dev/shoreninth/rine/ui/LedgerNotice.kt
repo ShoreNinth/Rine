@@ -36,7 +36,7 @@ import dev.shoreninth.rine.core.widget.WidgetConfig
 internal fun LedgerNotice(
     message: String,
     modifier: Modifier = Modifier,
-    icon: Int = R.drawable.ot_info,
+    icon: Int = R.drawable.ic_ui_info,
     error: Boolean = false,
     action: String? = null,
     onOpen: (() -> Unit)? = null,
@@ -58,18 +58,18 @@ internal fun LedgerNotice(
         if (onDismiss != null) {
             Box(Modifier.size(44.dp).clip(CircleShape).clickable(role = Role.Button, onClickLabel = "关闭提示",
                 onClick = onDismiss), contentAlignment = Alignment.Center) {
-                Icon(painterResource(R.drawable.ot_add), "关闭提示", Modifier.size(23.dp)
+                Icon(painterResource(R.drawable.ic_ui_add), "关闭提示", Modifier.size(23.dp)
                     .background(tint.copy(.1f), CircleShape).padding(3.dp).rotate(45f), tint = tint)
             }
         } else if (onOpen != null) {
-            Icon(painterResource(R.drawable.ot_arrow), null, Modifier.size(18.dp), tint = tint)
+            Icon(painterResource(R.drawable.ic_ui_arrow), null, Modifier.size(18.dp), tint = tint)
         }
     }
 }
 
 @Composable
 internal fun DismissibleNotice(key: String, message: String, modifier: Modifier = Modifier,
-                               icon: Int = R.drawable.ot_info, onOpen: (() -> Unit)? = null) {
+                               icon: Int = R.drawable.ic_ui_info, onOpen: (() -> Unit)? = null) {
     val context = LocalContext.current
     var visible by remember(key) { mutableStateOf(!WidgetConfig.isTipDismissed(context, key)) }
     if (visible) LedgerNotice(message, modifier, icon, onOpen = onOpen, onDismiss = {

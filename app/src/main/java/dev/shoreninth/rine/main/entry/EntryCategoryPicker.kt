@@ -70,7 +70,7 @@ internal class EntryCategoryPicker(
         setBackgroundResource(R.drawable.bg_auto_confirm_panel)
         setPadding(dp(12), dp(6), dp(12), dp(12))
         val toolbar = LinearLayout(context).apply { gravity = Gravity.CENTER_VERTICAL }
-        toolbar.addView(button(R.drawable.ot_back, "返回", ::close))
+        toolbar.addView(button(R.drawable.ic_ui_back, "返回", ::close))
         val title = when (type) {
             1 -> "收入分类"
             2 -> "转账分类"
@@ -79,8 +79,8 @@ internal class EntryCategoryPicker(
         }
         toolbar.addView(label(title, normal, 19f), LayoutParams(0, WRAP_CONTENT, 1f))
         if (managementBook != null) {
-            toolbar.addView(button(R.drawable.ot_add, "新增类别", ::addCategory))
-            toolbar.addView(button(R.drawable.ot_tune, "管理分类") {
+            toolbar.addView(button(R.drawable.ic_ui_add, "新增类别", ::addCategory))
+            toolbar.addView(button(R.drawable.ic_ui_tune, "管理分类") {
                 close()
                 launchEditor(CategoryManageActivity.create(context, type, managementBook))
             })
@@ -95,7 +95,7 @@ internal class EntryCategoryPicker(
             setHintTextColor(muted)
             background = rounded(WidgetUtils.colorSurfaceContainer(context), 16)
             setPadding(dp(14), 0, dp(14), 0)
-            setCompoundDrawablesRelativeWithIntrinsicBounds(WidgetUtils.tintedDrawable(context, R.drawable.ot_search, muted), null, null, null)
+            setCompoundDrawablesRelativeWithIntrinsicBounds(WidgetUtils.tintedDrawable(context, R.drawable.ic_ui_search, muted), null, null, null)
             compoundDrawablePadding = dp(8)
             doAfterTextChanged { renderResults() }
         }
@@ -215,7 +215,7 @@ internal class EntryCategoryPicker(
         row.addView(label(name, if (selected) primary else normal, 15f), LayoutParams(0, WRAP_CONTENT, 1f))
         if (selected) {
             row.addView(ImageView(context).apply {
-                setImageResource(R.drawable.ot_check)
+                setImageResource(R.drawable.ic_ui_check)
                 imageTintList = ColorStateList.valueOf(primary)
             }, LayoutParams(dp(20), dp(20)))
             if (search.text.isEmpty()) results.post { reveal(results, row) }
@@ -232,7 +232,7 @@ internal class EntryCategoryPicker(
     private fun addRow(name: String, action: () -> Unit) = label(name, primary, 15f).apply {
         minimumHeight = dp(50)
         setPadding(dp(12), 0, 0, 0)
-        setCompoundDrawablesRelativeWithIntrinsicBounds(WidgetUtils.tintedDrawable(context, R.drawable.ot_add, primary), null, null, null)
+        setCompoundDrawablesRelativeWithIntrinsicBounds(WidgetUtils.tintedDrawable(context, R.drawable.ic_ui_add, primary), null, null, null)
         compoundDrawablePadding = dp(6)
         setOnClickListener { action() }
     }

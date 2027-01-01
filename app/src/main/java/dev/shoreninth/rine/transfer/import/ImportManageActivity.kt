@@ -175,10 +175,10 @@ class ImportManageActivity : XxActivity() {
         private fun iconOf(name: String): Int = when (name) {
             ImportSource.WECHAT.name -> R.drawable.ic_pay_wx
             ImportSource.ALIPAY.name -> R.drawable.ic_pay_alipay
-            ImportSource.LCH.name -> R.drawable.ot_archive
-            ImportSource.XXJZ.name -> R.drawable.ot_sheet
-            ImportSource.CUSTOM.name -> R.drawable.ot_template
-            else -> R.drawable.ot_receipt
+            ImportSource.LCH.name -> R.drawable.ic_ui_archive
+            ImportSource.XXJZ.name -> R.drawable.ic_ui_sheet
+            ImportSource.CUSTOM.name -> R.drawable.ic_ui_template
+            else -> R.drawable.ic_ui_receipt
         }
 
         class Holder(val binding: ImportListItemBinding) : RecyclerView.ViewHolder(binding.root)

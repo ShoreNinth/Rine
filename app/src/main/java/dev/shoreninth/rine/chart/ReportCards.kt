@@ -156,7 +156,7 @@ internal fun FlowReport(
                         else -> "共 $count 笔  ·  日均 " + reportMoney(daily, hidden)
                     }
                     Text(summary, Modifier.weight(1f), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Icon(painterResource(R.drawable.ot_arrow), null, Modifier.size(15.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Icon(painterResource(R.drawable.ic_ui_arrow), null, Modifier.size(15.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 slices.forEachIndexed { index, slice ->
                     val fraction = slice.amount / total
@@ -228,7 +228,7 @@ private fun SectionTitle(title: String, note: String) {
         Text(title, fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.weight(1f))
         Text(note, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Icon(painterResource(R.drawable.ot_arrow), null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        Icon(painterResource(R.drawable.ic_ui_arrow), null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

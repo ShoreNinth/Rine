@@ -847,7 +847,7 @@ class DetailCreateFragment : XxFragment<DetailCreateFragmentBinding>() {
             binding.tvTypeName.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0)
         } else {
             binding.tvTypeName.setCompoundDrawablesWithIntrinsicBounds(
-                0, 0, R.drawable.ot_arrow, 0
+                0, 0, R.drawable.ic_ui_arrow, 0
             )
         }
         updateChipVisibility()

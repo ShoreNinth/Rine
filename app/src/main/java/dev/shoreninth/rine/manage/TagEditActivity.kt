@@ -64,7 +64,7 @@ class TagEditActivity : ManageEditActivity() {
         Editor(if (editing) "编辑标签" else "新增标签", if (editing) "保存修改" else "添加标签") {
             item {
                 NameCard(getString(R.string.detail_tag_name)) {
-                    Icon(painterResource(R.drawable.ot_tag), null, Modifier.size(32.dp),
+                    Icon(painterResource(R.drawable.ic_ui_tag), null, Modifier.size(32.dp),
                         tint = Color(ManageColors.tagColor(this@TagEditActivity, color)))
                 }
             }
@@ -81,7 +81,7 @@ class TagEditActivity : ManageEditActivity() {
                                 color = id
                             }.semantics { contentDescription = "颜色 $id" }.padding(7.dp).background(fill, CircleShape),
                                 Alignment.Center) {
-                                if (color == id) Icon(painterResource(R.drawable.ot_check), null, Modifier.size(20.dp), tint = Color.White)
+                                if (color == id) Icon(painterResource(R.drawable.ic_ui_check), null, Modifier.size(20.dp), tint = Color.White)
                             }
                         }
                     }

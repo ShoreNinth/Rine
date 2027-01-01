@@ -60,11 +60,11 @@ internal class HomeQuickEntryAdapter :
         val tile = items.getOrNull(position) ?: return
         holder.binding.tvName.text = tile.title
         val icon = when (tile.defId) {
-            4 -> R.drawable.ot_cycle
-            7 -> R.drawable.ot_receipt
-            6 -> R.drawable.ot_wallet
-            5 -> R.drawable.ot_card
-            -1 -> R.drawable.ot_grid
+            4 -> R.drawable.ic_ui_cycle
+            7 -> R.drawable.ic_ui_receipt
+            6 -> R.drawable.ic_ui_wallet
+            5 -> R.drawable.ic_ui_card
+            -1 -> R.drawable.ic_ui_grid
             else -> tile.iconRes
         }
         holder.binding.imgIcon.setImageResource(icon)

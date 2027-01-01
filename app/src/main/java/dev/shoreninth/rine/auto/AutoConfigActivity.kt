@@ -44,7 +44,7 @@ class AutoConfigActivity : GlassPage() {
         val group = Modifier.padding(horizontal = 12.dp).padding(bottom = 12.dp)
         Page(getString(R.string.auto_config_label), actions = {
             IconButton(onClick = ::saveAndClose) {
-                Icon(painterResource(R.drawable.ot_check), "保存", Modifier.size(24.dp))
+                Icon(painterResource(R.drawable.ic_ui_check), "保存", Modifier.size(24.dp))
             }
         }) {
             item {

@@ -429,7 +429,7 @@ class SearchFilterSelectActivity : XxActivity() {
             .background(if (checked && expanded == null) colors.primary.copy(.08f) else colors.surfaceContainer)
             .clickable(onClick = click).padding(start = 16.dp, end = 4.dp).heightIn(min = 54.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-            if (expanded != null) Icon(painterResource(if (expanded) R.drawable.ot_down else R.drawable.ot_arrow),
+            if (expanded != null) Icon(painterResource(if (expanded) R.drawable.ic_ui_down else R.drawable.ic_ui_arrow),
                 if (expanded) "收起" else "展开", Modifier.size(17.dp), tint = colors.onSurfaceVariant)
             Text(title, Modifier.weight(1f), fontSize = 16.sp, maxLines = 2, overflow = TextOverflow.Ellipsis,
                 color = tint, fontWeight = if (expanded == null) FontWeight.Normal else FontWeight.SemiBold)
@@ -437,7 +437,7 @@ class SearchFilterSelectActivity : XxActivity() {
                 contentAlignment = Alignment.Center) {
                 Box(Modifier.size(22.dp).background(if (checked) colors.primary else colors.onSurface.copy(.08f),
                     RoundedCornerShape(7.dp)), contentAlignment = Alignment.Center) {
-                    if (checked) Icon(painterResource(R.drawable.ot_check), "已选中", Modifier.size(16.dp), tint = colors.onPrimary)
+                    if (checked) Icon(painterResource(R.drawable.ic_ui_check), "已选中", Modifier.size(16.dp), tint = colors.onPrimary)
                 }
             }
         }

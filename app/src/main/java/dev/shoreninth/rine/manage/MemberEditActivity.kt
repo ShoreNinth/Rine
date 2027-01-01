@@ -92,7 +92,7 @@ class MemberEditActivity : ManageEditActivity() {
                                 .padding(2.dp).background(colors.primary, CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
-                            Icon(painterResource(R.drawable.ot_edit), "选择角色头像", Modifier.size(16.dp), tint = colors.onPrimary)
+                            Icon(painterResource(R.drawable.ic_ui_edit), "选择角色头像", Modifier.size(16.dp), tint = colors.onPrimary)
                         }
                     }
                 }
