@@ -142,3 +142,4 @@ Release 和 `preview` 构建启用 R8（`isMinifyEnabled = true`，`isShrinkReso
 - **向后兼容**：保留 `xxjz://` 深链接、`bookId = 0L / 1L` 默认账本匹配、旧版 JSON 备份恢复以及 `.lch` 导入兼容性。
 - **范围纪律**：不要编辑 vendored 第三方 Java 包（`com.haibin.*`、`com.hjq.*`、`com.thegrizzlylabs.*`、`com.yanzhenjie.*` 等），除非任务明确针对它们。
 - **验证**：逻辑变更后运行 `testDebugUnitTest`；在涉及 Gson 模型、Worker 或反射 View 时，检查 `assemblePreview`（或 `proguard-rules.pro`）。
+- **对话与审查语言**：所有回复、代码审查总结、修复建议及计划说明一律使用简体中文（代码标识符、文件路径、命令和必要的专有名词保持英文），除非用户要求使用其他语言。
