@@ -3007,9 +3007,6 @@
         <item name="subtitleTextAppearance">@style/TextAppearance.Material3.BodySmall</item>
         <item name="titleTextAppearance">@style/ToolBarTitleText</item>
     </style>
-    <style name="DateTimePicker_BottomSheetDialog" parent="@style/Theme.Design.Light.BottomSheetDialog">
-        <item name="android:backgroundDimEnabled">true</item>
-    </style>
     <style name="DetailDatePicker.Chip" parent="@style/Widget.Material3.Chip.Assist" />
     <style name="DetailDatePicker.Chip.Choice" parent="@style/Widget.Material3.Chip.Filter">
         <item name="checkedIcon">@drawable/ic_checked</item>

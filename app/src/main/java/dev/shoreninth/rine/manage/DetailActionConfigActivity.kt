@@ -15,6 +15,7 @@ import dev.shoreninth.rine.core.base.XxActivity
 import dev.shoreninth.rine.data.AppDatabase
 import dev.shoreninth.rine.data.entity.ConfigEntity
 import dev.shoreninth.rine.databinding.AccountListGroupBinding
+import dev.shoreninth.rine.databinding.AccountSortTipBinding
 import dev.shoreninth.rine.databinding.DetailActionOrderItemBinding
 import dev.shoreninth.rine.databinding.DetailActionSettingActivityBinding
 import kotlinx.coroutines.launch
@@ -65,10 +66,6 @@ class DetailActionConfigActivity : XxActivity() {
         // 原版 o1.a.f(context, 2dp)：条目上下各留 2dp（统一补齐）
         binding.rvList.addItemDecoration(
             dev.shoreninth.rine.core.util.ListSpacing(dev.shoreninth.rine.core.util.UiUtils.dp(this, 2f))
-        )
-        // 原版 initView：底部提示条直接复用 account_sort_tip 布局（按住右侧图标上下拖动排序）
-        binding.rvList.addFooterView(
-            LayoutInflater.from(this).inflate(R.layout.account_sort_tip, binding.rvList, false)
         )
         binding.rvList.adapter = adapter
         setupDrag()
@@ -153,6 +150,8 @@ class DetailActionConfigActivity : XxActivity() {
             rows.add(Row.Header(groupIndex))
             group.items.forEachIndexed { itemIndex, _ -> rows.add(Row.Item(groupIndex, itemIndex)) }
         }
+        // 底部提示条（原版由 SwipeRecyclerView.addFooterView 加入）
+        rows.add(Row.Footer)
     }
 
     /** 只允许同组内移动（原版两组按钮各自排序）。 */
@@ -180,6 +179,7 @@ class DetailActionConfigActivity : XxActivity() {
     private sealed class Row {
         class Header(val groupIndex: Int) : Row()
         class Item(val groupIndex: Int, val itemIndex: Int) : Row()
+        object Footer : Row()
     }
 
     /** 分组标题沿用原版 account_list_group 布局。 */
@@ -189,26 +189,34 @@ class DetailActionConfigActivity : XxActivity() {
     private class ItemHolder(val binding: DetailActionOrderItemBinding) :
         RecyclerView.ViewHolder(binding.root)
 
+    /** 底部提示条（account_sort_tip）。 */
+    private class FooterHolder(val binding: AccountSortTipBinding) :
+        RecyclerView.ViewHolder(binding.root)
+
     private inner class ConfigAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
         private val names: Array<String> = resources.getStringArray(R.array.detail_action_name)
 
         override fun getItemCount(): Int = rows.size
 
-        override fun getItemViewType(position: Int): Int =
-            if (rows.getOrNull(position) is Row.Header) TYPE_HEADER else TYPE_ITEM
+        override fun getItemViewType(position: Int): Int = when (rows.getOrNull(position)) {
+            is Row.Header -> TYPE_HEADER
+            is Row.Footer -> TYPE_FOOTER
+            else -> TYPE_ITEM
+        }
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
             val inflater = LayoutInflater.from(parent.context)
-            return if (viewType == TYPE_HEADER) {
-                HeaderHolder(AccountListGroupBinding.inflate(inflater, parent, false))
-            } else {
-                ItemHolder(DetailActionOrderItemBinding.inflate(inflater, parent, false))
+            return when (viewType) {
+                TYPE_HEADER -> HeaderHolder(AccountListGroupBinding.inflate(inflater, parent, false))
+                TYPE_FOOTER -> FooterHolder(AccountSortTipBinding.inflate(inflater, parent, false))
+                else -> ItemHolder(DetailActionOrderItemBinding.inflate(inflater, parent, false))
             }
         }
 
         override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
             val row = rows.getOrNull(position) ?: return
+            if (row is Row.Footer) return
             if (holder is HeaderHolder && row is Row.Header) {
                 holder.binding.tvName.text = getString(R.string.detail_action_group, row.groupIndex + 1)
                 return
@@ -237,5 +245,6 @@ class DetailActionConfigActivity : XxActivity() {
     companion object {
         private const val TYPE_HEADER = 0
         private const val TYPE_ITEM = 1
+        private const val TYPE_FOOTER = 2
     }
 }

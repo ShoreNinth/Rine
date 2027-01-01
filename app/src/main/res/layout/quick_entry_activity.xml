@@ -8,5 +8,5 @@
         </LinearLayout>
         <include android:id="@id/layout_top" layout="@layout/main_home_fragment_quick_entry" />
     </LinearLayout>
-    <com.yanzhenjie.recyclerview.SwipeRecyclerView android:id="@id/rv_entry" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/rv_entry" android:layout_width="fill_parent" android:layout_height="fill_parent" />
 </LinearLayout>

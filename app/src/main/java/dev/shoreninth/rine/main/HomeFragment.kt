@@ -596,8 +596,7 @@ class HomeFragment : XxFragment<MainHomeFragmentBinding>() {
 
     private fun setupQuickEntry() {
         val card = layoutInflater.inflate(R.layout.main_home_fragment_quick_entry, binding.contentLayout, false)
-        // 布局里的 SwipeRecyclerView 是反编译桩（AdapterWrapper.onBindViewHolder 空实现），换成普通 RecyclerView
-        val old = card.findViewById<View>(R.id.rv_list)
+        val list = card.findViewById<RecyclerView>(R.id.rv_list)
         val tip = card.findViewById<View>(R.id.tv_quick_tip)
         tip.visibility = View.GONE
         tip.setOnClickListener {
@@ -605,14 +604,8 @@ class HomeFragment : XxFragment<MainHomeFragmentBinding>() {
             it.visibility = View.GONE
         }
         quickTipView = tip
-        val parent = old.parent as ViewGroup
-        val index = parent.indexOfChild(old)
-        val list = RecyclerView(requireContext())
-        list.layoutParams = old.layoutParams
         list.clipToPadding = false
         list.overScrollMode = View.OVER_SCROLL_NEVER
-        parent.removeViewAt(index)
-        parent.addView(list, index)
         // 列数按屏宽动态计算（原版 main/entry/d.java:146-153），至少 4 列
         list.layoutManager = GridLayoutManager(requireContext(), dev.shoreninth.rine.scheme.QuickEntryColumns.count(requireContext()))
         list.itemAnimator = null

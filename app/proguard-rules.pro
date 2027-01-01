@@ -1,15 +1,6 @@
 # Category and account pickers look up saved drawable names through R.drawable.
 -keep class dev.shoreninth.rine.R$drawable { public static <fields>; }
 
-# CalendarView constructs the week bar and page views with getConstructor(Context.class).
--keepclassmembers class com.haibin.calendarview.* extends android.view.View {
-    public <init>(android.content.Context);
-}
-# The month_view XML attribute names this class for Class.forName().
--keep class dev.shoreninth.rine.detail.widget.DetailCalendarMonthView {
-    public <init>(android.content.Context);
-}
-
 # Settings use class-name intents. WorkManager stores worker names in its database.
 -keepnames class dev.shoreninth.rine.** extends android.app.Activity
 -keep class dev.shoreninth.rine.** extends androidx.work.ListenableWorker {

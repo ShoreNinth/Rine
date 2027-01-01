@@ -5,7 +5,7 @@
         <androidx.compose.ui.platform.ComposeView android:id="@id/toolbar" android:layout_width="match_parent" android:layout_height="wrap_content" />
     </com.google.android.material.appbar.AppBarLayout>
     <FrameLayout android:layout_width="fill_parent" android:layout_height="fill_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior">
-        <com.yanzhenjie.recyclerview.SwipeRecyclerView android:id="@id/rv_list" android:paddingBottom="84dp" android:clipToPadding="true" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/rv_list" android:paddingBottom="84dp" android:clipToPadding="true" android:layout_width="fill_parent" android:layout_height="fill_parent" />
         <androidx.cardview.widget.CardView android:layout_gravity="end|bottom|center" android:id="@id/btn_today" android:visibility="gone" android:layout_width="56.0dip" android:layout_height="56.0dip" android:layout_marginRight="88.0dip" android:layout_marginBottom="16.0dip" app:cardCornerRadius="28dp" app:cardElevation="2dp" app:cardBackgroundColor="?colorSurfaceContainerLowest" app:layout_behavior="dev.shoreninth.rine.core.view.behavior.CommonScrollBehavior">
             <TextView android:textSize="15sp" android:textStyle="bold" android:textColor="?colorPrimary" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="今天" />
         </androidx.cardview.widget.CardView>

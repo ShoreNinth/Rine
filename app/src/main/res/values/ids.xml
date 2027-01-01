@@ -653,16 +653,6 @@
     <item type="id" name="notification_background" />
     <item type="id" name="notification_main_column" />
     <item type="id" name="notification_main_column_container" />
-    <item type="id" name="np__decrement" />
-    <item type="id" name="np__increment" />
-    <item type="id" name="np__numberpicker_input" />
-    <item type="id" name="np_datetime_day" />
-    <item type="id" name="np_datetime_hour" />
-    <item type="id" name="np_datetime_minute" />
-    <item type="id" name="np_datetime_month" />
-    <item type="id" name="np_datetime_second" />
-    <item type="id" name="np_datetime_year" />
-    <item type="id" name="np_week" />
     <item type="id" name="open_search_bar_placeholder_text_view" />
     <item type="id" name="open_search_bar_text_view" />
     <item type="id" name="open_search_bar_text_view_container" />
@@ -1143,7 +1133,6 @@
     <item type="id" name="tv_link" />
     <item type="id" name="tv_link_off" />
     <item type="id" name="tv_list_title" />
-    <item type="id" name="tv_load_more_message" />
     <item type="id" name="tv_local_path" />
     <item type="id" name="tv_log" />
     <item type="id" name="tv_manage" />

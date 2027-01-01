@@ -140,18 +140,18 @@ flowchart LR
 
 **目标**：清理 `app/src/main/java/com/` 下的 vendored 第三方 UI 源码，统一交互规范。
 
-- [ ] **替换日期滚轮与指示器**：
-  - 4 处 `loper7` XML 布局 → 改为 MD3 `DatePickerDialog` / `TimePicker`。
-  - 1 处 `rd` 指示器 → 改为原生或 Compose 指示器。
-- [ ] **重构 13 处 `yanzhenjie.SwipeRecyclerView`**：
-  - 将“左滑拉出编辑/删除按钮”统一调整为更符合 MD3 规范的 **右侧三点菜单 / 长按弹出 BottomSheet**。
-  - 涉及拖拽排序的列表改用原生 `ItemTouchHelper`（或在迁移到 Compose 时用 Compose 列表排序）。
-- [ ] **处理 2 个特殊页面（需做产品决策）**：
-  - **手势密码锁（`andrognito.PatternLockView`）**：二选一 —— 用 Compose `Canvas` 自写九宫格，或直接移除手势锁，仅保留数字密码 + 生物识别。
-  - **日历账单页（`haibin.CalendarView`）**：用 Compose `LazyVerticalGrid` + `HorizontalPager` 重写带收支数据的月视图日历（可简化掉周/月折叠手势），并同步清理 `app/proguard-rules.pro` 中 `haibin` 相关规则。
-- [ ] **清理 vendored 源码**：删除不再引用的 `andrognito`、`haibin`、`loper7`、`ogaclejapan`、`rd`、`yanzhenjie` 目录。
+- [x] **替换日期滚轮与指示器**：
+  - 删除废弃的 `loper7` 4 处 XML 布局及相关资源属性（日期/时间选择已统一走 `ui/LedgerPicker.kt`）。
+  - 1 处 `rd` 指示器 → 重写为自研原生 [PageIndicatorView](app/src/main/java/dev/shoreninth/rine/core/widget/PageIndicatorView.kt)。
+- [x] **重构 `yanzhenjie.SwipeRecyclerView`**：
+  - 全部布局替换为标准 `androidx.recyclerview.widget.RecyclerView`，原 header/footer 逻辑迁入各自 Adapter（`DetailSplitActivity`、`DetailActionConfigActivity`、`CalendarDayAdapter`）。
+  - 首页卡片顺序拖拽（`HomeSettingActivity`）与详情操作排序（`DetailActionConfigActivity`）改用原生 `ItemTouchHelper`。
+- [x] **处理 2 个特殊页面**：
+  - **手势密码锁（`andrognito.PatternLockView`）**：用 Compose `Canvas` 自写 [GesturePattern](app/src/main/java/dev/shoreninth/rine/ui/GesturePattern.kt)（兼容原「列+行」图案编码）。
+  - **日历账单页（`haibin.CalendarView`）**：以纯 Compose `CalendarCard` + 自研 [LunarCalendar](app/src/main/java/dev/shoreninth/rine/core/util/LunarCalendar.kt) 替代农历与节气计算，删除 `DetailCalendarMonthView.kt`、`cv_*` 布局及 `app/proguard-rules.pro` 中的 `haibin` 规则。
+- [x] **清理 vendored 源码**：删除不再引用的 `andrognito`、`haibin`、`loper7`、`ogaclejapan`、`rd`、`yanzhenjie` 目录及对应残留资源。
 
-**阶段验收**：`assemblePreview`（R8 混淆版）打包通过，核心列表操作与日历/锁屏无回归崩溃。
+**阶段验收**：`testDebugUnitTest`（含 `LunarCalendarTest`）、`assembleDebug`、`assemblePreview`（R8 混淆版）全部通过。
 
 ---
 

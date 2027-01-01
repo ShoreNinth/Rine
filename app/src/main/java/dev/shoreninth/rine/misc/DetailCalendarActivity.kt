@@ -93,8 +93,8 @@ class DetailCalendarActivity : BaseActivity() {
         day = now.get(Calendar.DAY_OF_MONTH)
 
         setupToolbar()
-        setupCalendar()
         setupList()
+        setupCalendar()
         setupActions()
         lifecycleScope.launch { loadConfigAndSelect() }
     }
@@ -138,7 +138,7 @@ class DetailCalendarActivity : BaseActivity() {
                 selectDate(year, month, selected)
             }
         }
-        binding.rvList.addHeaderView(headerBinding.root)
+        adapter.addHeaderView(headerBinding.root)
         setupAccountHeader()
     }
 

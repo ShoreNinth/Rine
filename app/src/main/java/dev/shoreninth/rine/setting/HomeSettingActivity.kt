@@ -8,6 +8,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import dev.shoreninth.rine.R
@@ -283,22 +284,32 @@ class HomeSettingActivity : XxSettingActivity() {
             }
         })
         binding.rvList.adapter = adapter
-        binding.rvList.setLongPressDragEnabled(
-            true,
-            object : com.yanzhenjie.recyclerview.touch.a {
-                override fun a(viewHolder: RecyclerView.ViewHolder, target: RecyclerView.ViewHolder): Boolean {
-                    val from = viewHolder.bindingAdapterPosition
-                    val to = target.bindingAdapterPosition
-                    if (from == RecyclerView.NO_POSITION || to == RecyclerView.NO_POSITION) return false
-                    adapter.move(from, to)
-                    return true
-                }
+        ItemTouchHelper(object : ItemTouchHelper.SimpleCallback(
+            ItemTouchHelper.UP or ItemTouchHelper.DOWN, 0
+        ) {
+            override fun isLongPressDragEnabled(): Boolean = true
 
-                override fun b(viewHolder: RecyclerView.ViewHolder, i: Int) {
-                    adapter.persist()
-                }
+            override fun onMove(
+                recyclerView: RecyclerView,
+                viewHolder: RecyclerView.ViewHolder,
+                target: RecyclerView.ViewHolder
+            ): Boolean {
+                val from = viewHolder.bindingAdapterPosition
+                val to = target.bindingAdapterPosition
+                if (from == RecyclerView.NO_POSITION || to == RecyclerView.NO_POSITION) return false
+                if (from == to) return false
+                adapter.move(from, to)
+                return true
             }
-        )
+
+            override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) = Unit
+
+            override fun clearView(recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder) {
+                super.clearView(recyclerView, viewHolder)
+                // 松手后把整份卡片顺序落库
+                adapter.persist()
+            }
+        }).attachToRecyclerView(binding.rvList)
     }
 
     private class OrderAdapter(private val host: HomeSettingActivity) :

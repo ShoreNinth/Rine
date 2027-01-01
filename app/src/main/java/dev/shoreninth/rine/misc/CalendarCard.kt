@@ -27,12 +27,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.haibin.calendarview.Calendar as LunarDay
-import com.haibin.calendarview.a0 as SolarTerms
-import com.haibin.calendarview.z as LunarCalendar
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.budget.cycle.LegalWorkDay
 import dev.shoreninth.rine.core.util.AmountUtils
+import dev.shoreninth.rine.core.util.LunarCalendar
 import dev.shoreninth.rine.core.util.DateUtils
 import dev.shoreninth.rine.data.entity.DetailEntity
 import dev.shoreninth.rine.detail.DetailFormat
@@ -72,22 +70,11 @@ internal class CalendarMonth(
     val repay: Double = 0.0
 )
 
-// 只复用本地农历和节气数据。农历库的年份表有上限，超出时仍绘制公历。
+// 农历日期、节气与节日的显示标签由 LunarCalendar 统一计算（CalendarCard 的 month 为 0-based）。
 private fun lunarLabels(res: Resources, year: Int, month: Int, count: Int): List<String> {
-    if (year !in 1970..2099) return emptyList()
-    if (LunarCalendar.a == null) {
-        SolarTerms.c = res.getStringArray(R.array.solar_term)
-        SolarTerms.v = res.getStringArray(R.array.trunk_string_array)
-        LunarCalendar.a = res.getStringArray(R.array.lunar_first_of_month)
-        LunarCalendar.b = res.getStringArray(R.array.tradition_festival)
-        LunarCalendar.c = res.getStringArray(R.array.lunar_str)
-        LunarCalendar.d = res.getStringArray(R.array.special_festivals)
-        LunarCalendar.f = res.getStringArray(R.array.solar_festival)
-    }
+    if (year !in 1900..2099) return emptyList()
     return List(count) { index ->
-        val date = LunarDay().apply { setYear(year); setMonth(month + 1); setDay(index + 1) }
-        LunarCalendar.f(date)
-        date.lunar.orEmpty()
+        LunarCalendar.label(res, year, month + 1, index + 1)
     }
 }
 

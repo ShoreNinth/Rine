@@ -6,15 +6,17 @@ import android.content.Context
 import android.content.Intent
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
-import com.andrognito.patternlockview.PatternLockView
-import com.andrognito.patternlockview.listener.PatternLockViewListener
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.core.base.XxActivity
 import dev.shoreninth.rine.databinding.SettingLockActivityBinding
+import dev.shoreninth.rine.ui.GesturePattern
+import dev.shoreninth.rine.ui.ledgerContent
 
 /**
  * 手势密码设置 / 校验（原版 com.cxincx.xxjz.setting.lock.LockActivity，布局 setting_lock_activity.xml）。
@@ -31,6 +33,8 @@ class GestureLockActivity : XxActivity() {
     private lateinit var binding: SettingLockActivityBinding
     private var mode = MODE_CREATE
     private var firstPattern: String? = null
+    private val patternError = mutableStateOf(false)
+    private val patternReset = mutableIntStateOf(0)
 
     override fun initContentView() {
         binding = SettingLockActivityBinding.inflate(layoutInflater)
@@ -65,23 +69,17 @@ class GestureLockActivity : XxActivity() {
 
         updateTitle()
 
-        binding.lockView.addPatternLockListener(object : PatternLockViewListener {
-            override fun onStarted() {
-                binding.tvSubTitle.visibility = View.INVISIBLE
-            }
-
-            override fun onProgress(progressPattern: List<PatternLockView.Dot>?) {
-                // 绘制过程中不处理
-            }
-
-            override fun onComplete(pattern: List<PatternLockView.Dot>?) {
-                onPatternComplete(pattern)
-            }
-
-            override fun onCleared() {
-                // 松开时未构成图案，忽略
-            }
-        })
+        binding.lockView.ledgerContent {
+            GesturePattern(
+                errorState = patternError.value,
+                resetKey = patternReset.intValue,
+                onStart = {
+                    patternError.value = false
+                    binding.tvSubTitle.visibility = View.INVISIBLE
+                },
+                onComplete = { pattern -> onPatternComplete(pattern) }
+            )
+        }
     }
 
     private fun updateTitle() {
@@ -93,8 +91,7 @@ class GestureLockActivity : XxActivity() {
         binding.tvTitle.setText(textRes)
     }
 
-    private fun onPatternComplete(pattern: List<PatternLockView.Dot>?) {
-        val value = PatternLockView.patternToString(pattern)
+    private fun onPatternComplete(value: String) {
         if (value.length < MIN_LENGTH) {
             showError(getString(R.string.lock_tip))
             return
@@ -125,6 +122,7 @@ class GestureLockActivity : XxActivity() {
         val first = firstPattern
         if (first == null) {
             firstPattern = value
+            patternReset.intValue++
             updateTitle()
             SettingNav.toast(this, getString(R.string.lock_create_repeat))
             return
@@ -152,7 +150,7 @@ class GestureLockActivity : XxActivity() {
     private fun showError(message: CharSequence) {
         binding.tvSubTitle.visibility = View.VISIBLE
         binding.tvSubTitle.setText(message)
-        binding.lockView.setViewMode(2)
+        patternError.value = true
     }
 
     // ---------------- 菜单 ----------------

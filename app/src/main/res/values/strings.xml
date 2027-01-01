@@ -1467,7 +1467,6 @@ Documents/一点记/数据备份
     <string name="income">收入</string>
     <string name="income_sample">收</string>
     <string name="item_view_role_description">Tab</string>
-    <string name="lib_name">PatternLockView</string>
     <string name="loading">加载中，请稍后</string>
     <string name="lock_can_create">未解锁时允许快捷记账</string>
     <string name="lock_cancel">取消验证</string>
@@ -1560,10 +1559,6 @@ Documents/一点记/数据备份
     <string name="menu_setting">设置</string>
     <string name="menu_theme">切换主题</string>
     <string name="menu_vip_active">关于 Rine</string>
-    <string name="message_pattern_cleared">Pattern cleared</string>
-    <string name="message_pattern_detected">Pattern drawing completed</string>
-    <string name="message_pattern_dot_added">Dot added to pattern</string>
-    <string name="message_pattern_started">Pattern drawing started</string>
     <string name="mon">一</string>
     <string name="mtrl_badge_numberless_content_description">New notification</string>
     <string name="mtrl_button_collapsed_content_description">Collapsed</string>
@@ -2638,11 +2633,6 @@ Documents/一点记/数据备份
     <string name="widget_common">通用</string>
     <string name="widget_label">数据统计</string>
     <string name="widget_label2">数据统计与封面</string>
-    <string name="x_recycler_click_load_more">点击加载更多</string>
-    <string name="x_recycler_data_empty">暂时没有数据</string>
-    <string name="x_recycler_load_error">加载出错啦，请稍后重试</string>
-    <string name="x_recycler_load_more_message">正在加载更多数据，请稍后</string>
-    <string name="x_recycler_more_not">没有更多数据啦</string>
     <string name="account_icon_failed">图片读取失败</string>
     <string name="auto_confirm_title">识别到一笔账单</string>
     <string name="auto_confirm_subtitle">请确认后保存</string>

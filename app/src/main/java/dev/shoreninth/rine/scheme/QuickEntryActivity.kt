@@ -30,9 +30,9 @@ import kotlinx.coroutines.launch
  * - 下面分组九宫格：常用功能 / 自动记账 / 设置 / 报表，入口顺序与原版 QuickEntryActivity.updateView 一致
  *   （报表含 300/301…317 全量维度入口，无独立模板组；模板入口 3 打开记一笔并弹出模板选择器）。
  *
- * 注意：布局里的两个列表是 com.yanzhenjie.recyclerview.SwipeRecyclerView（反编译桩，
- * AdapterWrapper.onBindViewHolder 为空实现，不会绑定数据），因此运行时换成普通 RecyclerView，
- * 首页快捷入口卡片也是同样的处理（见 HomeFragment.setupQuickEntry）。
+ * 注意：原版布局里的两个列表是 com.yanzhenjie.recyclerview.SwipeRecyclerView（反编译桩，
+ * AdapterWrapper.onBindViewHolder 为空实现，不会绑定数据），Phase 2 已把布局直接改为
+ * 普通 RecyclerView（见 quick_entry_activity.xml）；首页快捷入口卡片同样如此。
  */
 class QuickEntryActivity : XxActivity() {
 
@@ -60,7 +60,7 @@ class QuickEntryActivity : XxActivity() {
         // 列数按屏宽动态计算（原版 main/entry/d.java:146-153），首页与快捷入口页共用
         val spanCount = QuickEntryColumns.count(this)
 
-        rvHome = installRecycler(binding.layoutTop.rvList)
+        rvHome = binding.layoutTop.rvList
         rvHome.layoutManager = GridLayoutManager(this, spanCount)
         rvHome.itemAnimator = null
         rvHome.isNestedScrollingEnabled = false
@@ -71,7 +71,7 @@ class QuickEntryActivity : XxActivity() {
         )
         rvHome.adapter = homeAdapter
 
-        rvAll = installRecycler(binding.rvEntry)
+        rvAll = binding.rvEntry
         allAdapter = CellAdapter(
             maskKind = MASK_ADD,
             maskRule = { cell, edit ->
@@ -245,22 +245,6 @@ class QuickEntryActivity : XxActivity() {
     }
 
     // ---- 工具 ----
-
-    /**
-     * 把布局里的 SwipeRecyclerView 换成普通 RecyclerView（原因见类注释）。
-     */
-    private fun installRecycler(old: View): RecyclerView {
-        val parent = old.parent as ViewGroup
-        val index = parent.indexOfChild(old)
-        val recycler = RecyclerView(this)
-        recycler.layoutParams = old.layoutParams
-        recycler.setPadding(old.paddingLeft, old.paddingTop, old.paddingRight, old.paddingBottom)
-        recycler.clipToPadding = false
-        recycler.overScrollMode = old.overScrollMode
-        parent.removeViewAt(index)
-        parent.addView(recycler, index)
-        return recycler
-    }
 
     private fun groupCell(title: String): Cell = Cell(
         kind = Cell.KIND_GROUP,

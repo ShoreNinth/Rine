@@ -1,6 +1,5 @@
-package com.rd
+package dev.shoreninth.rine.core.widget
 
-import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
@@ -45,10 +44,6 @@ class PageIndicatorView @JvmOverloads constructor(
 
     private var viewPager: ViewPager? = null
     private var idleRunnable: Runnable? = null
-
-    private var animProgress = 1f
-    private var animFrom = 0
-    private var animTo = 0
 
     init {
         if (attrs != null) readAttrs(attrs)
@@ -203,17 +198,13 @@ class PageIndicatorView @JvmOverloads constructor(
             return
         }
         val item = (radius * 2 + padding * 2).toInt()
-        val content = if (orientation == ORIENTATION_HORIZONTAL) {
-            count * item
-        } else {
-            count * item
-        }
-        val desired = content + padding.toInt() * 2
-        val w = resolveSize(desired, widthMeasureSpec)
-        val h = resolveSize(if (orientation == ORIENTATION_HORIZONTAL) desired else desired, heightMeasureSpec)
+        val mainAxis = count * item + padding.toInt() * 2
+        val crossAxis = item + padding.toInt() * 2
+        val desiredW = if (orientation == ORIENTATION_HORIZONTAL) mainAxis else crossAxis
+        val desiredH = if (orientation == ORIENTATION_HORIZONTAL) crossAxis else mainAxis
         setMeasuredDimension(
-            if (orientation == ORIENTATION_HORIZONTAL) w else desired,
-            if (orientation == ORIENTATION_HORIZONTAL) desired else h
+            resolveSize(desiredW, widthMeasureSpec),
+            resolveSize(desiredH, heightMeasureSpec)
         )
     }
 

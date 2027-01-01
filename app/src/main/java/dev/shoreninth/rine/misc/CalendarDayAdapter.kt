@@ -37,6 +37,15 @@ class CalendarDayAdapter(
     private var expense = 0.0
     private var emptyText = ""
 
+    /** 列表顶部固定的头部视图（月历卡、待还账户卡），替代原 SwipeRecyclerView 的 header 机制。 */
+    private val headers = ArrayList<View>()
+
+    fun addHeaderView(view: View) {
+        if (view.parent is ViewGroup) (view.parent as ViewGroup).removeView(view)
+        headers.add(view)
+        notifyDataSetChanged()
+    }
+
     /** 当前页的明细（批量条取全选/合计用）。 */
     val currentItems: List<DetailEntity> get() = items
 
@@ -96,27 +105,35 @@ class CalendarDayAdapter(
     }
 
     // 原版 DetailMonthListAdapter（mCalendar=true）：日期头一行 + 明细行；空数据时把「没有记录数据」拼进日期文本
-    override fun getItemCount(): Int = items.size + 1
+    override fun getItemCount(): Int = headers.size + items.size + 1
 
     override fun getItemViewType(position: Int): Int = when {
-        position == 0 -> TYPE_GROUP
+        position < headers.size -> TYPE_HEADER_BASE + position
+        position == headers.size -> TYPE_GROUP
         else -> TYPE_ITEM
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         val inflater = LayoutInflater.from(parent.context)
-        return when (viewType) {
-            TYPE_GROUP -> GroupHolder(DetailListGroupBinding.inflate(inflater, parent, false))
+        return when {
+            viewType >= TYPE_HEADER_BASE -> {
+                val view = headers[viewType - TYPE_HEADER_BASE]
+                if (view.parent is ViewGroup) (view.parent as ViewGroup).removeView(view)
+                HeaderHolder(view)
+            }
+            viewType == TYPE_GROUP -> GroupHolder(DetailListGroupBinding.inflate(inflater, parent, false))
             else -> ItemHolder(DetailListItemBinding.inflate(inflater, parent, false))
         }
     }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
+        if (holder is HeaderHolder) return
+        val contentPosition = position - headers.size
         when (holder) {
             is GroupHolder -> bindGroup(holder.binding)
             is ItemHolder -> {
-                val detail = items.getOrNull(position - 1) ?: return
-                styleDetailRow(holder.binding, position)
+                val detail = items.getOrNull(contentPosition - 1) ?: return
+                styleDetailRow(holder.binding, contentPosition)
                 renderer.bind(holder.binding, detail, selectable = selectionMode, checked = detail.id in selected)
                 holder.binding.ckb.setOnClickListener { toggleSelect(detail) }
                 holder.binding.root.setOnClickListener {
@@ -167,6 +184,8 @@ class CalendarDayAdapter(
         )
     }
 
+    private class HeaderHolder(view: View) : RecyclerView.ViewHolder(view)
+
     private class GroupHolder(val binding: DetailListGroupBinding) :
         RecyclerView.ViewHolder(binding.root)
 
@@ -176,5 +195,6 @@ class CalendarDayAdapter(
     private companion object {
         const val TYPE_GROUP = 0
         const val TYPE_ITEM = 1
+        const val TYPE_HEADER_BASE = 100
     }
 }

@@ -70,7 +70,7 @@ Rine（`dev.shoreninth.rine`，原 OenTap / 一点记）是一个以本地优先
 ### 特殊与第三方 vendored 目录
 
 - `app/src/main/java/com/google/android/accessibility/selecttospeak/SelectToSpeakService.kt`：`AutoAccessibilityService` 的薄子类，在 `AndroidManifest.xml` 中注册为无障碍服务。不要重命名或移动其包名，除非同时更新 manifest 和无障碍配置。
-- 位于 `app/src/main/java/com/` 下的 **第三方 vendored 源码**（`andrognito`、`haibin`、`hjq`、`loper7`、`ogaclejapan`、`rd`、`thegrizzlylabs`、`yanzhenjie`）：视为只读的 vendored 库；除非修复具体 bug，否则避免编辑。
+- 位于 `app/src/main/java/com/` 下的 **第三方 vendored 源码**（`hjq`、`thegrizzlylabs`；其余 6 个旧 UI 库 `andrognito`、`haibin`、`loper7`、`ogaclejapan`、`rd`、`yanzhenjie` 已在 Phase 2 删除）：视为只读的 vendored 库；除非修复具体 bug，否则避免编辑。
 - `app/src/main/assets/`：CSV 导入模板（`import.csv`、`import_template.csv`）和离线 HTML 帮助文档（`support/`）。
 - `app/src/debug/`：仅 debug 的 `AndroidManifest.xml` 和 ADB 广播测试接收器。
 - `app/src/test/`：JUnit 4 单元测试和测试夹具（`resources/ledger.lch`）。
@@ -113,24 +113,21 @@ Rine（`dev.shoreninth.rine`，原 OenTap / 一点记）是一个以本地优先
 - **MD3E 基础依赖（已引入，Phase 0）**：
   - `androidx.compose.material3:material3:1.5.0`（含 `MaterialExpressiveTheme`、`MotionScheme`、`MaterialShapes` 等 Expressive API），与项目现有 `foundation:1.13.0` 对齐；**不要**升到 `1.6.0-alpha*`，那会把 Compose 基线拖到 `1.14.0-alpha*`。
   - `androidx.compose.material:material-icons-extended:1.7.8`（官方已冻结在该版本，仅提供 `ImageVector` 图标，可继续使用）。
-- **已移除（Phase 1 完成，不要再引入）**：
+- **已移除（Phase 1–2 完成，不要再引入）**：
   - `top.yukonga.miuix.*`（`miuix-glass`、`miuix-preference`、`miuix-icons-symbol`）——全仓已无引用，依赖已从 `app/build.gradle.kts` 删除
   - `io.github.kyant0:backdrop`、`io.github.kyant0:shapes`——全仓已无引用，依赖已删除（`NOTICE` 署名保留）
-- **计划移除（老旧 UI，Phase 2 清理，不要再新增引用）**：
-  - `com.yanzhenjie`（侧滑列表）、`com.loper7`（日期滚轮）、`com.rd`（指示器）、`com.haibin`（日历）、`com.andrognito`（手势锁）——均为 `app/src/main/java/com/` 下的 vendored 源码
-  - 新页面/新组件一律使用 MD3E 与 Compose，不要再基于上述库开发
+  - `com.yanzhenjie`（侧滑列表）、`com.loper7`（日期滚轮）、`com.rd`（指示器）、`com.haibin`（日历）、`com.andrognito`（手势锁）、`com.ogaclejapan`——已于 Phase 2 删除源码、死布局与对应资源属性
 - **建议暂留（功能型库，Phase 4/5 跨平台时再评估替换）**：
   - `MPAndroidChart`（报表图表）、`Glide`（图片加载，后续可评估 Coil 3）、`uCrop`（图片裁剪）
   - 其余功能型库（Room、WorkManager、OkHttp、Gson、zip4j、simple-xml、jxl 等）不在 UI 改造范围内，保持现状
 - **兼容约束**：备份格式标识 `oentap-backup`、备份扩展名 `.oentapbak`、`xxjz://` 深链接、`bookId = 0L/1L` 等历史标识属于兼容契约，不随去品牌化一起改。
 
-### 当前迁移状态（2027-01-01，Phase 1 构建与代码审查通过）
+### 当前迁移状态（2027-01-01，Phase 2 构建与代码审查通过）
 
-- Phase 1 已完成换行符清理、代码审查修复，并已验证 `testDebugUnitTest`、`assembleDebug`、`assemblePreview`（含 R8 混淆与资源压缩）全部通过。
+- Phase 1–2 已完成换行符清理、代码审查修复，并已验证 `testDebugUnitTest`、`assembleDebug`、`assemblePreview`（含 R8 混淆与资源压缩）全部通过。
 - 构建环境：JDK 17 + Android SDK（`platforms;android-37.2`、`build-tools;37.0.0`、`platform-tools`、`cmdline-tools;latest`）。`gradle.properties` 默认 `-Xmx6g -XX:MaxMetaspaceSize=3g`，8GB 内存机器上容易 OOM/daemon 崩溃，可临时调低或加 `--no-daemon`。
-- 全仓 `top.yukonga` / `com.kyant` 引用已清零（仅剩注释），`ui/glass/` 已删除，`AndroidManifest.xml` 的 `tools:overrideLibrary` 与 `xmlns:tools` 已删除。
-- Phase 1 新增/关键文件：`ui/LedgerPreference.kt`（M3 偏好组件，34 个业务页面的调用方依赖其参数名，改动需同步全仓）、`ui/LedgerSegments.kt`（已 public）、`ui/LedgerPicker.kt`（内含私有 `LedgerNumberPicker`，支持循环回中与点按滚动）、`ui/GlassPage.kt`（无 `Backdrop?` 参数，同步应用 `DynamicColors`）、`ui/LedgerUi.kt`（`LedgerTheme` 遵循 `Settings.dynamicTheme` 开关）、`main/MainActivity.kt`（MD3 `NavigationBar` + 圆形 `Surface` 加号）。
-- 后续阶段（Phase 2 及以后）不要重新引入 `miuix-*`、`kyant0:*`；新页面一律用 `LedgerTheme`/`GlassPage`/`LedgerPreference`/`LedgerSegments` 这套 MD3E 组件。
+- Phase 2 清理与替代：`andrognito`/`haibin`/`loper7`/`ogaclejapan`/`rd`/`yanzhenjie` 6 个 vendored 目录及 `DetailCalendarMonthView.kt`、8 个旧布局与 `proguard-rules.pro` 的 `haibin` 规则已删除；替换为 `ui/GesturePattern.kt`（Compose Canvas 九宫格，兼容原「列+行」编码）、`core/util/LunarCalendar.kt`（农历/节气/节日计算，含单测）、`core/widget/PageIndicatorView.kt`（原生指示器）以及标准 `RecyclerView` + `ItemTouchHelper`。
+- 后续阶段（Phase 3 及以后）不要重新引入上述已移除库；新页面一律用 `LedgerTheme`/`GlassPage`/`LedgerPreference`/`LedgerSegments` 这套 MD3E 组件。
 
 ### 自动记账（`auto/`、`sms/`、`voice/`）
 - 所有自动条目来源（无障碍、通知监听、短信）都汇聚到 `AutoPipeline.submit(...)`。
@@ -145,7 +142,6 @@ Rine（`dev.shoreninth.rine`，原 OenTap / 一点记）是一个以本地优先
 ### ProGuard / R8（`app/proguard-rules.pro`）
 Release 和 `preview` 构建启用 R8（`isMinifyEnabled = true`，`isShrinkResources = true`）。`app/proguard-rules.pro` 显式保留：
 - `R$drawable` 字段（运行时按名称查找图标）
-- `CalendarView` / `DetailCalendarMonthView` 反射构造函数
 - `Activity` 类名和 `ListenableWorker` 子类
 - 所有 Gson 序列化的数据类（`data.entity.**`、`BackupSnapshot`、`ExportConfig`、`ImportBatch`、`AutoSourceConfig`、`ParserModel`、`DetailFilter`、`SchemeModel`、`SmsRecord` 等）
 - `com.thegrizzlylabs.sardineandroid.model.**`（Simple XML 反射）
@@ -157,6 +153,7 @@ Release 和 `preview` 构建启用 R8（`isMinifyEnabled = true`，`isShrinkReso
 ### JVM 单元测试（`app/src/test/java/dev/shoreninth/rine/`）
 - `auto/parser/PaymentParserTest.kt` — 支付宝、银联、京东、淘宝、美团、拼多多、抖音、DCEP、微众银行页面解析器
 - `auto/parser/WechatParserTest.kt` — 微信支付与通知解析器
+- `core/util/LunarCalendarTest.kt` — 农历换算、节气公式与手势锁图案编码
 - `core/util/UpdateCheckerTest.kt` — 版本比较 / 更新检查逻辑
 - `transfer/import/ImportAccountTest.kt` — 账单导入账户映射与解析
 - `transfer/lch/LchArchiveTest.kt` — `.lch` 归档读取器（使用 `app/src/test/resources/ledger.lch`）
@@ -176,6 +173,6 @@ Release 和 `preview` 构建启用 R8（`isMinifyEnabled = true`，`isShrinkReso
 
 - **语言与风格**：遵循 `kotlin.code.style=official`。面向用户的字符串和领域注释主要使用简体中文；请匹配周围文件的语言和风格。
 - **向后兼容**：保留 `xxjz://` 深链接、`bookId = 0L / 1L` 默认账本匹配、旧版 JSON 备份恢复以及 `.lch` 导入兼容性。
-- **范围纪律**：不要编辑 vendored 第三方 Java 包（`com.haibin.*`、`com.hjq.*`、`com.thegrizzlylabs.*`、`com.yanzhenjie.*` 等），除非任务明确针对它们。
+- **范围纪律**：不要编辑 vendored 第三方 Java 包（`com.hjq.*`、`com.thegrizzlylabs.*` 等），除非任务明确针对它们。
 - **验证**：逻辑变更后运行 `testDebugUnitTest`；在涉及 Gson 模型、Worker 或反射 View 时，检查 `assemblePreview`（或 `proguard-rules.pro`）。
 - **对话与审查语言**：所有回复、代码审查总结、修复建议及计划说明一律使用简体中文（代码标识符、文件路径、命令和必要的专有名词保持英文），除非用户要求使用其他语言。

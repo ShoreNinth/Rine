@@ -72,7 +72,13 @@ class DetailSplitActivity : XxActivity() {
             onPickType = { position -> pickType(position) },
             onPickAccount = { position -> pickAccount(position) },
             onPickAmount = { position -> pickAmount(position) },
-            onPickRemark = { position -> pickRemark(position) }
+            onPickRemark = { position -> pickRemark(position) },
+            onAdd = {
+                if (loaded) {
+                    splits.add(createSplit())
+                    refresh()
+                }
+            }
         )
         binding.rvList.layoutManager = LinearLayoutManager(this)
         // 原版 o1.a.f(context, 2dp)：条目上下各留 2dp（统一补齐）
@@ -81,7 +87,6 @@ class DetailSplitActivity : XxActivity() {
         )
         (binding.rvList.itemAnimator as? androidx.recyclerview.widget.SimpleItemAnimator)
             ?.supportsChangeAnimations = false
-        binding.rvList.addFooterView(createFootButton())
         binding.rvList.adapter = adapter
         binding.btnCancel.setOnClickListener { finish() }
         binding.btnSave.setOnClickListener { save() }
@@ -91,25 +96,6 @@ class DetailSplitActivity : XxActivity() {
 
     override fun getAppBarLiftTargetView(view: View?): View? =
         if (::binding.isInitialized) binding.rvList else view
-
-    /** 「添加拆分明细」底部按钮（原版 detail_splti_list_foot 布局，这里用代码构造避免新增布局）。 */
-    private fun createFootButton(): View {
-        val button = MaterialButton(this)
-        button.setText(R.string.detail_split_add)
-        button.gravity = Gravity.CENTER
-        val margin = UiUtils.dp(this, 16f)
-        val params = RecyclerView.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
-        )
-        params.setMargins(margin, margin, margin, margin)
-        button.layoutParams = params
-        button.setOnClickListener {
-            if (!loaded) return@setOnClickListener
-            splits.add(createSplit())
-            refresh()
-        }
-        return button
-    }
 
     // ---------------- 数据 ----------------
 
@@ -328,8 +314,9 @@ class DetailSplitActivity : XxActivity() {
         private val onPickType: (Int) -> Unit,
         private val onPickAccount: (Int) -> Unit,
         private val onPickAmount: (Int) -> Unit,
-        private val onPickRemark: (Int) -> Unit
-    ) : RecyclerView.Adapter<SplitAdapter.Holder>() {
+        private val onPickRemark: (Int) -> Unit,
+        private val onAdd: () -> Unit
+    ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
         private val items = ArrayList<SplitItem>()
         private var detailType: Int = DetailEntity.TYPE_SPEEDING
@@ -343,15 +330,35 @@ class DetailSplitActivity : XxActivity() {
             notifyDataSetChanged()
         }
 
-        override fun getItemCount(): Int = items.size
+        override fun getItemCount(): Int = items.size + 1
 
-        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder =
-            Holder(
+        override fun getItemViewType(position: Int): Int =
+            if (position == items.size) TYPE_FOOTER else TYPE_ITEM
+
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
+            if (viewType == TYPE_FOOTER) {
+                // 「添加拆分明细」底部按钮（原版 detail_splti_list_foot 布局，这里用代码构造避免新增布局）
+                val button = MaterialButton(parent.context).apply {
+                    setText(R.string.detail_split_add)
+                    gravity = Gravity.CENTER
+                    val margin = UiUtils.dp(context, 16f)
+                    val params = RecyclerView.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+                    )
+                    params.setMargins(margin, margin, margin, margin)
+                    layoutParams = params
+                    setOnClickListener { onAdd() }
+                }
+                return FootHolder(button)
+            }
+            return Holder(
                 DetailSplitListItemBinding.inflate(LayoutInflater.from(parent.context), parent, false)
             )
+        }
 
-        override fun onBindViewHolder(holder: Holder, position: Int) {
-            val item = items[position]
+        override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
+            if (holder !is Holder) return
+            val item = items.getOrNull(position) ?: return
             val binding = holder.binding
             val context = binding.root.context
             binding.tvTypeName.text = item.itemTypeName
@@ -371,6 +378,13 @@ class DetailSplitActivity : XxActivity() {
         }
 
         class Holder(val binding: DetailSplitListItemBinding) : RecyclerView.ViewHolder(binding.root)
+
+        class FootHolder(view: View) : RecyclerView.ViewHolder(view)
+
+        companion object {
+            private const val TYPE_ITEM = 0
+            private const val TYPE_FOOTER = 1
+        }
     }
 
     companion object {
