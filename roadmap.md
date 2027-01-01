@@ -36,12 +36,12 @@ flowchart LR
   - 同步更新 `AGENTS.md` 中的包名与应用名描述
 
 ### 0.2 构建基线与依赖边界
-- [ ] **跑通本地构建**：配置 JDK 17+，在仓库根目录验证以下命令均成功：
+- [x] **跑通本地构建**：配置 JDK 17+，在仓库根目录验证以下命令均成功（已验证 `testDebugUnitTest`、`assembleDebug`、`assemblePreview` 均通过）：
   - `.\gradlew.bat testDebugUnitTest`
   - `.\gradlew.bat assembleDebug`
   - `.\gradlew.bat assemblePreview`（验证 R8 混淆构建）
-- [ ] **引入 MD3E 依赖**：在 `app/build.gradle.kts` 中引入支持 Expressive API 的 `androidx.compose.material3` 及 `material-icons-extended`。
-- [ ] **确认依赖去留边界**：
+- [x] **引入 MD3E 依赖**：在 `app/build.gradle.kts` 中引入支持 Expressive API 的 `androidx.compose.material3` 及 `material-icons-extended`（`material3:1.5.0` + `material-icons-extended:1.7.8`，与现有 `foundation:1.13.0` 对齐）。
+- [x] **确认依赖去留边界**（已落档到 `AGENTS.md` 的「依赖边界（MD3E 演进，Phase 0 决策）」）：
   - **计划移除（设计语言 / 老旧 UI）**：`miuix-*`、`kyant0:backdrop`、`kyant0:shapes`、`yanzhenjie`（侧滑列表）、`loper7`（日期滚轮）、`rd`（指示器）、`haibin`（日历）、`andrognito`（手势锁）。
   - **建议暂留（功能型库）**：`MPAndroidChart`（报表图表）、`Glide`（图片加载）、`uCrop`（图片裁剪）——官方 MD3E 不提供这类控件，等 Phase 4/5 跨平台时再考虑换 KMP 方案（如 Coil 3、Compose Canvas 图表）。
 

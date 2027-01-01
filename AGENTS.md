@@ -96,6 +96,23 @@ Rine（`dev.shoreninth.rine`，原 OenTap / 一点记）是一个以本地优先
 - **字体缩放**：每个 `Activity`（包括 `GlassPage`、`BaseActivity`、`MainActivity`、`StartupActivity`）都用 `FontScaleHelper.wrap(newBase)` 包装 `attachBaseContext`。
 - **署名**：`ui/glass/` 改编自 Kyant0 的 `Backdrop` / `Shapes` 的 Apache-2.0 代码；请保留 `NOTICE` 不变。
 
+### 依赖边界（MD3E 演进，Phase 0 决策）
+
+目标：把 UI 统一到 **Material 3 Expressive（Compose）**，并按 `roadmap.md` 分阶段移除设计语言类库。新增依赖前先对照本边界。
+
+- **MD3E 基础依赖（已引入，Phase 0）**：
+  - `androidx.compose.material3:material3:1.5.0`（含 `MaterialExpressiveTheme`、`MotionScheme`、`MaterialShapes` 等 Expressive API），与项目现有 `foundation:1.13.0` 对齐；**不要**升到 `1.6.0-alpha*`，那会把 Compose 基线拖到 `1.14.0-alpha*`。
+  - `androidx.compose.material:material-icons-extended:1.7.8`（官方已冻结在该版本，仅提供 `ImageVector` 图标，可继续使用）。
+- **计划移除（设计语言 / 老旧 UI，Phase 1–2 清理，不要再新增引用）**：
+  - `top.yukonga.miuix.*`（`miuix-glass`、`miuix-preference`、`miuix-icons-symbol`）
+  - `io.github.kyant0:backdrop`、`io.github.kyant0:shapes`
+  - `com.yanzhenjie`（侧滑列表）、`com.loper7`（日期滚轮）、`com.rd`（指示器）、`com.haibin`（日历）、`com.andrognito`（手势锁）——均为 `app/src/main/java/com/` 下的 vendored 源码
+  - 新页面/新组件一律使用 MD3E 与 Compose，不要再基于上述库开发
+- **建议暂留（功能型库，Phase 4/5 跨平台时再评估替换）**：
+  - `MPAndroidChart`（报表图表）、`Glide`（图片加载，后续可评估 Coil 3）、`uCrop`（图片裁剪）
+  - 其余功能型库（Room、WorkManager、OkHttp、Gson、zip4j、simple-xml、jxl 等）不在 UI 改造范围内，保持现状
+- **兼容约束**：备份格式标识 `oentap-backup`、备份扩展名 `.oentapbak`、`xxjz://` 深链接、`bookId = 0L/1L` 等历史标识属于兼容契约，不随去品牌化一起改。
+
 ### 自动记账（`auto/`、`sms/`、`voice/`）
 - 所有自动条目来源（无障碍、通知监听、短信）都汇聚到 `AutoPipeline.submit(...)`。
 - `AutoPipeline` 使用 `Mutex`（`submissionLock`）串行化提交，对最近 **60 秒**内的自动条目去重（`DUPLICATE_TIME_MS`），并路由到 `AutoConfirmHost`（悬浮窗或透明 `AutoConfirmActivity`）、直接保存或 `auto_draft`。

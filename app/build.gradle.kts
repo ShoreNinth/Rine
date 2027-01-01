@@ -74,6 +74,8 @@ val miuixVersion = "0.9.5-rc06"
 dependencies {
     implementation("org.jetbrains.kotlin:kotlin-stdlib:2.5.0")
     implementation("androidx.compose.foundation:foundation:1.13.0")
+    implementation("androidx.compose.material3:material3:1.5.0")
+    implementation("androidx.compose.material:material-icons-extended:1.7.8")
     implementation("androidx.activity:activity-compose:1.12.4")
     implementation("top.yukonga.miuix.kmp:miuix-glass-android:$miuixVersion")
     implementation("top.yukonga.miuix.kmp:miuix-preference-android:$miuixVersion")
