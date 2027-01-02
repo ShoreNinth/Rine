@@ -13,7 +13,7 @@ import dev.shoreninth.rine.data.entity.AccountEntity
 import dev.shoreninth.rine.extra.AccountBankSelectActivity
 import dev.shoreninth.rine.extra.AccountTypeCreateActivity
 import dev.shoreninth.rine.extra.ExtraAccountTypes
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import kotlinx.coroutines.launch
 import androidx.compose.material3.IconButton
 import androidx.compose.foundation.background
@@ -35,7 +35,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import dev.shoreninth.rine.ui.LedgerCard
 
-class AccountTypeSelectActivity : GlassPage() {
+class AccountTypeSelectActivity : LedgerPage() {
     private val editMode by lazy { intent.getBooleanExtra(EXTRA_EDIT_MODE, false) }
     private var custom by mutableStateOf(emptyList<AccountTypeItem>())
 

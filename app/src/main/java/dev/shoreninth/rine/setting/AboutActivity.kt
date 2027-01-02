@@ -27,13 +27,13 @@ import dev.shoreninth.rine.extra.HelpActivity
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import dev.shoreninth.rine.ui.ArrowPreference
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerCard
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-class AboutActivity : GlassPage() {
+class AboutActivity : LedgerPage() {
     private val settings by lazy { Settings.get(this) }
     private var logoClicks = 0
 

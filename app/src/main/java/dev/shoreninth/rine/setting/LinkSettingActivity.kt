@@ -11,7 +11,7 @@ import androidx.compose.ui.unit.dp
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.core.Settings
 import dev.shoreninth.rine.core.widget.WidgetConfig
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerCard
 import dev.shoreninth.rine.ui.LedgerNotice
 import dev.shoreninth.rine.ui.SwitchPreference
@@ -22,7 +22,7 @@ import dev.shoreninth.rine.ui.SwitchPreference
  * 原版只有一个开关：优先查看关联明细（x9.d.g0 / AppConfig click_detail_to_link）；
  * 顶部一条可关闭的说明横幅（config_key = setting_link_tip，关闭后不再显示）。
  */
-class LinkSettingActivity : GlassPage() {
+class LinkSettingActivity : LedgerPage() {
 
     private val settings by lazy { Settings.get(this) }
     private var tipVisible by mutableStateOf(false)

@@ -50,7 +50,7 @@ import dev.shoreninth.rine.detail.search.SearchActivity
 import dev.shoreninth.rine.extra.DetailFilter
 import dev.shoreninth.rine.extra.SearchFilterActivity
 import dev.shoreninth.rine.main.entry.DetailCreateActivity
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerSegments
 import dev.shoreninth.rine.ui.showLedgerMessage
 import dev.shoreninth.rine.widget.BookSelectSheet
@@ -64,7 +64,7 @@ import kotlinx.coroutines.launch
  * - 菜单「添加」→ 主记账页预制模式；首次进入弹一次说明（pre_title / pre_income_tip），不可取消
  * - 点击标题旁的账本按钮切换账本（只切本页，不改全局当前账本）
  */
-class PreActivity : GlassPage() {
+class PreActivity : LedgerPage() {
 
     private lateinit var repository: BxRepository
 

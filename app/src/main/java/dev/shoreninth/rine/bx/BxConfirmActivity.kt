@@ -37,7 +37,7 @@ import dev.shoreninth.rine.data.entity.AccountEntity
 import dev.shoreninth.rine.data.entity.DetailEntity
 import dev.shoreninth.rine.extra.ExtraCurrencyTable
 import dev.shoreninth.rine.ui.ArrowPreference
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerCard
 import dev.shoreninth.rine.widget.keyboard.KeyboardWidget
 import dev.shoreninth.rine.widget.keyboard.OnKbConfirmListener
@@ -54,7 +54,7 @@ import kotlinx.coroutines.launch
  * 保存逻辑见 [BxRepository.saveBx]：结束报销时明细 bx 置 2 并写一条「报销款」收入明细；
  * 差额部分按原版规则记为收入/支出明细。
  */
-class BxConfirmActivity : GlassPage() {
+class BxConfirmActivity : LedgerPage() {
 
     private lateinit var repository: BxRepository
 

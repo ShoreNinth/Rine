@@ -47,7 +47,7 @@ import dev.shoreninth.rine.main.home.BookDataConfig
 import dev.shoreninth.rine.ui.ArrowPreference
 import dev.shoreninth.rine.ui.BalanceCard
 import dev.shoreninth.rine.ui.BasicComponent
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerCard
 import dev.shoreninth.rine.ui.LedgerNotice
 import dev.shoreninth.rine.ui.SmallTitle
@@ -67,7 +67,7 @@ import kotlin.math.roundToInt
  *
  * 迁移说明：顶部预览卡复用主页的 [BalanceCard]；卡片顺序改为 Compose 长按拖动。
  */
-class HomeSettingActivity : GlassPage() {
+class HomeSettingActivity : LedgerPage() {
 
     private val settings by lazy { Settings.get(this) }
     private val database by lazy { AppDatabase.get(this) }

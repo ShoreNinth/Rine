@@ -28,7 +28,7 @@ import dev.shoreninth.rine.bx.BxFormat
 import dev.shoreninth.rine.core.Settings
 import dev.shoreninth.rine.data.AppDatabase
 import dev.shoreninth.rine.data.entity.DetailEntity
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerCard
 import dev.shoreninth.rine.ui.SwitchPreference
 import dev.shoreninth.rine.ui.WindowDropdownPreference
@@ -50,7 +50,7 @@ private data class AccountReport(
     val yearly: List<BalancePoint>
 )
 
-class AccountChartActivity : GlassPage() {
+class AccountChartActivity : LedgerPage() {
     private val database by lazy { AppDatabase.get(this) }
     private var report by mutableStateOf<AccountReport?>(null)
     private var showAssets by mutableStateOf(true)

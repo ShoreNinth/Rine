@@ -40,7 +40,7 @@ import com.google.gson.Gson
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.data.AppDatabase
 import dev.shoreninth.rine.data.entity.ConfigEntity
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerNotice
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -72,7 +72,7 @@ internal class DetailActionConfigModel {
  * 迁移说明：列表改为 Compose 行（行高 56dp 对齐原版 detail_action_order_item）；
  * 拖动排序沿用 HomeSetting 的 detectDragGesturesAfterLongPress 模式，从行尾排序图标起拖（对齐原版提示）。
  */
-class DetailActionConfigActivity : GlassPage() {
+class DetailActionConfigActivity : LedgerPage() {
 
     private val gson = Gson()
     private val rows = mutableStateListOf<Row>()

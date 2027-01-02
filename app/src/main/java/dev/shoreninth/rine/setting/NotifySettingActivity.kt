@@ -25,7 +25,7 @@ import dev.shoreninth.rine.core.Settings
 import dev.shoreninth.rine.data.AppDatabase
 import dev.shoreninth.rine.ui.ArrowPreference
 import dev.shoreninth.rine.ui.BasicComponent
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerCard
 import dev.shoreninth.rine.ui.SmallTitle
 import java.util.Calendar
@@ -41,7 +41,7 @@ import java.util.Calendar
  *
  * 提醒排期为 WorkManager 一次性任务：到点判断当天是否有明细，没有才发通知并排下一天。
  */
-class NotifySettingActivity : GlassPage() {
+class NotifySettingActivity : LedgerPage() {
 
     private val settings by lazy { Settings.get(this) }
 

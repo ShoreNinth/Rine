@@ -13,7 +13,7 @@ import dev.shoreninth.rine.R
 import dev.shoreninth.rine.core.Settings
 import dev.shoreninth.rine.data.AppDatabase
 import dev.shoreninth.rine.data.entity.ConfigEntity
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerCard
 import dev.shoreninth.rine.ui.SwitchPreference
 import kotlinx.coroutines.launch
@@ -24,7 +24,7 @@ import kotlinx.coroutines.launch
  * 原版两个开关都写账本级 ConfigEntity（bxNotInclude / bxNotShow 取反），
  * 这里同时写 Settings 与 config 表：Settings 供界面即时读取，config 表与原版字段对齐。
  */
-class BxSettingActivity : GlassPage() {
+class BxSettingActivity : LedgerPage() {
 
     private val settings by lazy { Settings.get(this) }
     private val database by lazy { AppDatabase.get(this) }

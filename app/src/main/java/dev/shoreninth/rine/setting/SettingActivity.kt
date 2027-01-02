@@ -15,13 +15,13 @@ import androidx.compose.ui.unit.dp
 import dev.shoreninth.rine.BuildConfig
 import dev.shoreninth.rine.core.Settings
 import dev.shoreninth.rine.transfer.TransferEntry
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.ArrowPreference
 import dev.shoreninth.rine.ui.LedgerCard
 import dev.shoreninth.rine.ui.SmallTitle
 import dev.shoreninth.rine.ui.WindowDropdownPreference
 
-class SettingActivity : GlassPage() {
+class SettingActivity : LedgerPage() {
     private fun open(activity: Class<*>) = startActivity(Intent(this, activity))
 
     @Composable

@@ -39,7 +39,7 @@ import dev.shoreninth.rine.data.AppDatabase
 import dev.shoreninth.rine.data.entity.AppConfigEntity
 import dev.shoreninth.rine.data.entity.BudgetItemEntity
 import dev.shoreninth.rine.extra.HelpActivity
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerGroup
 import dev.shoreninth.rine.ui.LedgerSegments
 import kotlinx.coroutines.launch
@@ -58,7 +58,7 @@ import kotlin.math.roundToInt
  * （隐藏项模式下不显示菜单、标题为 budget_show_hide、隐藏新建入口）。
  * Tab 索引持久化键 budget_tab_index（原版 BudgetViewModel.KEY_TAB）。
  */
-class BudgetActivity : GlassPage() {
+class BudgetActivity : LedgerPage() {
 
     private var showHide: Boolean = false
     private var requestTab: Int = TAB_NONE

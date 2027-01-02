@@ -10,7 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.core.Settings
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerCard
 import dev.shoreninth.rine.ui.SwitchPreference
 
@@ -22,7 +22,7 @@ import dev.shoreninth.rine.ui.SwitchPreference
  * 预算 —— !hide_budget；多账本 —— !hide_book；收入大类 —— 直接取开关值。
  * 原版这几个开关带 VIP 校验（o1.a.w），免费版没有会员体系，这里直接生效。
  */
-class FeatureSettingActivity : GlassPage() {
+class FeatureSettingActivity : LedgerPage() {
 
     private val settings by lazy { Settings.get(this) }
 

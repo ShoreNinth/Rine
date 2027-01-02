@@ -50,7 +50,7 @@ import dev.shoreninth.rine.detail.search.SearchActivity
 import dev.shoreninth.rine.extra.DetailFilter
 import dev.shoreninth.rine.extra.SearchFilterActivity
 import dev.shoreninth.rine.main.entry.DetailCreateActivity
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerSegments
 import dev.shoreninth.rine.widget.BookSelectSheet
 import kotlinx.coroutines.launch
@@ -64,7 +64,7 @@ import kotlinx.coroutines.launch
  * - 筛选条件由本页持有（原版 BxFragment 从 Activity 的 mFilterModel 取值）
  * - 点击标题旁的账本按钮切换账本（只切本页，不改全局当前账本）
  */
-class BxActivity : GlassPage() {
+class BxActivity : LedgerPage() {
 
     private lateinit var repository: BxRepository
 

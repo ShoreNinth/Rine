@@ -26,7 +26,7 @@ import dev.shoreninth.rine.ui.Choice
 import dev.shoreninth.rine.ui.ChoicePanel
 import dev.shoreninth.rine.ui.ArrowPreference
 import dev.shoreninth.rine.ui.FormButtons
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerCard
 import dev.shoreninth.rine.ui.showLedgerPicker
 import kotlinx.coroutines.launch
@@ -35,7 +35,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 
 /** 账本管理下的表单统一处理加载、名称输入和底部提交。 */
-abstract class ManageEditActivity : GlassPage() {
+abstract class ManageEditActivity : LedgerPage() {
     protected val db by lazy { AppDatabase.get(this) }
     protected val bookId by lazy { intent.getLongExtra("book_id", 0L).takeIf { it > 0 } ?: manageBookId(this) }
     protected var name by mutableStateOf("")

@@ -22,7 +22,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.core.Settings
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerCard
 
 /**
@@ -30,10 +30,10 @@ import dev.shoreninth.rine.ui.LedgerCard
  *
  * 滑块 9 ~ 13 对应 0.9f ~ 1.3f；示例文字按比例缩放并显示档位名（小号/标准/大号/超大/特大）。
  * 原版用 px 直接乘缩放（16f * scale textSize），这里用 dp 转 sp 保持同一语义，
- * 避免页面上下文的 fontScale（GlassPage attachBaseContext 已应用）造成二次缩放。
+ * 避免页面上下文的 fontScale（LedgerPage attachBaseContext 已应用）造成二次缩放。
  * 拖动时实时保存，未返回就退出应用也不会丢（原版 onStop 兜底）。
  */
-class FontScaleActivity : GlassPage() {
+class FontScaleActivity : LedgerPage() {
 
     private val settings by lazy { Settings.get(this) }
     private var sliderValue by mutableFloatStateOf(10f)

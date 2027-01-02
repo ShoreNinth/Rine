@@ -32,7 +32,7 @@ import dev.shoreninth.rine.data.entity.AccountEntity
 import dev.shoreninth.rine.data.entity.DetailEntity
 import dev.shoreninth.rine.ui.ArrowPreference
 import dev.shoreninth.rine.ui.FormButtons
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerCard
 import dev.shoreninth.rine.widget.keyboard.KeyboardWidget
 import dev.shoreninth.rine.widget.keyboard.OnKbConfirmListener
@@ -49,7 +49,7 @@ import kotlinx.coroutines.launch
  *
  * 保存逻辑见 [BxRepository.settlePre]：未结清明细转为普通明细（isPre=false）。
  */
-class PreConfirmActivity : GlassPage() {
+class PreConfirmActivity : LedgerPage() {
 
     private lateinit var repository: BxRepository
 

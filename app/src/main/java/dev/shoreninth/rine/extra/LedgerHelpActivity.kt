@@ -8,11 +8,11 @@ import androidx.compose.ui.unit.dp
 import dev.shoreninth.rine.main.entry.DetailCreateActivity
 import dev.shoreninth.rine.transfer.TransferEntry
 import dev.shoreninth.rine.ui.ArrowPreference
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerCard
 import dev.shoreninth.rine.ui.SmallTitle
 
-class LedgerHelpActivity : GlassPage() {
+class LedgerHelpActivity : LedgerPage() {
     @Composable
     override fun Content() {
         val group = Modifier.padding(horizontal = 12.dp).padding(bottom = 12.dp)

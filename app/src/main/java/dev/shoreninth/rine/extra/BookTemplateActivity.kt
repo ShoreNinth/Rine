@@ -23,10 +23,10 @@ import androidx.compose.ui.unit.sp
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.manage.BookEditActivity
 import dev.shoreninth.rine.ui.DismissibleNotice
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.RoundAction
 
-class BookTemplateActivity : GlassPage() {
+class BookTemplateActivity : LedgerPage() {
     @Composable
     override fun Content() {
         val colors = MaterialTheme.colorScheme

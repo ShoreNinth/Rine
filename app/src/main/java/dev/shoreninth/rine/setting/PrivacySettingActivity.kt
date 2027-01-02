@@ -14,7 +14,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.extra.HelpActivity
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerCard
 import dev.shoreninth.rine.ui.SwitchPreference
 import dev.shoreninth.rine.ui.showLedgerMessage
@@ -26,7 +26,7 @@ import dev.shoreninth.rine.ui.showLedgerMessage
  * 右上角 info 菜单打开应用锁帮助页（asset support/common/12.html）；
  * onResume 复核手势/指纹状态（原版同款兜底）。
  */
-class PrivacySettingActivity : GlassPage() {
+class PrivacySettingActivity : LedgerPage() {
 
     /** 正在显示的指纹验证（用于离开页面时取消）。 */
     private var fingerprintActive = false

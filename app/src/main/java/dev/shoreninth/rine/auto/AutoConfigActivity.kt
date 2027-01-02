@@ -17,7 +17,7 @@ import dev.shoreninth.rine.auto.data.AutoSourceConfig
 import dev.shoreninth.rine.auto.data.AutoSourceMeta
 import dev.shoreninth.rine.extra.HelpActivity
 import dev.shoreninth.rine.ui.ArrowPreference
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerCard
 import dev.shoreninth.rine.ui.SmallTitle
 import dev.shoreninth.rine.ui.SwitchPreference
@@ -25,7 +25,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import kotlin.reflect.KMutableProperty0
 
-class AutoConfigActivity : GlassPage() {
+class AutoConfigActivity : LedgerPage() {
     private val config by lazy { AutoSettings.get(this).sourceConfig() }
     private var dirty = false
 

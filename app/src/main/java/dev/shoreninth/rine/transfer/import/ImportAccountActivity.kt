@@ -27,14 +27,14 @@ import dev.shoreninth.rine.data.entity.AutoAccountMapEntity
 import dev.shoreninth.rine.transfer.TransferUi
 import dev.shoreninth.rine.ui.ArrowPreference
 import dev.shoreninth.rine.ui.FormButtons
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerCard
 import dev.shoreninth.rine.ui.SmallTitle
 import dev.shoreninth.rine.ui.chooseOne
 import kotlinx.coroutines.launch
 
 /** XLS 只在确认导入时创建所选明细用到的账户。 */
-class ImportAccountActivity : GlassPage() {
+class ImportAccountActivity : LedgerPage() {
     private val pending = ImportSession.get()
     private val autoCreate = pending?.result?.autoCreateAccounts == true
     private val names = pending?.result?.accounts.orEmpty().toList()

@@ -34,7 +34,7 @@ import dev.shoreninth.rine.R
 import dev.shoreninth.rine.core.Settings
 import dev.shoreninth.rine.data.AppDatabase
 import dev.shoreninth.rine.data.entity.DetailEntity
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.showLedgerMessage
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
@@ -42,12 +42,12 @@ import kotlinx.coroutines.launch
 /**
  * 回收站「已删除明细」页（原版 setting/recycle/RecycleForDetailActivity）。
  *
- * MD3E 化：迁移 [GlassPage] + Compose `LazyColumn` / [DetailRow]，
+ * MD3E 化：迁移 [LedgerPage] + Compose `LazyColumn` / [DetailRow]，
  * 删除 `RecycleDetailAdapter`（`recycle_list_activity.xml` 仍被 extra/ 与 transfer/ 复用）。
  * 数据：DetailDao.observeRecycleBin(bookId)（isDelete = 1）
  * 还原：DetailDao.restore(id)；彻底删除：DetailDao.deleteForever(id)
  */
-class RecycleActivity : GlassPage() {
+class RecycleActivity : LedgerPage() {
 
     private var bookId: Long = 0L
 

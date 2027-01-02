@@ -39,7 +39,7 @@ import dev.shoreninth.rine.extra.SearchFilterSelectActivity
 import dev.shoreninth.rine.extra.TypeIconActivity
 import dev.shoreninth.rine.ui.ArrowPreference
 import dev.shoreninth.rine.ui.FormButtons
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerCard
 import dev.shoreninth.rine.ui.SwitchPreference
 import dev.shoreninth.rine.widget.keyboard.KeyboardDialog
@@ -50,11 +50,11 @@ import java.util.Locale
 /**
  * 创建或编辑预算和收支目标，设置关联范围与结转规则（原布局 budget_create_activity.xml）。
  *
- * 迁移说明：改为 GlassPage + Compose 表单，底部保存按钮复用 [FormButtons]；
+ * 迁移说明：改为 LedgerPage + Compose 表单，底部保存按钮复用 [FormButtons]；
  * 金额输入沿用 [KeyboardDialog]（View 弹窗），范围选择沿用
  * [SearchFilterSelectActivity] / [TypeIconActivity] 的 startActivityForResult 流程。
  */
-class BudgetEditActivity : GlassPage() {
+class BudgetEditActivity : LedgerPage() {
 
     private lateinit var db: AppDatabase
 

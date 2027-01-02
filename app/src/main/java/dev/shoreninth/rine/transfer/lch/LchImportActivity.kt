@@ -31,7 +31,7 @@ import dev.shoreninth.rine.transfer.ExportImportActivity
 import dev.shoreninth.rine.transfer.backup.LocalBackupStore
 import dev.shoreninth.rine.transfer.import.TableReader
 import dev.shoreninth.rine.ui.ArrowPreference
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerCard
 import dev.shoreninth.rine.ui.SmallTitle
 import kotlinx.coroutines.CancellationException
@@ -43,7 +43,7 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 
-class LchImportActivity : GlassPage() {
+class LchImportActivity : LedgerPage() {
     private var uri: Uri? = null
     private var name by mutableStateOf("")
     private var preview by mutableStateOf<LchPreview?>(null)

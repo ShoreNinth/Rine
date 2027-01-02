@@ -15,7 +15,7 @@ import dev.shoreninth.rine.core.Settings
 import dev.shoreninth.rine.core.util.applyRecentsSetting
 import dev.shoreninth.rine.extra.HelpActivity
 import dev.shoreninth.rine.ui.ArrowPreference
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerCard
 import dev.shoreninth.rine.ui.SmallTitle
 import dev.shoreninth.rine.ui.SwitchPreference
@@ -26,7 +26,7 @@ import dev.shoreninth.rine.ui.SwitchPreference
  * 原版 initView：桌面小组件设置入口 / 创建「记一笔」快捷方式 / 隐藏后台开关 /
  * URL Scheme 开关 + 接口文档（asset support/scheme.html）。
  */
-class MoreSettingActivity : GlassPage() {
+class MoreSettingActivity : LedgerPage() {
 
     private val settings by lazy { Settings.get(this) }
     private var removeRecent by mutableStateOf(false)

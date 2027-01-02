@@ -26,7 +26,7 @@ import dev.shoreninth.rine.core.Settings
 import dev.shoreninth.rine.extra.HelpActivity
 import dev.shoreninth.rine.extra.RemarkSettingActivity
 import dev.shoreninth.rine.ui.ArrowPreference
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerCard
 import dev.shoreninth.rine.ui.SmallTitle
 import dev.shoreninth.rine.ui.SwitchPreference
@@ -41,7 +41,7 @@ import dev.shoreninth.rine.ui.WindowDropdownPreference
  * - 备注设置页、底部操作项设置页、再记重置项（7 项多选）；
  * - 记忆 / 键盘 / 定位开关；定位打开时申请权限。
  */
-class DetailSettingActivity : GlassPage() {
+class DetailSettingActivity : LedgerPage() {
 
     private val settings by lazy { Settings.get(this) }
     private var changed = false

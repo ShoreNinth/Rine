@@ -49,7 +49,7 @@ Rine（`dev.shoreninth.rine`，原 OenTap / 一点记）是一个以本地优先
 | `main` | `MainActivity`（3 个标签页的 `ViewPager2`：首页 / 账户 / 图表 + MD3 `NavigationBar` 底部导航 + 抽屉），`HomeFragment`（`ComposeFragment`），以及 `main/entry/`（`DetailCreateActivity`、`DetailCreateFragment`、`EntryFormCompose`、分类/账户选择器） |
 | `data` | `AppDatabase`（`xxjz.db`）、`DefaultData`、`Converters`、`dao/`、`entity/` 和 `repo/`（`LedgerRepository`、`EntryRepository`） |
 | `core` | `Settings`（全局 `SharedPreferences`）、`AppShortcuts`、`base/`（`BaseActivity`、`XxActivity`、`XxSettingActivity`、`XxFragment`、`ComposeFragment`）、`util/`、`widget/`、`view/`、`webview/` |
-| `ui` | Compose UI 系统：`GlassPage` 基础 Activity（MD3E 顶栏骨架）、`LedgerTheme`（MD3E）、`LedgerPreference`（M3 版偏好组件）、共享 Compose 组件（`LedgerUi`、`LedgerForm`、`LedgerPicker`、`LedgerSegments`、`LedgerList`、`LedgerActionSheet`、`LedgerNotice`、`EntryInputs`、`EntryCharges`、`HomeCards`、`LedgerMenu`、`ChoicePanel`、`GesturePattern` 等） |
+| `ui` | Compose UI 系统：`LedgerPage` 基础 Activity（MD3E 顶栏骨架）、`LedgerTheme`（MD3E）、`LedgerPreference`（M3 版偏好组件）、共享 Compose 组件（`LedgerUi`、`LedgerForm`、`LedgerPicker`、`LedgerSegments`、`LedgerList`、`LedgerActionSheet`、`LedgerNotice`、`EntryInputs`、`EntryCharges`、`HomeCards`、`LedgerMenu`、`ChoicePanel`、`GesturePattern` 等） |
 | `detail` | 交易列表（`DetailListActivity`、`DetailListCompose`、`DetailRowCompose`）、批量控制器（`DetailBatchController`、`DetailBatchBars`）、回收站（`RecycleActivity`）、搜索（`detail/search/SearchActivity`）、格式化、可见性过滤、`detail/extra/`（退款、拆分、分期、家庭卡） |
 | `account` | 账户概览（`AccountFragment`）、账户详情（`AccountDetailActivity`）、创建/编辑（`AccountEditActivity`）、类型选择、`AccountRepository` |
 | `chart` | 报表（`ChartFragment`、`ChartListActivity`、`ChartListCompose`、`TrendPlot`、`ReportCards`、周期/汇总/类型选择器），使用 MPAndroidChart + Compose |
@@ -59,8 +59,8 @@ Rine（`dev.shoreninth.rine`，原 OenTap / 一点记）是一个以本地优先
 | `sms` | 短信接收器（`SmsBroadcastReceiver`）、解析器、过滤器，以及路由到 `AutoPipeline` |
 | `voice` | `VoiceEntryActivity`、`VoiceParser`、`VoiceMatcher` |
 | `transfer` | `backup/`（`BackupManager`、`BackupWorker`、`LocalBackupStore`、`WebDavBackupStore`）、`export/`（CSV/Excel）、`import/`（`ImportEngine`、`BillParser`、`TableReader`、`CsvReader`、`SpreadsheetReader`）、`lch/`（`.lch` ObjectBox 导入器）、`webdav/` |
-| `manage` | 账本、分类、子分类、标签、商家、成员以及详情操作配置的 CRUD 管理（全部已迁 `GlassPage`） |
-| `setting` | 应用设置界面（全部页面已迁移 `GlassPage` + `LedgerPreference`）、隐私/锁（`PasswordActivity`、`GestureLockActivity`、`LockStore`）、`DueNotify`、`AboutActivity` |
+| `manage` | 账本、分类、子分类、标签、商家、成员以及详情操作配置的 CRUD 管理（全部已迁 `LedgerPage`） |
+| `setting` | 应用设置界面（全部页面已迁移 `LedgerPage` + `LedgerPreference`）、隐私/锁（`PasswordActivity`、`GestureLockActivity`、`LockStore`）、`DueNotify`、`AboutActivity` |
 | `scheme` | 深链接（`rine://`、兼容 `xxjz://`，经由 `SchemeEntryActivity`）、模板和快捷入口 |
 | `appwidget` | 标准（`AppWidget`、`AppWidget2`）和 MIUI（`MiuiWidget`、`MiuiWidget2`）小组件、`AppWidgetRefresher`、`SystemTimeReceiver` |
 | `misc` | 币种、日历视图、照片查看/裁剪（`DetailPhotoStore`、uCrop） |
@@ -90,9 +90,9 @@ Rine（`dev.shoreninth.rine`，原 OenTap / 一点记）是一个以本地优先
 
 ### UI 层（Compose + XML 混合）
 - **Compose 页面与 Fragment**：
-  - Activity 优先继承 `GlassPage`（`ui/GlassPage.kt`，类名沿用历史名称）；需要自定义外壳或特殊结构的可继承 `BaseActivity` + `ComposeView`（注意：自定义顶栏需显式加 `statusBarsPadding()`，动态创建的 `ViewPager`/`ViewPager2` 必须设置非 `NO_ID` 的 View ID，如 `R.id.viewpager`）。
+  - Activity 优先继承 `LedgerPage`（`ui/LedgerPage.kt`）；需要自定义外壳或特殊结构的可继承 `BaseActivity` + `ComposeView`（注意：自定义顶栏需显式加 `statusBarsPadding()`，动态创建的 `ViewPager`/`ViewPager2` 必须设置非 `NO_ID` 的 View ID，如 `R.id.viewpager`）。
   - 纯 Compose Fragment 继承 `ComposeFragment`（`core/base/ComposeFragment.kt`），保留 `XxFragment` 的 `onShow`/`onHide`/`onBackPressed` 契约；在 `ComposeView.apply` 内调用子类内容时必须显式写 `this@ComposeFragment.Content()`，避免遮蔽到 `ComposeView.Content()` 造成无限递归。
-  - `LedgerTheme` 提供 MD3E 主题：`MaterialExpressiveTheme` + `MotionScheme.expressive()` + `dynamicLight/DarkColorScheme`（SDK < 31 回退 `lightColorScheme()`/`darkColorScheme()`），并在 `GlassPage.onCreate` 中 `enableEdgeToEdge()`。
+  - `LedgerTheme` 提供 MD3E 主题：`MaterialExpressiveTheme` + `MotionScheme.expressive()` + `dynamicLight/DarkColorScheme`（SDK < 31 回退 `lightColorScheme()`/`darkColorScheme()`），并在 `LedgerPage.onCreate` 中 `enableEdgeToEdge()`。
   - `Page(title, actions, bottomBar) { ... }`：`LargeFlexibleTopAppBar` + `exitUntilCollapsedScrollBehavior` + `nestedScroll`，内容 lambda 为 `LazyListScope`，顶部栏随内容折叠。
   - `ListPage(title, actions) { ... }`：用于由内部容器自己处理滚动的页面，使用固定小 `TopAppBar`，内容 lambda 为 `ColumnScope`。
 - **Compose 状态与 Strong Skipping 陷阱（Kotlin 2.5 默认启用）**：
@@ -109,7 +109,7 @@ Rine（`dev.shoreninth.rine`，原 OenTap / 一点记）是一个以本地优先
 - **剩余 XML/ViewBinding 页面**继承 `BaseActivity`、`XxActivity`、`XxSettingActivity` 或 `XxFragment<VB>`。
   - `BaseActivity` 中的生命周期顺序：`initTheme` → `initContentView` → `initStatusBar` → `initView` → `initActionBar`。
   - **Insets 陷阱**：`XxActivity` 和 `XxSettingActivity` 已在 `AppBarLayout` 上设置 `fitsSystemWindows="true"`，不要给内部内容容器添加重复的顶部状态栏 padding；而纯 `BaseActivity` + `ComposeView` 则需自行处理 `statusBarsPadding()` / `navigationBarsPadding()`。
-- **字体缩放**：每个 `Activity`（包括 `GlassPage`、`BaseActivity`、`MainActivity`、`StartupActivity`）都用 `FontScaleHelper.wrap(newBase)` 包装 `attachBaseContext`。
+- **字体缩放**：每个 `Activity`（包括 `LedgerPage`、`BaseActivity`、`MainActivity`、`StartupActivity`）都用 `FontScaleHelper.wrap(newBase)` 包装 `attachBaseContext`。
 - **署名**：`NOTICE` 与 `LICENSE` 请保留。
 
 ### 依赖边界（MD3E 演进）
@@ -131,7 +131,7 @@ Rine（`dev.shoreninth.rine`，原 OenTap / 一点记）是一个以本地优先
 - **Phase 0–3 已完成并通过验证**：改名换包、MD3E 基础层重构、老旧 vendored View 清理，以及全部核心业务模块（`setting/`、`manage/`、`budget/`、`bx/`、`account/`、`detail/`、`chart/`、`main/`）的 Compose 迁移均已完成，`testDebugUnitTest`、`assembleDebug`、`assemblePreview`（含 R8 混淆与资源压缩）全部通过。
 - **跨平台迁移已暂停**：`roadmap.md` 中的 Phase 4（`:core` 内核拆分）与 Phase 5（`:desktopApp`）已暂停。**新会话只需聚焦 Android 端真机问题修复、UI/交互打磨与局部优化**；不要为了 KMP/桌面端提前拆分模块或替换功能型库，除非用户明确重新开启该目标。
 - **构建环境**：JDK 17 + Android SDK（`platforms;android-37.2`、`build-tools;37.0.0`、`platform-tools`、`cmdline-tools;latest`）。`gradle.properties` 默认 `-Xmx6g -XX:MaxMetaspaceSize=3g`，内存受限环境可临时调低或加 `--no-daemon`。
-- **UI 约束**：不要重新引入已移除库；新增或重构的 Compose 页面一律使用 `LedgerTheme`/`GlassPage`/`ComposeFragment`/`LedgerPreference`/`LedgerSegments` 这套 MD3E 组件。
+- **UI 约束**：不要重新引入已移除库；新增或重构的 Compose 页面一律使用 `LedgerTheme`/`LedgerPage`/`ComposeFragment`/`LedgerPreference`/`LedgerSegments` 这套 MD3E 组件。
 
 ### 自动记账（`auto/`、`sms/`、`voice/`）
 - 所有自动条目来源（无障碍、通知监听、短信）都汇聚到 `AutoPipeline.submit(...)`。

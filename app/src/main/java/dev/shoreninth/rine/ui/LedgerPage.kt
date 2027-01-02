@@ -40,11 +40,10 @@ import dev.shoreninth.rine.core.util.FontScaleHelper
 /**
  * Compose 页面骨架（Material 3 Expressive）。
  *
- * 类名沿用历史 `GlassPage`，不再依赖 Miuix / Kyant 的玻璃与模糊能力：
  * 顶部为大标题折叠栏（[LargeFlexibleTopAppBar]）或普通小标题栏（[TopAppBar]），
  * 底部操作区由 [Scaffold] 负责 inset 分发。
  */
-abstract class GlassPage : AppCompatActivity() {
+abstract class LedgerPage : AppCompatActivity() {
     override fun attachBaseContext(newBase: Context) = super.attachBaseContext(FontScaleHelper.wrap(newBase))
 
     override fun onCreate(savedInstanceState: Bundle?) {

@@ -43,7 +43,7 @@ import androidx.compose.material3.Text
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
-class BookEditActivity : GlassPage() {
+class BookEditActivity : LedgerPage() {
     private val db by lazy { AppDatabase.get(this) }
     private val bookId by lazy { intent.getLongExtra(EXTRA_BOOK_ID, 0L) }
     private val isEdit get() = bookId > 0L

@@ -16,7 +16,7 @@ import dev.shoreninth.rine.R
 import dev.shoreninth.rine.auto.data.AutoSettings
 import dev.shoreninth.rine.core.Settings
 import dev.shoreninth.rine.core.util.applyRecentsSetting
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.data.AppDatabase
 import dev.shoreninth.rine.data.entity.DetailEntity
 import dev.shoreninth.rine.detail.DetailListActivity
@@ -38,7 +38,7 @@ import dev.shoreninth.rine.ui.SmallTitle
 import dev.shoreninth.rine.ui.SwitchPreference
 import dev.shoreninth.rine.ui.WindowDropdownPreference
 
-class AutoSettingActivity : GlassPage() {
+class AutoSettingActivity : LedgerPage() {
     private val settings by lazy { AutoSettings.get(this) }
     private var autoEnabled by mutableStateOf(false)
     private var overlayGranted by mutableStateOf(false)

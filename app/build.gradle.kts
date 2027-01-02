@@ -61,6 +61,12 @@ android {
         checkReleaseBuilds = false
         checkDependencies = false
     }
+
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+        }
+    }
 }
 
 kotlin {
@@ -75,8 +81,15 @@ dependencies {
     implementation("androidx.compose.material3:material3:1.5.0")
     implementation("androidx.compose.material:material-icons-extended:1.7.8")
     implementation("androidx.activity:activity-compose:1.12.4")
+    implementation("androidx.compose.ui:ui-tooling-preview:1.13.1")
+    debugImplementation("androidx.compose.ui:ui-tooling:1.13.1")
+    debugImplementation("androidx.compose.ui:ui-test-manifest:1.13.1")
     implementation("net.lingala.zip4j:zip4j:2.11.5")
     testImplementation("junit:junit:4.13.2")
+    testImplementation("androidx.compose.ui:ui-test-junit4:1.13.1")
+    testImplementation("org.robolectric:robolectric:4.19")
+    testImplementation("androidx.test:core-ktx:1.7.0")
+    testImplementation("androidx.test.ext:junit-ktx:1.3.0")
     implementation("androidx.room:room-runtime:2.8.5")
     implementation("androidx.room:room-ktx:2.8.5")
     ksp("androidx.room:room-compiler:2.8.5")

@@ -17,7 +17,7 @@ import dev.shoreninth.rine.R
 import dev.shoreninth.rine.core.Settings
 import dev.shoreninth.rine.core.widget.WidgetConfig
 import dev.shoreninth.rine.ui.ArrowPreference
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerCard
 import dev.shoreninth.rine.ui.SmallTitle
 import dev.shoreninth.rine.ui.SwitchPreference
@@ -32,7 +32,7 @@ import dev.shoreninth.rine.ui.SwitchPreference
  * 深色模式、收支配色、金额字体、主页导航顺序都是原版那种「无单选圆点的条目列表」，
  * 点一下立即生效（原版由 EventBus 通知其他页面 recreate，这里用 recreate/onStart 同步）。
  */
-class ThemeSettingActivity : GlassPage() {
+class ThemeSettingActivity : LedgerPage() {
 
     private val settings by lazy { Settings.get(this) }
 

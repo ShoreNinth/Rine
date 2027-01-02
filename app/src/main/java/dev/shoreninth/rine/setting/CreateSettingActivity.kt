@@ -17,7 +17,7 @@ import androidx.compose.foundation.layout.widthIn
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.core.Settings
 import dev.shoreninth.rine.ui.ArrowPreference
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerCard
 import dev.shoreninth.rine.ui.SmallTitle
 import dev.shoreninth.rine.ui.SwitchPreference
@@ -28,7 +28,7 @@ import dev.shoreninth.rine.ui.SwitchPreference
  * 原版 initView：长按记账按钮 / 记账按钮位置 两个条目列表，记账 / 报销 / 关联 / 币种 四个入口，
  * 语音备注开关；币种管理在「多币种」关闭时整行隐藏。
  */
-class CreateSettingActivity : GlassPage() {
+class CreateSettingActivity : LedgerPage() {
 
     private val settings by lazy { Settings.get(this) }
     private var longClickAction by mutableStateOf(-1)

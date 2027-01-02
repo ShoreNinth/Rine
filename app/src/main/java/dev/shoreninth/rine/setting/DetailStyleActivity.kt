@@ -20,7 +20,7 @@ import dev.shoreninth.rine.core.util.TextTileDrawable
 import dev.shoreninth.rine.data.entity.DetailEntity
 import dev.shoreninth.rine.databinding.DetailListItemBinding
 import dev.shoreninth.rine.detail.DetailRowRenderer
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerCard
 import dev.shoreninth.rine.ui.SwitchPreference
 
@@ -34,7 +34,7 @@ import dev.shoreninth.rine.ui.SwitchPreference
  * 迁移说明：示例行仍由 [DetailRowRenderer] + detail_list_item.xml 绘制（AndroidView 嵌入），
  * 保证预览与真实列表像素一致。
  */
-class DetailStyleActivity : GlassPage() {
+class DetailStyleActivity : LedgerPage() {
 
     private val settings by lazy { Settings.get(this) }
     private val renderer = DetailRowRenderer()

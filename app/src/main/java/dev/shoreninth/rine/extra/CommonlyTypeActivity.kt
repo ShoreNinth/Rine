@@ -25,7 +25,7 @@ import dev.shoreninth.rine.databinding.DetailTypeCommonlyActivityBinding
 import dev.shoreninth.rine.databinding.DetailTypeManageListItemBinding
 import dev.shoreninth.rine.manage.bindSubCategoryRow
 import dev.shoreninth.rine.manage.forBook
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import kotlinx.coroutines.launch
 
 /**
@@ -38,7 +38,7 @@ import kotlinx.coroutines.launch
  * - 点右侧星标 → 取消常用（commonlyOrder = 0）；
  * - 返回时若改动过，setResult(RESULT_OK) 通知调用方（类别管理页）刷新。
  */
-class CommonlyTypeActivity : GlassPage() {
+class CommonlyTypeActivity : LedgerPage() {
 
     private lateinit var binding: DetailTypeCommonlyActivityBinding
     private lateinit var adapter: CommonlyAdapter

@@ -26,10 +26,10 @@ import androidx.compose.ui.unit.sp
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.misc.PhotoPickHelper
 import dev.shoreninth.rine.ui.BookArtwork
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import java.io.File
 
-class BookCoverActivity : GlassPage() {
+class BookCoverActivity : LedgerPage() {
     private lateinit var photoPicker: PhotoPickHelper
 
     override fun onCreate(savedInstanceState: Bundle?) {

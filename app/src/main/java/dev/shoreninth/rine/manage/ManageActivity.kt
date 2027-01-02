@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.databinding.DetailTypeManageActivityBinding
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerNotice
 import dev.shoreninth.rine.ui.PickerSearch
 import dev.shoreninth.rine.ui.chooseOne
@@ -27,7 +27,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 
 /** 列表复用设置页的导航与搜索框，保留 RecyclerView 的长按排序及分组选择。 */
-abstract class ManageActivity : GlassPage() {
+abstract class ManageActivity : LedgerPage() {
     protected val binding by lazy { DetailTypeManageActivityBinding.inflate(layoutInflater) }
     protected var pageTitle by mutableStateOf("")
     protected var transferTip by mutableStateOf<String?>(null)

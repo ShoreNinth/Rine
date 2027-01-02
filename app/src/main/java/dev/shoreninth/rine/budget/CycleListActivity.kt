@@ -69,7 +69,7 @@ import dev.shoreninth.rine.detail.extra.InstallmentCreateActivity
 import dev.shoreninth.rine.detail.extra.InstallmentDetailActivity
 import dev.shoreninth.rine.detail.extra.InstallmentPlanner
 import dev.shoreninth.rine.detail.extra.InstallmentCustomCodec
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerAction
 import dev.shoreninth.rine.ui.LedgerGroup
 import dev.shoreninth.rine.ui.LedgerSegments
@@ -100,7 +100,7 @@ sealed class CycleRow {
  * 任务按「进行中 / 已结束」两组展示；行内可暂停/启动，长按可提前执行 / 编辑 / 删除；
  * 长按菜单「排序」进入排序模式，按住行内遮罩拖动可组内换序，返回键退出排序。
  */
-class CycleListActivity : GlassPage() {
+class CycleListActivity : LedgerPage() {
 
     private var bookId: Long = 0L
     /** 类型过滤：-1 全部 / 0 普通周期 / 1 分期（含消费分期与账单分期）。 */

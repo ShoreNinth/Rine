@@ -74,7 +74,7 @@ import dev.shoreninth.rine.detail.BatchSelectAdapter
 import dev.shoreninth.rine.extra.DetailFilter
 import dev.shoreninth.rine.extra.ExtraCreditFeeStore
 import dev.shoreninth.rine.detail.search.SearchActivity
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerAction
 import dev.shoreninth.rine.ui.showLedgerActions
 import dev.shoreninth.rine.widget.keyboard.KeyboardDialog
@@ -84,7 +84,7 @@ import kotlinx.coroutines.launch
  * 账户详情（原版 AccountDetailActivity + account_detail_activity.xml + header）：
  * 账户信息头（余额 / 本月收支 / 信用账单日还款日可用额度 / 卡号）+ 该账户的明细列表。
  */
-class AccountDetailActivity : GlassPage() {
+class AccountDetailActivity : LedgerPage() {
 
     private lateinit var repository: AccountRepository
     private lateinit var batchBinding: DetailBatchEditLayoutBinding

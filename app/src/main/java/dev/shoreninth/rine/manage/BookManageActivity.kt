@@ -56,7 +56,7 @@ import dev.shoreninth.rine.data.entity.AccountBookEntity
 import dev.shoreninth.rine.extra.BookTemplateActivity
 import dev.shoreninth.rine.extra.ExtraBookCover
 import dev.shoreninth.rine.ui.BookArtwork
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.PickerSearch
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -71,7 +71,7 @@ import kotlin.math.roundToInt
  * * 搜索按账本名称过滤；搜索时禁用拖动排序（过滤子集会让 order 写乱）；
  * * 长按账本卡片拖动重排，顺序写回账本 order。
  */
-class BookManageActivity : GlassPage() {
+class BookManageActivity : LedgerPage() {
 
     private var hideMode = false
     private var editMode = false

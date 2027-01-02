@@ -37,7 +37,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 
 /** 预览和已保存分期共用一份期次数据。金额修改先在预览里汇总，确认后再交给创建页。 */
-class InstallmentDetailActivity : GlassPage() {
+class InstallmentDetailActivity : LedgerPage() {
     private val db by lazy { AppDatabase.get(this) }
     private val cycleId by lazy { intent.getLongExtra(EXTRA_CYCLE_ID, -1L) }
     private val preview get() = cycleId <= 0L

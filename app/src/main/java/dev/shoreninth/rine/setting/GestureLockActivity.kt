@@ -35,7 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.ui.GesturePattern
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.showLedgerMessage
 
 /**
@@ -48,7 +48,7 @@ import dev.shoreninth.rine.ui.showLedgerMessage
  *   成功后弹「设置成功」说明并结束；info 菜单显示应用锁帮助。
  * - 绘制不足 4 个点提示 lock_tip；校验失败提示错误文案；校验态按返回键直接退出应用。
  */
-class GestureLockActivity : GlassPage() {
+class GestureLockActivity : LedgerPage() {
 
     private var mode = MODE_CREATE
     private var firstPattern: String? = null

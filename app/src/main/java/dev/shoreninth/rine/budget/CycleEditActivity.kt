@@ -46,7 +46,7 @@ import dev.shoreninth.rine.main.entry.EntryAccounts
 import dev.shoreninth.rine.ui.AmountPanel
 import dev.shoreninth.rine.ui.ArrowPreference
 import dev.shoreninth.rine.ui.FormButtons
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerAction
 import dev.shoreninth.rine.ui.LedgerCard
 import dev.shoreninth.rine.ui.RemarkPanel
@@ -59,7 +59,7 @@ import java.util.Calendar
 import java.util.Locale
 
 /** 普通周期任务的明细、重复频率与结束条件。也可从已有明细预填。 */
-class CycleEditActivity : GlassPage() {
+class CycleEditActivity : LedgerPage() {
 
     private lateinit var db: AppDatabase
 

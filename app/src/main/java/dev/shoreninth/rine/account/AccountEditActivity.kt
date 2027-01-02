@@ -46,7 +46,7 @@ import dev.shoreninth.rine.data.AppDatabase
 import dev.shoreninth.rine.data.entity.AccountEntity
 import dev.shoreninth.rine.ui.ArrowPreference
 import dev.shoreninth.rine.ui.FormButtons
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerCard
 import dev.shoreninth.rine.ui.LedgerNotice
 import dev.shoreninth.rine.ui.SmallTitle
@@ -62,7 +62,7 @@ import kotlinx.coroutines.launch
  * 余额是派生值：新建时若有初始余额、或编辑时余额有变化，写一条「余额变更」系统明细
  * （detailType=4、from=7、typeName=系统、itemTypeName=余额变更）再重算余额。
  */
-class AccountEditActivity : GlassPage() {
+class AccountEditActivity : LedgerPage() {
 
     private lateinit var repository: AccountRepository
 

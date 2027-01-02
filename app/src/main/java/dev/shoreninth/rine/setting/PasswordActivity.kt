@@ -20,7 +20,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import dev.shoreninth.rine.R
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 
 /**
  * 数字密码设置 / 校验（原版复用 auto_custom_pkg_activity.xml 作为输入页）。
@@ -28,7 +28,7 @@ import dev.shoreninth.rine.ui.GlassPage
  * 密码以明文保存在 SharedPreferences（[LockStore]），与手势密码互不覆盖。
  * 设置态输入两次确认；校验态输入一次验证通过即返回 RESULT_OK。
  */
-class PasswordActivity : GlassPage() {
+class PasswordActivity : LedgerPage() {
 
     private var mode = MODE_SET
     private var firstInput: String? = null

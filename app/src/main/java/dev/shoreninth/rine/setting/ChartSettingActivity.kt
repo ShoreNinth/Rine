@@ -14,7 +14,7 @@ import dev.shoreninth.rine.R
 import dev.shoreninth.rine.core.Settings
 import dev.shoreninth.rine.extra.ChartHomeSettingActivity
 import dev.shoreninth.rine.ui.ArrowPreference
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerCard
 import dev.shoreninth.rine.ui.SmallTitle
 import dev.shoreninth.rine.widget.DayPickerDialog
@@ -25,7 +25,7 @@ import dev.shoreninth.rine.widget.DayPickerDialog
  * 原版 initView：自定义报表首页入口 + 每月起始日 / 每周起始日两个条目列表；
  * 报表首页改动后返回当前页会刷新两项文案（原版 EventBus，这里 onStart 同步）。
  */
-class ChartSettingActivity : GlassPage() {
+class ChartSettingActivity : LedgerPage() {
 
     private val settings by lazy { Settings.get(this) }
     private var monthStart by mutableStateOf(1)

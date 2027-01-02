@@ -27,7 +27,7 @@ import dev.shoreninth.rine.misc.CurrencySupport
 import dev.shoreninth.rine.ui.ArrowPreference
 import dev.shoreninth.rine.ui.Choice
 import dev.shoreninth.rine.ui.ChoicePanel
-import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerPage
 import dev.shoreninth.rine.ui.LedgerCard
 import dev.shoreninth.rine.ui.MenuGlyph
 import dev.shoreninth.rine.ui.SmallTitle
@@ -36,7 +36,7 @@ import kotlinx.coroutines.launch
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 
-class BookSettingActivity : GlassPage() {
+class BookSettingActivity : LedgerPage() {
     private val settings by lazy { Settings.get(this) }
     private val database by lazy { AppDatabase.get(this) }
     private var counts by mutableStateOf(BookCounts())
