@@ -178,7 +178,7 @@ flowchart LR
 按“从简单到复杂”的顺序分批迁移（每迁完一个包就删除对应的 XML 和 RecyclerView Adapter）：
 1. **第一批（静态/表单为主）**：
    - [x] `setting/`（设置主页面及全部二级页已迁移 `GlassPage` + `LedgerPreference`，并清理 14 个废弃布局 XML；`home_order_item.xml` 及 `CommonSettingSwitch` / `CommonSettingTextView` / `CommonTextTipView` 仍被其他模块引用故保留）
-   - [ ] `manage/`（分类/标签/商家/成员/账本管理）
+   - [x] `manage/`（`ManageActivity` / `ManageEditActivity` 两个抽象基类及全部管理/编辑页此前已是 `GlassPage`；2027-01-02 补迁遗留的 `BookManageActivity` 与 `DetailActionConfigActivity`、清理 4 个废弃布局 XML（`book_list_activity` / `book_list_item` / `detail_action_setting_activity` / `detail_action_order_item`），并通过 `testDebugUnitTest` / `assembleDebug` / `assemblePreview` 验证；`account_list_group.xml` 与 `account_sort_tip.xml` 仍被 `extra/` 使用故保留）
 2. **第二批（列表与卡片）**：`budget/`（预算与周期）、`bx/`（报销与预收支）、`account/`（账户页与详情）。
 3. **第三批（核心高频页）**：`detail/`（明细列表、搜索、回收站）、`chart/`（报表页）、`main/`（`HomeFragment` 与记一笔 `DetailCreateFragment`）。
 

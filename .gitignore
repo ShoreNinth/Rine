@@ -12,3 +12,4 @@ build-release-*.log
 dist/
 *.iml
 app/src/main/assets/s
+.workbuddy/

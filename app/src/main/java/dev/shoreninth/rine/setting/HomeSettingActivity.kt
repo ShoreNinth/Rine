@@ -19,6 +19,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -34,6 +35,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.zIndex
 import androidx.lifecycle.lifecycleScope
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.core.Settings
@@ -336,9 +338,8 @@ class HomeSettingActivity : GlassPage() {
         val colors = MaterialTheme.colorScheme
         val density = LocalDensity.current
         val stepPx = with(density) { 56.dp.toPx() } // 卡 48dp + 间距 8dp
-        var draggingIndex by mutableIntStateOf(-1)
-        var dragFrom by mutableIntStateOf(-1)
-        var dragOffset by mutableStateOf(0f)
+        var draggingIndex by remember { mutableIntStateOf(-1) }
+        var dragOffset by remember { mutableFloatStateOf(0f) }
 
         Column(
             Modifier.padding(horizontal = 12.dp).padding(bottom = 8.dp),
@@ -351,35 +352,36 @@ class HomeSettingActivity : GlassPage() {
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(48.dp)
+                        .zIndex(if (index == draggingIndex) 1f else 0f)
                         .graphicsLayer { translationY = if (index == draggingIndex) dragOffset else 0f }
-                        .pointerInput(order.size) {
+                        .pointerInput(order.size, index) {
                             detectDragGesturesAfterLongPress(
                                 onDragStart = {
                                     draggingIndex = index
-                                    dragFrom = index
                                     dragOffset = 0f
                                 },
                                 onDrag = { change, drag ->
+                                    if (draggingIndex !in order.indices) return@detectDragGesturesAfterLongPress
                                     change.consume()
                                     dragOffset += drag.y
                                     val shift = (dragOffset / stepPx).roundToInt()
-                                    val target = (dragFrom + shift).coerceIn(0, order.size - 1)
-                                    if (target != draggingIndex) {
-                                        val moved = order.removeAt(draggingIndex)
-                                        order.add(target, moved)
-                                        dragOffset -= (target - draggingIndex) * stepPx
-                                        draggingIndex = target
+                                    if (shift != 0) {
+                                        val target = (draggingIndex + shift).coerceIn(0, order.size - 1)
+                                        if (target != draggingIndex) {
+                                            val moved = order.removeAt(draggingIndex)
+                                            order.add(target, moved)
+                                            dragOffset -= (target - draggingIndex) * stepPx
+                                            draggingIndex = target
+                                        }
                                     }
                                 },
                                 onDragEnd = {
-                                    persistOrder()
+                                    if (draggingIndex >= 0) persistOrder()
                                     draggingIndex = -1
-                                    dragFrom = -1
                                     dragOffset = 0f
                                 },
                                 onDragCancel = {
                                     draggingIndex = -1
-                                    dragFrom = -1
                                     dragOffset = 0f
                                 }
                             )

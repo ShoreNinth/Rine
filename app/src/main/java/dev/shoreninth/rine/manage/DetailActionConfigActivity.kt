@@ -1,24 +1,49 @@
 package dev.shoreninth.rine.manage
 
 import android.os.Bundle
-import android.view.LayoutInflater
-import android.view.MotionEvent
-import android.view.View
-import android.view.ViewGroup
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.ItemTouchHelper
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.google.gson.Gson
 import dev.shoreninth.rine.R
-import dev.shoreninth.rine.core.base.XxActivity
 import dev.shoreninth.rine.data.AppDatabase
 import dev.shoreninth.rine.data.entity.ConfigEntity
-import dev.shoreninth.rine.databinding.AccountListGroupBinding
-import dev.shoreninth.rine.databinding.AccountSortTipBinding
-import dev.shoreninth.rine.databinding.DetailActionOrderItemBinding
-import dev.shoreninth.rine.databinding.DetailActionSettingActivityBinding
+import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerNotice
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 /** 记账选项（明细操作按钮）配置的持久化模型，JSON 形状与原版 DetailActionConfig 一致。 */
 internal class DetailActionItemModel() {
@@ -43,75 +68,20 @@ internal class DetailActionConfigModel {
 /**
  * 记账选项配置（原版 setting.DetailActionSettingActivity，布局 detail_action_setting_activity.xml）：
  * 两排共 16 个明细操作按钮：点击整行切换是否显示，按住行尾图标上下拖动排序，配置落在 ConfigEntity.detailAction。
+ *
+ * 迁移说明：列表改为 Compose 行（行高 56dp 对齐原版 detail_action_order_item）；
+ * 拖动排序沿用 HomeSetting 的 detectDragGesturesAfterLongPress 模式，从行尾排序图标起拖（对齐原版提示）。
  */
-class DetailActionConfigActivity : XxActivity() {
-
-    private lateinit var binding: DetailActionSettingActivityBinding
-    private lateinit var adapter: ConfigAdapter
+class DetailActionConfigActivity : GlassPage() {
 
     private val gson = Gson()
-    private val rows = mutableListOf<Row>()
+    private val rows = mutableStateListOf<Row>()
     private var config = DetailActionConfigModel()
-    private var dragTouchHelper: ItemTouchHelper? = null
 
-    override fun initContentView() {
-        binding = DetailActionSettingActivityBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-    }
-
-    override fun initView(savedInstanceState: Bundle?) {
-        toolbar.title = getString(R.string.detail_action_title)
-        adapter = ConfigAdapter()
-        binding.rvList.layoutManager = LinearLayoutManager(this)
-        // 原版 o1.a.f(context, 2dp)：条目上下各留 2dp（统一补齐）
-        binding.rvList.addItemDecoration(
-            dev.shoreninth.rine.core.util.ListSpacing(dev.shoreninth.rine.core.util.UiUtils.dp(this, 2f))
-        )
-        binding.rvList.adapter = adapter
-        setupDrag()
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
         lifecycleScope.launch { load() }
     }
-
-    /**
-     * 拖动排序：原版是按住行尾 img_sort 图标拖动（SwipeRecyclerView 的 setOnItemMoveListener），
-     * 这里用 ItemTouchHelper 从右侧图标起拖，与「按住右侧的“”上下拖动排序」提示一致。
-     */
-    private fun setupDrag() {
-        val touchHelper = ItemTouchHelper(object : ItemTouchHelper.Callback() {
-
-            override fun getMovementFlags(
-                recyclerView: RecyclerView,
-                viewHolder: RecyclerView.ViewHolder
-            ): Int {
-                val position = viewHolder.bindingAdapterPosition
-                if (position == RecyclerView.NO_POSITION || rows.getOrNull(position) !is Row.Item) return 0
-                return makeMovementFlags(ItemTouchHelper.UP or ItemTouchHelper.DOWN, 0)
-            }
-
-            override fun onMove(
-                recyclerView: RecyclerView,
-                viewHolder: RecyclerView.ViewHolder,
-                target: RecyclerView.ViewHolder
-            ): Boolean {
-                val from = viewHolder.bindingAdapterPosition
-                val to = target.bindingAdapterPosition
-                if (from == RecyclerView.NO_POSITION || to == RecyclerView.NO_POSITION || from == to) return false
-                val moved = moveRow(from, to)
-                if (moved) recyclerView.adapter?.notifyItemMoved(from, to)
-                return moved
-            }
-
-            override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) = Unit
-
-            override fun isLongPressDragEnabled(): Boolean = false
-
-            override fun isItemViewSwipeEnabled(): Boolean = false
-        })
-        touchHelper.attachToRecyclerView(binding.rvList)
-        dragTouchHelper = touchHelper
-    }
-
-    override fun getAppBarLiftTargetView(view: View?): View = binding.rvList
 
     private suspend fun load() {
         val stored = AppDatabase.get(this).configDao().get()?.detailAction
@@ -126,7 +96,6 @@ class DetailActionConfigActivity : XxActivity() {
             parsed
         }
         rebuildRows()
-        adapter.notifyDataSetChanged()
     }
 
     private fun defaultConfig(): DetailActionConfigModel {
@@ -154,7 +123,7 @@ class DetailActionConfigActivity : XxActivity() {
         rows.add(Row.Footer)
     }
 
-    /** 只允许同组内移动（原版两组按钮各自排序）。 */
+    /** 只允许同组内移动（原版两组按钮各自排序）；返回是否移动成功。 */
     private fun moveRow(from: Int, to: Int): Boolean {
         val fromRow = rows.getOrNull(from) as? Row.Item ?: return false
         val toRow = rows.getOrNull(to) as? Row.Item ?: return false
@@ -163,6 +132,7 @@ class DetailActionConfigActivity : XxActivity() {
         if (fromRow.itemIndex !in items.indices || toRow.itemIndex !in items.indices) return false
         items.add(toRow.itemIndex, items.removeAt(fromRow.itemIndex))
         items.forEachIndexed { index, item -> item.order = index }
+        rebuildRows()
         persist()
         return true
     }
@@ -182,69 +152,147 @@ class DetailActionConfigActivity : XxActivity() {
         object Footer : Row()
     }
 
-    /** 分组标题沿用原版 account_list_group 布局。 */
-    private class HeaderHolder(val binding: AccountListGroupBinding) :
-        RecyclerView.ViewHolder(binding.root)
+    @Composable
+    override fun Content() {
+        val names = rememberNames()
+        val density = LocalDensity.current
+        // 行高 56dp + 行距 2dp（原版 ListSpacing 2dp）
+        val stepPx = with(density) { 58.dp.toPx() }
+        var draggingIndex by remember { mutableIntStateOf(-1) }
+        var dragOffset by remember { mutableFloatStateOf(0f) }
 
-    private class ItemHolder(val binding: DetailActionOrderItemBinding) :
-        RecyclerView.ViewHolder(binding.root)
-
-    /** 底部提示条（account_sort_tip）。 */
-    private class FooterHolder(val binding: AccountSortTipBinding) :
-        RecyclerView.ViewHolder(binding.root)
-
-    private inner class ConfigAdapter : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
-
-        private val names: Array<String> = resources.getStringArray(R.array.detail_action_name)
-
-        override fun getItemCount(): Int = rows.size
-
-        override fun getItemViewType(position: Int): Int = when (rows.getOrNull(position)) {
-            is Row.Header -> TYPE_HEADER
-            is Row.Footer -> TYPE_FOOTER
-            else -> TYPE_ITEM
-        }
-
-        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
-            val inflater = LayoutInflater.from(parent.context)
-            return when (viewType) {
-                TYPE_HEADER -> HeaderHolder(AccountListGroupBinding.inflate(inflater, parent, false))
-                TYPE_FOOTER -> FooterHolder(AccountSortTipBinding.inflate(inflater, parent, false))
-                else -> ItemHolder(DetailActionOrderItemBinding.inflate(inflater, parent, false))
-            }
-        }
-
-        override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-            val row = rows.getOrNull(position) ?: return
-            if (row is Row.Footer) return
-            if (holder is HeaderHolder && row is Row.Header) {
-                holder.binding.tvName.text = getString(R.string.detail_action_group, row.groupIndex + 1)
-                return
-            }
-            if (holder is ItemHolder && row is Row.Item) {
-                val item = config.list.getOrNull(row.groupIndex)?.items?.getOrNull(row.itemIndex) ?: return
-                holder.binding.tvName.text = names.getOrNull(item.type) ?: item.type.toString()
-                // 原版 ckb 不可点击（clickable=false），由整行点击切换显示/隐藏
-                holder.binding.ckb.setOnCheckedChangeListener(null)
-                holder.binding.ckb.isChecked = !item.hide
-                holder.binding.root.setOnClickListener {
-                    item.hide = !item.hide
-                    persist()
-                    val index = holder.bindingAdapterPosition
-                    if (index != RecyclerView.NO_POSITION) notifyItemChanged(index)
-                }
-                // 原版按住行尾图标拖动排序
-                holder.binding.imgSort.setOnTouchListener { _, event ->
-                    if (event.actionMasked == MotionEvent.ACTION_DOWN) dragTouchHelper?.startDrag(holder)
-                    false
+        ListPage(stringResource(R.string.detail_action_title)) {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 12.dp)
+            ) {
+                rows.forEachIndexed { index, row ->
+                    when (row) {
+                        is Row.Header -> GroupHeader(row.groupIndex)
+                        is Row.Footer -> LedgerNotice(
+                            "按住右侧的排序图标，上下拖动调整顺序",
+                            Modifier.padding(vertical = 8.dp),
+                            icon = R.drawable.ic_ui_tune
+                        )
+                        is Row.Item -> {
+                            val item = config.list.getOrNull(row.groupIndex)?.items?.getOrNull(row.itemIndex)
+                            if (item != null) {
+                                ActionRow(
+                                    name = names.getOrNull(item.type) ?: item.type.toString(),
+                                    visible = !item.hide,
+                                    dragging = index == draggingIndex,
+                                    dragOffset = if (index == draggingIndex) dragOffset else 0f,
+                                    onClick = {
+                                        // 原版整行点击切换显示/隐藏；rebuildRows 触发重组刷新勾选框
+                                        item.hide = !item.hide
+                                        rebuildRows()
+                                        persist()
+                                    },
+                                    onDragStart = {
+                                        draggingIndex = index
+                                        dragOffset = 0f
+                                    },
+                                    onDragDelta = { deltaY ->
+                                        if (draggingIndex < 0) return@ActionRow
+                                        dragOffset += deltaY
+                                        val shift = (dragOffset / stepPx).roundToInt()
+                                        if (shift != 0) {
+                                            val target = (draggingIndex + shift).coerceIn(0, rows.size - 1)
+                                            if (target != draggingIndex && moveRow(draggingIndex, target)) {
+                                                dragOffset -= (target - draggingIndex) * stepPx
+                                                draggingIndex = target
+                                            }
+                                        }
+                                    },
+                                    onDragEnd = {
+                                        draggingIndex = -1
+                                        dragOffset = 0f
+                                    }
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }
     }
 
-    companion object {
-        private const val TYPE_HEADER = 0
-        private const val TYPE_ITEM = 1
-        private const val TYPE_FOOTER = 2
+    @Composable
+    private fun rememberNames(): Array<String> =
+        remember { resources.getStringArray(R.array.detail_action_name) }
+
+    /** 分组标题（原版 account_list_group 布局的标题行）。 */
+    @Composable
+    private fun GroupHeader(groupIndex: Int) {
+        Text(
+            stringResource(R.string.detail_action_group, groupIndex + 1),
+            Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 4.dp),
+            color = MaterialTheme.colorScheme.onSurface,
+            fontSize = 15.sp,
+            fontWeight = FontWeight.Medium
+        )
+    }
+
+    /** 明细操作行：56dp 高，勾选框（不可点）+ 名称 + 拖动图标，整行点击切换显示。 */
+    @Composable
+    private fun ActionRow(
+        name: String,
+        visible: Boolean,
+        dragging: Boolean,
+        dragOffset: Float,
+        onClick: () -> Unit,
+        onDragStart: () -> Unit,
+        onDragDelta: (Float) -> Unit,
+        onDragEnd: () -> Unit
+    ) {
+        val currentOnDragStart by rememberUpdatedState(onDragStart)
+        val currentOnDragDelta by rememberUpdatedState(onDragDelta)
+        val currentOnDragEnd by rememberUpdatedState(onDragEnd)
+        Surface(
+            shape = RoundedCornerShape(12.dp),
+            color = if (dragging) MaterialTheme.colorScheme.surfaceContainerHighest
+            else MaterialTheme.colorScheme.surfaceContainer,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 1.dp)
+                .zIndex(if (dragging) 1f else 0f)
+                .graphicsLayer { translationY = if (dragging) dragOffset else 0f }
+                .clickable(onClick = onClick)
+        ) {
+            Row(
+                Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                // 原版 ckb 不可点击（clickable=false），由整行点击切换显示/隐藏
+                Checkbox(checked = visible, onCheckedChange = null)
+                Text(
+                    name,
+                    Modifier.weight(1f),
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontSize = 15.sp,
+                    maxLines = 1
+                )
+                Icon(
+                    painterResource(R.drawable.ic_sort), "拖动排序",
+                    Modifier
+                        .padding(horizontal = 16.dp)
+                        .pointerInput(Unit) {
+                            detectDragGesturesAfterLongPress(
+                                onDragStart = { currentOnDragStart() },
+                                onDrag = { change, drag ->
+                                    change.consume()
+                                    currentOnDragDelta(drag.y)
+                                },
+                                onDragEnd = { currentOnDragEnd() },
+                                onDragCancel = { currentOnDragEnd() }
+                            )
+                        },
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
     }
 }
