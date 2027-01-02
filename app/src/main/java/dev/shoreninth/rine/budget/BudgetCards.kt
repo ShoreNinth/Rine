@@ -36,8 +36,7 @@ import dev.shoreninth.rine.ui.LedgerCard
 
 @Composable
 internal fun BudgetCard(item: BudgetItemEntity, summary: BudgetItemSummary, onClick: () -> Unit,
-    onLongClick: (() -> Unit)? = null) {
-    val colors = MaterialTheme.colorScheme
+    onLongClick: (() -> Unit)? = null) {    val colors = MaterialTheme.colorScheme
     val negative = item.detailType == BudgetCalc.DETAIL_TYPE_BALANCE && summary.total < 0
     val expense = item.detailType == 0 || negative
     val remaining = if (negative) -summary.remain else summary.remain
@@ -53,7 +52,7 @@ internal fun BudgetCard(item: BudgetItemEntity, summary: BudgetItemSummary, onCl
             .padding(horizontal = 16.dp, vertical = 14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 AndroidView(factory = { ImageView(it) }, update = {
-                    it.setImageResource(BudgetListAdapter.budgetIcon(item.icon))
+                    it.setImageResource(budgetIcon(item.icon))
                 }, modifier = Modifier.size(38.dp).background(accent.copy(.1f), CircleShape).padding(7.dp))
                 Column(Modifier.weight(1f)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -170,4 +169,16 @@ internal fun BudgetOverview(data: BudgetDetailUi, totalDays: Int, active: Boolea
             }
         }
     }
+}
+
+/** 预算图标：原版 icon 存的是图标 key（如 iw7c_155），先按资源名查，再退回分类图标表。 */
+internal fun budgetIcon(icon: String?): Int {
+    if (icon.isNullOrEmpty()) return R.drawable.ic_cat_receipt
+    val direct = try {
+        R.drawable::class.java.fields.firstOrNull { it.name == icon }?.getInt(null) ?: 0
+    } catch (e: Exception) {
+        0
+    }
+    if (direct != 0) return direct
+    return dev.shoreninth.rine.core.util.CategoryIcon.of(icon)
 }

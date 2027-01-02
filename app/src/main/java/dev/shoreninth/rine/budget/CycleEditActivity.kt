@@ -1,39 +1,71 @@
 package dev.shoreninth.rine.budget
 
-import dev.shoreninth.rine.ui.confirmWithOption
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.view.View
 import android.widget.Toast
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.lifecycleScope
 import dev.shoreninth.rine.R
-import dev.shoreninth.rine.main.entry.EntryAccounts
-import dev.shoreninth.rine.ui.AmountPanel
-import dev.shoreninth.rine.ui.RemarkPanel
-import dev.shoreninth.rine.ui.ledgerFormActions
-import dev.shoreninth.rine.ui.showLedgerPicker
-import dev.shoreninth.rine.ui.LedgerAction
-import dev.shoreninth.rine.ui.showLedgerActions
 import dev.shoreninth.rine.budget.cycle.CycleDetailModel
 import dev.shoreninth.rine.budget.cycle.CycleExecutor
 import dev.shoreninth.rine.budget.cycle.CycleSchedule
 import dev.shoreninth.rine.core.Settings
-import dev.shoreninth.rine.core.base.XxSettingActivity
 import dev.shoreninth.rine.core.util.AmountUtils
+import dev.shoreninth.rine.core.util.CategoryIcon
 import dev.shoreninth.rine.data.AppDatabase
 import dev.shoreninth.rine.data.entity.CycleEntity
-import dev.shoreninth.rine.databinding.CycleCreateActivityBinding
-import dev.shoreninth.rine.detail.DetailRowRenderer
+import dev.shoreninth.rine.detail.DetailFormat
+import dev.shoreninth.rine.main.entry.EntryAccounts
+import dev.shoreninth.rine.ui.AmountPanel
+import dev.shoreninth.rine.ui.ArrowPreference
+import dev.shoreninth.rine.ui.FormButtons
+import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerAction
+import dev.shoreninth.rine.ui.LedgerCard
+import dev.shoreninth.rine.ui.RemarkPanel
+import dev.shoreninth.rine.ui.SmallTitle
+import dev.shoreninth.rine.ui.confirmWithOption
+import dev.shoreninth.rine.ui.showLedgerActions
+import dev.shoreninth.rine.ui.showLedgerPicker
 import kotlinx.coroutines.launch
 import java.util.Calendar
 import java.util.Locale
 
 /** 普通周期任务的明细、重复频率与结束条件。也可从已有明细预填。 */
-class CycleEditActivity : XxSettingActivity() {
+class CycleEditActivity : GlassPage() {
 
-    private lateinit var binding: CycleCreateActivityBinding
     private lateinit var db: AppDatabase
+
+    // CycleEntity / CycleDetailModel 是可变实体（非 data class），字段变更不触发重组；
+    // 用 tick 统一驱动 UI 刷新（等价原版 bindAll）。
+    private var tick by mutableIntStateOf(0)
 
     private var cycle: CycleEntity = CycleEntity()
     private var template: CycleDetailModel? = null
@@ -41,37 +73,22 @@ class CycleEditActivity : XxSettingActivity() {
     /** 从某笔明细「创建周期记账」（原版 CycleEditActivity.create(context, detailEntity) 的 init2）。 */
     private var fromDetailId: Long = 0L
     private var loaded: Boolean = false
-    private var categoryNames: Map<Long, String> = emptyMap()
     private var subCategories: Map<Long, dev.shoreninth.rine.data.entity.SubCategoryEntity> = emptyMap()
     private var currencyCodes: Map<Long, String> = emptyMap()
     private var bookCurrency: Int = 0
+    private var accountNames: Map<Long, String> = emptyMap()
 
     private val typeItems: Array<String> by lazy { resources.getStringArray(R.array.cycle_type) }
     private val endModeItems: Array<String> by lazy { resources.getStringArray(R.array.cycle_end_mode) }
 
-    private val rowRenderer = DetailRowRenderer()
+    private var saving = false
 
-    override fun initContentView() {
-        binding = CycleCreateActivityBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-    }
-
-    override fun initView(savedInstanceState: Bundle?) {
+    override fun onCreate(savedInstanceState: Bundle?) {
         db = AppDatabase.get(this)
         val id = intent.getLongExtra(EXTRA_ID, 0L)
         fromDetailId = intent.getLongExtra(EXTRA_FROM_DETAIL_ID, 0L)
         editMode = id > 0L
-        setActionBarTitle(getString(R.string.cycle_add_cycle))
-
-        binding.tvEditTip.visibility = if (editMode) View.VISIBLE else View.GONE
-        ledgerFormActions(if (editMode) "保存" else "创建周期任务", if (editMode) ::confirmDelete else null, ::save)
-        binding.layoutTop.setOnClickListener { showDetailMenu() }
-        binding.tvStartTime.setOnClickListener { pickStartTime() }
-        binding.tvType.setOnClickListener { pickType() }
-        binding.tvCustom.setOnClickListener { pickCustomDays() }
-        binding.tvEndMode.setOnClickListener { pickEndMode() }
-        binding.tvEndTime.setOnClickListener { pickEndTime() }
-
+        super.onCreate(savedInstanceState)
         lifecycleScope.launch {
             val exist = if (editMode) db.cycleDao().find(id) else null
             if (exist != null) {
@@ -95,57 +112,149 @@ class CycleEditActivity : XxSettingActivity() {
             }
             loaded = true
             loadRendererMaps()
-            bindAll()
+            tick++
         }
     }
 
     private suspend fun loadRendererMaps() {
-        rowRenderer.accountNames = db.accountDao().all().associate { it.id to it.name }
+        accountNames = db.accountDao().all().associate { it.id to it.name }
         val subs = db.subCategoryDao().all()
-        rowRenderer.subCategoryIcons = subs.associate { it.id to it.icon }
         subCategories = subs.associateBy { it.id }
         categoryNames = db.categoryDao().all().associate { it.id to it.name }
         currencyCodes = db.currencyDao().all().associate { it.id to it.code }
         bookCurrency = dev.shoreninth.rine.detail.extra.ExtraDb.bookCurrency(db, cycle.bookId)
     }
 
+    private var categoryNames: Map<Long, String> = emptyMap()
+
+    private fun refresh() { tick++ }
+
     // ---------------- 渲染 ----------------
 
-    private fun bindAll() {
-        binding.tvStartTime.setText(formatDate(cycle.startTime))
-        binding.tvType.setText(typeItems[CycleSchedule.frequencyIndex(cycle).coerceIn(0, typeItems.size - 1)])
-        binding.tvCustom.visibility = if (cycle.type == CycleEntity.CUSTOM) View.VISIBLE else View.GONE
-        binding.tvCustom.setText(getString(R.string.cycle_end_custom, cycle.num))
-        binding.tvEndMode.setText(endModeItems[cycle.endMode.coerceIn(0, endModeItems.size - 1)])
-        binding.tvEndTime.visibility = if (cycle.endMode == CycleEntity.END_NEVER) View.GONE else View.VISIBLE
-        if (cycle.endMode == CycleEntity.END_COUNT) {
-            binding.tvEndTime.setTitle(R.string.cycle_end_count_edit_title)
-            binding.tvEndTime.setText(getString(R.string.cycle_end_count, cycle.executeCount))
-        } else {
-            binding.tvEndTime.setTitle(R.string.cycle_end_time)
-            binding.tvEndTime.setText(formatDate(cycle.endTime))
+    @Composable
+    override fun Content() {
+        // 读取 tick：任何字段变更后触发本页重组
+        val t = tick
+        Page(
+            getString(R.string.cycle_add_cycle),
+            bottomBar = {
+                // 保存 / 删除（原版 ledgerFormActions）
+                FormButtons(
+                    if (editMode) "保存" else "创建周期任务",
+                    delete = if (editMode) ::confirmDelete else null,
+                    save = ::save
+                )
+            }
+        ) {
+            if (editMode) {
+                item {
+                    LedgerCard(Modifier.padding(horizontal = 12.dp).padding(bottom = 12.dp)) {
+                        Text(
+                            getString(R.string.cycle_edit_tip),
+                            Modifier.padding(12.dp),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontSize = 13.sp
+                        )
+                    }
+                }
+            }
+            item {
+                LedgerCard(
+                    Modifier
+                        .padding(horizontal = 12.dp)
+                        .padding(bottom = 12.dp)
+                        .fillMaxWidth()
+                        .clickable(enabled = loaded) { showDetailMenu() }
+                ) {
+                    DetailPreview()
+                }
+            }
+            item {
+                SmallTitle(getString(R.string.cycle_setting))
+                LedgerCard(Modifier.padding(horizontal = 12.dp).padding(bottom = 12.dp)) {
+                    ArrowPreference(
+                        title = getString(R.string.cycle_start_time),
+                        endActions = { ValueText(formatDate(cycle.startTime)) },
+                        onClick = { pickStartTime() }
+                    )
+                    ArrowPreference(
+                        title = getString(R.string.cycle_cycle),
+                        endActions = {
+                            ValueText(typeItems[CycleSchedule.frequencyIndex(cycle).coerceIn(0, typeItems.size - 1)])
+                        },
+                        onClick = { pickType() }
+                    )
+                    if (cycle.type == CycleEntity.CUSTOM) {
+                        ArrowPreference(
+                            title = getString(R.string.custom),
+                            endActions = { ValueText(getString(R.string.cycle_end_custom, cycle.num)) },
+                            onClick = { pickCustomDays() }
+                        )
+                    }
+                    ArrowPreference(
+                        title = "结束条件",
+                        endActions = { ValueText(endModeItems[cycle.endMode.coerceIn(0, endModeItems.size - 1)]) },
+                        onClick = { pickEndMode() }
+                    )
+                    if (cycle.endMode != CycleEntity.END_NEVER) {
+                        ArrowPreference(
+                            title = if (cycle.endMode == CycleEntity.END_COUNT) {
+                                getString(R.string.cycle_end_count_edit_title)
+                            } else {
+                                getString(R.string.cycle_end_time)
+                            },
+                            endActions = {
+                                ValueText(
+                                    if (cycle.endMode == CycleEntity.END_COUNT) {
+                                        getString(R.string.cycle_end_count, cycle.executeCount)
+                                    } else {
+                                        formatDate(cycle.endTime)
+                                    }
+                                )
+                            },
+                            onClick = { pickEndTime() }
+                        )
+                    }
+                }
+            }
         }
-        renderDetail()
     }
 
-    private fun renderDetail() {
+    /** 明细模板预览（原版 layout_top 内嵌 detail_list_item + tvAmount 金额覆写）。 */
+    @Composable
+    private fun DetailPreview() {
         val current = template
         if (current == null || current.itemTypeId <= 0L) {
-            binding.layoutDetail.root.visibility = View.GONE
-            binding.tvEmpty.visibility = View.VISIBLE
+            // 原版 tv_empty：居中 + ic_ui_add + cycle_detail_empty，高 76dp
+            Column(
+                Modifier.fillMaxWidth().height(76.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center
+            ) {
+                Icon(
+                    painterResource(R.drawable.ic_ui_add),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary
+                )
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    getString(R.string.cycle_detail_empty),
+                    color = MaterialTheme.colorScheme.primary,
+                    fontSize = 15.sp
+                )
+            }
             return
         }
-        binding.tvEmpty.visibility = View.GONE
         val detail = current.toDetail()
         detail.time = cycle.startTime
-        // 原版 CycleDetailModel.l() 只按 id 重建关联，展示名由 adapter 从子分类/分类表解析
         subCategories[detail.itemTypeId]?.let { sub ->
             detail.itemTypeName = sub.name
             if (sub.categoryId > 0L) detail.typeName = categoryNames[sub.categoryId]
         }
         if (detail.typeName.isNullOrEmpty()) detail.typeName = categoryNames[detail.typeId]
-        rowRenderer.bind(binding.layoutDetail, detail)
-        binding.layoutDetail.root.visibility = View.VISIBLE
+        val name = listOfNotNull(detail.typeName, detail.itemTypeName)
+            .filter { !it.isNullOrEmpty() }.joinToString("/")
+            .ifEmpty { getString(R.string.cycle_add_cycle) }
         // 原版 CycleEditActivity.updateDetail：utils.b.b(detailEntity.h(), detailEntity.currency)
         // h() 在明细币种等于账本本位币时取 amount，否则取 currencyAmount（明细币种金额）；
         // 非本位币追加币种 code。
@@ -155,7 +264,60 @@ class CycleEditActivity : XxSettingActivity() {
             val code = currencyCodes[detail.currency.toLong()]?.takeIf { it.isNotEmpty() } ?: "CNY"
             amountText += " " + code
         }
-        binding.layoutDetail.tvAmount.text = amountText
+        val amountColor = Color(
+            DetailFormat.amountColor(this, detail.detailType, detail.bx, detail.isNotInclude)
+        )
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(12.dp)) {
+            Box(
+                Modifier.size(40.dp).background(
+                    MaterialTheme.colorScheme.primaryContainer, CircleShape
+                ),
+                contentAlignment = Alignment.Center
+            ) {
+                // 原版 DetailRowRenderer：优先子分类 icon 键，回退按分类名匹配
+                val iconRes = subCategories[detail.itemTypeId]?.icon
+                    ?.let { CategoryIcon.ofOrNull(it) }
+                    ?: CategoryIcon.ofSubItem(name)
+                Icon(
+                    painterResource(iconRes),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+            }
+            Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+                Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.SemiBold)
+                val account = accountNames[detail.accountId].orEmpty()
+                if (account.isNotEmpty()) {
+                    Text(
+                        account,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontSize = 12.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                if (!detail.remark.isNullOrEmpty()) {
+                    Text(
+                        detail.remark!!,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontSize = 12.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+            Text(amountText, color = amountColor, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+        }
+    }
+
+    @Composable
+    private fun ValueText(text: String) {
+        Text(
+            text,
+            Modifier.padding(end = 6.dp),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontSize = 14.sp
+        )
     }
 
     private fun formatDate(time: Long): String {
@@ -198,7 +360,7 @@ class CycleEditActivity : XxSettingActivity() {
                 value.typeId = sub.categoryId
                 value.detailType = sub.detailType
                 template = value
-                bindAll()
+                refresh()
             }
         }
     }
@@ -207,7 +369,7 @@ class CycleEditActivity : XxSettingActivity() {
         val current = template ?: return
         lifecycleScope.launch {
             val accounts = db.accountDao().all()
-            rowRenderer.accountNames = accounts.associate { it.id to it.name }
+            accountNames = accounts.associate { it.id to it.name }
             showLedgerPicker { close ->
                 EntryAccounts(
                     accounts, current.accountId, current.amount, emptyList(), close,
@@ -216,7 +378,7 @@ class CycleEditActivity : XxSettingActivity() {
                     onAdd = { dev.shoreninth.rine.account.AccountTypeSelectActivity.start(this@CycleEditActivity) },
                     onPick = { account ->
                         current.accountId = account.id
-                        bindAll()
+                        refresh()
                     }
                 )
             }
@@ -230,7 +392,7 @@ class CycleEditActivity : XxSettingActivity() {
                 current.amount = value
                 current.currencyAmount = value
                 current.accountAmount = value
-                bindAll()
+                refresh()
             }
         }
     }
@@ -240,7 +402,7 @@ class CycleEditActivity : XxSettingActivity() {
         showLedgerPicker { close ->
             RemarkPanel(current.remark.orEmpty(), close) { value ->
                 current.remark = value.trim()
-                bindAll()
+                refresh()
             }
         }
     }
@@ -253,7 +415,7 @@ class CycleEditActivity : XxSettingActivity() {
             cycle.startTime = time
             cycle.nextCreateTime = time
             template?.time = time
-            bindAll()
+            refresh()
         }
     }
 
@@ -265,7 +427,7 @@ class CycleEditActivity : XxSettingActivity() {
             CycleSchedule.frequencyIndex(cycle).coerceIn(0, typeItems.size - 1)
         ) { which ->
             cycle.type = typeOfIndex(which)
-            bindAll()
+            refresh()
         }
     }
 
@@ -273,7 +435,7 @@ class CycleEditActivity : XxSettingActivity() {
         SimpleDialogs.inputInt(this, R.string.cycle_end_custom_edit_hint, cycle.num,
             R.string.cycle_end_custom_edit_tip) { value ->
             cycle.num = value
-            bindAll()
+            refresh()
         }
     }
 
@@ -288,7 +450,7 @@ class CycleEditActivity : XxSettingActivity() {
             if (which == CycleEntity.END_DATE && cycle.endTime < cycle.startTime) {
                 cycle.endTime = cycle.startTime
             }
-            bindAll()
+            refresh()
         }
     }
 
@@ -298,13 +460,13 @@ class CycleEditActivity : XxSettingActivity() {
             SimpleDialogs.inputInt(this, R.string.cycle_end_count_edit_title, cycle.executeCount,
                 R.string.cycle_end_count_edit_tip) { value ->
                 cycle.executeCount = value
-                bindAll()
+                refresh()
             }
             return
         }
         SimpleDialogs.pickDate(this, cycle.endTime) { time ->
             cycle.endTime = time
-            bindAll()
+            refresh()
         }
     }
 
@@ -317,8 +479,6 @@ class CycleEditActivity : XxSettingActivity() {
     }
 
     // ---------------- 保存 / 删除 ----------------
-
-    private var saving = false
 
     private fun save() {
         if (saving) return

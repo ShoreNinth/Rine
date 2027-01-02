@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -30,8 +31,8 @@ class BxSettingActivity : GlassPage() {
 
     @Composable
     override fun Content() {
-        var bxShow by mutableStateOf(settings.bxShow)
-        var bxInclude by mutableStateOf(settings.bxInclude)
+        var bxShow by remember { mutableStateOf(settings.bxShow) }
+        var bxInclude by remember { mutableStateOf(settings.bxInclude) }
         Page(getString(R.string.setting_bx)) {
             item {
                 LedgerCard(Modifier.padding(horizontal = 12.dp).padding(top = 4.dp)) {

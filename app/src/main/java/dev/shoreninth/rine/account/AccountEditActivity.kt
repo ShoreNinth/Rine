@@ -1,23 +1,58 @@
 package dev.shoreninth.rine.account
 
-import dev.shoreninth.rine.ui.showLedgerMessage
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.os.Bundle
-import android.view.View
+import android.widget.ImageView
+import android.widget.Toast
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.lifecycleScope
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.core.Settings
-import dev.shoreninth.rine.core.base.XxSettingActivity
-import dev.shoreninth.rine.ui.ledgerFormActions
-import dev.shoreninth.rine.ui.chooseOne
-import dev.shoreninth.rine.ui.chooseMany
+import dev.shoreninth.rine.core.util.AccountIconBinder
 import dev.shoreninth.rine.core.util.AmountUtils
+import dev.shoreninth.rine.core.widget.WidgetConfig
 import dev.shoreninth.rine.data.AppDatabase
 import dev.shoreninth.rine.data.entity.AccountEntity
-import dev.shoreninth.rine.databinding.AccountCreateActivityBinding
+import dev.shoreninth.rine.ui.ArrowPreference
+import dev.shoreninth.rine.ui.FormButtons
+import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerCard
+import dev.shoreninth.rine.ui.LedgerNotice
+import dev.shoreninth.rine.ui.SmallTitle
+import dev.shoreninth.rine.ui.SwitchPreference
+import dev.shoreninth.rine.ui.chooseMany
+import dev.shoreninth.rine.ui.chooseOne
+import dev.shoreninth.rine.ui.showLedgerMessage
 import kotlinx.coroutines.launch
 
 /**
@@ -26,10 +61,12 @@ import kotlinx.coroutines.launch
  * 余额是派生值：新建时若有初始余额、或编辑时余额有变化，写一条「余额变更」系统明细
  * （detailType=4、from=7、typeName=系统、itemTypeName=余额变更）再重算余额。
  */
-class AccountEditActivity : XxSettingActivity() {
+class AccountEditActivity : GlassPage() {
 
-    private lateinit var binding: AccountCreateActivityBinding
     private lateinit var repository: AccountRepository
+
+    // AccountEntity 是可变实体（非 data class），字段变更不触发重组；用 tick 统一驱动刷新。
+    private var tick by mutableIntStateOf(0)
 
     private var isCreate = true
     private var account: AccountEntity = AccountEntity()
@@ -52,6 +89,23 @@ class AccountEditActivity : XxSettingActivity() {
     private var currencyTable: dev.shoreninth.rine.extra.ExtraCurrencyTable? = null
     private val selectedBooks = mutableListOf<Long>()
 
+    private var loaded = false
+    private var saving = false
+
+    // ---------------- 输入状态 ----------------
+    private var nameText by mutableStateOf("")
+    private var remarkText by mutableStateOf("")
+    private var cardText by mutableStateOf("")
+    private var otherText by mutableStateOf("")
+    private var recordOn by mutableStateOf(false)
+    private var hideOn by mutableStateOf(false)
+    private var hideAutoOn by mutableStateOf(false)
+    private var includeOn by mutableStateOf(false)
+    private var rankingOn by mutableStateOf(false)
+    private var currencyName by mutableStateOf("")
+    private var bookText by mutableStateOf("")
+    private var shareText by mutableStateOf("")
+
     private val typeLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
@@ -59,8 +113,7 @@ class AccountEditActivity : XxSettingActivity() {
             val data = result.data ?: return@registerForActivityResult
             account.type = data.getIntExtra(AccountTypeSelectActivity.EXTRA_RESULT_TYPE, account.type)
             typeName = data.getStringExtra(AccountTypeSelectActivity.EXTRA_RESULT_TYPE_NAME).orEmpty()
-            binding.layoutType.setText(typeName)
-            bindTypeBlock()
+            tick++
         }
     }
 
@@ -73,22 +126,15 @@ class AccountEditActivity : XxSettingActivity() {
             if (!key.isNullOrEmpty()) {
                 account.icon = key
                 account.iconRes = 0
-                binding.imgIcon.setImageDrawable(null)
-                dev.shoreninth.rine.core.util.AccountIconBinder.bind(binding.imgIcon, account)
+                tick++
             }
         }
     }
 
-    override fun initContentView() {
-        binding = AccountCreateActivityBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-    }
-
-    override fun initView(savedInstanceState: Bundle?) {
+    override fun onCreate(savedInstanceState: android.os.Bundle?) {
         repository = AccountRepository(AppDatabase.get(this))
         readIntent()
-        setupStaticUi()
-        setupCreateTip()
+        super.onCreate(savedInstanceState)
         lifecycleScope.launch {
             if (!isCreate) {
                 val entity = repository.account(account.id)
@@ -104,9 +150,9 @@ class AccountEditActivity : XxSettingActivity() {
                 account.balanceCurrency = computed
             }
             bindEntity()
-            bindTypeBlock()
             loadCurrencyAndBooks()
-            ledgerFormActions(if (isCreate) "添加账户" else "保存", if (isCreate) null else ::confirmDelete, ::save)
+            loaded = true
+            tick++
         }
     }
 
@@ -127,151 +173,28 @@ class AccountEditActivity : XxSettingActivity() {
                 iconRes = iconRes,
                 order = System.currentTimeMillis()
             )
-            setActionBarTitle(getString(R.string.account_create_title, typeName))
         } else {
             account = AccountEntity(id = intent.getLongExtra(EXTRA_INIT, 0L))
-            setActionBarTitle(getString(R.string.account_edit_title))
-        }
-    }
-
-    private fun setupStaticUi() {
-        // 原版：关闭「币种」功能时隐藏币种行；开启「隐藏账本栏」时隐藏适用账本行
-        val settings = Settings.get(this)
-        binding.tvCurrency.visibility = View.VISIBLE
-        binding.layoutBook.visibility = if (settings.hideBookBar) View.GONE else View.VISIBLE
-        binding.layoutBook.setSubTitle(R.string.account_create_book_sub)
-        // 原版 tv_limit_share / tv_tip 由 credit 分支与 autoVisibility 控制，这里不预设隐藏
-
-        binding.tvCurrency.setOnClickListener { chooseCurrency() }
-        binding.layoutBook.setOnClickListener { chooseBooks() }
-
-        binding.layoutIcon.setOnClickListener { showIconPicker() }
-        binding.tvAmount.setOnClickListener {
-            inputAmount(R.string.account_create_amount, amountValue) { amountValue = it; refreshAmountText() }
-        }
-        binding.tvLimit.setOnClickListener {
-            inputAmount(R.string.account_create_credit_limit, limitValue) { limitValue = it; refreshLimitText() }
-        }
-        binding.tvBilling.setOnClickListener { chooseDay(R.string.account_create_credit_billing, account.billingDate) { account.billingDate = it; refreshBillingText() } }
-        binding.tvRepay.setOnClickListener { chooseDay(R.string.account_create_credit_repay, account.repayDate) { account.repayDate = it; refreshRepayText() } }
-        binding.tvRepayType.setOnClickListener { chooseRepayType() }
-        binding.tvRepayNotify.setOnClickListener { chooseNotifyType() }
-        binding.layoutType.setOnClickListener {
-            if (isCreate) return@setOnClickListener
-            typeLauncher.launch(AccountTypeSelectActivity.createForEdit(this))
-        }
-        binding.switchHideAuto.setOnCheckedChangeListener { _, checked ->
-            if (checked) binding.switchHide.setChecked(false)
         }
     }
 
     private fun bindEntity() {
-        binding.edtName.setText(account.name)
-        binding.edtName.setSelection(binding.edtName.text?.length ?: 0)
-        binding.edtRemark.setText(account.remark.orEmpty())
-        binding.edtCard.setText(account.cardNum.orEmpty())
-        binding.edtOther.setText(account.otherInfo.orEmpty())
-        dev.shoreninth.rine.core.util.AccountIconBinder.bind(binding.imgIcon, account)
+        nameText = account.name
+        remarkText = account.remark.orEmpty()
+        cardText = account.cardNum.orEmpty()
+        otherText = account.otherInfo.orEmpty()
 
-        binding.switchRecord.setChecked(account.isRecordNetAssets)
-        binding.switchHide.setChecked(account.isHide)
-        binding.switchHideAuto.isChecked = account.hideType == AccountEntity.HIDE_TYPE_BALANCE_EQUAL_ZERO
-        binding.switchInclude.setChecked(account.isInclude)
-        binding.switchRanking.setChecked(!account.isNotRanking)
+        recordOn = account.isRecordNetAssets
+        hideOn = account.isHide
+        hideAutoOn = account.hideType == AccountEntity.HIDE_TYPE_BALANCE_EQUAL_ZERO
+        includeOn = account.isInclude
+        rankingOn = !account.isNotRanking
 
         // 信用账户编辑时，金额框里是欠款（正数）
         amountValue = if (AccountTypes.isCredit(account.type)) -account.balanceCurrency else account.balanceCurrency
         limitValue = account.limit
         shareId = account.shareId
-        refreshAmountText()
-        refreshLimitText()
-        refreshBillingText()
-        refreshRepayText()
-        refreshRepayTypeText()
-        refreshNotifyText()
-    }
-
-    /** 按类型切换可见块与文案（对应原版 updateView）。 */
-    private fun bindTypeBlock() {
-        val type = account.type
-        binding.layoutType.setText(typeName)
-        binding.layoutType.visibility =
-            if (!isCreate && !AccountTypes.isBorrow(type)) View.VISIBLE else View.GONE
-
-        binding.edtCardLayout.visibility = if (type == AccountEntity.TYPE_CASH) View.GONE else View.VISIBLE
-
-        when {
-            AccountTypes.isCredit(type) -> {
-                binding.layoutCredit.visibility = View.VISIBLE
-                binding.tvAmount.setTitle(getString(R.string.account_create_amount_credit))
-                binding.tvAmount.setSubTitle(getString(R.string.account_create_credit_tip))
-                binding.edtNameLayout.hint = getString(R.string.account_create_name)
-                dev.shoreninth.rine.core.util.AccountIconBinder.bind(binding.imgIcon, account)
-                // 原版 AccountEditActivity.java:158-159：信用账户显示「额度共享」行并绑定选择弹窗
-                binding.tvLimitShare.visibility = View.VISIBLE
-                binding.tvLimitShare.setOnClickListener { chooseShareAccount() }
-                refreshShareText()
-            }
-            AccountTypes.isBorrow(type) -> {
-                binding.layoutCredit.visibility = View.GONE
-                binding.tvLimitShare.visibility = View.GONE
-                binding.tvAmount.setTitle(getString(R.string.account_create_amount))
-                binding.tvAmount.setSubTitle(getString(R.string.account_create_amount_borrow))
-                binding.edtNameLayout.hint = getString(R.string.account_create_name_borrow)
-            }
-            else -> {
-                binding.layoutCredit.visibility = View.GONE
-                binding.tvLimitShare.visibility = View.GONE
-                binding.tvAmount.setTitle(getString(R.string.account_create_amount))
-                binding.tvAmount.setSubTitle("")
-                binding.edtNameLayout.hint = getString(R.string.account_create_name)
-            }
-        }
-    }
-
-    // ---------------- 文案刷新 ----------------
-
-    private fun refreshAmountText() {
-        binding.tvAmount.setText(AmountUtils.plain(amountValue))
-    }
-
-    private fun refreshLimitText() {
-        binding.tvLimit.setText(AmountUtils.plain(limitValue))
-    }
-
-    private fun refreshBillingText() {
-        binding.tvBilling.setText(AccountCredit.monthDayText(this, account.billingDate))
-    }
-
-    private fun refreshRepayText() {
-        binding.tvRepay.setTitle(
-            if (account.repayDayType == AccountEntity.REPAY_DAY_TYPE_DELAY) R.string.account_create_credit_repay2
-            else R.string.account_create_credit_repay
-        )
-        binding.tvRepay.setText(
-            if (account.repayDayType == AccountEntity.REPAY_DAY_TYPE_DELAY)
-                getString(R.string.account_create_credit_delay, account.repayDate.coerceIn(1, 28))
-            else AccountCredit.monthDayText(this, account.repayDate)
-        )
-    }
-
-    private fun refreshRepayTypeText() {
-        binding.tvRepayType.setText(
-            if (account.repayDayType == AccountEntity.REPAY_DAY_TYPE_DELAY)
-                R.string.account_create_credit_repay_type_delay
-            else R.string.account_create_credit_repay_type_fix
-        )
-    }
-
-    private fun refreshNotifyText() {
-        binding.tvRepayNotify.setText(
-            when (account.notifyType) {
-                AccountEntity.NOTIFY_NONE -> R.string.account_create_credit_repay_notify_none
-                AccountEntity.NOTIFY_CURRENT -> R.string.account_create_credit_repay_notify_current
-                AccountEntity.NOTIFY_CURRENT_AND_7 -> R.string.account_create_credit_repay_notify_current_7
-                else -> R.string.account_create_credit_repay_notify_current_3
-            }
-        )
+        refreshShareText()
     }
 
     // ---------------- 币种 / 适用账本 ----------------
@@ -294,17 +217,17 @@ class AccountEditActivity : XxSettingActivity() {
 
     private fun refreshCurrencyText() {
         val table = currencyTable ?: return
-        binding.tvCurrency.setText(table.entity(account.currency).name)
+        currencyName = table.entity(account.currency).name
     }
 
     private fun refreshBookText() {
         if (selectedBooks.isEmpty()) {
-            binding.layoutBook.setText(R.string.detail_type_all)
+            bookText = getString(R.string.detail_type_all)
             return
         }
         lifecycleScope.launch {
             val names = repository.books().filter { selectedBooks.contains(it.id) }.map { it.name }
-            binding.layoutBook.setText(if (names.isEmpty()) getString(R.string.detail_type_all) else names.joinToString("、"))
+            bookText = if (names.isEmpty()) getString(R.string.detail_type_all) else names.joinToString("、")
         }
     }
 
@@ -317,6 +240,7 @@ class AccountEditActivity : XxSettingActivity() {
         chooseOne(getString(R.string.account_create_currency), names, index) { which ->
             account.currency = items[which].id
             refreshCurrencyText()
+            tick++
         }
     }
 
@@ -333,41 +257,13 @@ class AccountEditActivity : XxSettingActivity() {
         }
     }
 
-    /**
-     * 新建账户时的帮助提示条（原版 AccountEditActivity.java:263-271）。
-     * 信用卡显示「信用卡的消费与还款如何记账？」，理财显示「理财场景如何记账？」。
-     */
-    private fun setupCreateTip() {
-        if (!isCreate) {
-            binding.tvTip.visibility = View.GONE
-            return
-        }
-        when (account.type) {
-            AccountEntity.TYPE_CREDIT -> {
-                binding.tvTip.setText("信用卡的消费与还款如何记账？")
-                binding.tvTip.setOnClickListener {
-                    dev.shoreninth.rine.extra.HelpActivity.start(this, CREDIT_HELP_URL)
-                }
-                binding.tvTip.autoVisibility(CREDIT_TIP_KEY)
-            }
-            AccountEntity.TYPE_INVEST -> {
-                binding.tvTip.setText("理财场景如何记账？")
-                binding.tvTip.setOnClickListener {
-                    dev.shoreninth.rine.extra.HelpActivity.start(this, INVEST_HELP_URL)
-                }
-                binding.tvTip.autoVisibility(INVEST_TIP_KEY)
-            }
-            else -> binding.tvTip.visibility = View.GONE
-        }
-    }
-
     // ---------------- 额度共享（原版 AccountEditViewModel.getShareAccountName / x.java case 1） ----------------
 
     /** 共享对象名：shareId 有效则显示对方账户名；否则看是否已被关联，都不是则「无」。 */
     private fun refreshShareText() {
         if (shareId <= 0) {
             lifecycleScope.launch {
-                binding.tvLimitShare.setText(if (isLimitShared()) "已被关联" else "无")
+                shareText = if (isLimitShared()) "已被关联" else "无"
             }
             return
         }
@@ -376,10 +272,11 @@ class AccountEditActivity : XxSettingActivity() {
             if (target == null || target.isDelete) {
                 // 原版：目标账户查不到时把 shareId 归零并显示「无」
                 shareId = 0
-                binding.tvLimitShare.setText("无")
+                shareText = "无"
             } else {
-                binding.tvLimitShare.setText(target.name)
+                shareText = target.name
             }
+            tick++
         }
     }
 
@@ -447,8 +344,7 @@ class AccountEditActivity : XxSettingActivity() {
         )
         chooseOne(getString(R.string.account_create_credit_repay_type), items.toList(), account.repayDayType) { which ->
             account.repayDayType = which
-            refreshRepayTypeText()
-            refreshRepayText()
+            tick++
         }
     }
 
@@ -461,7 +357,7 @@ class AccountEditActivity : XxSettingActivity() {
         )
         chooseOne(getString(R.string.account_create_credit_repay_notify), items.toList(), account.notifyType.coerceIn(0, 3)) { which ->
             account.notifyType = which
-            refreshNotifyText()
+            tick++
         }
     }
 
@@ -469,34 +365,295 @@ class AccountEditActivity : XxSettingActivity() {
         iconLauncher.launch(dev.shoreninth.rine.extra.AccountIconActivity.createIntent(this))
     }
 
-    // ---------------- 保存 / 删除 ----------------
+    // ---------------- 渲染 ----------------
 
-    private var saving = false
+    @Composable
+    override fun Content() {
+        val t = tick
+        val colors = MaterialTheme.colorScheme
+        val title = if (isCreate) getString(R.string.account_create_title, typeName)
+        else getString(R.string.account_edit_title)
+        val type = account.type
+        val credit = AccountTypes.isCredit(type)
+        val borrow = AccountTypes.isBorrow(type)
+        Page(title, bottomBar = {
+            FormButtons(
+                if (isCreate) "添加账户" else "保存",
+                delete = if (isCreate) null else ::confirmDelete,
+                save = ::save
+            )
+        }) {
+            // 原版 tv_tip：新建信用卡/理财时的帮助提示条
+            if (isCreate && !WidgetConfig.isTipDismissed(this@AccountEditActivity, tipKey(type))) {
+                item {
+                    LedgerNotice(
+                        if (type == AccountEntity.TYPE_CREDIT) "信用卡的消费与还款如何记账？" else "理财场景如何记账？",
+                        Modifier.padding(horizontal = 16.dp).padding(bottom = 4.dp),
+                        onOpen = {
+                            dev.shoreninth.rine.extra.HelpActivity.start(
+                                this@AccountEditActivity,
+                                if (type == AccountEntity.TYPE_CREDIT) CREDIT_HELP_URL else INVEST_HELP_URL
+                            )
+                        }
+                    )
+                }
+            }
+            item {
+                LedgerCard(Modifier.padding(horizontal = 12.dp).padding(bottom = 12.dp).fillMaxWidth()) {
+                    // 图标 + 名称
+                    Row(Modifier.padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        Box(
+                            Modifier.size(54.dp).background(colors.primaryContainer, CircleShape)
+                                .clickable { showIconPicker() },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            AndroidView(
+                                modifier = Modifier.size(34.dp),
+                                factory = { context -> ImageView(context) },
+                                update = { AccountIconBinder.bind(it, account) }
+                            )
+                            Box(
+                                Modifier.size(18.dp).align(Alignment.BottomEnd)
+                                    .background(colors.primary, CircleShape).padding(3.dp)
+                            ) {
+                                Icon(painterResource(R.drawable.ic_ui_edit), "更换图标",
+                                    Modifier.size(12.dp), tint = colors.onPrimary)
+                            }
+                        }
+                        OutlinedTextField(
+                            value = nameText,
+                            onValueChange = { if (it.length <= 30) nameText = it },
+                            modifier = Modifier.weight(1f).padding(start = 12.dp),
+                            placeholder = {
+                                Text(
+                                    getString(if (borrow) R.string.account_create_name_borrow else R.string.account_create_name),
+                                    color = colors.onSurfaceVariant, fontSize = 16.sp
+                                )
+                            },
+                            singleLine = true,
+                            shape = RoundedCornerShape(14.dp)
+                        )
+                    }
+                    if (!isCreate && !borrow) {
+                        ArrowPreference(
+                            title = getString(R.string.account_type),
+                            endActions = { ValueText(typeName) },
+                            onClick = {
+                                typeLauncher.launch(AccountTypeSelectActivity.createForEdit(this@AccountEditActivity))
+                            }
+                        )
+                    }
+                    ArrowPreference(
+                        title = getString(if (credit) R.string.account_create_amount_credit else R.string.account_create_amount),
+                        summary = when {
+                            credit -> getString(R.string.account_create_credit_tip)
+                            borrow -> getString(R.string.account_create_amount_borrow)
+                            else -> null
+                        },
+                        endActions = { ValueText(AmountUtils.plain(amountValue)) },
+                        onClick = {
+                            inputAmount(R.string.account_create_amount, amountValue) {
+                                amountValue = it
+                                tick++
+                            }
+                        }
+                    )
+                    ArrowPreference(
+                        title = getString(R.string.account_create_currency),
+                        endActions = { ValueText(currencyName) },
+                        onClick = { chooseCurrency() }
+                    )
+                }
+            }
+            if (credit) {
+                item {
+                    SmallTitle(getString(R.string.account_create_credit))
+                    LedgerCard(Modifier.padding(horizontal = 12.dp).padding(bottom = 12.dp).fillMaxWidth()) {
+                        ArrowPreference(
+                            title = getString(R.string.account_create_credit_limit),
+                            endActions = { ValueText(AmountUtils.plain(limitValue)) },
+                            onClick = {
+                                inputAmount(R.string.account_create_credit_limit, limitValue) {
+                                    limitValue = it
+                                    tick++
+                                }
+                            }
+                        )
+                        ArrowPreference(
+                            title = getString(R.string.account_create_credit_limit_share),
+                            summary = getString(R.string.account_create_credit_limit_share_sub),
+                            endActions = { ValueText(shareText) },
+                            onClick = { chooseShareAccount() }
+                        )
+                        ArrowPreference(
+                            title = getString(R.string.account_create_credit_billing),
+                            endActions = { ValueText(AccountCredit.monthDayText(this@AccountEditActivity, account.billingDate)) },
+                            onClick = {
+                                chooseDay(R.string.account_create_credit_billing, account.billingDate) {
+                                    account.billingDate = it
+                                    tick++
+                                }
+                            }
+                        )
+                        SwitchPreference(includeOn, { includeOn = it }, getString(R.string.account_create_credit_include))
+                        ArrowPreference(
+                            title = getString(R.string.account_create_credit_repay_type),
+                            endActions = {
+                                ValueText(
+                                    getString(
+                                        if (account.repayDayType == AccountEntity.REPAY_DAY_TYPE_DELAY)
+                                            R.string.account_create_credit_repay_type_delay
+                                        else R.string.account_create_credit_repay_type_fix
+                                    )
+                                )
+                            },
+                            onClick = { chooseRepayType() }
+                        )
+                        ArrowPreference(
+                            title = getString(
+                                if (account.repayDayType == AccountEntity.REPAY_DAY_TYPE_DELAY)
+                                    R.string.account_create_credit_repay2
+                                else R.string.account_create_credit_repay
+                            ),
+                            endActions = {
+                                ValueText(
+                                    if (account.repayDayType == AccountEntity.REPAY_DAY_TYPE_DELAY)
+                                        getString(R.string.account_create_credit_delay, account.repayDate.coerceIn(1, 28))
+                                    else AccountCredit.monthDayText(this@AccountEditActivity, account.repayDate)
+                                )
+                            },
+                            onClick = {
+                                chooseDay(R.string.account_create_credit_repay, account.repayDate) {
+                                    account.repayDate = it
+                                    tick++
+                                }
+                            }
+                        )
+                        ArrowPreference(
+                            title = getString(R.string.account_create_credit_repay_notify),
+                            endActions = {
+                                ValueText(
+                                    when (account.notifyType) {
+                                        AccountEntity.NOTIFY_NONE -> getString(R.string.account_create_credit_repay_notify_none)
+                                        AccountEntity.NOTIFY_CURRENT -> getString(R.string.account_create_credit_repay_notify_current)
+                                        AccountEntity.NOTIFY_CURRENT_AND_7 -> getString(R.string.account_create_credit_repay_notify_current_7)
+                                        else -> getString(R.string.account_create_credit_repay_notify_current_3)
+                                    }
+                                )
+                            },
+                            onClick = { chooseNotifyType() }
+                        )
+                        SwitchPreference(rankingOn, { rankingOn = it }, getString(R.string.account_ranking),
+                            summary = getString(R.string.account_ranking_sub))
+                    }
+                }
+            }
+            item {
+                SmallTitle(getString(R.string.account_create_setting))
+                LedgerCard(Modifier.padding(horizontal = 12.dp).padding(bottom = 12.dp).fillMaxWidth()) {
+                    if (!Settings.get(this@AccountEditActivity).hideBookBar) {
+                        ArrowPreference(
+                            title = getString(R.string.account_create_book),
+                            summary = getString(R.string.account_create_book_sub),
+                            endActions = { ValueText(bookText) },
+                            onClick = { chooseBooks() }
+                        )
+                    }
+                    SwitchPreference(recordOn, { recordOn = it }, getString(R.string.account_create_record))
+                    SwitchPreference(hideOn, { hideOn = it }, getString(R.string.account_hidden))
+                    // 原版 MaterialCheckBox switch_hide_auto
+                    Row(Modifier.fillMaxWidth().clickable { hideAutoOn = !hideAutoOn }
+                        .padding(start = 8.dp, end = 16.dp, top = 2.dp, bottom = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        Checkbox(checked = hideAutoOn, onCheckedChange = { checked ->
+                            hideAutoOn = checked
+                            if (checked) hideOn = false
+                        })
+                        Text(getString(R.string.account_hidden_auto),
+                            color = colors.onSurface, fontSize = 15.sp)
+                    }
+                }
+            }
+            item {
+                SmallTitle(getString(R.string.account_create_other))
+                LedgerCard(Modifier.padding(horizontal = 12.dp).padding(bottom = 20.dp).fillMaxWidth()) {
+                    Column(Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedTextField(
+                            value = remarkText,
+                            onValueChange = { if (it.length <= 30) remarkText = it },
+                            modifier = Modifier.fillMaxWidth(),
+                            placeholder = { Text(getString(R.string.account_create_remark), color = colors.onSurfaceVariant, fontSize = 16.sp) },
+                            singleLine = true,
+                            shape = RoundedCornerShape(14.dp)
+                        )
+                        if (type != AccountEntity.TYPE_CASH) {
+                            OutlinedTextField(
+                                value = cardText,
+                                onValueChange = { if (it.length <= 30 && it.all { c -> c.isDigit() }) cardText = it },
+                                modifier = Modifier.fillMaxWidth(),
+                                placeholder = { Text(getString(R.string.account_create_card), color = colors.onSurfaceVariant, fontSize = 16.sp) },
+                                singleLine = true,
+                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                shape = RoundedCornerShape(14.dp)
+                            )
+                        }
+                        OutlinedTextField(
+                            value = otherText,
+                            onValueChange = { if (it.length <= 300) otherText = it },
+                            modifier = Modifier.fillMaxWidth(),
+                            placeholder = { Text(getString(R.string.account_create_bank), color = colors.onSurfaceVariant, fontSize = 16.sp) },
+                            shape = RoundedCornerShape(14.dp)
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    /** 提示条配置键（原版 autoVisibility 的 key）。 */
+    private fun tipKey(type: Int): String = when (type) {
+        AccountEntity.TYPE_CREDIT -> CREDIT_TIP_KEY
+        else -> INVEST_TIP_KEY
+    }
+
+    @Composable
+    private fun ValueText(text: String) {
+        Text(
+            text,
+            Modifier.padding(end = 6.dp),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontSize = 14.sp
+        )
+    }
+
+    // ---------------- 保存 / 删除 ----------------
 
     private fun save() {
         if (saving) return
-        val name = binding.edtName.text?.toString()?.trim().orEmpty()
+        if (!loaded) return
+        val name = nameText.trim()
         if (name.isEmpty()) {
             toast(getString(R.string.account_create_error_empty))
-            binding.edtName.requestFocus()
             return
         }
         val credit = AccountTypes.isCredit(account.type)
         val newBalance = AccountRepository.round(if (credit) -amountValue else amountValue)
 
         account.name = name
-        account.remark = binding.edtRemark.text?.toString()?.trim().orEmpty().takeIf { it.isNotEmpty() }
-        account.cardNum = binding.edtCard.text?.toString()?.trim().orEmpty().takeIf { it.isNotEmpty() }
-        account.otherInfo = binding.edtOther.text?.toString()?.trim().orEmpty().takeIf { it.isNotEmpty() }
-        account.isRecordNetAssets = binding.switchRecord.getSwitch().isChecked
-        account.isHide = binding.switchHide.getSwitch().isChecked
+        account.remark = remarkText.trim().takeIf { it.isNotEmpty() }
+        account.cardNum = cardText.trim().takeIf { it.isNotEmpty() }
+        account.otherInfo = otherText.trim().takeIf { it.isNotEmpty() }
+        account.isRecordNetAssets = recordOn
+        account.isHide = hideOn
         account.hideType =
-            if (binding.switchHideAuto.isChecked) AccountEntity.HIDE_TYPE_BALANCE_EQUAL_ZERO
+            if (hideAutoOn) AccountEntity.HIDE_TYPE_BALANCE_EQUAL_ZERO
             else AccountEntity.HIDE_TYPE_NORMAL
         if (credit) {
             account.limit = AccountRepository.round(limitValue)
-            account.isInclude = binding.switchInclude.getSwitch().isChecked
-            account.isNotRanking = !binding.switchRanking.getSwitch().isChecked
+            account.isInclude = includeOn
+            account.isNotRanking = !rankingOn
             account.shareId = shareId
         }
         if (account.hideType == AccountEntity.HIDE_TYPE_BALANCE_EQUAL_ZERO) {
@@ -576,7 +733,7 @@ class AccountEditActivity : XxSettingActivity() {
         text?.trim()?.toDoubleOrNull() ?: 0.0
 
     private fun toast(message: String) {
-        android.widget.Toast.makeText(this, message, android.widget.Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
     }
 
     companion object {

@@ -2,6 +2,7 @@ package dev.shoreninth.rine.account
 
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
@@ -28,7 +29,7 @@ import dev.shoreninth.rine.ui.LedgerCard
 
 @Composable
 internal fun AccountCard(row: AccountRow, balance: String, code: String, hidden: Boolean, masked: Boolean,
-    onClick: () -> Unit, onLongClick: () -> Unit) {
+    onClick: () -> Unit, onLongClick: (() -> Unit)? = null) {
     val colors = MaterialTheme.colorScheme
     val context = LocalContext.current
     val account = row.account
@@ -41,8 +42,13 @@ internal fun AccountCard(row: AccountRow, balance: String, code: String, hidden:
         AccountTypes.isBorrow(account.type) -> AccountSubTitle.borrow(context, row.balance, code)
         else -> null
     }
+    val clickModifier = if (onLongClick != null) {
+        Modifier.combinedClickable(onClick = onClick, onLongClick = onLongClick)
+    } else {
+        Modifier.clickable(onClick = onClick)
+    }
     LedgerCard(modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
-        Row(Modifier.fillMaxWidth().combinedClickable(onClick = onClick, onLongClick = onLongClick)
+        Row(Modifier.fillMaxWidth().then(clickModifier)
             .padding(horizontal = 15.dp, vertical = 14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically) {
             AndroidView(factory = { ImageView(it) }, update = { AccountIconBinder.bind(it, account) },

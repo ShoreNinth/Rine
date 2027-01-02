@@ -1,19 +1,53 @@
 package dev.shoreninth.rine.account
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
-import dev.shoreninth.rine.ui.AccountHeader
-import dev.shoreninth.rine.ui.ledgerContent
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.ItemTouchHelper
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import androidx.recyclerview.widget.SimpleItemAnimator
+import kotlin.math.roundToInt
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.core.Settings
 import dev.shoreninth.rine.core.base.XxFragment
+import dev.shoreninth.rine.core.util.AmountUtils
 import dev.shoreninth.rine.data.AppDatabase
 import dev.shoreninth.rine.data.entity.AccountEntity
 import dev.shoreninth.rine.data.entity.DetailEntity
@@ -27,6 +61,11 @@ import dev.shoreninth.rine.extra.ExtraCreditFeeStore
 import dev.shoreninth.rine.extra.ExtraKeys
 import dev.shoreninth.rine.main.MainActivity
 import dev.shoreninth.rine.manage.BookManageActivity
+import dev.shoreninth.rine.ui.AccountHeader
+import dev.shoreninth.rine.ui.BalanceCard
+import dev.shoreninth.rine.ui.LedgerCard
+import dev.shoreninth.rine.ui.LedgerGroup
+import dev.shoreninth.rine.ui.ledgerContent
 import java.util.Calendar
 import kotlinx.coroutines.launch
 
@@ -35,12 +74,16 @@ import kotlinx.coroutines.launch
  *
  * 结构：净资产卡（总资产 / 总负债 / 净资产，支持金额隐身）+ 按账户类型分组 + 账户行。
  * 数据：余额由明细汇总而来（[AccountRepository.balanceOf]），不是账户表里的存量值。
+ *
+ * MD3E 化：布局收敛为单个 ComposeView，列表 / 拖动排序 / 待报销卡全部走 Compose
+ * （拖动复用 CycleListActivity 的 detectDragGesturesAfterLongPress 方案，仍限同组内排序）。
  */
 class AccountFragment : XxFragment<AccountFragmentBinding>() {
 
     private lateinit var repository: AccountRepository
-    private lateinit var adapter: AccountListAdapter
-    private lateinit var touchHelper: ItemTouchHelper
+
+    // groups 的行是可变对象，变更不触发重组；用 tick 统一驱动刷新。
+    private var tick by mutableIntStateOf(0)
 
     private var groups: MutableList<AccountGroup> = mutableListOf()
     private var summary: AccountSummary = AccountSummary()
@@ -59,6 +102,11 @@ class AccountFragment : XxFragment<AccountFragmentBinding>() {
     private var creditSortAuto = false
     private var creditSortAutoAmount = false
 
+    /** 长按拖动中的账户 id 与分组（原版 ItemTouchHelper.startDrag）。 */
+    private var draggingKey by mutableStateOf(0L)
+    private var draggingGroup by mutableStateOf(0)
+    private var dragOffset by mutableFloatStateOf(0f)
+
     private val database: AppDatabase get() = AppDatabase.get(requireContext())
 
     override fun inflateBinding(inflater: LayoutInflater, container: ViewGroup?): AccountFragmentBinding =
@@ -67,8 +115,7 @@ class AccountFragment : XxFragment<AccountFragmentBinding>() {
     override fun initView(savedInstanceState: Bundle?) {
         repository = AccountRepository(database)
         hideAmount = Settings.get(requireContext()).flag(KEY_HIDE_AMOUNT)
-        setupToolbar()
-        setupList()
+        binding.toolbar.ledgerContent { AccountPage() }
     }
 
     override fun onResume() {
@@ -79,19 +126,6 @@ class AccountFragment : XxFragment<AccountFragmentBinding>() {
     override fun onShow() {
         if (view == null || !::repository.isInitialized) return
         viewLifecycleOwner.lifecycleScope.launch { reload() }
-    }
-
-    // ---------------- 工具栏 ----------------
-
-    private fun setupToolbar() {
-        val canSelectBook = !Settings.get(requireContext()).hideBookBar
-        binding.toolbar.ledgerContent {
-            AccountHeader(
-                onMenu = { (activity as? MainActivity)?.openDrawer() },
-                onBook = if (canSelectBook) ({ startActivity(BookManageActivity.create(requireContext())) }) else null,
-                onAction = ::onAccountAction
-            )
-        }
     }
 
     private fun onAccountAction(action: Int) {
@@ -105,65 +139,41 @@ class AccountFragment : XxFragment<AccountFragmentBinding>() {
         }
     }
 
-    // ---------------- 列表 ----------------
+    // ---------------- 展开 / 隐身 ----------------
 
-    private fun setupList() {
-        adapter = AccountListAdapter(
-            onAccountClick = { account -> AccountDetailActivity.start(requireContext(), account) },
-            onGroupClick = { group -> toggleGroup(group) },
-            onEyeClick = { toggleHideAmount() },
-            onRowLongClick = { position -> startRowDrag(position) }
-        )
-        binding.rvList.layoutManager = LinearLayoutManager(requireContext())
-        // 原版 AccountFragment：o1.a.f(getContext(), 2.0f) —— 条目之间 2dp 间距。
-        binding.rvList.addItemDecoration(
-            AccountItemSpacing(dev.shoreninth.rine.core.util.UiUtils.dp(requireContext(), 2f))
-        )
-        binding.rvList.adapter = adapter
-        (binding.rvList.itemAnimator as? SimpleItemAnimator)?.supportsChangeAnimations = false
-        setupDrag()
+    private fun toggleGroup(group: AccountGroup) {
+        group.expanded = !group.expanded
+        expandState[group.type] = group.expanded
+        persistExpand()
+        tick++
     }
 
-    /** 原版 f0.java + base.adapter.a：长按账户行开始同组拖动排序。 */
-    private fun setupDrag() {
-        touchHelper = ItemTouchHelper(object : ItemTouchHelper.Callback() {
-            override fun getMovementFlags(
-                recyclerView: RecyclerView,
-                viewHolder: RecyclerView.ViewHolder
-            ): Int {
-                if (adapter.rowGroupAt(viewHolder.bindingAdapterPosition) == null) return 0
-                return makeMovementFlags(ItemTouchHelper.UP or ItemTouchHelper.DOWN, 0)
-            }
-
-            override fun onMove(
-                recyclerView: RecyclerView,
-                viewHolder: RecyclerView.ViewHolder,
-                target: RecyclerView.ViewHolder
-            ): Boolean = adapter.moveRow(
-                viewHolder.bindingAdapterPosition,
-                target.bindingAdapterPosition
-            )
-
-            override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) = Unit
-
-            override fun isLongPressDragEnabled(): Boolean = false
-
-            override fun clearView(recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder) {
-                super.clearView(recyclerView, viewHolder)
-                persistAccountOrder()
-            }
-        })
-        touchHelper.attachToRecyclerView(binding.rvList)
+    private fun toggleAllGroups() {
+        val expandAll = groups.any { !it.expanded }
+        groups.forEach {
+            it.expanded = expandAll
+            expandState[it.type] = expandAll
+        }
+        persistExpand()
+        tick++
     }
 
-    private fun startRowDrag(position: Int): Boolean {
-        // 长按必须消费事件：原版拒绝拖动时只弹提示，不会顺带打开账户详情
-        val group = adapter.rowGroupAt(position) ?: return true
-        if (!canDragSort(group)) return true
-        val holder = binding.rvList.findViewHolderForAdapterPosition(position) ?: return true
-        touchHelper.startDrag(holder)
-        return true
+    private fun persistExpand() {
+        val snapshot = groups.associate { it.type to it.expanded }
+        viewLifecycleOwner.lifecycleScope.launch {
+            ExtraAccountTypes.saveGroupExpand(database, snapshot)
+        }
     }
+
+    private fun toggleHideAmount() {
+        hideAmount = !hideAmount
+        Settings.get(requireContext()).setFlag(KEY_HIDE_AMOUNT, hideAmount)
+        // 组件金额也跟着隐身/显示（原版 AppWidget.c 在隐藏金额变化后重绘）
+        runCatching { dev.shoreninth.rine.appwidget.AppWidgetRefresher.refresh(requireContext()) }
+        tick++
+    }
+
+    // ---------------- 拖动排序（原版 f0.java + base.adapter.a：长按账户行，同组内互换） ----------------
 
     /**
      * 原版 AccountExpandListAdapter.canDragSort：
@@ -189,12 +199,27 @@ class AccountFragment : XxFragment<AccountFragmentBinding>() {
         return true
     }
 
+    private fun moveDraggedBy(shift: Int): Int {
+        val id = draggingKey
+        if (id <= 0L) return 0
+        val group = groups.firstOrNull { it.type == draggingGroup } ?: return 0
+        val rows = group.rows
+        val from = rows.indexOfFirst { it.account.id == id }
+        if (from < 0) return 0
+        val to = (from + shift).coerceIn(0, rows.size - 1)
+        if (to == from) return 0
+        val moved = rows.removeAt(from)
+        rows.add(to, moved)
+        tick++
+        return to - from
+    }
+
     /** 拖动结束后按界面顺序写回 order（原版 g0.d → AccountEntity 批量保存）。 */
     private fun persistAccountOrder() {
-        val snapshot = adapter.groupsSnapshot()
+        val snapshot = groups.map { group -> group.rows.toList() }
         viewLifecycleOwner.lifecycleScope.launch {
-            snapshot.forEach { group ->
-                group.rows.forEachIndexed { index, row ->
+            snapshot.forEach { rows ->
+                rows.forEachIndexed { index, row ->
                     val order = (index + 1).toLong()
                     if (row.account.order != order) {
                         row.account.order = order
@@ -203,38 +228,6 @@ class AccountFragment : XxFragment<AccountFragmentBinding>() {
                 }
             }
         }
-    }
-
-    private fun toggleGroup(group: AccountGroup) {
-        group.expanded = !group.expanded
-        expandState[group.type] = group.expanded
-        persistExpand()
-        render()
-    }
-
-    private fun toggleAllGroups() {
-        val expandAll = groups.any { !it.expanded }
-        groups.forEach {
-            it.expanded = expandAll
-            expandState[it.type] = expandAll
-        }
-        persistExpand()
-        render()
-    }
-
-    private fun persistExpand() {
-        val snapshot = groups.associate { it.type to it.expanded }
-        viewLifecycleOwner.lifecycleScope.launch {
-            ExtraAccountTypes.saveGroupExpand(database, snapshot)
-        }
-    }
-
-    private fun toggleHideAmount() {
-        hideAmount = !hideAmount
-        Settings.get(requireContext()).setFlag(KEY_HIDE_AMOUNT, hideAmount)
-        // 组件金额也跟着隐身/显示（原版 AppWidget.c 在隐藏金额变化后重绘）
-        runCatching { dev.shoreninth.rine.appwidget.AppWidgetRefresher.refresh(requireContext()) }
-        render()
     }
 
     // ---------------- 数据 ----------------
@@ -295,7 +288,7 @@ class AccountFragment : XxFragment<AccountFragmentBinding>() {
         creditSortAutoAmount = ExtraConfig.getBoolean(database, ExtraKeys.CREDIT_SORT_AUTO_AMOUNT, false)
         groups = buildGroups(rows)
         maskId = resolveMaskId(accounts)
-        render()
+        tick++
     }
 
     /**
@@ -426,16 +419,178 @@ class AccountFragment : XxFragment<AccountFragmentBinding>() {
         return calendar.get(Calendar.YEAR) * 12 + calendar.get(Calendar.MONTH)
     }
 
-    private fun render() {
-        adapter.bookCover = bookIcon
-        adapter.bookTextDark = bookTextDark
-        adapter.currencyTable = currencyTable
-        adapter.submit(
-            groups = groups,
-            summary = summary,
-            hideAmount = hideAmount,
-            maskId = maskId
+    // ---------------- 渲染 ----------------
+
+    @Composable
+    private fun AccountPage() {
+        val t = tick
+        val colors = MaterialTheme.colorScheme
+        Column(Modifier.fillMaxSize().background(colors.background)) {
+            val canSelectBook = !Settings.get(requireContext()).hideBookBar
+            AccountHeader(
+                onMenu = { (activity as? MainActivity)?.openDrawer() },
+                onBook = if (canSelectBook) ({ startActivity(BookManageActivity.create(requireContext())) }) else null,
+                onAction = ::onAccountAction
+            )
+            LazyColumn(
+                Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 120.dp)
+            ) {
+                item(key = "summary") { SummaryCards() }
+                groups.forEach { group ->
+                    if (group.rows.isEmpty()) return@forEach
+                    item(key = "group_${group.type}") {
+                        LedgerGroup(group.name, group.count, group.expanded, amountText(group.sum)) {
+                            toggleGroup(group)
+                        }
+                    }
+                    if (group.expanded) {
+                        items(group.rows, key = { "account_${it.account.id}" }) { row ->
+                            DraggableAccountRow(row, group)
+                        }
+                    }
+                }
+                item { Spacer(Modifier.height(4.dp)) }
+            }
+        }
+    }
+
+    /** 净资产卡 + 待报销卡（原版 account_fragment_header 的 card_top / card_bx）。 */
+    @Composable
+    private fun SummaryCards() {
+        val context = requireContext()
+        val settings = Settings.get(context)
+        val colors = MaterialTheme.colorScheme
+        val current = summary
+        val hidden = hideAmount
+        val values = listOf(
+            R.string.account_balance to current.net,
+            R.string.account_sum to current.total,
+            R.string.account_borrow to current.debt
+        ).map { (label, value) ->
+            context.getString(label) to if (hidden) "••••" else amountText(value)
+        }
+        BalanceCard(
+            values, hidden,
+            onToggle = ::toggleHideAmount,
+            onOpen = {
+                if (settings.clickCoverToBook && !settings.hideBookBar) {
+                    startActivity(BookManageActivity.create(context))
+                } else toggleHideAmount()
+            },
+            cover = bookIcon, darkText = bookTextDark, artwork = R.drawable.rine_savings
         )
+        // 待报销卡：开关打开且确有待报销笔数才显示；金额颜色随「待报销计入净资产」变化
+        val showBx = settings.bxShow && current.bxCount > 0
+        if (showBx) {
+            LedgerCard(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                Row(
+                    Modifier.fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .clickable {
+                            startActivity(Intent(context, dev.shoreninth.rine.bx.BxActivity::class.java))
+                        }
+                        .padding(horizontal = 15.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        context.getString(R.string.bx_wait),
+                        Modifier.weight(1f, fill = false),
+                        color = colors.onSurface, fontSize = 16.sp, fontWeight = FontWeight.Medium,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis
+                    )
+                    Text(
+                        "(${current.bxCount})",
+                        Modifier.padding(start = 4.dp),
+                        color = colors.onSurfaceVariant, fontSize = 13.sp
+                    )
+                    Spacer(Modifier.weight(1f))
+                    // 原版 AccountFragment.java:241-243：隐身时待报销卡金额留空（净资产卡仍是 ****）
+                    Text(
+                        if (hideAmount) "" else AmountUtils.grouped(current.bxAmount),
+                        color = if (settings.bxInclude) colors.onSurface else colors.outline,
+                        fontSize = 15.sp, fontWeight = FontWeight.Medium
+                    )
+                    Icon(
+                        painterResource(R.drawable.ic_group_arrow_right), null,
+                        Modifier.padding(start = 6.dp).height(16.dp),
+                        tint = colors.onSurfaceVariant
+                    )
+                }
+            }
+        }
+    }
+
+    /** 账户行（可长按拖动排序，同组内互换；原版 ItemTouchHelper + 长按启动）。 */
+    @Composable
+    private fun DraggableAccountRow(row: AccountRow, group: AccountGroup) {
+        val code = currencyTable?.codeSuffix(row.account.currency).orEmpty()
+        val dragging = draggingKey == row.account.id
+        val stepPx = with(LocalDensity.current) { 78.dp.toPx() }
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .zIndex(if (dragging) 1f else 0f)
+                .graphicsLayer { translationY = if (dragging) dragOffset else 0f }
+                .alpha(if (dragging) 0.85f else 1f)
+                .pointerInput(row.account.id) {
+                    detectDragGesturesAfterLongPress(
+                        onDragStart = {
+                            val currentGroup = groups.firstOrNull { g ->
+                                g.rows.any { it.account.id == row.account.id }
+                            } ?: group
+                            startRowDrag(row, currentGroup)
+                        },
+                        onDrag = { change, dragAmount ->
+                            if (draggingKey != row.account.id) return@detectDragGesturesAfterLongPress
+                            change.consume()
+                            dragOffset += dragAmount.y
+                            val shift = (dragOffset / stepPx).roundToInt()
+                            if (shift != 0) {
+                                val delta = moveDraggedBy(shift)
+                                if (delta != 0) dragOffset -= delta * stepPx
+                            }
+                        },
+                        onDragEnd = {
+                            val shouldPersist = draggingKey == row.account.id
+                            draggingKey = 0L
+                            draggingGroup = 0
+                            dragOffset = 0f
+                            if (shouldPersist) persistAccountOrder()
+                        },
+                        onDragCancel = {
+                            draggingKey = 0L
+                            draggingGroup = 0
+                            dragOffset = 0f
+                        }
+                    )
+                }
+        ) {
+            AccountCard(
+                row,
+                amountText(row.balance, code),
+                code,
+                hideAmount,
+                masked = row.account.id == maskId,
+                onClick = { AccountDetailActivity.start(requireContext(), row.account) },
+                onLongClick = null
+            )
+        }
+    }
+
+    /** 长按进入拖动：不允许排序时只弹提示（原版 startRowDrag 的消费语义）。 */
+    private fun startRowDrag(row: AccountRow, group: AccountGroup) {
+        if (!canDragSort(group)) return
+        draggingKey = row.account.id
+        draggingGroup = group.type
+        dragOffset = 0f
+    }
+
+    /** 账户行金额：隐身时留空（原版 utils.b 的 hideAmount 分支），否则千分位；可带币种后缀。 */
+    private fun amountText(value: Double, currencyCode: String = ""): String {
+        if (hideAmount) return ""
+        val code = currencyCode.trim().takeIf { it.isNotEmpty() }
+        return AmountUtils.withCurrency(AmountUtils.grouped(value), code)
     }
 
     private fun toast(message: String) {
@@ -445,7 +600,5 @@ class AccountFragment : XxFragment<AccountFragmentBinding>() {
     companion object {
         /** 金额隐身开关（对应原版 hide_account_amount）。 */
         private const val KEY_HIDE_AMOUNT = "hide_account_amount"
-
-        /** 「隐藏账户」分组（原版 account/vm/j 用 type=-1 表示）。 */
-        }
+    }
 }

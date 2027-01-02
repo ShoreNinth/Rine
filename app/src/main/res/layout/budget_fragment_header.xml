@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.button.MaterialButtonToggleGroup android:id="@id/toggle" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="16.0dip" android:layout_marginTop="12.0dip" android:layout_marginRight="16.0dip" app:selectionRequired="true" app:singleSelection="true"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <com.google.android.material.button.MaterialButton android:id="@id/btn_all" android:layout_width="0.0dip" android:layout_height="wrap_content" android:minWidth="0.0dip" android:text="@string/budget_type_all" android:layout_weight="1.0" style="@style/SmallToggleButton.Match" />
-    <com.google.android.material.button.MaterialButton android:id="@id/btn_month" android:layout_width="0.0dip" android:layout_height="wrap_content" android:minWidth="0.0dip" android:text="@string/budget_type_month" android:layout_weight="1.0" style="@style/SmallToggleButton.Match" />
-    <com.google.android.material.button.MaterialButton android:id="@id/btn_year" android:layout_width="0.0dip" android:layout_height="wrap_content" android:minWidth="0.0dip" android:text="@string/budget_type_year" android:layout_weight="1.0" style="@style/SmallToggleButton.Match" />
-    <com.google.android.material.button.MaterialButton android:id="@id/btn_week" android:layout_width="0.0dip" android:layout_height="wrap_content" android:minWidth="0.0dip" android:text="@string/budget_type_week" android:layout_weight="1.0" style="@style/SmallToggleButton.Match" />
-    <com.google.android.material.button.MaterialButton android:id="@id/btn_custom" android:layout_width="0.0dip" android:layout_height="wrap_content" android:minWidth="0.0dip" android:text="@string/budget_type_custom" android:layout_weight="1.0" style="@style/SmallToggleButton.Match" />
-</com.google.android.material.button.MaterialButtonToggleGroup>
