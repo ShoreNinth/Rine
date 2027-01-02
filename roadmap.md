@@ -116,7 +116,7 @@ flowchart LR
 - [ ] **移除已废弃的 `security-crypto`**：`WebDavConfig` 统一收口到 Android Keystore + `Cipher(AES/GCM)`，删除 `androidx.security:security-crypto:1.1.0-alpha06` 依赖。
 - [ ] **收紧明文流量策略**：`AndroidManifest.xml` 将全局 `android:usesCleartextTraffic` 改为 `false`，如需兼容局域网 HTTP WebDAV 改用 `res/xml/network_security_config.xml` 精细放行。
 - [ ] **清理废弃/无效 Manifest 声明**：删除已废弃权限 `USE_FINGERPRINT`（仅保留 `USE_BIOMETRIC`）；移除 `SelectToSpeakService` 上对三方应用无效的 `android:persistent="true"` 并核查 `PROPERTY_SPECIAL_USE_FGS_SUBTYPE` 说明；评估移除 `android:largeHeap="true"`；补齐 Android 12+ `android:dataExtractionRules` 声明。
-- [ ] **16 KB 内存页对齐核验（Android 15/16+ 强制）**：检查打包 APK 中的原生 `.so`（如有）均符合 16 KB page alignment。
+- [x] **16 KB 内存页对齐核验（Android 15/16+ 强制）**：当前 debug APK 已通过 `zipalign -c -P 16` 与 `readelf -lW` 校验（唯一原生库 `libandroidx.graphics.path.so` 全 4 个 ABI 均按 `0x4000` 16 KB 对齐；发版前对 `release` 包与 16 KB 模拟器复核）。
 - [ ] **清理已替代的 `uCrop` 残留**：已自研 `PhotoCropActivity` 替代裁剪流程后，评估清理 `com.github.yalantis:ucrop` 依赖、`UCropActivity` 声明与手工复制资源。
 
 #### 2. 废弃 Android API 清理
