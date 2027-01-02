@@ -6,26 +6,32 @@ import dev.shoreninth.rine.ui.pickLedgerDate
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import androidx.compose.ui.graphics.Color
+import android.widget.Toast
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import dev.shoreninth.rine.core.util.InsetsUtils
-import dev.shoreninth.rine.ui.LedgerHeader
-import dev.shoreninth.rine.ui.RoundAction
-import dev.shoreninth.rine.ui.ledgerContent
-import android.view.View
-import android.view.ViewGroup
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ComposeView
-import android.widget.Toast
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.ConcatAdapter
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import com.github.mikephil.charting.data.PieData
-import com.github.mikephil.charting.data.PieDataSet
-import com.github.mikephil.charting.data.PieEntry
-import com.google.android.material.bottomsheet.BottomSheetDialog
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.core.Settings
 import dev.shoreninth.rine.core.base.BaseActivity
@@ -33,18 +39,17 @@ import dev.shoreninth.rine.core.util.AmountUtils
 import dev.shoreninth.rine.core.util.DateUtils
 import dev.shoreninth.rine.data.AppDatabase
 import dev.shoreninth.rine.data.entity.AppConfigEntity
+import dev.shoreninth.rine.data.entity.DetailEntity
 import dev.shoreninth.rine.detail.DetailDatePickerDialog
 import dev.shoreninth.rine.detail.DetailFormat
 import dev.shoreninth.rine.detail.DetailVisibility
-import dev.shoreninth.rine.data.entity.DetailEntity
-import dev.shoreninth.rine.databinding.ChartActionDialogBinding
-import dev.shoreninth.rine.databinding.ChartListActivityBinding
-import dev.shoreninth.rine.databinding.ChartListHeaderBinding
-import dev.shoreninth.rine.databinding.ChartListSettingDialogBinding
-import dev.shoreninth.rine.extra.DetailFilter
-import dev.shoreninth.rine.extra.SearchFilterActivity
 import dev.shoreninth.rine.extra.ChartDetailListActivity
 import dev.shoreninth.rine.extra.ChartDetailParams
+import dev.shoreninth.rine.extra.DetailFilter
+import dev.shoreninth.rine.extra.SearchFilterActivity
+import dev.shoreninth.rine.ui.LedgerHeader
+import dev.shoreninth.rine.ui.RoundAction
+import dev.shoreninth.rine.ui.ledgerContent
 import kotlinx.coroutines.launch
 import java.util.Calendar
 import java.util.Locale
@@ -52,18 +57,18 @@ import java.util.Locale
 /**
  * 图表明细列表（原版 chart/ChartListActivity + ChartDetailListActivity 的逐月统计入口）。
  *
- * 从报表首页的饼图扇区 / 图例 / 卡片进入，按「月份或某一天 + 收支类型 + 某个维度的分组名」过滤明细，
- * 顶部 chart_list_header 显示金额汇总与小类占比饼图，下面是按天分组的明细列表。
+ * MD3E 化：迁移 [BaseActivity] + Compose 页面，删除 `chart_list_activity.xml`、
+ * `chart_list_header.xml`、`chart_action_dialog.xml`、`chart_list_setting_dialog.xml`
+ * 及三套 RecyclerView Adapter 的 ViewBinding 依赖；列表与弹层见 [ChartListCompose.kt]，
+ * MPAndroidChart 环图通过 AndroidView 保留（Phase 0 决策：功能型库暂留）。
  *
- * 入口：ChartListActivity.start(context, title, detailType, year, month[, day, dimension, filterName, itemName])
+ * 从报表首页的饼图扇区 / 图例 / 卡片进入，按「月份或某一天 + 收支类型 + 某个维度的分组名」过滤明细，
+ * 顶部头卡显示金额汇总与小类占比饼图，下面是按天分组的统计行。
  */
 class ChartListActivity : BaseActivity() {
 
-    private lateinit var binding: ChartListActivityBinding
     private lateinit var db: AppDatabase
     private lateinit var settings: Settings
-    private lateinit var headerBinding: ChartListHeaderBinding
-    private lateinit var chartListAdapter: ChartListAdapter
     private lateinit var aggregator: ChartAggregator
 
     private var titleText by mutableStateOf("")
@@ -72,10 +77,6 @@ class ChartListActivity : BaseActivity() {
     private var detailType: Int = DetailEntity.TYPE_SPEEDING
     /** 过滤条件（多维度按 AND 叠加；点扇区下钻时追加一层）。 */
     private var conditions: List<Pair<ChartDimension, String>> = emptyList()
-    /**
-     * 本页饼图（环图）的聚合维度：从报表首页哪个 tab 进来就按哪个维度分组。
-     * 原版 ChartListActivity 由 type（y2.l.chart_type_*）驱动，这里对应 ChartDimension。
-     */
     private var ringDimension: ChartDimension = ChartDimension.ITEM_TYPE
     private var year: Int = 0
     private var month: Int = 0
@@ -96,21 +97,35 @@ class ChartListActivity : BaseActivity() {
     private var dateLabel by mutableStateOf("")
     private var showDateTip by mutableStateOf(false)
 
-    private var piePercent: Boolean = true
+    private var piePercent by mutableStateOf(true)
     private var pieTotal: Double = 0.0
     private var currentDetails: List<DetailEntity> = emptyList()
 
     /** 收支差视图的行（原版 i3.a 列表）；普通视图下为空。 */
-    private var balanceRows: List<ChartBalanceRow> = emptyList()
-    private var balanceAdapter: ChartBalanceAdapter? = null
-
+    private var balanceRows by mutableStateOf<List<ChartBalanceRow>>(emptyList())
     /** 逐月视图的行（原版 i3.a 列表的 month 分支）；其它视图下为空。 */
-    private var monthRows: List<ChartMonthRow> = emptyList()
-    private var monthAdapter: ChartMonthAdapter? = null
+    private var monthRows by mutableStateOf<List<ChartMonthRow>>(emptyList())
     /** 折线画「收支」双线还是「结余」单线（原版 AppConfig 键 balance_line_si，默认结余）。 */
-    private var balanceLineSi: Boolean = false
-    /** 列表当前挂的是哪套适配器（0 普通 / 1 收支差 / 2 逐月），避免每次 load 都重建。 */
-    private var boundListMode: Int? = null
+    private var balanceLineSi by mutableStateOf(false)
+    /** 高级筛选条件（原版 ChartListActivity.mFilterModel）。 */
+    private var filterModel by mutableStateOf<DetailFilter?>(null)
+    private var skipNextResume: Boolean = true
+
+    // ---------------- Compose 状态 ----------------
+
+    private val listState = androidx.compose.foundation.lazy.LazyListState()
+    private var headerState by mutableStateOf(ChartHeaderState())
+    private var groupRows by mutableStateOf<List<ChartGroup>>(emptyList())
+    private var icons by mutableStateOf(ChartIconMaps())
+    private var showSettingSheet by mutableStateOf(false)
+    private var settingPieCount by mutableStateOf("")
+    private var actionSheet by mutableStateOf<ChartActionState?>(null)
+
+    private data class ChartActionState(
+        val title: String,
+        val actions: List<String>,
+        val onPick: (Int) -> Unit
+    )
 
     /** 当前类型是不是收支差（原版 ChartListViewModel.isBalanceType）。 */
     private val isBalanceType: Boolean
@@ -123,45 +138,19 @@ class ChartListActivity : BaseActivity() {
     /** 用折线代替环图的类型：收支差三种 + 逐月两种（原版 isShowLineChart）。 */
     private val isLineChartType: Boolean
         get() = chartType?.isLineChart == true
-    /** 高级筛选条件（原版 ChartListActivity.mFilterModel）。 */
-    private var filterModel by mutableStateOf<DetailFilter?>(null)
-    private var skipNextResume: Boolean = true
 
     override fun initContentView() {
-        binding = ChartListActivityBinding.inflate(layoutInflater)
-        settings = Settings.get(this)
-        readIntent()
-        if (!showTimeWidget) {
-            binding.root.fitsSystemWindows = true
-            binding.appBarLayout.fitsSystemWindows = true
-            setContentView(binding.root)
-            return
-        }
-        val list = binding.rvList
-        list.setPadding(0, 0, 0, dev.shoreninth.rine.core.util.UiUtils.dp(this, 92f))
-        InsetsUtils.setNavigationBarPadding(list)
-        updateDateLabel()
-        setContentView(ComposeView(this).apply {
-            ledgerContent {
-                ChartListWithPeriodBar(binding.root, dateLabel, canShiftPeriod(), showDateTip,
-                    onDate = {
-                        hideDateTip()
-                        if (day > 0L) showDayPicker() else showDatePicker()
-                    }, onShift = { offset ->
-                        hideDateTip()
-                        shiftPeriod(offset)
-                    })
-            }
-        })
+        setContentView(ComposeView(this).apply { ledgerContent { ChartListScreen() } })
     }
 
     override fun initView(savedInstanceState: Bundle?) {
+        settings = Settings.get(this)
+        readIntent()
         db = AppDatabase.get(this)
         bookId = settings.currentBookId
         aggregator = ChartAggregator(this)
-        setupToolbar()
+        updateDateLabel()
         if (showTimeWidget) setupDateTip()
-        setupList()
         load()
     }
 
@@ -190,31 +179,157 @@ class ChartListActivity : BaseActivity() {
         conditions = conds
         ringDimension = ChartDimension.ofName(intent.getStringExtra(EXTRA_RING_DIMENSION))
             ?: if (conds.isEmpty()) (dimension ?: ChartDimension.ITEM_TYPE) else ChartDimension.ITEM_TYPE
-        // 标题就是类型名时把当前类型认出来，左上角标题才可点开类型选择器
         chartType = ChartType.ofTitle(this, titleText)
     }
 
-    // ============ 工具栏 =============
+    // ============ 页面组合 ============
 
-    private fun setupToolbar() {
-        binding.toolbar.ledgerContent {
-            LedgerHeader(
-                title = titleText,
-                onNavigate = { finish() },
-                onBook = ::showTypePicker,
-                back = true,
-                showDropdown = chartType != null
+    @Composable
+    private fun ChartBottomBar() {
+        if (!showTimeWidget) return
+        DetailPeriodBar(
+            label = dateLabel,
+            canShift = canShiftPeriod(),
+            showTip = showDateTip,
+            onDate = {
+                hideDateTip()
+                if (day > 0L) showDayPicker() else showDatePicker()
+            },
+            onShift = { offset -> hideDateTip(); shiftPeriod(offset) }
+        )
+    }
+
+    @Composable
+    private fun ChartListScreen() {
+        val colors = MaterialTheme.colorScheme
+        Scaffold(
+            topBar = {
+                Box(Modifier.background(colors.background).statusBarsPadding()) {
+                    LedgerHeader(
+                        title = titleText,
+                        onNavigate = { finish() },
+                        onBook = ::showTypePicker,
+                        back = true,
+                        showDropdown = chartType != null
+                    ) {
+                        val filtered = filterModel?.isEmpty == false
+                        RoundAction(
+                            icon = if (filtered) R.drawable.ic_ui_filter_active else R.drawable.ic_ui_filter,
+                            label = getString(R.string.search_filter),
+                            action = ::showFilter
+                        )
+                        RoundAction(R.drawable.ic_ui_tune, getString(R.string.menu_setting), ::showSettingDialog)
+                    }
+                }
+            },
+            bottomBar = { ChartBottomBar() }
+        ) { padding ->
+            LazyColumn(
+                modifier = Modifier.fillMaxSize().padding(padding),
+                state = listState,
+                contentPadding = PaddingValues(bottom = 16.dp)
             ) {
-                val filtered = filterModel?.isEmpty == false
-                RoundAction(
-                    icon = if (filtered) R.drawable.ic_ui_filter_active else R.drawable.ic_ui_filter,
-                    label = getString(R.string.search_filter),
-                    action = ::showFilter
-                )
-                RoundAction(R.drawable.ic_ui_tune, getString(R.string.menu_setting), ::showSettingDialog)
+                item(key = "header") {
+                    ChartHeaderCard(
+                        state = headerState,
+                        onTogglePiePercent = {
+                            piePercent = !piePercent
+                            bindHeader(currentDetails)
+                        },
+                        onToggleBalanceLine = { showIncome ->
+                            if (isBalanceType && showIncome != balanceLineSi) {
+                                balanceLineSi = showIncome
+                                lifecycleScope.launch {
+                                    db.appConfigDao().put(
+                                        AppConfigEntity(PREF_BALANCE_LINE_SI, showIncome.toString())
+                                    )
+                                }
+                                bindBalanceChart()
+                            }
+                        }
+                    )
+                }
+                val rowsEmpty = when {
+                    isBalanceType -> balanceRows.isEmpty()
+                    isEveryMonthType -> monthRows.isEmpty()
+                    else -> groupRows.isEmpty()
+                }
+                if (rowsEmpty) {
+                    item(key = "empty") {
+                        Text(
+                            stringResource(emptyTipRes()),
+                            Modifier.fillMaxSize().padding(vertical = 96.dp),
+                            color = colors.onSurfaceVariant,
+                            fontSize = 15.sp,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                } else when {
+                    isBalanceType -> items(balanceRows, key = { "b_${it.start}" }) { row ->
+                        ChartBalanceRowItem(row, ::money) { openBalanceDetail(row) }
+                    }
+                    isEveryMonthType -> items(monthRows, key = { "m_${it.start}" }) { row ->
+                        ChartMonthRowItem(
+                            row = row,
+                            format = ::money,
+                            highestAmount = monthRows.maxOfOrNull { it.amount } ?: 0.0,
+                            onClick = { showMonthAction(row) }
+                        )
+                    }
+                    else -> items(groupRows, key = { "g_${it.name}" }) { row ->
+                        val index = groupRows.indexOf(row)
+                        val percent = percentOf(row.amount)
+                        val palette = ChartStyles.pieColors(this@ChartListActivity,
+                            (detailType != DetailEntity.TYPE_INCOME) == settings.amountColorRed)
+                        val tint = Color(palette[minOf(index, palette.lastIndex)])
+                        ChartGroupRow(
+                            row = row,
+                            dimension = ringDimension,
+                            detailType = detailType,
+                            icons = icons,
+                            percent = percent,
+                            tint = tint,
+                            hideCount = ringDimension == ChartDimension.TAG,
+                            hidden = settings.hideAmount,
+                            onClick = { showGroupAction(row) }
+                        )
+                    }
+                }
             }
         }
+        ChartSettingSheet(
+            show = showSettingSheet,
+            tagVisible = !settings.flag(FLAG_HIDE_TAG_NONE),
+            shopVisible = !settings.flag(FLAG_HIDE_SHOP_NONE),
+            pieCountText = settingPieCount,
+            onTagChange = { settings.setFlag(FLAG_HIDE_TAG_NONE, !it) },
+            onShopChange = { settings.setFlag(FLAG_HIDE_SHOP_NONE, !it) },
+            onPickPieCount = {
+                val counts = (ChartPrefs.MIN_PIE_ITEM_COUNT..ChartPrefs.MAX_PIE_ITEM_COUNT)
+                    .map { it.toString() }
+                val index = counts.indexOf(ChartPrefs.pieItemCount(this).toString()).coerceAtLeast(0)
+                chooseOne(getString(R.string.setting_chart_count2), counts, index) { which ->
+                    ChartPrefs.setPieItemCount(this, counts[which].toInt())
+                    settingPieCount = counts[which]
+                    bindHeader(currentDetails)
+                }
+            },
+            onDismiss = { showSettingSheet = false }
+        )
+        actionSheet?.let { sheet ->
+            ChartActionSheet(
+                title = sheet.title,
+                actions = sheet.actions,
+                onPick = { index ->
+                    actionSheet = null
+                    sheet.onPick(index)
+                },
+                onDismiss = { actionSheet = null }
+            )
+        }
     }
+
+    // ============ 工具栏 / 筛选 ============
 
     private fun showFilter() {
         val type = when (detailType) {
@@ -225,12 +340,8 @@ class ChartListActivity : BaseActivity() {
         SearchFilterActivity.startForResult(this, filterModel, REQUEST_FILTER, SearchFilterActivity.FROM_CHART, type)
     }
 
-    // ============ 报表类型选择 =============
-
     /** 原版 ChartListActivity.showTypePicker：左上角标题弹出的类型选择器。 */
     private fun showTypePicker() {
-        // 原版 ChartListViewModel.getChartPickerDialogType：按入口 from 决定能切哪些类型
-        // （4=收支差下钻→结余栏已无；2=逐月支出→仅支出；3=逐月收入→仅收入；其余含 5 均显示全部）
         val pickerType = when (from) {
             4 -> 3
             2 -> 1
@@ -244,19 +355,17 @@ class ChartListActivity : BaseActivity() {
 
     /**
      * 切换报表类型（原版 o0.a case7）：点到当前类型只回到顶部；换类型时原地更新标题、
-     * 收支方向与环图维度后重新聚合，不重开页面。下钻条件保留下钻时的那层过滤（原版存在
-     * 筛选模型里，切类型不会清掉）。
+     * 收支方向与环图维度后重新聚合，不重开页面。
      */
     private fun applyChartType(type: ChartType) {
         if (type == chartType) {
-            binding.rvList.smoothScrollToPosition(0)
+            lifecycleScope.launch { listState.scrollToItem(0) }
             return
         }
         chartType = type
         detailType = type.detailType
         ringDimension = type.dimensionFor(this)
         titleText = type.titleOf(this)
-        binding.emptyView.setText(emptyTipRes())
         load()
     }
 
@@ -270,33 +379,11 @@ class ChartListActivity : BaseActivity() {
     }
 
     private fun showSettingDialog() {
-        val dialogBinding = ChartListSettingDialogBinding.inflate(layoutInflater)
-        dialogBinding.layoutTag.setCheckedWithoutAnim(!settings.flag(FLAG_HIDE_TAG_NONE))
-        dialogBinding.layoutTag.setOnCheckedChangeListener { _, checked ->
-            settings.setFlag(FLAG_HIDE_TAG_NONE, !checked)
-        }
-        dialogBinding.layoutShop.setCheckedWithoutAnim(!settings.flag(FLAG_HIDE_SHOP_NONE))
-        dialogBinding.layoutShop.setOnCheckedChangeListener { _, checked ->
-            settings.setFlag(FLAG_HIDE_SHOP_NONE, !checked)
-        }
-        dialogBinding.layoutCount2.setText(ChartPrefs.pieItemCount(this).toString())
-        val counts = (ChartPrefs.MIN_PIE_ITEM_COUNT..ChartPrefs.MAX_PIE_ITEM_COUNT)
-            .map { it.toString() }
-            .toTypedArray()
-        dialogBinding.layoutCount2.setOnClickListener {
-            val index = counts.indexOf(ChartPrefs.pieItemCount(this).toString()).coerceAtLeast(0)
-            chooseOne(getString(R.string.setting_chart_count2), counts.toList(), index) { which ->
-                ChartPrefs.setPieItemCount(this, counts[which].toInt())
-                dialogBinding.layoutCount2.setText(counts[which])
-                bindHeader(currentDetails)
-            }
-        }
-        BottomSheetDialog(this).apply {
-            setContentView(dialogBinding.root)
-        }.show()
+        settingPieCount = ChartPrefs.pieItemCount(this).toString()
+        showSettingSheet = true
     }
 
-    // ============ 时间区间 =============
+    // ============ 时间区间 ============
 
     private fun updateDateLabel() {
         dateLabel = if (day > 0L) DateUtils.dayHeader(day) else currentPeriod().pickerTitle()
@@ -353,7 +440,6 @@ class ChartListActivity : BaseActivity() {
             day = cal.timeInMillis
         } else {
             val period = currentPeriod()
-            // 原版 updateDate：自定义区间按区间长度整体平移；只有「截止 X」（start=0）时才隐藏箭头
             if (period.isCustom && period.start <= 0L) return
             applyPeriod(period.shift(offset, settings.monthStartDay))
         }
@@ -361,10 +447,7 @@ class ChartListActivity : BaseActivity() {
         load()
     }
 
-    /**
-     * 原版 ChartListActivity：点时间栏 → widget/datepicker/DetailDatePickerDialog，
-     * 支持月账单 / 年账单 / 自定义区间（vm.getDateType()、getStartDate()、getEndDate()）。
-     */
+    /** 原版 ChartListActivity：点时间栏 → widget/datepicker/DetailDatePickerDialog。 */
     private fun showDatePicker() {
         val period = currentPeriod()
         val pickedEnd = if (period.end > period.start) period.end - 1 else period.end
@@ -390,44 +473,10 @@ class ChartListActivity : BaseActivity() {
 
     private fun showDayPicker() {
         pickLedgerDate(day) {
-            day = dev.shoreninth.rine.core.util.DateUtils.dayStart(it)
+            day = DateUtils.dayStart(it)
             updateDateLabel()
             load()
         }
-    }
-
-    // ============ 列表 =============
-
-    private fun setupList() {
-        chartListAdapter = ChartListAdapter(
-            percentOf = { amount -> if (pieTotal <= 0.0) 0.0 else amount / pieTotal * 100.0 },
-            onClick = { group -> showGroupAction(group) }
-        )
-        // 必须显式给 RecyclerView 的布局参数：不带 parent 的 inflate 会让表头拿到
-        // WRAP_CONTENT，整张卡片被压成左侧一小条、饼图挤作一团（报表详情页显示错误）。
-        // 注意：不能把 rvList 当 inflate 的 parent（RecyclerView 未设 LayoutManager 会抛
-        // InflateException: RecyclerView has no LayoutManager），这里 inflate 后再手动给参数。
-        headerBinding = ChartListHeaderBinding.inflate(layoutInflater, null, false)
-        headerBinding.root.layoutParams = androidx.recyclerview.widget.RecyclerView.LayoutParams(
-            androidx.recyclerview.widget.RecyclerView.LayoutParams.MATCH_PARENT,
-            androidx.recyclerview.widget.RecyclerView.LayoutParams.WRAP_CONTENT
-        )
-        setupHeader()
-        binding.rvList.layoutManager = LinearLayoutManager(this)
-        // 原版 o1.a.f(context, 2dp)：条目上下各留 2dp（统一补齐）
-        binding.rvList.addItemDecoration(
-            dev.shoreninth.rine.core.util.ListSpacing(dev.shoreninth.rine.core.util.UiUtils.dp(this, 2f))
-        )
-        balanceAdapter = ChartBalanceAdapter(
-            format = { money(it) },
-            onItemClick = { openBalanceDetail(it) }
-        )
-        monthAdapter = ChartMonthAdapter(
-            format = { money(it) },
-            onItemClick = { showMonthAction(it) }
-        )
-        bindListAdapter()
-        binding.emptyView.setText(emptyTipRes())
     }
 
     /** 空态文案按当前分组维度区分（原版 ChartListViewModel 用 chart_detail_empty_tip_*）。 */
@@ -437,67 +486,6 @@ class ChartListActivity : BaseActivity() {
         ChartDimension.TAG -> R.string.chart_detail_empty_tip_tag
         ChartDimension.SHOP -> R.string.chart_detail_empty_tip_shop
         else -> R.string.chart_detail_empty_tip
-    }
-
-    /**
-     * 挂列表适配器：普通报表是按天分组的明细，收支差是按日/月/年归桶的余额行，
-     * 逐月支出/收入是按账单月归桶的月份行（原版 ChartListAdapter 的 itemViewType 0/1/4）。
-     */
-    private fun bindListAdapter() {
-        val mode = when {
-            isBalanceType -> MODE_BALANCE
-            isEveryMonthType -> MODE_MONTH
-            else -> MODE_NORMAL
-        }
-        if (boundListMode == mode) return
-        val content: RecyclerView.Adapter<*> = when (mode) {
-            MODE_BALANCE -> balanceAdapter ?: return
-            MODE_MONTH -> monthAdapter ?: return
-            else -> chartListAdapter
-        }
-        boundListMode = mode
-        binding.rvList.adapter = ConcatAdapter(ChartHeaderAdapter(headerBinding), content)
-        // 只有表头（header 占 1 项）也算空列表；换适配器后要重新挂空态观察者
-        binding.rvList.setEmptyView(binding.emptyLayout, 1)
-    }
-
-    private fun setupHeader() {
-        headerBinding.layoutBalance.visibility = View.GONE
-        headerBinding.layoutBalanceDay.visibility = View.GONE
-        headerBinding.balanceLineToggle.visibility = View.GONE
-        headerBinding.balanceChart.visibility = View.GONE
-        headerBinding.layoutNormal.visibility = View.VISIBLE
-
-        // 原版 ChartListActivity:353 balanceLineToggle：勾选状态存在 AppConfig 的 balance_line_si
-        headerBinding.balanceLineToggle.addOnButtonCheckedListener { _, checkedId, isChecked ->
-            if (!isChecked || !isBalanceType) return@addOnButtonCheckedListener
-            val showSpeedingIncome = checkedId == R.id.btn_speeding_income
-            if (showSpeedingIncome == balanceLineSi) return@addOnButtonCheckedListener
-            balanceLineSi = showSpeedingIncome
-            lifecycleScope.launch {
-                db.appConfigDao().put(
-                    AppConfigEntity(PREF_BALANCE_LINE_SI, showSpeedingIncome.toString())
-                )
-            }
-            bindBalanceChart()
-        }
-
-        ChartStyles.setupInteractivePieChart(this, headerBinding.pieChart)
-        // 原版 h3.j.j：本页环图只支持单指拖动旋转，setHighlightPerTapEnabled(false) 且不挂选中监听，
-        // 扇区不可点击（下钻只走列表行 ChartActionDialog）。
-        headerBinding.pieChart.setHighlightPerTapEnabled(false)
-        headerBinding.pieChart.apply {
-            holeRadius = 71f
-            transparentCircleRadius = 71f
-            setExtraOffsets(0f, 0f, 0f, 0f)
-        }
-        headerBinding.pieToggle.text = getString(R.string.chart_percent)
-        headerBinding.pieToggle.setOnClickListener {
-            piePercent = !piePercent
-            headerBinding.pieToggle.text =
-                getString(if (piePercent) R.string.chart_percent else R.string.chart_not_percent)
-            bindHeader(currentDetails)
-        }
     }
 
     /** 钻取到明细列表（原版 ChartDetailListActivity）。 */
@@ -541,14 +529,12 @@ class ChartListActivity : BaseActivity() {
             bindChartListIcons()
 
             balanceLineSi = db.appConfigDao().get(PREF_BALANCE_LINE_SI)?.toBoolean() ?: false
-            applyBalanceToggle()
-            bindListAdapter()
             when {
                 isBalanceType -> loadBalance()
                 isEveryMonthType -> loadEveryMonth()
                 else -> loadNormal()
             }
-            binding.rvList.scrollToPosition(0)
+            listState.scrollToItem(0)
         }
     }
 
@@ -591,10 +577,7 @@ class ChartListActivity : BaseActivity() {
 
     // ============ 收支差视图（原版 ChartListViewModel.updateBalanceDataBy*） =============
 
-    /**
-     * 收支差：把明细按日/月/年归桶（空桶补齐），画结余折线并显示收入/支出/结余三栏，
-     * 列表改成「日期 | 收入 | 支出 | 结余」的余额行（原版 ChartListActivity.updateListView）。
-     */
+    /** 收支差：把明细按日/月/年归桶（空桶补齐），画结余折线并显示收入/支出/结余三栏。 */
     private suspend fun loadBalance() {
         val (start, end) = balanceRange()
         val rows = queryRows(start, end)
@@ -606,20 +589,13 @@ class ChartListActivity : BaseActivity() {
         })
         currentDetails = details
         balanceRows = buildBalanceRows(details, start, end)
-        balanceAdapter?.submit(balanceRows)
         bindBalanceHeader(details)
         bindBalanceChart()
     }
 
     // ============ 逐月视图（原版 ChartListViewModel.updateDataByMonth） =============
 
-    /**
-     * 逐月支出/收入：把明细按「账单月」归桶（空月补齐），画一条收支折线，
-     * 列表每行是一个月（月份 + 金额 + N 笔 + 环比），对齐原版 updateDataByMonth。
-     *
-     * 查询范围对齐原版 setting/recycle/j.java：月账单取结束月往前 5 个月（6 个桶），
-     * 年账单 / 自定义区间用本页起止。
-     */
+    /** 逐月支出/收入：把明细按「账单月」归桶（空月补齐），画一条收支折线。 */
     private suspend fun loadEveryMonth() {
         val (start, end) = everyMonthRange()
         val rows = queryRows(start, end)
@@ -631,15 +607,11 @@ class ChartListActivity : BaseActivity() {
         })
         currentDetails = details
         monthRows = buildMonthRows(details, start, end)
-        monthAdapter?.submit(monthRows)
         bindEveryMonthHeader(details)
         bindLineChart(monthRows)
     }
 
-    /**
-     * 逐月的查询范围（原版 setting/recycle/j.java:497-528）：
-     * 月账单固定「结束月往前 5 个月」的 6 个桶；年账单 / 自定义区间用本页起止。
-     */
+    /** 逐月的查询范围（原版 setting/recycle/j.java:497-528）。 */
     private fun everyMonthRange(): Pair<Long, Long> {
         val period = periodRange()
         val base = if (dateType == ChartPeriod.TYPE_MONTH && day <= 0L) {
@@ -652,10 +624,7 @@ class ChartListActivity : BaseActivity() {
         return filterModel?.dateRange(base.first, base.second) ?: base
     }
 
-    /**
-     * 按账单月归桶（原版 updateDataByMonth）：从最新月往回逐月补齐空桶，
-     * 每桶算金额与笔数，再算同比上月的变化幅度（原版 a.f6821l 的 ↑/↓ 百分比）。
-     */
+    /** 按账单月归桶（原版 updateDataByMonth）：从最新月往回逐月补齐空桶，并算环比。 */
     private fun buildMonthRows(details: List<DetailEntity>, start: Long, end: Long): List<ChartMonthRow> {
         if (details.isEmpty()) return emptyList()
         val unit = Calendar.MONTH
@@ -676,8 +645,7 @@ class ChartListActivity : BaseActivity() {
             sums[key] = (sums[key] ?: 0.0) + countedAmount(detail)
             counts[key] = (counts[key] ?: 0) + 1
         }
-        // 列表最新在前；环比在「当前月 vs 更早一个月」之间算（原版同样倒序遍历）
-        val rows = keys.mapIndexed { index, key ->
+        return keys.mapIndexed { index, key ->
             val cur = DetailFormat.round(sums[key] ?: 0.0)
             val prev = if (index + 1 < keys.size) DetailFormat.round(sums[keys[index + 1]] ?: 0.0) else null
             val monthCal = Calendar.getInstance()
@@ -696,13 +664,9 @@ class ChartListActivity : BaseActivity() {
                 monthLabel = (monthCal.get(Calendar.MONTH) + 1).toString()
             )
         }
-        return rows
     }
 
-    /**
-     * 环比文案（原版 ChartListViewModel.updateDataByMonth 的 f6821l）：
-     * 差额为 0 → 空串；涨用「↑」、跌用「↓」，上月为 0 时只显示箭头不带百分比。
-     */
+    /** 环比文案（原版 ChartListViewModel.updateDataByMonth 的 f6821l）。 */
     private fun ringText(current: Double, previous: Double?): String {
         if (previous == null) return ""
         val diff = DetailFormat.round(current - previous)
@@ -715,16 +679,7 @@ class ChartListActivity : BaseActivity() {
     /** 逐月表头：主金额 + 「N个月平均 支出/收入 X」（原版 getEveryMonthTypeSubtitle）。 */
     private fun bindEveryMonthHeader(details: List<DetailEntity>) {
         val sum = details.sumOf { countedAmount(it) }
-        headerBinding.layoutBalance.visibility = View.GONE
-        headerBinding.layoutBalanceDay.visibility = View.GONE
-        headerBinding.balanceLineToggle.visibility = View.GONE
-        headerBinding.layoutNormal.visibility = View.VISIBLE
-        headerBinding.pieLayout.visibility = View.GONE
-        headerBinding.tvText.text = money(sum)
-        headerBinding.tvText.setTextColor(
-            DetailFormat.amountColor(this, detailType, DetailEntity.BX_NONE, false)
-        )
-        headerBinding.tvDate.text = if (monthRows.isEmpty()) {
+        val subtitle = if (monthRows.isEmpty()) {
             ""
         } else {
             val months = monthRows.size
@@ -734,6 +689,14 @@ class ChartListActivity : BaseActivity() {
             months.toString() + getString(R.string.chart_month_avg_prefix) + direction + " " +
                 money(sum / months)
         }
+        headerState = ChartHeaderState(
+            centerAmount = money(sum),
+            centerAmountColor = DetailFormat.amountColor(this, detailType, DetailEntity.BX_NONE, false),
+            centerSubtitle = subtitle,
+            pie = null,
+            trend = headerState.trend,
+            hidden = settings.hideAmount
+        )
     }
 
     /** 逐月折线：一条线（支出或收入），X 轴是「M月」。 */
@@ -750,15 +713,10 @@ class ChartListActivity : BaseActivity() {
     }
 
     private fun bindTrend(labels: List<String>, series: List<TrendSeries>) {
-        val chart = headerBinding.balanceChart
-        chart.visibility = if (labels.isEmpty()) View.GONE else View.VISIBLE
-        chart.ledgerContent { DetailTrend(labels, series, settings.hideAmount) }
+        headerState = headerState.copy(trend = if (labels.isEmpty()) null else ChartTrendState(labels, series))
     }
 
-    /**
-     * 点某个月（原版 ChartListActivity.clickItem + ChartActionDialog）：
-     * 折线类报表先弹「查看支出/收入统计 / 查看明细」，统计项再按该月范围打开小类报表。
-     */
+    /** 点某个月（原版 ChartListActivity.clickItem + ChartActionDialog）。 */
     private fun showMonthAction(row: ChartMonthRow) {
         // 原版 clickItem：from==5（明细统计卡 / 逐月统计入口）点月行直接进明细，不弹 ChartActionDialog。
         if (from == FROM_DETAIL_CHART) {
@@ -770,7 +728,6 @@ class ChartListActivity : BaseActivity() {
             title = row.title,
             type = if (income) ACTION_TYPE_INCOME else ACTION_TYPE_SPEEDING,
             onStats = {
-                // 原版 j7.d.d()：按该月范围打开「小类支出/小类收入」报表（from=2 支出 / 3 收入）
                 start(
                     context = this,
                     title = getString(ChartDimension.ITEM_TYPE.titleRes(detailType)),
@@ -781,7 +738,6 @@ class ChartListActivity : BaseActivity() {
                     dateType = ChartPeriod.TYPE_CUSTOM,
                     rangeStart = row.start,
                     rangeEnd = row.end,
-                    // 合并统计（全部账本）下钻时必须带上同一批账本，否则金额会退回单账本口径。
                     bookIds = bookIds,
                     from = if (income) 3 else 2
                 )
@@ -905,35 +861,33 @@ class ChartListActivity : BaseActivity() {
         }
     }
 
-    private fun applyBalanceToggle() {
-        val id = if (balanceLineSi) R.id.btn_speeding_income else R.id.btn_balance
-        if (headerBinding.balanceLineToggle.checkedButtonId != id) {
-            headerBinding.balanceLineToggle.check(id)
-        }
-    }
-
     /** 顶部三栏：收入 / 支出 / 结余 + 日均（原版 ChartListActivity.updateListView 的 balance 分支）。 */
     private fun bindBalanceHeader(details: List<DetailEntity>) {
         val income = details.filter { it.detailType == DetailEntity.TYPE_INCOME }.sumOf { countedAmount(it) }
         val expense = details.filter { it.detailType == DetailEntity.TYPE_SPEEDING }.sumOf { countedAmount(it) }
-        headerBinding.layoutBalance.visibility = View.VISIBLE
-        headerBinding.layoutBalanceDay.visibility = View.VISIBLE
-        headerBinding.balanceLineToggle.visibility = View.VISIBLE
-        headerBinding.layoutNormal.visibility = View.GONE
-        headerBinding.pieLayout.visibility = View.GONE
-
-        headerBinding.tvLeftValue.text = money(income)
-        headerBinding.tvCenterValue.text = money(expense)
-        headerBinding.tvRightValue.text = money(income - expense)
-        headerBinding.tvLeftValue2.text = avgText(income)
-        headerBinding.tvCenterValue2.text = avgText(expense)
-        headerBinding.tvRightValue2.text = avgText(income - expense)
-        headerBinding.tvDateTitle.setText(
-            when (chartType) {
-                ChartType.BALANCE_DAY -> R.string.auto_widget_time
-                ChartType.BALANCE_YEAR -> R.string.auto_widget_year
-                else -> R.string.auto_widget_month
-            }
+        val dateTitleRes = when (chartType) {
+            ChartType.BALANCE_DAY -> R.string.auto_widget_time
+            ChartType.BALANCE_YEAR -> R.string.auto_widget_year
+            else -> R.string.auto_widget_month
+        }
+        headerState = ChartHeaderState(
+            balanceColumns = ChartBalanceColumns(
+                income = money(income),
+                expense = money(expense),
+                balance = money(income - expense),
+                avgIncome = avgText(income),
+                avgExpense = avgText(expense),
+                avgBalance = avgText(income - expense)
+            ),
+            columnTitles = listOf(
+                getString(dateTitleRes),
+                getString(R.string.income),
+                getString(R.string.speeding),
+                getString(R.string.balance)
+            ),
+            showBalanceLineToggle = true,
+            balanceLineSi = balanceLineSi,
+            hidden = settings.hideAmount
         )
     }
 
@@ -957,6 +911,7 @@ class ChartListActivity : BaseActivity() {
             listOf(TrendSeries(getString(R.string.balance), ordered.map { it.balance }, Color(getColor(R.color.line_chart_blue))))
         }
         bindTrend(ordered.map { lineLabel(bucketStart(it.start, bucketUnit())) }, series)
+        headerState = headerState.copy(balanceLineSi = balanceLineSi)
     }
 
     private fun lineLabel(time: Long): String {
@@ -970,10 +925,7 @@ class ChartListActivity : BaseActivity() {
         }
     }
 
-    /**
-     * 点余额行（原版 ChartListActivity.clickItem 的 balance 分支 / ChartActionDialog type=3）：
-     * 先弹「查看支出统计 / 查看收入统计 / 查看明细」，而不是直接进明细流水。
-     */
+    /** 点余额行（原版 ChartListActivity.clickItem 的 balance 分支 / ChartActionDialog type=3）。 */
     private fun openBalanceDetail(row: ChartBalanceRow) {
         // 原版 clickItem：from==5 点余额行直接进明细，不弹 ChartActionDialog。
         if (from == FROM_DETAIL_CHART) {
@@ -1031,12 +983,7 @@ class ChartListActivity : BaseActivity() {
     }
 
     /**
-     * 报表统计的通用过滤口径（复刻原版 ChartListViewModel.query/filter + DetailQueryModel A/B）：
-     * - 预记账（isPre）不统计；
-     * - 报销状态 bx：未设筛选时只统计非报销（bx=0），设了按筛选值；
-     * - 不计入收支：预算报表（from=1）保留，其余入口排除；
-     * - 不计入预算（isReimbursement）：预算报表（from=1，原版 A=true）排除；
-     * - 预算报表额外的分类/账户/角色/标签/商家范围（原版 filterModel 预算字段）。
+     * 报表统计的通用过滤口径（复刻原版 ChartListViewModel.query/filter + DetailQueryModel A/B）。
      */
     private fun matchFilter(detail: DetailEntity): Boolean {
         if (detail.isPre) return false
@@ -1052,41 +999,30 @@ class ChartListActivity : BaseActivity() {
         return conditions.all { (dimension, name) -> aggregator.matches(detail, dimension, name) }
     }
 
-    /**
-     * 普通报表列表：按当前维度聚合成排行行（原版 ChartListAdapter 的 itemViewType 0/3），
-     * 不再是按天分组的明细流水 —— 原版这个页面就是「分组金额 + 占比 + 进度条」的统计页，
-     * 点行才下钻到明细（ChartDetailListActivity）。
-     */
+    private fun percentOf(amount: Double): Double =
+        if (pieTotal <= 0.0) 0.0 else amount / pieTotal * 100.0
+
+    /** 普通报表列表：按当前维度聚合成排行行（原版 ChartListAdapter 的 itemViewType 0/3）。 */
     private fun render(details: List<DetailEntity>) {
         bindHeader(details)
         val type = if (detailType == ChartFragment.TYPE_ALL) null else detailType
-        val groups = aggregator.groups(details, type, ringDimension)
-        chartListAdapter.submit(
-            rows = groups,
-            detailType = detailType,
-            dimension = ringDimension,
-            // 原版 isTagType 时 itemViewType=3：右列改显示「N笔」并隐藏 tvCount
-            hideCount = ringDimension == ChartDimension.TAG,
-            pieItemMaxCount = (ChartPrefs.pieItemCount(this) - 1).coerceAtLeast(1)
-        )
-        binding.rvList.scrollToPosition(0)
+        groupRows = aggregator.groups(details, type, ringDimension)
     }
 
     /** 聚合行的图标映射：按维度从各实体表取（原版 ChartListAdapter.loadIcon）。 */
     private suspend fun bindChartListIcons() {
-        chartListAdapter.subCategories = db.subCategoryDao().all().associateBy { it.id }
-        chartListAdapter.categories = db.categoryDao().all().associateBy { it.id }
-        chartListAdapter.accounts = db.accountDao().all().associateBy { it.id }
-        chartListAdapter.members = db.memberDao().all().associateBy { it.id }
-        chartListAdapter.shops = db.shopDao().all().associateBy { it.id }
-        chartListAdapter.tags = db.tagDao().all().associateBy { it.id }
+        icons = ChartIconMaps(
+            subCategories = db.subCategoryDao().all().associateBy { it.id },
+            categories = db.categoryDao().all().associateBy { it.id },
+            accounts = db.accountDao().all().associateBy { it.id },
+            members = db.memberDao().all().associateBy { it.id },
+            shops = db.shopDao().all().associateBy { it.id },
+            tags = db.tagDao().all().associateBy { it.id }
+        )
     }
 
     /**
-     * 原版 ChartListActivity.clickItem（ChartListActivity.java:86-94）：
-     * - 大类支出/大类收入（isBigType）→ ChartActionDialog(type=0)「查看小类统计 / 查看明细」；
-     * - 其余类型若为非折线图，或入口 from==5（明细页统计卡 / ChartDetailListActivity「逐月统计」）→ 直接进明细；
-     * - 折线类型（收支差 / 逐月）且 from!=5 → ChartActionDialog(type=1/2/3)「查看支出/收入统计 / 查看明细」。
+     * 原版 ChartListActivity.clickItem（ChartListActivity.java:86-94）。
      */
     private fun showGroupAction(group: ChartGroup) {
         val next = conditions + (ringDimension to group.name)
@@ -1132,56 +1068,41 @@ class ChartListActivity : BaseActivity() {
         }
     }
 
-    /**
-     * 原版 chart/ChartActionDialog（chart_action_dialog.xml 底部弹窗）：
-     * - type 0：大类点行，「查看小类统计 / 查看明细 / 取消」；
-     * - type 1/2：逐月支出/收入点月行，「查看支出/收入统计 / 查看明细 / 取消」；
-     * - type 3：收支差点行，「查看支出统计 / 查看收入统计 / 查看明细 / 取消」。
-     * onStats 参数：1 = 支出（或主方向），2 = 收入。
-     */
+    /** 原版 chart/ChartActionDialog（chart_action_dialog.xml 底部弹窗），改 Compose ModalBottomSheet。 */
     private fun showChartActionDialog(
         title: String,
         type: Int,
         onStats: ((Int) -> Unit)?,
         onDetail: () -> Unit
     ) {
-        val dialogBinding = ChartActionDialogBinding.inflate(layoutInflater)
-        dialogBinding.tvTitle.text = title
-        val dialog = BottomSheetDialog(this).apply { setContentView(dialogBinding.root) }
-        dialogBinding.tvCancel.setOnClickListener { dialog.dismiss() }
-        dialogBinding.tvActionDetail.setOnClickListener {
-            dialog.dismiss()
-            onDetail()
-        }
+        val actions: List<String>
+        val onPick: (Int) -> Unit
         if (type == ACTION_TYPE_BALANCE) {
-            dialogBinding.tvAction2.visibility = View.VISIBLE
-            dialogBinding.tvAction1.text =
-                getString(R.string.chart_action_1, getString(R.string.speeding))
-            dialogBinding.tvAction2.text =
-                getString(R.string.chart_action_1, getString(R.string.income))
-            dialogBinding.tvAction1.setOnClickListener {
-                dialog.dismiss()
-                onStats?.invoke(1)
-            }
-            dialogBinding.tvAction2.setOnClickListener {
-                dialog.dismiss()
-                onStats?.invoke(2)
+            actions = listOf(
+                getString(R.string.chart_action_1, getString(R.string.speeding)),
+                getString(R.string.chart_action_1, getString(R.string.income)),
+                getString(R.string.chart_action_2)
+            )
+            onPick = { which ->
+                when (which) {
+                    0 -> onStats?.invoke(1)
+                    1 -> onStats?.invoke(2)
+                    else -> onDetail()
+                }
             }
         } else {
-            dialogBinding.tvAction2.visibility = View.GONE
-            dialogBinding.tvAction1.text = when (type) {
-                ACTION_TYPE_SPEEDING ->
-                    getString(R.string.chart_action_1, getString(R.string.speeding))
-                ACTION_TYPE_INCOME ->
-                    getString(R.string.chart_action_1, getString(R.string.income))
+            val statsLabel = when (type) {
+                ACTION_TYPE_SPEEDING -> getString(R.string.chart_action_1, getString(R.string.speeding))
+                ACTION_TYPE_INCOME -> getString(R.string.chart_action_1, getString(R.string.income))
                 else -> getString(R.string.chart_action_1, "小类")
             }
-            dialogBinding.tvAction1.setOnClickListener {
-                dialog.dismiss()
-                onStats?.invoke(if (type == ACTION_TYPE_INCOME) 2 else 1)
+            actions = listOf(statsLabel, getString(R.string.chart_action_2))
+            onPick = { which ->
+                if (which == 0) onStats?.invoke(if (type == ACTION_TYPE_INCOME) 2 else 1)
+                else onDetail()
             }
         }
-        dialog.show()
+        actionSheet = ChartActionState(title, actions, onPick)
     }
 
     /** 原版 ChartActionDialog 的「查看支出/收入统计」：按小类打开同一时间区间。 */
@@ -1216,29 +1137,19 @@ class ChartListActivity : BaseActivity() {
             DetailEntity.TYPE_SPEEDING -> expense
             else -> income - expense
         }
-        // 从收支差切回普通报表时把三栏/折线收起来（原版非 balance 分支的 visibility）
-        headerBinding.layoutBalance.visibility = View.GONE
-        headerBinding.layoutBalanceDay.visibility = View.GONE
-        headerBinding.balanceLineToggle.visibility = View.GONE
-        headerBinding.balanceChart.visibility = View.GONE
-        headerBinding.layoutNormal.visibility = View.VISIBLE
-        headerBinding.pieLayout.visibility = View.VISIBLE
-        headerBinding.tvText.text = money(amount)
-        headerBinding.tvText.setTextColor(
-            DetailFormat.amountColor(this, detailType, DetailEntity.BX_NONE, false)
+        val pie = buildPieState(details)
+        headerState = ChartHeaderState(
+            centerAmount = money(amount),
+            centerAmountColor = DetailFormat.amountColor(this, detailType, DetailEntity.BX_NONE, false),
+            centerSubtitle = buildSubtitle(),
+            pie = pie,
+            trend = null,
+            hidden = settings.hideAmount
         )
-        headerBinding.tvDate.text = buildSubtitle()
-        bindHeaderPie(details)
     }
 
-    /**
-     * 副标题对齐原版 ChartListViewModel.getNormalTypeSubtitle：
-     *  - 逐月：起止「2026年05月-2026年11月」；
-     *  - 其它：`chart_income_sum / chart_speeding_sum`（"%s收入/支出"）套本页 period 标题。
-     * 笔数不进副标题（原版只在列表行的 tvCount 里显示）。
-     */
+    /** 副标题对齐原版 ChartListViewModel.getNormalTypeSubtitle。 */
     private fun buildSubtitle(): String {
-        // 原版 getNormalTypeSubtitle：年账单（mYearDate）走 "xxx支出/收入" 分支。
         if (isEveryMonthType && dateType != ChartPeriod.TYPE_YEAR) {
             val range = everyMonthRange()
             val first = Calendar.getInstance().apply { timeInMillis = range.first }
@@ -1256,43 +1167,17 @@ class ChartListActivity : BaseActivity() {
         return getString(res, periodTitle())
     }
 
-    private fun bindHeaderPie(details: List<DetailEntity>) {
+    private fun buildPieState(details: List<DetailEntity>): ChartPieState? {
         val type = if (detailType == ChartFragment.TYPE_ALL) null else detailType
-        // 聚合维度跟随进入本页时报表首页选中的 tab（原版 ChartListViewModel.getType()）
         val slices = aggregator.slices(details, type, ringDimension)
         pieTotal = slices.sumOf { it.amount }
-        // 原版 setting/recycle/j.java:430：设置值 N 传入聚合时取 N-1，第 N 片起合并成「其他」，
-        // 这样环上一共正好渲染 N 片（我方此前直接传 N，会多出一片）。
+        // 原版 setting/recycle/j.java:430：设置值 N 传入聚合时取 N-1，第 N 片起合并成「其他」
         val maxSlices = (ChartPrefs.pieItemCount(this) - 1).coerceAtLeast(1)
         val top = ChartAggregator.topSlices(slices, maxSlices, getString(R.string.other))
-        if (top.isEmpty()) {
-            headerBinding.pieLayout.visibility = View.GONE
-            headerBinding.pieChart.clear()
-            return
-        }
-        headerBinding.pieLayout.visibility = View.VISIBLE
-        // 中心区域留给「占比/金额」切换按钮，这里不再画中心文字（否则两者重叠成一团）
-        headerBinding.pieChart.setCenterText("")
-
+        if (top.isEmpty()) return null
         val expense = detailType != DetailEntity.TYPE_INCOME
         val palette = ChartStyles.pieColors(this, expense == settings.amountColorRed)
-        val entries = top.map { PieEntry(it.amount.toFloat(), it.name) }
-        val dataSet = PieDataSet(entries, null).apply {
-            setDrawValues(false)
-            setColors(*palette)
-            sliceSpace = if (entries.size > 1) 2.5f else 0f
-            selectionShift = 0f
-            setAutomaticallyDisableSliceSpacing(true)
-        }
-        headerBinding.pieChart.data = PieData(dataSet)
-        headerBinding.pieChart.invalidate()
-        val legend = top.map { slice ->
-            val label = if (piePercent) {
-                String.format(Locale.getDefault(), "%.2f%%", slice.amount / pieTotal * 100.0)
-            } else money(slice.amount)
-            slice.name to label
-        }
-        headerBinding.pieLegend.ledgerContent { DetailLegend(legend, palette) }
+        return ChartPieState(top, palette, pieTotal, piePercent)
     }
 
     private fun money(amount: Double): String =
@@ -1340,11 +1225,6 @@ class ChartListActivity : BaseActivity() {
         private const val ACTION_TYPE_BALANCE = 3
 
         private const val DAY_MILLIS = 24L * 60 * 60 * 1000
-
-        /** 列表当前挂的适配器：0 普通 / 1 收支差 / 2 逐月（原版 ChartListAdapter.itemViewType）。 */
-        private const val MODE_NORMAL = 0
-        private const val MODE_BALANCE = 1
-        private const val MODE_MONTH = 2
 
         private const val REQUEST_FILTER = 0
 
@@ -1407,23 +1287,8 @@ class ChartListActivity : BaseActivity() {
             try {
                 context.startActivity(intent)
             } catch (e: android.content.ActivityNotFoundException) {
-                // AndroidManifest 尚未注册本页时不要让报表页崩掉
                 Toast.makeText(context, "图表明细页未注册", Toast.LENGTH_SHORT).show()
             }
         }
     }
-}
-
-/** 列表页顶部汇总卡（chart_list_header）作为 RecyclerView 的第一项。 */
-private class ChartHeaderAdapter(
-    private val headerBinding: ChartListHeaderBinding
-) : RecyclerView.Adapter<ChartHeaderAdapter.Holder>() {
-
-    class Holder(val binding: ChartListHeaderBinding) : RecyclerView.ViewHolder(binding.root)
-
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder = Holder(headerBinding)
-
-    override fun onBindViewHolder(holder: Holder, position: Int) = Unit
-
-    override fun getItemCount(): Int = 1
 }

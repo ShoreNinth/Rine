@@ -198,14 +198,15 @@ fun BalanceCard(
                 overlay.copy(if (light) .03f else .35f)))))
         }
         Column(Modifier.padding(start = 11.dp, end = 11.dp, top = 2.dp, bottom = 10.dp)) {
+            val primary = amounts.getOrElse(0) { "" to "" }
             Row(Modifier.padding(start = 9.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(amounts[0].first, color = text.copy(.80f), fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                Text(primary.first, color = text.copy(.80f), fontSize = 14.sp, fontWeight = FontWeight.Medium)
                 Box(Modifier.size(38.dp).clip(CircleShape).clickable(onClick = onToggle), Alignment.Center) {
                     Icon(painterResource(if (hidden) R.drawable.ic_ui_eye_off else R.drawable.ic_ui_eye),
                         if (hidden) "显示金额" else "隐藏金额", Modifier.size(19.dp), tint = text.copy(.77f))
                 }
             }
-            val value = amounts[0].second
+            val value = primary.second
             Text(value, Modifier.padding(start = 8.dp, bottom = 9.dp), color = text,
                 fontSize = when { value.length > 14 -> 22.sp; value.length > 10 -> 27.sp; else -> 33.sp },
                 fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -220,7 +221,7 @@ fun BalanceCard(
                 .padding(vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
                 for (index in 1..2) {
                     if (index == 2) Spacer(Modifier.height(24.dp).width(1.dp).background(text.copy(.13f)))
-                    val amount = amounts[index]
+                    val amount = amounts.getOrElse(index) { "" to "" }
                     Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
                         Text(amount.first, color = text.copy(.75f), fontSize = 12.sp)
                         Text(amount.second, color = text, maxLines = 1,

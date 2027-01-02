@@ -24,6 +24,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -70,11 +71,14 @@ class AccountEditActivity : GlassPage() {
 
     private var isCreate = true
     private var account: AccountEntity = AccountEntity()
-    private var typeName: String = ""
+    private var typeName by mutableStateOf("")
 
     /** 金额输入值：非信用账户是余额，信用账户是欠款（正数）。 */
-    private var amountValue: Double = 0.0
-    private var limitValue: Double = 0.0
+    private var amountValue by mutableDoubleStateOf(0.0)
+    private var limitValue by mutableDoubleStateOf(0.0)
+    /** 键盘输入中的实时文本预览（为空表示未在输入，显示格式化后的 amountValue/limitValue）。 */
+    private var editingAmountText by mutableStateOf<String?>(null)
+    private var editingLimitText by mutableStateOf<String?>(null)
 
     /** 新建信用卡/理财账户时的帮助页与提示条配置键（原版 AccountEditActivity.java:263-271）。 */
     private val CREDIT_HELP_URL get() = "file:///android_asset/support/common/4.html"
@@ -319,15 +323,24 @@ class AccountEditActivity : GlassPage() {
 
     // ---------------- 弹窗 ----------------
 
-    /** 原版：金额类输入用底部数字键盘（widget/keyboard/KeyboardDialog）。 */
-    private fun inputAmount(titleRes: Int, initial: Double, onConfirm: (Double) -> Unit) {
+    /** 原版：金额类输入用底部数字键盘（widget/keyboard/KeyboardDialog），按键时实时回显到余额行。 */
+    private fun inputAmount(
+        titleRes: Int,
+        initial: Double,
+        supportNegative: Boolean = false,
+        onPreview: (String?) -> Unit = {},
+        onConfirm: (Double) -> Unit
+    ) {
         val dialog = dev.shoreninth.rine.widget.keyboard.KeyboardDialog(this)
-        dialog.setSupportNegative(false)
+        dialog.setSupportNegative(supportNegative)
         dialog.setInitValue(initial)
+        dialog.setKbOnTextChangeListener { value -> onPreview(value) }
         dialog.setKbOnConfirmListener { _, _ ->
             val value = dialog.getValue()
+            onPreview(null)
             onConfirm(AccountRepository.round(parseAmount(value)))
         }
+        dialog.setOnDismissListener { onPreview(null) }
         dialog.show()
     }
 
@@ -384,7 +397,10 @@ class AccountEditActivity : GlassPage() {
             )
         }) {
             // 原版 tv_tip：新建信用卡/理财时的帮助提示条
-            if (isCreate && !WidgetConfig.isTipDismissed(this@AccountEditActivity, tipKey(type))) {
+            if (isCreate &&
+                (type == AccountEntity.TYPE_CREDIT || type == AccountEntity.TYPE_INVEST) &&
+                !WidgetConfig.isTipDismissed(this@AccountEditActivity, tipKey(type))
+            ) {
                 item {
                     LedgerNotice(
                         if (type == AccountEntity.TYPE_CREDIT) "信用卡的消费与还款如何记账？" else "理财场景如何记账？",
@@ -408,10 +424,13 @@ class AccountEditActivity : GlassPage() {
                                 .clickable { showIconPicker() },
                             contentAlignment = Alignment.Center
                         ) {
+                            val iconTick = tick
                             AndroidView(
                                 modifier = Modifier.size(34.dp),
                                 factory = { context -> ImageView(context) },
-                                update = { AccountIconBinder.bind(it, account) }
+                                update = {
+                                    if (iconTick >= 0) AccountIconBinder.bind(it, account)
+                                }
                             )
                             Box(
                                 Modifier.size(18.dp).align(Alignment.BottomEnd)
@@ -451,9 +470,19 @@ class AccountEditActivity : GlassPage() {
                             borrow -> getString(R.string.account_create_amount_borrow)
                             else -> null
                         },
-                        endActions = { ValueText(AmountUtils.plain(amountValue)) },
+                        endActions = {
+                            ValueText(
+                                editingAmountText ?: AmountUtils.plain(amountValue),
+                                highlight = editingAmountText != null
+                            )
+                        },
                         onClick = {
-                            inputAmount(R.string.account_create_amount, amountValue) {
+                            inputAmount(
+                                titleRes = R.string.account_create_amount,
+                                initial = amountValue,
+                                supportNegative = !credit,
+                                onPreview = { editingAmountText = it }
+                            ) {
                                 amountValue = it
                                 tick++
                             }
@@ -468,13 +497,27 @@ class AccountEditActivity : GlassPage() {
             }
             if (credit) {
                 item {
+                    val creditTick = tick
+                    val billingText = if (creditTick >= 0) {
+                        AccountCredit.monthDayText(this@AccountEditActivity, account.billingDate)
+                    } else ""
                     SmallTitle(getString(R.string.account_create_credit))
                     LedgerCard(Modifier.padding(horizontal = 12.dp).padding(bottom = 12.dp).fillMaxWidth()) {
                         ArrowPreference(
                             title = getString(R.string.account_create_credit_limit),
-                            endActions = { ValueText(AmountUtils.plain(limitValue)) },
+                            endActions = {
+                                ValueText(
+                                    editingLimitText ?: AmountUtils.plain(limitValue),
+                                    highlight = editingLimitText != null
+                                )
+                            },
                             onClick = {
-                                inputAmount(R.string.account_create_credit_limit, limitValue) {
+                                inputAmount(
+                                    titleRes = R.string.account_create_credit_limit,
+                                    initial = limitValue,
+                                    supportNegative = false,
+                                    onPreview = { editingLimitText = it }
+                                ) {
                                     limitValue = it
                                     tick++
                                 }
@@ -488,7 +531,7 @@ class AccountEditActivity : GlassPage() {
                         )
                         ArrowPreference(
                             title = getString(R.string.account_create_credit_billing),
-                            endActions = { ValueText(AccountCredit.monthDayText(this@AccountEditActivity, account.billingDate)) },
+                            endActions = { ValueText(billingText) },
                             onClick = {
                                 chooseDay(R.string.account_create_credit_billing, account.billingDate) {
                                     account.billingDate = it
@@ -619,11 +662,11 @@ class AccountEditActivity : GlassPage() {
     }
 
     @Composable
-    private fun ValueText(text: String) {
+    private fun ValueText(text: String, highlight: Boolean = false) {
         Text(
             text,
             Modifier.padding(end = 6.dp),
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = if (highlight) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
             fontSize = 14.sp
         )
     }

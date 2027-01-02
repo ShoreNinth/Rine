@@ -28,10 +28,37 @@ import dev.shoreninth.rine.data.entity.DetailEntity
 import dev.shoreninth.rine.data.repo.LedgerRepository
 import dev.shoreninth.rine.detail.extra.FeeSplitter
 import dev.shoreninth.rine.detail.extra.RefundCodec
-import dev.shoreninth.rine.databinding.DetailCreateActivityBinding
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.platform.ComposeView
 import dev.shoreninth.rine.extra.ExtraReconciliation
 import dev.shoreninth.rine.setting.SettingExtras
 import dev.shoreninth.rine.widget.BookSelectSheet
+import dev.shoreninth.rine.widget.keyboard.KeyboardWidget
 import dev.shoreninth.rine.widget.keyboard.OnKbConfirmListener
 import dev.shoreninth.rine.widget.keyboard.OnKbTextChangeListener
 import kotlinx.coroutines.launch
@@ -54,9 +81,15 @@ internal class EntryDraft : ViewModel() {
  */
 class DetailCreateActivity : BaseActivity(), OnKbConfirmListener, OnKbTextChangeListener {
 
-    private lateinit var binding: DetailCreateActivityBinding
+    private lateinit var viewPager: ViewPager
+    private lateinit var keyboard: KeyboardWidget
     private lateinit var repository: LedgerRepository
     private lateinit var adapter: PagerAdapter
+
+    private var showTabs by mutableStateOf(true)
+    private var showCheckedBadge by mutableStateOf(false)
+    private var linkButtonText by mutableStateOf<String?>(null)
+    private var linkButtonAction by mutableStateOf<(() -> Unit)?>(null)
 
     private val draft by viewModels<EntryDraft>()
     val state: EntryState get() = draft.state
@@ -127,9 +160,74 @@ class DetailCreateActivity : BaseActivity(), OnKbConfirmListener, OnKbTextChange
     }
 
     override fun initContentView() {
-        binding = DetailCreateActivityBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-        InsetsUtils.setNavigationBarPadding(binding.root)
+        // MD3E 化：detail_create_activity.xml 收敛为纯 Compose 外壳；
+        // ViewPager（四个 DetailCreateFragment）与 KeyboardWidget 通过 AndroidView 嵌入；
+        // FragmentStatePagerAdapter 要求容器必须有 view id。
+        viewPager = ViewPager(this).apply { id = R.id.viewpager }
+        keyboard = KeyboardWidget(this).apply {
+            setKbOnTextChangeListener(this@DetailCreateActivity)
+            setKbOnConfirmListener(this@DetailCreateActivity)
+        }
+        val composeView = ComposeView(this).apply { ledgerContent { EntryShell() } }
+        setContentView(composeView)
+    }
+
+    @Composable
+    private fun EntryShell() {
+        val colors = MaterialTheme.colorScheme
+        Column(
+            Modifier.fillMaxSize().background(colors.background)
+                .statusBarsPadding().navigationBarsPadding()
+        ) {
+            EntryToolbar()
+            if (showTabs) EntryModeTabs(selectedMode = selectedMode, onSelect = ::switchMode)
+            Box(
+                Modifier.weight(1f).fillMaxWidth().padding(horizontal = 8.dp)
+                    .clip(RoundedCornerShape(24.dp)).background(colors.surface)
+            ) {
+                AndroidView(factory = { viewPager }, modifier = Modifier.fillMaxSize())
+                if (showCheckedBadge) {
+                    Text(
+                        stringResource(R.string.account_reconciliation_checked),
+                        modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
+                        color = colors.onSurfaceVariant,
+                        fontSize = 12.sp
+                    )
+                }
+                linkButtonText?.let { label ->
+                    Button(
+                        onClick = { linkButtonAction?.invoke() },
+                        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 12.dp)
+                    ) {
+                        Icon(painterResource(R.drawable.ic_link), null, Modifier.size(16.dp))
+                        Text(label, fontSize = 13.sp)
+                    }
+                }
+            }
+            AndroidView(factory = { keyboard }, modifier = Modifier.fillMaxWidth())
+        }
+    }
+
+    @Composable
+    private fun EntryToolbar() {
+        val hideBook = Settings.get(this).hideBookBar
+        LedgerHeader(
+            title = if (hideBook) getString(R.string.new_detail_label) else currentBookName,
+            onNavigate = { finish() },
+            onBook = if (hideBook) null else ::showBookPicker,
+            back = true
+        ) {
+            if (!forCycle) {
+                if (draft.editDetail != null && state.editingId > 0L) {
+                    RoundAction(R.drawable.ic_ui_more, "明细操作", ::showEditActions)
+                }
+                RoundAction(R.drawable.ic_ui_template, getString(R.string.template_title)) { showTemplateSheet() }
+                RoundAction(R.drawable.ic_ui_tune, getString(R.string.menu_setting)) {
+                    startActivity(android.content.Intent(this@DetailCreateActivity,
+                        dev.shoreninth.rine.setting.DetailSettingActivity::class.java))
+                }
+            }
+        }
     }
 
     override fun initView(savedInstanceState: Bundle?) {
@@ -155,24 +253,26 @@ class DetailCreateActivity : BaseActivity(), OnKbConfirmListener, OnKbTextChange
         initPreIncome = prefillPreIncome
         initPreSpeeding = prefillPreSpeeding
         if (!draft.initialized) initializeEntry(prefillBx)
-        setupToolbar()
         setupTabs()
         if (forInstallment) {
             // 原版 DetailCreateActivity.initFragment：只保留支出一个 Fragment，隐藏 TabLayout。
-            binding.tabs.visibility = android.view.View.GONE
-            binding.viewpager.offscreenPageLimit = 1
+            showTabs = false
+            viewPager.offscreenPageLimit = 1
         }
         if (forCycle) {
-            binding.keyboard.setBtnSaveText(R.string.action_confirm)
-            binding.keyboard.findViewById<android.view.View?>(R.id.keyboard_btn_save_and_recreate)
+            keyboard.setBtnSaveText(R.string.action_confirm)
+            keyboard.findViewById<android.view.View?>(R.id.keyboard_btn_save_and_recreate)
                 ?.visibility = android.view.View.GONE
         }
-        setupKeyboard()
         if (draft.initialized) {
-            if (draft.replaceAmount) prefillAmount() else binding.keyboard.setValue(draft.keyboardValue)
+            if (draft.replaceAmount) prefillAmount() else keyboard.setValue(draft.keyboardValue)
             if (state.editingId > 0L) setupEditBadges()
         } else {
             loadBaseData()
+        }
+        lifecycleScope.launch {
+            val db = AppDatabase.get(this@DetailCreateActivity)
+            renderTitle(db.accountBookDao().find(entryBookId())?.name)
         }
         // 原版 DetailCreateActivity.java:474-476：桌面快捷方式「模板」带 INIT_TEMPLATE 进入时直接弹出模板选择器，消费后清除标记
         if (intent.getBooleanExtra(dev.shoreninth.rine.core.AppShortcuts.EXTRA_INIT_TEMPLATE, false)) {
@@ -183,7 +283,7 @@ class DetailCreateActivity : BaseActivity(), OnKbConfirmListener, OnKbTextChange
 
     override fun onSaveInstanceState(outState: Bundle) {
         // 键盘保留原始输入（如 12.），显示金额则已格式化成两位小数。
-        draft.keyboardValue = binding.keyboard.getValue()
+        draft.keyboardValue = keyboard.getValue()
         super.onSaveInstanceState(outState)
     }
 
@@ -221,34 +321,6 @@ class DetailCreateActivity : BaseActivity(), OnKbConfirmListener, OnKbTextChange
         // 原版 DetailCreateStarter.startToCreateNew(context, millis)：extra "init4" 指定记账日期
         val initTime = intent.getLongExtra(EXTRA_INIT_TIME, 0L)
         if (initTime > 0L) state.time = initTime
-    }
-
-    private fun setupToolbar() {
-        val hideBook = Settings.get(this).hideBookBar
-        binding.toolbar.ledgerContent {
-            LedgerHeader(
-                title = if (hideBook) getString(R.string.new_detail_label) else currentBookName,
-                onNavigate = { finish() },
-                onBook = if (hideBook) null else ::showBookPicker,
-                back = true
-            ) {
-                if (!forCycle) {
-                    if (draft.editDetail != null && state.editingId > 0L) {
-                        RoundAction(R.drawable.ic_ui_more, "明细操作", ::showEditActions)
-                    }
-                    RoundAction(R.drawable.ic_ui_template, getString(R.string.template_title)) { showTemplateSheet() }
-                    RoundAction(R.drawable.ic_ui_tune, getString(R.string.menu_setting)) {
-                        startActivity(android.content.Intent(this@DetailCreateActivity,
-                            dev.shoreninth.rine.setting.DetailSettingActivity::class.java))
-                    }
-                }
-            }
-        }
-        lifecycleScope.launch {
-            val db = AppDatabase.get(this@DetailCreateActivity)
-            val bookId = entryBookId()
-            db.accountBookDao().find(bookId)?.let { renderTitle(it.name) }
-        }
     }
 
     /** 原版顶栏「账本」→ detail/selector/BookSelectDialog（底部弹窗）。 */
@@ -417,7 +489,7 @@ class DetailCreateActivity : BaseActivity(), OnKbConfirmListener, OnKbTextChange
         val index = model.detailType.coerceIn(0, 3)
         if (state.mode != index) {
             onModeChanged(index)
-            binding.viewpager.setCurrentItem(index, false)
+            viewPager.setCurrentItem(index, false)
         }
         val tab = state.tabs[index]
         if (model.typeId != 0L) {
@@ -493,13 +565,10 @@ class DetailCreateActivity : BaseActivity(), OnKbConfirmListener, OnKbTextChange
 
     private fun setupTabs() {
         adapter = PagerAdapter()
-        binding.viewpager.adapter = adapter
+        viewPager.adapter = adapter
         // 原版 DetailCreateActivity.java:143：四个 Tab 全部常驻，切 Tab 不重建、不丢各自状态
-        binding.viewpager.offscreenPageLimit = 4
-        binding.tabs.ledgerContent {
-            EntryModeTabs(selectedMode = selectedMode, onSelect = ::switchMode)
-        }
-        binding.viewpager.addOnPageChangeListener(object : ViewPager.SimpleOnPageChangeListener() {
+        viewPager.offscreenPageLimit = 4
+        viewPager.addOnPageChangeListener(object : ViewPager.SimpleOnPageChangeListener() {
             override fun onPageSelected(position: Int) {
                 if (state.mode != position) onModeChanged(position)
             }
@@ -507,7 +576,7 @@ class DetailCreateActivity : BaseActivity(), OnKbConfirmListener, OnKbTextChange
         // 原版记一笔默认 Tab 取 x9.d.W（设置里的「默认记账类型」）
         onModeChanged(state.mode)
         if (state.mode != 0) {
-            binding.viewpager.setCurrentItem(state.mode, false)
+            viewPager.setCurrentItem(state.mode, false)
         }
     }
 
@@ -516,7 +585,7 @@ class DetailCreateActivity : BaseActivity(), OnKbConfirmListener, OnKbTextChange
         val index = mode.coerceIn(0, 3)
         if (index == state.mode) return
         onModeChanged(index)
-        binding.viewpager.setCurrentItem(index, false)
+        viewPager.setCurrentItem(index, false)
     }
 
     private fun onModeChanged(mode: Int) {
@@ -524,23 +593,18 @@ class DetailCreateActivity : BaseActivity(), OnKbConfirmListener, OnKbTextChange
         state.mode = mode
         // 原版记一笔的键盘功能键恒为「再记」（DetailCreateActivity 从不切 keyboard type），
         // 四个 Tab 各自持有 TabEntryState，切 Tab 只需要按自己的状态重绘，不能清空分类
-        binding.viewpager.post {
+        viewPager.post {
             supportFragmentManager.fragments.forEach { f ->
                 if (f is DetailCreateFragment && f.isAdded && f.view != null) f.renderNow()
             }
         }
     }
 
-    private fun setupKeyboard() {
-        binding.keyboard.setKbOnTextChangeListener(this)
-        binding.keyboard.setKbOnConfirmListener(this)
-    }
-
     /** 预填的金额可直接保存、退格或参与运算，首次输入数字时整体替换。 */
     fun prefillAmount() {
         draft.replaceAmount = true
-        binding.keyboard.setValue("0")
-        binding.keyboard.setInitValue(state.amountText)
+        keyboard.setValue("0")
+        keyboard.setInitValue(state.amountText)
     }
 
     private fun loadBaseData() {
@@ -572,7 +636,7 @@ class DetailCreateActivity : BaseActivity(), OnKbConfirmListener, OnKbTextChange
                             .filter { it.type != dev.shoreninth.rine.data.entity.AccountEntity.TYPE_BORROW }
                             .maxByOrNull { it.recentUseData }?.id ?: 0L
                         onModeChanged(3)
-                        binding.viewpager.setCurrentItem(3, false)
+                        viewPager.setCurrentItem(3, false)
                     } else {
                         state.tabs[state.mode].accountId = initAccount.id
                     }
@@ -640,7 +704,7 @@ class DetailCreateActivity : BaseActivity(), OnKbConfirmListener, OnKbTextChange
                     }
                     prefillAmount()
                     onModeChanged(state.mode)
-                    binding.viewpager.setCurrentItem(state.mode, false)
+                    viewPager.setCurrentItem(state.mode, false)
                 }
             }
             // 「显示完整地址」是全局开关（原版 x9.d.d，存 app_config 键 location_show_detail），
@@ -676,7 +740,7 @@ class DetailCreateActivity : BaseActivity(), OnKbConfirmListener, OnKbTextChange
                 }
                 prefillAmount()
                 onModeChanged(state.mode)
-                binding.viewpager.setCurrentItem(state.mode, false)
+                viewPager.setCurrentItem(state.mode, false)
                 currentFragment()?.render()
             }
             // 编辑模式：加载已有明细
@@ -771,7 +835,7 @@ class DetailCreateActivity : BaseActivity(), OnKbConfirmListener, OnKbTextChange
                     } else null
                     prefillAmount()
                     onModeChanged(state.mode)
-                    binding.viewpager.setCurrentItem(state.mode, false)
+                    viewPager.setCurrentItem(state.mode, false)
                     // 原版 DetailCreateStarter.startToCreateNewByCopy + DetailCreateActivity.java:163-165：
                     // 复制模式只是用原明细预填表单，保存时按「新建」处理
                     draft.editDetail = detail
@@ -794,7 +858,7 @@ class DetailCreateActivity : BaseActivity(), OnKbConfirmListener, OnKbTextChange
                 if (tpl != null) applyCycleTemplate(tpl, db)
                 prefillAmount()
                 onModeChanged(state.mode)
-                binding.viewpager.setCurrentItem(state.mode, false)
+                viewPager.setCurrentItem(state.mode, false)
                 currentFragment()?.render()
             }
             // 「模板」页点某个模板：打开记一笔并回填该模板（原版 DetailTemplateFragment 里
@@ -893,7 +957,7 @@ class DetailCreateActivity : BaseActivity(), OnKbConfirmListener, OnKbTextChange
         val bookId = entryBookId()
         if (state.mode != mode) {
             onModeChanged(mode)
-            binding.viewpager.setCurrentItem(mode, false)
+            viewPager.setCurrentItem(mode, false)
         }
         val tab = state.tabs[mode]
 
@@ -1603,8 +1667,9 @@ class DetailCreateActivity : BaseActivity(), OnKbConfirmListener, OnKbTextChange
 
     /** 再记时按重置设置保留金额，并退出编辑状态。 */
     private suspend fun restartForNext(db: AppDatabase, bookId: Long) {
-        binding.tvChecked.visibility = android.view.View.GONE
-        binding.fabLink.visibility = android.view.View.GONE
+        showCheckedBadge = false
+        linkButtonText = null
+        linkButtonAction = null
         val defaultMember = runCatching {
             db.memberDao().all().firstOrNull { it.bookId == bookId && it.isDefault }
         }.getOrNull()
@@ -1642,20 +1707,15 @@ class DetailCreateActivity : BaseActivity(), OnKbConfirmListener, OnKbTextChange
      */
     private fun setupEditBadges() {
         val detail = draft.editDetail ?: return
-        binding.tvChecked.visibility = if (dev.shoreninth.rine.extra.ExtraReconciliation.isChecked(detail)) {
-            android.view.View.VISIBLE
-        } else {
-            android.view.View.GONE
-        }
+        showCheckedBadge = dev.shoreninth.rine.extra.ExtraReconciliation.isChecked(detail)
         if (intent.getBooleanExtra(EXTRA_INIT_FROM_LINK, false)) return
         if (detail.linkId <= 0L) return
         lifecycleScope.launch {
             val db = AppDatabase.get(this@DetailCreateActivity)
             val count = runCatching { db.detailDao().countByLink(detail.linkId) }.getOrDefault(0L)
             if (count < 2L || isFinishing || state.editingId != detail.id) return@launch
-            binding.fabLink.visibility = android.view.View.VISIBLE
-            binding.fabLink.text = getString(R.string.detail_link_count, count.toInt())
-            binding.fabLink.setOnClickListener {
+            linkButtonText = getString(R.string.detail_link_count, count.toInt())
+            linkButtonAction = {
                 dev.shoreninth.rine.detail.DetailListActivity.startLink(
                     this@DetailCreateActivity, detail.linkId, detail.id
                 )

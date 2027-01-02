@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView android:id="@id/root" android:layout_width="fill_parent" android:layout_height="48.0dip" android:layout_marginLeft="@dimen/content_margin" android:layout_marginRight="@dimen/content_margin" android:layout_marginBottom="-2.0dip"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <TextView android:textColor="?colorOnSurfaceVariant" android:layout_gravity="center" android:id="@id/tv_footer_name" android:paddingLeft="16.0dip" android:paddingRight="0.0dip" android:focusable="false" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/home_list_foot" android:drawablePadding="4.0dip" app:drawableRightCompat="@drawable/ic_arrow_right_small" style="@style/Widget.Material3.Button.TextButton" />
-</com.google.android.material.card.MaterialCardView>

@@ -3,15 +3,19 @@ package dev.shoreninth.rine.main.entry
 import dev.shoreninth.rine.ui.pickTransferFee
 import dev.shoreninth.rine.ui.pickInterest
 import android.os.Bundle
-import android.text.TextUtils
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.core.Settings
+import dev.shoreninth.rine.core.base.ComposeFragment
 import dev.shoreninth.rine.core.util.AmountUtils
-import dev.shoreninth.rine.core.util.CategoryIconBinder
+import dev.shoreninth.rine.core.util.DateUtils
+import dev.shoreninth.rine.core.widget.WidgetUtils
 import dev.shoreninth.rine.data.repo.bookIdMatches
 import dev.shoreninth.rine.budget.BudgetCalc
 import dev.shoreninth.rine.ui.showLedgerPicker
@@ -25,26 +29,29 @@ import dev.shoreninth.rine.ui.RemarkPanel
 import dev.shoreninth.rine.ui.DatePanel
 import com.google.gson.Gson
 import com.google.gson.JsonObject
-import dev.shoreninth.rine.core.util.DateUtils
 import dev.shoreninth.rine.extra.ExtraCurrencyTable
 import dev.shoreninth.rine.data.AppDatabase
 import dev.shoreninth.rine.data.entity.AccountEntity
 import dev.shoreninth.rine.data.entity.CategoryEntity
 import dev.shoreninth.rine.data.entity.DetailEntity
 import dev.shoreninth.rine.data.repo.EntryRepository
+import dev.shoreninth.rine.detail.extra.ComboSplitter
 import dev.shoreninth.rine.detail.widget.DetailActionChip
-import dev.shoreninth.rine.databinding.DetailCreateFragmentBinding
-import dev.shoreninth.rine.core.base.XxFragment
 import kotlinx.coroutines.launch
 import java.util.Calendar
 
-/** 记一笔：单个账目类型的编辑页（4 个 tab 共享 Activity 的 EntryState）。 */
-class DetailCreateFragment : XxFragment<DetailCreateFragmentBinding>() {
+/**
+ * 记一笔：单个账目类型的编辑页（4 个 tab 共享 Activity 的 EntryState）。
+ *
+ * MD3E 化：迁移 [ComposeFragment] + [EntryForm]，删除 `detail_create_fragment.xml`、
+ * `CommonTypeAdapter` 与 XML 版 `DetailActionChipGroup` 的绑定；业务口径与
+ * [DetailCreateActivity] 调用的 `render/renderNow/refreshChips/applyBorrowAccountLayout` 全部保留。
+ */
+class DetailCreateFragment : ComposeFragment() {
 
     private val state: EntryState get() = (requireActivity() as DetailCreateActivity).state
     private val entryBookId get() = (requireActivity() as DetailCreateActivity).entryBookId()
     private lateinit var repository: EntryRepository
-    private lateinit var adapter: CommonTypeAdapter
     private var mode = 0
     /** 当前 Fragment 对应的 Tab 私有状态（原版每个 Tab 一份 ViewModel）。 */
     private val tab: TabEntryState get() = state.tabs[mode.coerceIn(0, 3)]
@@ -71,8 +78,18 @@ class DetailCreateFragment : XxFragment<DetailCreateFragmentBinding>() {
     /** 标签弹窗里最后停留的分组（新建标签返回后重开弹窗时回到该分组）。 */
     private var pendingTagGroupId = 0L
 
-    /** 金额/币种默认文字色（原版 q2.c.i(context) = colorOnSurface），不上色时恢复用。 */
-    private var amountDefaultColor = 0
+    /** 常用分类网格数据（原版 CommonTypeAdapter 的 items）。 */
+    private var commonTypes: List<CommonTypeItem> = emptyList()
+
+    /** 明细功能「排序/隐藏」配置（ConfigEntity.detailAction）：type -> Config。 */
+    private var chipConfigJson: String? = null
+    private var chipConfigs: Map<Int, DetailActionChip.Config> = emptyMap()
+
+    /** 币种表，用于「币种→本位币」行（原版 :808-815）。 */
+    private var currencyTable: ExtraCurrencyTable? = null
+
+    /** Compose 表单快照；由 [render] 统一刷新。 */
+    private var form by mutableStateOf<EntryFormState?>(null)
 
     /** 币种页返回（原版 REQUEST_CODE = 9）。 */
     private val currencyLauncher = registerForActivityResult(
@@ -142,40 +159,25 @@ class DetailCreateFragment : XxFragment<DetailCreateFragmentBinding>() {
         }
     }
 
-    override fun inflateBinding(inflater: LayoutInflater, container: ViewGroup?): DetailCreateFragmentBinding =
-        DetailCreateFragmentBinding.inflate(inflater, container, false)
+    @Composable
+    override fun Content() {
+        form?.let { EntryForm(it) }
+    }
 
     override fun initView(savedInstanceState: Bundle?) {
         mode = arguments?.getInt(ARG_MODE) ?: 0
-        amountDefaultColor = binding.tvAmount.currentTextColor
         repository = EntryRepository(AppDatabase.get(requireContext()))
-
-        adapter = CommonTypeAdapter { item -> selectTypeItem(item) }
-        binding.gridItemType.numColumns = categoryColumns(requireContext())
-        binding.gridItemType.adapter = adapter
-
         accountPickedByUser = savedInstanceState?.getBoolean("accountPickedByUser") == true
         memberPickedByUser = savedInstanceState?.getBoolean("memberPickedByUser") == true
 
-        // 原版借贷页不注册分类点击（DetailCreateFragment.java:599-607）
-        binding.layoutType.setOnClickListener { if (mode != 3) showTypeDialog() }
-        // 点金额后直接重输，数字键盘始终留在表单下方。
-        binding.layoutAmount.setOnClickListener { (activity as? DetailCreateActivity)?.prefillAmount() }
-        // 原版 DetailCreateFragment.java:532-534：单行/转出行传 z4=true，转入行传 z4=false
-        binding.layoutAccount.setOnClickListener { showAccountDialog(toAccount = false, fromRow = true) }
-        binding.layoutAccountTo.setOnClickListener { showAccountDialog(toAccount = true, fromRow = false) }
-        binding.layoutAccountFrom.setOnClickListener { showAccountDialog(toAccount = false, fromRow = true) }
-        binding.layoutRemark.setOnClickListener { showRemarkDialog() }
         photoHelper = dev.shoreninth.rine.misc.PhotoPickHelper.create(this, onPicked = { path ->
             if (!path.isNullOrEmpty()) {
                 state.images = state.images + path
                 render()
             }
         }, onError = { res -> toast(getString(res)) })
-        binding.imgCamera.setOnClickListener { photoHelper?.pickFromGallery() }
-        binding.tvPhoto.setOnClickListener { photoHelper?.takePhoto() }
 
-        setupChips()
+        render()
         loadData()
     }
 
@@ -262,7 +264,7 @@ class DetailCreateFragment : XxFragment<DetailCreateFragmentBinding>() {
             // 借贷 Tab：按原版 loadAccount() 把借贷对象/资金账户放到正确的一行
             applyBorrowAccountLayout()
             typeIcon = repository.iconName(detailType(), tab.typeId, tab.itemTypeId)
-            adapter.submit(common, tab.typeId, tab.itemTypeId)
+            commonTypes = common
             refreshChips()
             render()
             if (reopenCategories) showTypeDialog() else applyTypeMap()
@@ -327,7 +329,6 @@ class DetailCreateFragment : XxFragment<DetailCreateFragmentBinding>() {
                         tab.itemTypeName = sub.name
                     }
                     typeIcon = repository.iconName(detailType(), tab.typeId, tab.itemTypeId)
-                    adapter.setSelected(tab.typeId, tab.itemTypeId)
                 }
             }
             if (voiceAccountId > 0L) {
@@ -389,7 +390,6 @@ class DetailCreateFragment : XxFragment<DetailCreateFragmentBinding>() {
         tab.itemTypeId = item.itemTypeId
         tab.itemTypeName = item.itemTypeName
         typeIcon = item.icon
-        adapter.setSelected(item.typeId, item.itemTypeId)
         applyBorrowAccountLayout()
         render()
         applyTypeMap()
@@ -458,243 +458,299 @@ class DetailCreateFragment : XxFragment<DetailCreateFragmentBinding>() {
         }
     }
 
-    // ---------------- 渲染 ----------------
+    // ---------------- 渲染（Compose 快照） ----------------
 
     fun render() {
-        binding.tvTypeName.text =
-            if (TextUtils.isEmpty(tab.itemTypeName)) tab.typeName.ifEmpty { "未选择" }
-            else tab.itemTypeName
-        binding.imgIcon.visibility = View.VISIBLE
-        CategoryIconBinder.bindEntryIcon(binding.imgIcon, typeIcon, binding.tvTypeName.text.toString())
-        // 原版 DetailEntity.q(context, detailType, bxState, isNotIncludeSpeedingIncome)（entity/DetailEntity.java:137-147）：
-        // 只有「非报销 (bx==0) 且 计入收支」时才上色，其余回到默认文字色；
-        // 支出=红/收入=绿，受设置「支出金额红色」反转（原版 x9.d.f9785e ↔ Settings.amountColorRed）。
-        val amountColorRes = when (detailType()) {
-            0 -> if (Settings.get(requireContext()).amountColorRed) R.color.amount_red else R.color.amount_green
-            1 -> if (Settings.get(requireContext()).amountColorRed) R.color.amount_green else R.color.amount_red
+        if (!::repository.isInitialized) return
+        val ctx = requireContext()
+        val settings = Settings.get(ctx)
+        val defaultColor = WidgetUtils.colorOnSurface(ctx)
+        val type = detailType()
+        val typeLabel = if (tab.itemTypeName.isEmpty()) tab.typeName.ifEmpty { "未选择" } else tab.itemTypeName
+
+        // 原版 DetailEntity.q：只有非报销且计入收支才上色，受「支出金额红色」反转
+        val amountColorRes = when (type) {
+            0 -> if (settings.amountColorRed) R.color.amount_red else R.color.amount_green
+            1 -> if (settings.amountColorRed) R.color.amount_green else R.color.amount_red
             else -> 0
         }
-        val amountColor = if (amountColorRes != 0 && tab.bx == 0 && !tab.isNotInclude) {
-            androidx.core.content.ContextCompat.getColor(requireContext(), amountColorRes)
-        } else {
-            amountDefaultColor
-        }
-        // 原版 updateAmountTextColor() 把同一个颜色同时设给金额和币种两个 TextView
-        binding.tvAmount.setTextColor(amountColor)
-        binding.tvCurrency.setTextColor(amountColor)
-
+        val amountColor = Color(
+            if (amountColorRes != 0 && tab.bx == 0 && !tab.isNotInclude)
+                ContextCompat.getColor(ctx, amountColorRes)
+            else defaultColor
+        )
         val amount = parseAmount(state.amountText)
-        binding.tvAmount.text = if (amount == 0.0 && state.amountText == "0") "0.00" else AmountUtils.plain(amount)
+        val amountText = if (amount == 0.0 && state.amountText == "0") "0.00" else AmountUtils.plain(amount)
 
         val account = state.accounts.firstOrNull { it.id == tab.accountId }
-        // 原版 DetailCreateFragment.27：组合账户时账户行换成「账户 金额」多行文本（主色、隐藏图标）
-        val multiText = dev.shoreninth.rine.detail.extra.ComboSplitter.accountText(
-            tab.multiAccounts,
-            state.accounts.associate { it.id to it.name }
-        )
-        val accountTextColor = dev.shoreninth.rine.core.widget.WidgetUtils.colorOnSurface(requireContext())
-        val accountPrimaryColor = dev.shoreninth.rine.core.widget.WidgetUtils.colorPrimary(requireContext())
-        binding.tvAccount.text = multiText ?: account?.name ?: getString(R.string.new_detail_no_type)
-        binding.tvAccount.isSingleLine = multiText == null
-        binding.tvAccount.setTextColor(if (multiText != null) accountPrimaryColor else accountTextColor)
-        binding.imgAccount.visibility = if (multiText != null) View.GONE else View.VISIBLE
-        if (multiText == null) {
-            dev.shoreninth.rine.core.util.AccountIconBinder.bind(binding.imgAccount, account)
-        }
-
-        // 转账/借贷都换成「转出 → 转入」两行（原版 layout_account2），
-        // 之前这里只判 isTransfer()，借贷页任何一次 render 都会把两行账户行整体隐藏
-        val twoAccounts = detailType() == 2 || detailType() == 3
-        binding.layoutAccount.visibility = if (twoAccounts) View.GONE else View.VISIBLE
-        binding.layoutAccount2.visibility = if (twoAccounts) View.VISIBLE else View.GONE
         val account2 = state.accounts.firstOrNull { it.id == tab.account2Id }
-        binding.tvAccountFrom.text = multiText ?: account?.name ?: getString(R.string.new_detail_no_type)
-        binding.tvAccountFrom.isSingleLine = multiText == null
-        binding.tvAccountFrom.setTextColor(if (multiText != null) accountPrimaryColor else accountTextColor)
-        binding.imgAccountFrom.visibility = if (multiText != null) View.GONE else View.VISIBLE
-        if (multiText == null) {
-            dev.shoreninth.rine.core.util.AccountIconBinder.bind(binding.imgAccountFrom, account)
-        }
-        binding.tvAccountTo.text = account2?.name ?: getString(R.string.new_detail_no_type)
-        dev.shoreninth.rine.core.util.AccountIconBinder.bind(binding.imgAccountTo, account2)
+        val multiText = ComboSplitter.accountText(
+            tab.multiAccounts, state.accounts.associate { it.id to it.name }
+        )
+        val twoAccounts = type == 2 || type == 3
 
         val cal = Calendar.getInstance().apply { timeInMillis = state.time }
-        chipDate?.setText(
-            DateUtils.dayChip(state.time, Settings.get(requireContext()).shortDateFormat)
-        )
-        chipTime?.setText(
-            String.format(java.util.Locale.getDefault(), "%02d:%02d",
-                cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE))
-        )
-        chipMember?.setText(tab.memberName.ifEmpty { "自己" })
-        chipTag?.setText(if (state.tagIds.isEmpty()) getString(R.string.detail_tag_none) else "#" + state.tagName.replace(",", " #"))
-        chipShop?.setText(state.shopName.ifEmpty { getString(R.string.detail_shop_none) })
-        chipPreferential?.setText(
-            if (tab.preferentialAmount > 0) getString(
-                R.string.detail_create_preferential, AmountUtils.display(tab.preferentialAmount, false)
-            ) else getString(R.string.detail_create_preferential_none)
-        )
-        chipPreferential?.updateTextColor(tab.preferentialAmount > 0)
-        // 原版 DetailCreateFragment.27：组合支付时隐藏优惠 chip（chips2.f1926n）
-        chipPreferential?.visibility =
-            if (multiText != null && detailType() == 0) View.GONE else View.VISIBLE
-        // 应收/应付：应付款/应收款高亮，已付款/已收款不高亮（原版 pre_income 系列）
-        val income = detailType() == 1
-        chipPre?.setText(
-            when {
-                tab.isPre -> if (income) getString(R.string.pre_income) else getString(R.string.pre_speeding)
-                income -> getString(R.string.pre_income_none)
-                else -> getString(R.string.pre_speeding_none)
-            }
-        )
-        chipPre?.updateTextColor(tab.isPre)
-        chipInclude?.setText(includeChipText())
-        // 原版 DetailCreateFragment.java:229：任一开关为真即高亮（不计入预算 或 不计入预收预支）
-        chipInclude?.updateTextColor(tab.isNotInclude || tab.notIncludeBudget)
-        // 借贷页「收款日 / 还款日」（原版 updateBorrowDateText：借出=收款日，其余=还款日）
-        if (detailType() == 3) {
-            val lend = tab.itemTypeName == "借出"
-            chipBorrowDate?.setText(
-                if (tab.borrowDate > 0)
-                    DateUtils.relativeDay(tab.borrowDate) + " " + getString(
-                        if (lend) R.string.detail_create_borrow_date_collect2
-                        else R.string.detail_create_borrow_date_repay2
-                    )
-                else getString(
-                    if (lend) R.string.detail_create_borrow_date_collect
-                    else R.string.detail_create_borrow_date_repay
-                )
-            )
-            chipBorrowDate?.updateTextColor(tab.borrowDate > 0)
-        }
-        // 币种行（原版 DetailCreateFragment.java:808-815）：只有「明细币种 ≠ 本位币」才显示，
-        // 文案「明细币种→本位币 = 折合」；明细币种默认跟随账户币种，可在币种 chip 里改。
         val table = currencyTable
         val accountCurrency = account?.currency ?: 0
         val detailCurrency = if (state.currency >= 0) state.currency else accountCurrency
-        val showCurrency = Settings.get(requireContext()).showCurrency
-        if (table == null || !showCurrency || detailCurrency == table.baseCurrencyId || table.isBase(detailCurrency)) {
-            binding.tvCurrency.visibility = View.GONE
-        } else {
-            binding.tvCurrency.visibility = View.VISIBLE
-            // 原版 DetailCreateFragment.java:808-815 传的是本位币金额 f1877a（= 原币金额按汇率折算），
-            // 之前用 fromBase 把方向弄反了，显示的仍是原币金额。
+        // 原版 DetailCreateFragment.java:808-815：只有「明细币种 ≠ 本位币」才显示折合行
+        val currencyText = if (table == null || !settings.showCurrency ||
+            detailCurrency == table.baseCurrencyId || table.isBase(detailCurrency)
+        ) null else {
             val baseAmount = if (state.currencyAmount > 0) {
                 table.toBase(state.currencyAmount, detailCurrency)
-            } else {
-                amount
-            }
-            binding.tvCurrency.text = getString(
+            } else amount
+            ctx.getString(
                 R.string.currency_to_rmb,
                 table.entity(detailCurrency).code,
                 table.entity(table.baseCurrencyId).code,
                 AmountUtils.plain(baseAmount)
             )
         }
-        // 手续费/利息/退款/币种/报销 chip 的文案与高亮
-        renderBxChip()
-        renderHandlingFeeChip()
-        renderInterestChip()
-        renderRefundChip()
-        renderCurrencyChip()
-        renderInstallmentChip()
-        renderLocation()
-        updateChipVisibility()
-        binding.tvPhoto.text = if (state.images.isEmpty()) "图片" else state.images.size.toString() + " 张图片"
-        binding.tvRemark.text = state.remark.ifEmpty { getString(R.string.new_detail_remark) }
-    }
 
-    private var chipDate: DetailActionChip? = null
-    private var chipTime: DetailActionChip? = null
-    private var chipMember: DetailActionChip? = null
-    private var chipTag: DetailActionChip? = null
-    private var chipShop: DetailActionChip? = null
-    private var chipPreferential: DetailActionChip? = null
-    private var chipHandlingFee: DetailActionChip? = null
-    private var chipInterest: DetailActionChip? = null
-    private var chipBorrowDate: DetailActionChip? = null
-    private var chipCurrency: DetailActionChip? = null
-    private var chipBx: DetailActionChip? = null
-    private var chipRefund: DetailActionChip? = null
-    private var chipInstallment: DetailActionChip? = null
-    private var chipPre: DetailActionChip? = null
-    private var chipInclude: DetailActionChip? = null
-    /** 明细功能「排序/隐藏」配置（ConfigEntity.detailAction）：type -> Config(order, hide)。 */
-    private var chipConfigs: Map<Int, DetailActionChip.Config> = emptyMap()
-    private var chipConfigJson: String? = null
-    /** 币种表，用于「币种→本位币」行（原版 :808-815）。 */
-    private var currencyTable: ExtraCurrencyTable? = null
-    private var chipSignature: List<Any?>? = null
-    /**
-     * chip 显隐，对齐原版 DetailCreateFragment.updateChip()：只有支出/收入才有第二行
-     * （报销/退款/应收应付/计入收支），转账与借贷整行隐藏；优惠只有支出；
-     * 分期只有「信用卡 + 支出」，但编辑分期明细时文案显示「分期第 N 期」。
-     */
-    private fun updateChipVisibility() {
-        val s = Settings.get(requireContext())
-        val type = detailType()
-        val credit = state.accounts.firstOrNull { it.id == tab.accountId }?.type == AccountEntity.TYPE_CREDIT
-        // 借贷页「还款 / 收款」分类没有日期 chip（原版 selected.g() 判断）
+        val credit = account?.type == AccountEntity.TYPE_CREDIT
         val repay = type == 3 && (tab.itemTypeName == "还款" || tab.itemTypeName == "收款")
-        // 原版 DetailCreateFragment.updateChip()（:151-190）的 chip 显隐矩阵
-        setChipVisible(chipTime, 1, !s.hideTime)
-        setChipVisible(chipMember, 2, type in 0..1 && !s.hideMember)
-        setChipVisible(chipTag, 3, !s.hideTag)
-        setChipVisible(chipShop, 4, type in 0..1 && !s.hideShop)
-        // 原版 DetailCreateFragment.27：组合支付时优惠 chip 整行隐藏
-        setChipVisible(
-            chipPreferential, 5,
-            type == 0 && !s.hidePreferential && tab.multiAccounts.isEmpty()
+        val chips = ArrayList<EntryChipSpec>()
+        val moreChips = ArrayList<EntryChipSpec>()
+
+        fun addChip(
+            row: Int, key: Int, configType: Int, text: String,
+            selected: Boolean, visible: Boolean = true
+        ) {
+            if (!visible) return
+            val cfg = chipConfigs[configType] ?: DetailActionChip.Config(order = defaultChipOrder(configType))
+            if (cfg.hide) return
+            val spec = EntryChipSpec(key, text, selected, cfg.order) { onChipClick(key) }
+            if (row == 0) chips.add(spec) else moreChips.add(spec)
+        }
+
+        // 第一行 chips（类型 0..7）
+        addChip(0, 0, 0, DateUtils.dayChip(state.time, settings.shortDateFormat), true)
+        addChip(
+            0, 1, 1,
+            String.format(java.util.Locale.getDefault(), "%02d:%02d",
+                cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE)),
+            true, !settings.hideTime
         )
-        // 手续费只有转账（5/2）、利息只有借贷的还款/收款（5/3），配置未分 subType 故不按 hide 隐藏。
-        // 编辑已有明细时这两个 chip 不显示（原版 DetailCreateFragment.java:167-177 updateChip() 的编辑态门控）。
-        setChipVisible(chipHandlingFee, -1, type == 2 && state.editingId == 0L)
-        setChipVisible(chipInterest, -1, type == 3 && repay && state.editingId == 0L)
-        // 借贷未选分类时不显示收款日/还款日（原版 updateBorrowDateText() :103-111）
-        setChipVisible(chipBorrowDate, 6, type == 3 && !repay && tab.itemTypeId > 0L)
-        setChipVisible(chipCurrency, 7, !s.hideCurrency)
-        setChipVisible(chipBx, 8, type == 0)
-        // 组合支付时退款 chip 隐藏（原版 updateRefundText() :272-287）
-        setChipVisible(chipRefund, 9, type in 0..1 && tab.multiAccounts.isEmpty())
-        // 分期 chip（原版 DetailCreateFragment.java:703-707 账户观察者）：支出 + 信用卡即可见，
-        // 新建态点它「保存后去设分期」，编辑分期明细时文案变「分期第 N 期」（:628-633）；
-        // 组合支付隐藏（:768-770）。
-        setChipVisible(chipInstallment, 10, type == 0 && credit && tab.multiAccounts.isEmpty())
-        setChipVisible(chipPre, 11, type in 0..1)
-        setChipVisible(chipInclude, 12, type in 0..1)
-        // 第二行 chips（layout_more）只有支出/收入才有
-        binding.chips2.visibility = if (type in 0..1) View.VISIBLE else View.GONE
+        addChip(0, 2, 2, tab.memberName.ifEmpty { "自己" }, true, type in 0..1 && !settings.hideMember)
+        addChip(
+            0, 3, 3,
+            if (state.tagIds.isEmpty()) getString(R.string.detail_tag_none)
+            else "#" + state.tagName.replace(",", " #"),
+            true, !settings.hideTag
+        )
+        addChip(
+            0, 4, 4, state.shopName.ifEmpty { getString(R.string.detail_shop_none) },
+            true, type in 0..1 && !settings.hideShop
+        )
+        addChip(
+            0, 5, 5,
+            if (tab.preferentialAmount > 0) getString(
+                R.string.detail_create_preferential, AmountUtils.display(tab.preferentialAmount, false)
+            ) else getString(R.string.detail_create_preferential_none),
+            tab.preferentialAmount > 0,
+            type == 0 && !settings.hidePreferential && tab.multiAccounts.isEmpty()
+        )
+        val fee = tab.handlingFee
+        addChip(
+            0, 105, 5,
+            when {
+                fee > 0 -> getString(R.string.detail_create_handling_fee2, AmountUtils.display(fee, false))
+                fee < 0 -> getString(R.string.detail_create_handling_fee3, AmountUtils.display(-fee, false))
+                else -> getString(R.string.detail_create_handling_fee)
+            },
+            fee != 0.0, type == 2 && state.editingId == 0L
+        )
+        val interest = tab.interest
+        addChip(
+            0, 205, 5,
+            if (interest > 0) getString(R.string.detail_create_interest2, AmountUtils.display(interest, false))
+            else getString(R.string.detail_create_interest),
+            interest > 0, type == 3 && repay && state.editingId == 0L
+        )
+        if (type == 3) {
+            val lend = tab.itemTypeName == "借出"
+            addChip(
+                0, 6, 6,
+                when {
+                    tab.borrowDate > 0 -> DateUtils.relativeDay(tab.borrowDate) + " " + getString(
+                        if (lend) R.string.detail_create_borrow_date_collect2
+                        else R.string.detail_create_borrow_date_repay2
+                    )
+                    else -> getString(
+                        if (lend) R.string.detail_create_borrow_date_collect
+                        else R.string.detail_create_borrow_date_repay
+                    )
+                },
+                tab.borrowDate > 0, !repay && tab.itemTypeId > 0L
+            )
+        }
+        addChip(
+            0, 7, 7, currencyTable?.nameOf(detailCurrency) ?: ExtraCurrencyTable.RMB.name,
+            true, !settings.hideCurrency
+        )
+
+        // 第二行 chips（类型 8..12），只有支出/收入才有
+        addChip(
+            1, 8, 8,
+            when (tab.bx) {
+                1 -> getString(R.string.bx_wait)
+                2 -> getString(R.string.bx_finish)
+                else -> getString(R.string.bx_none)
+            },
+            tab.bx != 0, type == 0
+        )
+        val refund = tab.refundAmount
+        addChip(
+            1, 9, 9,
+            if (refund > 0) getString(R.string.detail_refund_amount, AmountUtils.display(refund, false))
+            else getString(R.string.detail_refund_amount_none),
+            refund > 0, type in 0..1 && tab.multiAccounts.isEmpty()
+        )
+        val installment = tab.installment
+        addChip(
+            1, 10, 10,
+            if (installment > 0) getString(R.string.cycle_installment_item_count2, installment)
+            else getString(R.string.cycle_installment),
+            installment > 0, type == 0 && credit && tab.multiAccounts.isEmpty()
+        )
+        val income = type == 1
+        addChip(
+            1, 11, 11,
+            when {
+                tab.isPre -> if (income) getString(R.string.pre_income) else getString(R.string.pre_speeding)
+                income -> getString(R.string.pre_income_none)
+                else -> getString(R.string.pre_speeding_none)
+            },
+            tab.isPre, type in 0..1
+        )
+        addChip(1, 12, 12, includeChipText(), tab.isNotInclude || tab.notIncludeBudget, type in 0..1)
+
+        chips.sortBy { it.order }
+        moreChips.sortBy { it.order }
+
+        val location = state.location
+        val locationLabel = locationText(location)
+        val locationValid = state.editingId > 0L && location != null &&
+            !(location.latitude == 0.0 && location.longitude == 0.0 && locationLabel.isEmpty())
+
+        form = EntryFormState(
+            typeName = typeLabel,
+            typeIcon = typeIcon,
+            canChangeType = type != 3,
+            onTypeClick = { showTypeDialog() },
+            amountText = amountText,
+            amountColor = amountColor,
+            onAmountClick = { (activity as? DetailCreateActivity)?.prefillAmount() },
+            currencyText = currencyText,
+            accountTitle = getString(
+                if (type == 1) R.string.new_detail_account_title_income
+                else R.string.new_detail_account_title_speeding
+            ),
+            multiText = multiText,
+            accountName = account?.name ?: getString(R.string.new_detail_no_type),
+            accountIcon = if (multiText == null) account else null,
+            account2Name = account2?.name ?: getString(R.string.new_detail_no_type),
+            account2Icon = account2,
+            twoAccounts = twoAccounts,
+            swapAccounts = type == 2,
+            onAccountClick = { showAccountDialog(toAccount = false, fromRow = true) },
+            onAccount2Click = { showAccountDialog(toAccount = true, fromRow = false) },
+            onSwapAccounts = {
+                val from = tab.accountId
+                tab.accountId = tab.account2Id
+                tab.account2Id = from
+                render()
+            },
+            remark = state.remark,
+            remarkHint = getString(R.string.new_detail_remark),
+            photoBadge = if (state.images.isEmpty()) "图片" else state.images.size.toString() + " 张图片",
+            onRemarkClick = { showRemarkDialog() },
+            onCameraClick = { photoHelper?.pickFromGallery() },
+            onPhotoClick = { photoHelper?.takePhoto() },
+            chips = chips,
+            moreChips = moreChips,
+            showMoreChips = type in 0..1,
+            locationText = if (locationValid) {
+                locationLabel.ifEmpty { getString(R.string.setting_location_no_address) }
+            } else null,
+            onLocationClick = { if (state.editingId > 0L) showLocationDialog() },
+            commonTypes = commonTypes,
+            selectedTypeId = tab.typeId,
+            selectedItemTypeId = tab.itemTypeId,
+            columns = categoryColumns(ctx),
+            onTypeItemClick = { selectTypeItem(it) }
+        )
     }
 
-    /**
-     * 单个 chip 的显隐：先看本 Tab 的条件，再看明细功能配置里的「隐藏」。
-     * [configType] < 0 表示该 chip 的配置无法按类型区分（如手续费/利息共用 type 5）。
-     */
-    private fun setChipVisible(chip: DetailActionChip?, configType: Int, visible: Boolean) {
-        chip ?: return
-        val hiddenByConfig = configType >= 0 && chipConfigs[configType]?.hide == true
-        chip.visibility = if (visible && !hiddenByConfig) View.VISIBLE else View.GONE
+    /** 原版 DetailActionChipGroup / Group2 的默认排序权重。 */
+    private fun defaultChipOrder(configType: Int): Int = when {
+        configType in 0..7 -> configType
+        configType == 11 -> 8
+        else -> configType + 1
+    }
+
+    private fun onChipClick(key: Int) {
+        when (key) {
+            0 -> pickDate()
+            1 -> pickTime()
+            2 -> showMemberDialog()
+            3 -> showTagDialog()
+            4 -> showShopDialog()
+            5 -> showPreferentialDialog()
+            105 -> showHandlingFeeDialog()
+            205 -> showInterestDialog()
+            6 -> pickBorrowDate()
+            7 -> showCurrencyDialog()
+            8 -> onBxChipClick()
+            9 -> openRefund()
+            10 -> onInstallmentClick()
+            11 -> {
+                tab.isPre = !tab.isPre
+                render()
+            }
+            12 -> showIncludeDialog()
+        }
+    }
+
+    /** 报销 chip 点击（原版 detail/v.java:123-141 case5）。 */
+    private fun onBxChipClick() {
+        when (tab.bx) {
+            2 -> dev.shoreninth.rine.bx.BxUi.confirm(
+                requireContext(),
+                R.string.bx_finish_tip_title,
+                R.string.bx_finish_tip_msg,
+                R.string.bx_finish_tip_btn
+            ) {
+                tab.bx = 1
+                render()
+            }
+            1 -> {
+                tab.bx = 0
+                render()
+            }
+            else -> {
+                tab.bx = 1
+                render()
+            }
+        }
     }
 
     /** 记账页显示项（hide_*）或明细功能配置可能在设置页改过，回到本页时按需重建 chip 行。 */
     fun refreshChips() {
-        if (chipSignatureOf() == chipSignature) return
-        setupChips()
-        render()
+        val ctx = this.context ?: return
+        if (this.view == null) return
+        viewLifecycleOwner.lifecycleScope.launch {
+            val json = runCatching { AppDatabase.get(ctx).configDao().get()?.detailAction }.getOrNull()
+            if (json != chipConfigJson) {
+                chipConfigJson = json
+                chipConfigs = parseChipConfigs(json)
+            }
+            render()
+        }
     }
 
-    private fun chipSignatureOf(): List<Any?> {
-        val s = Settings.get(requireContext())
-        return listOf(
-            s.hideTime, s.hideMember, s.hideTag, s.hideShop, s.hidePreferential,
-            s.hideCurrency, s.showCurrency, chipConfigJson
-        )
-    }
-
-    /**
-     * 解析 ConfigEntity.detailAction（JSON，见 manage/DetailActionConfigActivity）：
-     * {"list":[{"items":[{"type":0,"order":0,"hide":false}]}]} -> type -> Config。
-     */
+    /** 解析 ConfigEntity.detailAction（JSON，见 manage/DetailActionConfigActivity）。 */
     private fun parseChipConfigs(json: String?): Map<Int, DetailActionChip.Config> {
         if (json.isNullOrBlank()) return emptyMap()
         return runCatching {
@@ -714,144 +770,9 @@ class DetailCreateFragment : XxFragment<DetailCreateFragmentBinding>() {
             map
         }.getOrDefault(emptyMap())
     }
-    /**
-     * 生成 chip 行（原版 DetailCreateFragment.java:519-520 的 chips.c(false) / chips2.b(false)）：
-     * 顺序与隐藏来自明细功能配置，文案与显隐由 render() / updateChipVisibility() 设置。
-     */
-    private fun setupChips() {
-        chipSignature = chipSignatureOf()
-        val s = Settings.get(requireContext())
 
-        binding.chips.removeAllViews()
-        binding.chips.buildChips(false, chipConfigs)
-        binding.chips2.removeAllViews()
-        binding.chips2.buildChips(false, chipConfigs)
-
-        chipDate = binding.chips.chip0
-        chipTime = binding.chips.chip1
-        chipMember = binding.chips.chip2
-        chipTag = binding.chips.chip3
-        chipShop = binding.chips.chip4
-        chipPreferential = binding.chips.chipPreferentialNone
-        chipHandlingFee = binding.chips.chipHandlingFee
-        chipInterest = binding.chips.chipInterest
-        chipBorrowDate = binding.chips.chip6
-        chipCurrency = binding.chips.chip7
-        // 原版 DetailCreateFragment.java:815：币种 chip 文案 = 当前明细币种名（见 renderCurrencyChip）
-        chipCurrency?.setText(ExtraCurrencyTable.RMB.name)
-        chipBx = binding.chips2.chip8
-        chipRefund = binding.chips2.chip9
-        chipInstallment = binding.chips2.chip10
-        chipPre = binding.chips2.chip11
-        chipInclude = binding.chips2.chip12
-
-        // 原版 DetailCreateFragment.java:594-648 的点击接线
-        chipDate?.setOnClickListener { pickDate() }
-        chipTime?.setOnClickListener { pickTime() }
-        chipTime?.visibility = if (s.hideTime) View.GONE else View.VISIBLE
-        chipMember?.setOnClickListener { showMemberDialog() }
-        chipMember?.visibility = if (s.hideMember) View.GONE else View.VISIBLE
-        chipTag?.setOnClickListener { showTagDialog() }
-        chipTag?.visibility = if (s.hideTag) View.GONE else View.VISIBLE
-        chipShop?.setOnClickListener { showShopDialog() }
-        chipShop?.visibility = if (s.hideShop) View.GONE else View.VISIBLE
-        chipPreferential?.setOnClickListener { showPreferentialDialog() }
-        chipBorrowDate?.setOnClickListener { pickBorrowDate() }
-        chipCurrency?.visibility = if (s.hideCurrency) View.GONE else View.VISIBLE
-        chipBx?.setOnClickListener {
-            // 原版 detail/v.java:123-141 case5：
-            // 非报销 → 待报销；待报销 → 非报销；已报销 → 二次确认后回到「待报销」（不是直接回到非报销）
-            when (tab.bx) {
-                2 -> dev.shoreninth.rine.bx.BxUi.confirm(
-                    requireContext(),
-                    R.string.bx_finish_tip_title,
-                    R.string.bx_finish_tip_msg,
-                    R.string.bx_finish_tip_btn
-                ) {
-                    tab.bx = 1
-                    renderBxChip()
-                }
-                1 -> {
-                    tab.bx = 0
-                    renderBxChip()
-                }
-                else -> {
-                    tab.bx = 1
-                    renderBxChip()
-                }
-            }
-        }
-        // 原版 DetailCreateFragment.java:594-648 的点击接线
-        chipHandlingFee?.setOnClickListener { showHandlingFeeDialog() }
-        chipInterest?.setOnClickListener { showInterestDialog() }
-        chipCurrency?.setOnClickListener { showCurrencyDialog() }
-        chipRefund?.setOnClickListener { openRefund() }
-        chipInstallment?.setOnClickListener { onInstallmentClick() }
-        chipPre?.setOnClickListener {
-            tab.isPre = !tab.isPre
-            render()
-        }
-        chipInclude?.setOnClickListener { showIncludeDialog() }
-        // 原版 DetailCreateFragment.java:521-523：编辑态才可点位置 chip
-        binding.tvAddress.setOnClickListener { if (state.editingId > 0L) showLocationDialog() }
-
-        renderBxChip()
-        renderHandlingFeeChip()
-        renderInterestChip()
-        renderRefundChip()
-        renderCurrencyChip()
-        renderLocation()
-        applyModeUi()
-        updateChipVisibility()
-    }
-
-    /**
-     * 按当前 Tab 调整账户行、次行 chips 与分类入口（对齐原版 DetailCreateFragment.java:511-648）：
-     * - 支出/收入：显示普通账户行，标题「付款账户」「收款账户」
-     * - 转账/借贷：隐藏普通账户行，改用「转出 → 转入」两行，且次行 chips（layout_more）不显示
-     * - 转账：中间图标为「互换」，点击交换两个账户
-     * - 借贷：分类不可点（原版不注册点击，且 tv_type_name 无右侧箭头）
-     */
-    private fun applyModeUi() {
-        val type = detailType()
-        val twoAccounts = type == 2 || type == 3
-
-        // 原版 :542-555：账户行标题按记账类型给
-        binding.tvAccountTitle.setText(
-            if (type == 1) R.string.new_detail_account_title_income else R.string.new_detail_account_title_speeding
-        )
-        binding.layoutAccount.visibility = if (twoAccounts) View.GONE else View.VISIBLE
-        binding.layoutAccount2.visibility = if (twoAccounts) View.VISIBLE else View.GONE
-
-        // 原版 :644-648：只有支出/收入才显示第二行 chip（layout_more）
-        binding.layoutMore.visibility = if (type in 0..1) View.VISIBLE else View.GONE
-
-        // 原版 :560-570：转账时中间图标是「互换」，点击交换转出/转入账户
-        if (type == 2) {
-            binding.imgTransfer.setImageResource(R.drawable.ic_arrow_swap)
-            binding.imgTransfer.setOnClickListener {
-                val from = tab.accountId
-                tab.accountId = tab.account2Id
-                tab.account2Id = from
-                render()
-            }
-        } else {
-            binding.imgTransfer.setImageResource(R.drawable.ic_arrow_transfer)
-            binding.imgTransfer.setOnClickListener(null)
-        }
-
-        // 原版 DetailCreateFragment.java:599-607：借贷页分类不能改
-        val borrow = type == 3
-        binding.layoutType.isClickable = !borrow
-        if (borrow) {
-            binding.tvTypeName.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0)
-        } else {
-            binding.tvTypeName.setCompoundDrawablesWithIntrinsicBounds(
-                0, 0, R.drawable.ic_ui_arrow, 0
-            )
-        }
-        updateChipVisibility()
-    }
+    /** 兼容 Activity 引用的模式 UI 刷新入口。 */
+    private fun applyModeUi() = render()
 
     /** 「计入收支和预算」chip 文案：两个勾选状态组合出四种（原版 detail_not_include_* 四态）。 */
     private fun includeChipText(): String = getString(
@@ -872,23 +793,8 @@ class DetailCreateFragment : XxFragment<DetailCreateFragmentBinding>() {
         requireContext().chooseMany("统计设置", listOf("不计入收支", "不计入预算"), checked) { result ->
             tab.isNotInclude = result[0]
             tab.notIncludeBudget = result[1]
-            chipInclude?.setText(includeChipText())
-            chipInclude?.updateTextColor(tab.isNotInclude || tab.notIncludeBudget)
             render()
         }
-    }
-
-    /** 报销 chip 文案与着色（非报销/待报销/已报销）。 */
-    private fun renderBxChip() {
-        val chip = chipBx ?: return
-        chip.setText(
-            when (tab.bx) {
-                1 -> getString(R.string.bx_wait)
-                2 -> getString(R.string.bx_finish)
-                else -> getString(R.string.bx_none)
-            }
-        )
-        chip.updateTextColor(tab.bx != 0)
     }
 
     private fun showPreferentialDialog() {
@@ -897,64 +803,6 @@ class DetailCreateFragment : XxFragment<DetailCreateFragmentBinding>() {
                 tab.preferentialAmount = value
                 render()
             }
-        }
-    }
-
-    /** 手续费 chip（原版 updateHandlingFeeText：0=无手续费/补贴，>0=手续费，<0=补贴）。 */
-    private fun renderHandlingFeeChip() {
-        val fee = tab.handlingFee
-        chipHandlingFee?.setText(
-            when {
-                fee > 0 -> getString(R.string.detail_create_handling_fee2, AmountUtils.display(fee, false))
-                fee < 0 -> getString(R.string.detail_create_handling_fee3, AmountUtils.display(-fee, false))
-                else -> getString(R.string.detail_create_handling_fee)
-            }
-        )
-        chipHandlingFee?.updateTextColor(fee != 0.0)
-    }
-
-    /** 利息 chip（原版 updateInterestText：0=无利息，>0=含利息）。 */
-    private fun renderInterestChip() {
-        val interest = tab.interest
-        chipInterest?.setText(
-            if (interest > 0) getString(R.string.detail_create_interest2, AmountUtils.display(interest, false))
-            else getString(R.string.detail_create_interest)
-        )
-        chipInterest?.updateTextColor(interest > 0)
-    }
-
-    /** 退款 chip（原版 updateRefundText：无退款 / 已退款 %s）。 */
-    private fun renderRefundChip() {
-        val refund = tab.refundAmount
-        chipRefund?.setText(
-            if (refund > 0) getString(R.string.detail_refund_amount, AmountUtils.display(refund, false))
-            else getString(R.string.detail_refund_amount_none)
-        )
-        chipRefund?.updateTextColor(refund > 0)
-    }
-
-    /** 分期 chip（原版 DetailCreateFragment.java:628-633：编辑分期明细时显示「分期第 N 期」）。 */
-    private fun renderInstallmentChip() {
-        val count = tab.installment
-        chipInstallment?.setText(
-            if (count > 0) getString(R.string.cycle_installment_item_count2, count)
-            else getString(R.string.cycle_installment)
-        )
-        chipInstallment?.updateTextColor(count > 0)
-    }
-
-    /**
-     * 位置 chip（原版 DetailCreateFragment.java:828-838）：只有编辑态且定位有效才显示；
-     * 文案取 LocationEntity.a()（完整/简略地址随 x9.d.d 切换），空则提示未解析到地址。
-     */
-    private fun renderLocation() {
-        val location = state.location
-        val text = locationText(location)
-        val valid = state.editingId > 0L && location != null &&
-            !(location.latitude == 0.0 && location.longitude == 0.0 && text.isEmpty())
-        binding.tvAddress.visibility = if (valid) View.VISIBLE else View.GONE
-        if (valid) {
-            binding.tvAddress.text = text.ifEmpty { getString(R.string.setting_location_no_address) }
         }
     }
 
@@ -1064,20 +912,13 @@ class DetailCreateFragment : XxFragment<DetailCreateFragmentBinding>() {
                     )
                 } else {
                     tab.installment = 0
-                    renderInstallmentChip()
+                    render()
                     activity.saveNow()
                 }
             }
         } else {
             activity.saveNow()
         }
-    }
-
-    /** 币种 chip（原版 DetailCreateFragment.java:815：全 Tab 可见，文案 = 明细币种名）。 */
-    private fun renderCurrencyChip() {
-        val accountCurrency = state.accounts.firstOrNull { it.id == tab.accountId }?.currency ?: 0
-        val currency = if (state.currency >= 0) state.currency else accountCurrency
-        chipCurrency?.setText(currencyTable?.nameOf(currency) ?: ExtraCurrencyTable.RMB.name)
     }
 
     private fun showHandlingFeeDialog() {
@@ -1090,7 +931,7 @@ class DetailCreateFragment : XxFragment<DetailCreateFragmentBinding>() {
         requireContext().pickTransferFee(amount, tab.handlingFee, tab.handlingFeeOutInclude) { fee, included ->
             tab.handlingFee = fee
             tab.handlingFeeOutInclude = included
-            renderHandlingFeeChip()
+            render()
         }
     }
 
@@ -1103,7 +944,7 @@ class DetailCreateFragment : XxFragment<DetailCreateFragmentBinding>() {
         }
         requireContext().pickInterest(amount, tab.interest) { interest ->
             tab.interest = interest
-            renderInterestChip()
+            render()
         }
     }
 
@@ -1260,7 +1101,6 @@ class DetailCreateFragment : XxFragment<DetailCreateFragmentBinding>() {
         tab.itemTypeId = subId
         tab.itemTypeName = subName
         typeIcon = icon
-        adapter.setSelected(tab.typeId, subId)
         applyBorrowAccountLayout()
         render()
         applyTypeMap()

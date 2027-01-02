@@ -125,28 +125,3 @@ internal fun DetailPeriodBar(label: String, canShift: Boolean, showTip: Boolean,
             showCalendar = true)
     }
 }
-
-@Composable
-internal fun ChartListWithPeriodBar(
-    content: View, label: String, canShift: Boolean, showTip: Boolean,
-    onDate: () -> Unit, onShift: (Int) -> Unit
-) {
-    val colors = MaterialTheme.colorScheme
-    Box(Modifier.fillMaxSize()) {
-        Box(Modifier.fillMaxSize().background(colors.background)) {
-            AndroidView(factory = { content }, modifier = Modifier.fillMaxSize().statusBarsPadding())
-        }
-        Column(Modifier.align(Alignment.BottomCenter).navigationBarsPadding()
-            .padding(horizontal = 18.dp, vertical = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            if (showTip && canShift) {
-                DismissibleNotice("period_swipe_tip", "左右滑动切换日期",
-                    Modifier.widthIn(max = 286.dp).padding(bottom = 6.dp).background(colors.surfaceContainer, RoundedCornerShape(18.dp)),
-                    R.drawable.ic_ui_swap)
-            }
-            PeriodSelector(label, canShift, onDate, onShift,
-                Modifier.widthIn(max = if (label.length > 10) 358.dp else 286.dp).fillMaxWidth()
-                    .shadow(8.dp, CircleShape).clip(CircleShape).background(colors.surfaceContainer)
-                    .then(periodSwipe(canShift, onShift)).padding(6.dp), showCalendar = true)
-        }
-    }
-}

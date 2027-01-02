@@ -82,20 +82,20 @@ class AccountFragment : XxFragment<AccountFragmentBinding>() {
 
     private lateinit var repository: AccountRepository
 
-    // groups 的行是可变对象，变更不触发重组；用 tick 统一驱动刷新。
+    // groups 的行是可变对象，展开/拖拽等就地变更用 tick 配合 state 驱动重组。
     private var tick by mutableIntStateOf(0)
 
-    private var groups: MutableList<AccountGroup> = mutableListOf()
-    private var summary: AccountSummary = AccountSummary()
-    private var hideAmount = false
-    private var bookIcon: String? = null
-    private var bookTextDark = false
-    private var currencyTable: ExtraCurrencyTable? = null
+    private var groups by mutableStateOf<List<AccountGroup>>(emptyList())
+    private var summary by mutableStateOf(AccountSummary())
+    private var hideAmount by mutableStateOf(false)
+    private var bookIcon by mutableStateOf<String?>(null)
+    private var bookTextDark by mutableStateOf(false)
+    private var currencyTable by mutableStateOf<ExtraCurrencyTable?>(null)
     private val expandState = mutableMapOf<Int, Boolean>()
     private var storedExpand: Map<Int, Boolean> = emptyMap()
 
     /** 支付推荐掩码账户（原版 AccountFragmentViewModel.mMaskId）。 */
-    private var maskId = 0L
+    private var maskId by mutableStateOf(0L)
 
     /** 账户排序方式（原版 AccountManageViewModel.accountSort：0=手动）。 */
     private var sortMode = 0
@@ -423,7 +423,8 @@ class AccountFragment : XxFragment<AccountFragmentBinding>() {
 
     @Composable
     private fun AccountPage() {
-        val t = tick
+        val currentTick = tick
+        val currentGroups = groups
         val colors = MaterialTheme.colorScheme
         Column(Modifier.fillMaxSize().background(colors.background)) {
             val canSelectBook = !Settings.get(requireContext()).hideBookBar
@@ -436,16 +437,19 @@ class AccountFragment : XxFragment<AccountFragmentBinding>() {
                 Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 120.dp)
             ) {
+                @Suppress("UNUSED_VARIABLE") val renderTick = currentTick
                 item(key = "summary") { SummaryCards() }
-                groups.forEach { group ->
+                currentGroups.forEach { group ->
                     if (group.rows.isEmpty()) return@forEach
+                    val expanded = group.expanded
+                    val groupSum = group.sum
                     item(key = "group_${group.type}") {
-                        LedgerGroup(group.name, group.count, group.expanded, amountText(group.sum)) {
+                        LedgerGroup(group.name, group.count, expanded, amountText(groupSum)) {
                             toggleGroup(group)
                         }
                     }
-                    if (group.expanded) {
-                        items(group.rows, key = { "account_${it.account.id}" }) { row ->
+                    if (expanded) {
+                        items(group.rows.toList(), key = { "account_${it.account.id}" }) { row ->
                             DraggableAccountRow(row, group)
                         }
                     }

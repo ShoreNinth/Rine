@@ -447,3 +447,42 @@ class ChartAggregator(
         }
     }
 }
+
+/**
+ * 收支差视图的一行（原版 i3.a：标题 + 支出 + 收入 + 结余）。
+ *
+ * @param title 行标题（月收支差「2026-11」、日收支差「11-05」、年收支差「2026」）
+ * @param start 该桶的起始时间（含），点击行按这个范围下钻明细
+ * @param end 该桶的结束时间（不含）
+ */
+data class ChartBalanceRow(
+    val title: String,
+    val income: Double,
+    val speeding: Double,
+    val start: Long,
+    val end: Long
+) {
+    /** 原版 i3.a 的 f6820k：结余 = 收入 - 支出。 */
+    val balance: Double get() = income - speeding
+}
+
+/**
+ * 逐月报表的一行（原版 i3.a 在 ChartListAdapter 里的 TYPE_NORMAL_MONTH=4 分支）。
+ *
+ * @param start 该账单月的起始时间（含），点击行按这个范围下钻明细
+ * @param end   该账单月的结束时间（不含）
+ */
+data class ChartMonthRow(
+    val title: String,
+    val amount: Double,
+    /** 该月笔数（原版 a.f6815e）。 */
+    val count: Int,
+    /** 环比文案（原版 a.f6821l）：空串表示不显示；含「↑」红、含「↓」绿。 */
+    val ring: String,
+    val start: Long,
+    val end: Long,
+    /** 该行的收支方向（0 支出 / 1 收入），决定金额与进度条颜色。 */
+    val detailType: Int,
+    /** 月份数字（圆底里的文字，原版就是 calendar.get(2)+1）。 */
+    val monthLabel: String
+)

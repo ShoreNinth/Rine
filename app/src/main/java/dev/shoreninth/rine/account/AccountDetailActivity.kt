@@ -89,14 +89,14 @@ class AccountDetailActivity : GlassPage() {
     private lateinit var repository: AccountRepository
     private lateinit var batchBinding: DetailBatchEditLayoutBinding
     private var batchBars: DetailBatchBars? = null
-    private var groups: List<DayGroup> = emptyList()
+    private var groups by mutableStateOf<List<DayGroup>>(emptyList())
 
     // 账户/金额都是可变实体与普通字段，用 tick 驱动重组；勾选集合另用 selTick。
     private var tick by mutableIntStateOf(0)
     private var selTick by mutableIntStateOf(0)
 
     private var accountId: Long = 0L
-    private var account: AccountEntity? = null
+    private var account by mutableStateOf<AccountEntity?>(null)
     private var balance: Double = 0.0
     private var monthIncome: Double = 0.0
     private var monthExpense: Double = 0.0
@@ -291,9 +291,8 @@ class AccountDetailActivity : GlassPage() {
      * 余额）不读隐身开关，恒按 utils.b.e 千分位显示；隐身只作用于首页/账户列表。
      */
     @Composable
-    private fun HeaderCard() {
+    private fun HeaderCard(@Suppress("UNUSED_PARAMETER") renderTick: Int) {
         val entity = account ?: return
-        val t = tick
         val colors = MaterialTheme.colorScheme
         val credit = AccountTypes.isCredit(entity.type)
         val borrow = AccountTypes.isBorrow(entity.type)
@@ -658,8 +657,11 @@ class AccountDetailActivity : GlassPage() {
 
     @Composable
     override fun Content() {
-        val t = tick
-        val st = selTick
+        val currentGroups = groups
+        val currentRowConfig = rowConfig
+        val inBatch = batchMode
+        val currentTick = tick
+        val currentSelTick = selTick
         val entity = account
         val title = entity?.name.orEmpty()
         val remark = entity?.remark.orEmpty()
@@ -668,7 +670,7 @@ class AccountDetailActivity : GlassPage() {
         Page(
             barTitle,
             bottomBar = {
-                if (batchMode) {
+                if (inBatch) {
                     AndroidView(factory = { batchBinding.root })
                 } else {
                     Row(
@@ -697,9 +699,9 @@ class AccountDetailActivity : GlassPage() {
                 }
             }
         ) {
-            item(key = "header") { HeaderCard() }
+            item(key = "header") { HeaderCard(currentTick) }
             item { Spacer(Modifier.height(8.dp)) }
-            if (groups.isEmpty()) {
+            if (currentGroups.isEmpty()) {
                 item {
                     Text(
                         getString(R.string.empty_data),
@@ -710,14 +712,13 @@ class AccountDetailActivity : GlassPage() {
                     )
                 }
             } else {
-                groups.forEach { group ->
+                currentGroups.forEach { group ->
                     item(key = "day_${group.dayStart}") { DayHeader(group) }
                     items(group.items, key = { "detail_${it.id}" }) { detail ->
-                        val inBatch = batchMode
-                        val selectedNow = selectedIds.contains(detail.id)
+                        val selectedNow = currentSelTick >= 0 && selectedIds.contains(detail.id)
                         DetailRow(
                             detail = detail,
-                            config = rowConfig,
+                            config = currentRowConfig,
                             selectable = inBatch,
                             checked = selectedNow,
                             onClick = {

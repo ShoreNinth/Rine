@@ -1,86 +1,122 @@
+@file:OptIn(
+    androidx.compose.foundation.ExperimentalFoundationApi::class,
+    androidx.compose.material3.ExperimentalMaterial3Api::class
+)
+
 package dev.shoreninth.rine.main
 
 import android.os.Bundle
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
-import android.widget.LinearLayout
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
-import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.ItemTouchHelper
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import dev.shoreninth.rine.ui.LedgerAction
-import dev.shoreninth.rine.ui.showLedgerActions
-import dev.shoreninth.rine.R
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import com.google.android.material.divider.MaterialDividerItemDecoration
-import dev.shoreninth.rine.ui.BackupPrompt
-import dev.shoreninth.rine.ui.TodayCard
-import dev.shoreninth.rine.ui.RecentHeader
-import dev.shoreninth.rine.ui.BalanceCard
-import dev.shoreninth.rine.ui.BookHeader
-import dev.shoreninth.rine.ui.FirstEntry
-import dev.shoreninth.rine.ui.ledgerContent
-import dev.shoreninth.rine.transfer.TransferEntry
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
+import androidx.lifecycle.lifecycleScope
+import dev.shoreninth.rine.R
 import dev.shoreninth.rine.budget.BudgetActivity
 import dev.shoreninth.rine.budget.BudgetCalc
+import dev.shoreninth.rine.budget.BudgetCard
+import dev.shoreninth.rine.budget.BudgetItemSummary
 import dev.shoreninth.rine.budget.BudgetRepository
-import dev.shoreninth.rine.data.entity.BudgetItemEntity
 import dev.shoreninth.rine.core.Settings
-import dev.shoreninth.rine.core.base.XxFragment
+import dev.shoreninth.rine.core.base.ComposeFragment
 import dev.shoreninth.rine.core.util.AmountUtils
 import dev.shoreninth.rine.core.util.DateUtils
-import dev.shoreninth.rine.core.util.UiUtils
 import dev.shoreninth.rine.data.AppDatabase
+import dev.shoreninth.rine.data.entity.BudgetItemEntity
 import dev.shoreninth.rine.data.entity.DetailEntity
 import dev.shoreninth.rine.data.repo.LedgerRepository
-import dev.shoreninth.rine.databinding.MainHomeFragmentBinding
-import dev.shoreninth.rine.databinding.MainHomeFragmentDetailListBinding
-import dev.shoreninth.rine.databinding.MainHomeListFootBinding
 import dev.shoreninth.rine.detail.DetailActions
 import dev.shoreninth.rine.detail.DetailFormat
 import dev.shoreninth.rine.detail.DetailListActivity
+import dev.shoreninth.rine.detail.DetailOpen
+import dev.shoreninth.rine.detail.DetailRow
+import dev.shoreninth.rine.detail.DetailRowConfig
 import dev.shoreninth.rine.detail.DetailVisibility
+import dev.shoreninth.rine.main.entry.DetailCreateActivity
 import dev.shoreninth.rine.main.home.BookDataConfig
-import dev.shoreninth.rine.main.home.HomeBudgetAdapter
-import dev.shoreninth.rine.main.home.HomeDayAdapter
-import dev.shoreninth.rine.main.home.HomeQuickEntryAdapter
-import dev.shoreninth.rine.main.home.QuickTile
 import dev.shoreninth.rine.setting.SettingOptions
+import dev.shoreninth.rine.transfer.TransferEntry
 import dev.shoreninth.rine.transfer.TransferPrefs
 import dev.shoreninth.rine.transfer.backup.BackupDialogSheet
 import dev.shoreninth.rine.transfer.backup.BackupScheduler
+import dev.shoreninth.rine.ui.BackupPrompt
+import dev.shoreninth.rine.ui.BalanceCard
+import dev.shoreninth.rine.ui.BookHeader
+import dev.shoreninth.rine.ui.FirstEntry
+import dev.shoreninth.rine.ui.LedgerAction
+import dev.shoreninth.rine.ui.LedgerCard
+import dev.shoreninth.rine.ui.RecentHeader
+import dev.shoreninth.rine.ui.TodayCard
+import dev.shoreninth.rine.ui.showLedgerActions
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.math.BigDecimal
-import java.math.RoundingMode
 import java.util.Calendar
+import kotlin.math.roundToInt
 
-/** 首页：封面卡（三栏可配置）+ 最近明细 + 预算 + 快捷入口 + 今日日历卡 + 记一笔。 */
-class HomeFragment : XxFragment<MainHomeFragmentBinding>() {
+/**
+ * 首页：封面卡（三栏可配置）+ 最近明细 + 预算 + 快捷入口 + 今日日历卡 + 记一笔。
+ *
+ * MD3E 化：迁移 [ComposeFragment] + Compose `LazyColumn`，删除 `main_home_fragment.xml`、
+ * `main_home_fragment_detail_list.xml`、`main_home_fragment_budget_item.xml`、
+ * `main_home_fragment_quick_entry.xml`、`main_home_list_foot.xml` 的布局依赖与
+ * `HomeDayAdapter` / `HomeBudgetAdapter` / `HomeQuickEntryAdapter` 的 RecyclerView 绑定。
+ * 保留 `BudgetRow` / `QuickTile` 数据模型与全部业务口径。
+ */
+class HomeFragment : ComposeFragment() {
 
     private lateinit var repository: LedgerRepository
-    private lateinit var listBinding: MainHomeFragmentDetailListBinding
-    private lateinit var adapter: HomeDayAdapter
 
     private var year: Int = 0
     private var month: Int = 0
     private var bookId: Long = 0
-    /** 当前账本 useCount == 1，封面文字切深色（原版 HomeFragment.updateCover）。 */
     private var coverTextDark by mutableStateOf(false)
-
     private var coverKey: String? by mutableStateOf(null)
+    private var bookName by mutableStateOf("日常账本")
 
     /** 首次加载是否已完成；用于避免 initView 与首个 onResume 各刷一次（P2-1）。 */
     private var initialLoadDone = false
@@ -92,45 +128,61 @@ class HomeFragment : XxFragment<MainHomeFragmentBinding>() {
     private var monthStart: Long = 0L
     private var monthEnd: Long = 0L
 
-    override fun inflateBinding(inflater: LayoutInflater, container: ViewGroup?): MainHomeFragmentBinding =
-        MainHomeFragmentBinding.inflate(inflater, container, false)
+    // ---------------- Compose 状态 ----------------
+
+    private var columns by mutableStateOf<List<Pair<String, Double>>>(emptyList())
+    private var recentDetails by mutableStateOf<List<DetailEntity>>(emptyList())
+    private var accountNames by mutableStateOf<Map<Long, String>>(emptyMap())
+    private var subCategoryIcons by mutableStateOf<Map<Long, String?>>(emptyMap())
+    private var subCategoryTints by mutableStateOf<Map<Long, Int>>(emptyMap())
+    private var locationAddresses by mutableStateOf<Map<Long, String>>(emptyMap())
+    private var budgetRows by mutableStateOf<List<BudgetRow>>(emptyList())
+    private var budgetVisible by mutableStateOf(false)
+    private var budgetShowMore by mutableStateOf(true)
+    private var quickTiles by mutableStateOf<List<QuickTile>>(emptyList())
+    private var quickVisible by mutableStateOf(false)
+    private var quickTipVisible by mutableStateOf(false)
+    private var todayCard by mutableStateOf<TodayCardData?>(null)
+    private var backupGuide by mutableStateOf(false)
+    private var recycleTip by mutableStateOf<String?>(null)
+    private var draftTip by mutableStateOf<String?>(null)
+    private var smsTip by mutableStateOf<String?>(null)
+    private var homeOrder by mutableStateOf<List<Int>>(emptyList())
+    private var isRefreshing by mutableStateOf(false)
+    private var hideAmount by mutableStateOf(false)
+    private var draggingTile by mutableStateOf<Int?>(null)
+    private var dragOffsetX by mutableFloatStateOf(0f)
+    private var dragOffsetY by mutableFloatStateOf(0f)
+
+    data class TodayCardData(
+        val dateTitle: String,
+        val count: Int,
+        val incomeText: String,
+        val expenseText: String,
+        val incomeColor: Color,
+        val expenseColor: Color
+    )
+
+    private data class BudgetRow(val item: BudgetItemEntity, val summary: BudgetItemSummary)
+
+    private data class QuickTile(
+        val defId: Int,
+        val title: String,
+        val iconRes: Int,
+        val tint: Int,
+        val onTint: Int,
+        val onClick: () -> Unit
+    )
 
     override fun initView(savedInstanceState: Bundle?) {
         repository = LedgerRepository(AppDatabase.get(requireContext()))
         val settings = Settings.get(requireContext())
+        hideAmount = settings.hideAmount
         bookId = settings.currentBookId
         val now = Calendar.getInstance()
         year = now.get(Calendar.YEAR)
         month = now.get(Calendar.MONTH)
-
-        setupToolbar()
-        setupTopCard()
-        setupList()
-        setupBudget()
-        setupCalendarCard()
-        setupQuickEntry()
-        applyHomeOrder()
-
-        binding.refresh.setColorSchemeResources(R.color.md_theme_primary)
-        binding.refresh.setOnRefreshListener {
-            when (Settings.get(requireContext()).homeRefresh) {
-                1 -> {
-                    // 原版 main/home/HomeFragment.java:209 下拉「数据备份与恢复」→ BackupDialog
-                    binding.refresh.isRefreshing = false
-                    BackupDialogSheet.show(requireContext(), showMenu = true)
-                }
-                2 -> runImmediateBackup()
-                3 -> {
-                    binding.refresh.isRefreshing = false
-                    startActivity(android.content.Intent(requireContext(), dev.shoreninth.rine.main.entry.DetailCreateActivity::class.java))
-                }
-                4 -> {
-                    binding.refresh.isRefreshing = false
-                    startActivity(android.content.Intent(requireContext(), dev.shoreninth.rine.detail.DetailListActivity::class.java))
-                }
-                else -> reload()
-            }
-        }
+        homeOrder = SettingOptions.parseHomeOrder(settings.homeOrder)
 
         viewLifecycleOwner.lifecycleScope.launch {
             if (bookId == 0L) {
@@ -142,25 +194,359 @@ class HomeFragment : XxFragment<MainHomeFragmentBinding>() {
         }
     }
 
-    // ---------------- 工具栏 ----------------
+    // ---------------- 页面组合 ----------------
 
-    private fun setupToolbar() {
-        binding.bookHeader.ledgerContent {
-            BookHeader(bookName,
-                onMenu = { (activity as? MainActivity)?.openDrawer() },
-                onBook = ::chooseBook,
-                onSearch = { startActivity(android.content.Intent(requireContext(), dev.shoreninth.rine.detail.search.SearchActivity::class.java)) },
-                onBackup = {
-                    Settings.get(requireContext()).homeBackupClicked = true
-                    BackupDialogSheet.show(requireContext(), showMenu = true)
-                })
+    @Composable
+    override fun Content() {
+        val colors = MaterialTheme.colorScheme
+        PullToRefreshBox(
+            isRefreshing = isRefreshing,
+            onRefresh = { onPullRefresh() },
+            modifier = Modifier.fillMaxSize()
+        ) {
+            LazyColumn(
+                Modifier.fillMaxSize().background(colors.background),
+                contentPadding = PaddingValues(bottom = 110.dp)
+            ) {
+                item(key = "book_header") {
+                    BookHeader(
+                        book = bookName,
+                        onMenu = { (activity as? MainActivity)?.openDrawer() },
+                        onBook = ::chooseBook,
+                        onSearch = {
+                            startActivity(
+                                android.content.Intent(
+                                    requireContext(),
+                                    dev.shoreninth.rine.detail.search.SearchActivity::class.java
+                                )
+                            )
+                        },
+                        onBackup = {
+                            Settings.get(requireContext()).homeBackupClicked = true
+                            BackupDialogSheet.show(requireContext(), showMenu = true)
+                        }
+                    )
+                }
+                item(key = "cover") {
+                    val hide = hideAmount
+                    val values = columns.map { (title, value) ->
+                        title to if (hide) "••••" else AmountUtils.grouped(value)
+                    }
+                    Box(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)) {
+                        BalanceCard(
+                            values, hide,
+                            onToggle = {
+                                val settings = Settings.get(requireContext())
+                                val next = !hideAmount
+                                hideAmount = next
+                                settings.hideAmount = next
+                                dev.shoreninth.rine.core.widget.WidgetConfig.hideAmount = next
+                                render(columns, recentDetails)
+                            },
+                            onOpen = ::openCover,
+                            cover = coverKey,
+                            darkText = coverTextDark
+                        )
+                    }
+                }
+                if (backupGuide) {
+                    item(key = "backup_prompt") {
+                        Box(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
+                            BackupPrompt { TransferEntry.openBackup(requireContext()) }
+                        }
+                    }
+                }
+                recycleTip?.let { tip ->
+                    item(key = "tip_recycle") {
+                        HomeTip(tip, onClick = { dev.shoreninth.rine.detail.RecycleActivity.start(requireContext()) })
+                    }
+                }
+                draftTip?.let { tip ->
+                    item(key = "tip_draft") {
+                        var shown by remember { mutableStateOf(true) }
+                        if (shown) {
+                            HomeTip(tip, onClose = { shown = false },
+                                onClick = { dev.shoreninth.rine.auto.AutoDraftActivity.start(requireContext()) })
+                        }
+                    }
+                }
+                smsTip?.let { tip ->
+                    item(key = "tip_sms") {
+                        var shown by remember { mutableStateOf(true) }
+                        if (shown) {
+                            HomeTip(tip, onClose = { shown = false },
+                                onClick = { dev.shoreninth.rine.sms.SmsActivity.start(requireContext()) })
+                        }
+                    }
+                }
+                homeOrder.forEach { type ->
+                    when (type) {
+                        0 -> item(key = "module_details") { RecentModule() }
+                        2 -> if (budgetVisible) item(key = "module_budget") { BudgetModule() }
+                        3 -> if (quickVisible) item(key = "module_quick") { QuickEntryModule() }
+                        8 -> todayCard?.let { data ->
+                            item(key = "module_today") {
+                                Box(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp)) {
+                                    TodayCard(data.dateTitle, data.count, data.incomeText, data.expenseText,
+                                        data.incomeColor, data.expenseColor, ::openCalendar)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 
-    /**
-     * 下拉「立即自动备份」（原版 main/home/HomeFragment.java:216 → BackupService.b(ctx,true)）。
-     * 原版静默执行：未开启自动备份也不提示，失败只记日志（P1-9）。
-     */
+    @Composable
+    private fun HomeTip(text: String, onClose: (() -> Unit)? = null, onClick: () -> Unit) {
+        val colors = MaterialTheme.colorScheme
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)
+                .clip(RoundedCornerShape(16.dp)).background(colors.surfaceContainer)
+                .clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text, Modifier.weight(1f),
+                color = colors.onSurfaceVariant, fontSize = 13.sp, maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            if (onClose != null) {
+                Icon(
+                    painterResource(R.drawable.ic_clear), "关闭",
+                    Modifier.padding(start = 8.dp).size(18.dp).clickable(onClick = onClose),
+                    tint = colors.onSurfaceVariant
+                )
+            }
+        }
+    }
+
+    /** 模块 0：最近明细（原版 main_home_fragment_detail_list）。 */
+    @Composable
+    private fun RecentModule() {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp)) {
+            if (recentDetails.isNotEmpty()) {
+                RecentHeader {
+                    startActivity(android.content.Intent(requireContext(), DetailListActivity::class.java))
+                }
+                val config = DetailRowConfig(
+                    showDate = false,
+                    accountNames = accountNames,
+                    subCategoryIcons = subCategoryIcons,
+                    subCategoryTints = subCategoryTints,
+                    locationAddresses = locationAddresses
+                )
+                Column(Modifier.clip(RoundedCornerShape(20.dp))) {
+                    recentDetails.forEachIndexed { index, detail ->
+                        DetailRow(
+                            detail = detail,
+                            config = config,
+                            cornerFirst = index == 0,
+                            cornerLast = index == recentDetails.lastIndex,
+                            modifier = Modifier.padding(horizontal = 0.dp),
+                            onClick = { DetailOpen.open(requireContext(), detail) },
+                            onLongClick = { showDetailActions(detail) }
+                        )
+                    }
+                }
+            } else {
+                FirstEntry(
+                    onCreate = { startActivity(android.content.Intent(requireContext(), DetailCreateActivity::class.java)) },
+                    onImport = { TransferEntry.openImport(requireContext()) }
+                )
+            }
+        }
+    }
+
+    /** 模块 2：首页预算列表（原版 main_home_fragment_budget_item + home_budget_list_foot）。 */
+    @Composable
+    private fun BudgetModule() {
+        val colors = MaterialTheme.colorScheme
+        Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp)) {
+            if (budgetRows.isEmpty()) {
+                LedgerCard(Modifier.fillMaxWidth().clickable { BudgetActivity.start(requireContext()) }) {
+                    Text(
+                        stringResource(R.string.home_budget_list_foot),
+                        Modifier.fillMaxWidth().padding(vertical = 24.dp),
+                        color = colors.onSurfaceVariant, fontSize = 14.sp, textAlign = TextAlign.Center
+                    )
+                }
+            } else {
+                budgetRows.forEach { row ->
+                    BudgetCard(row.item, row.summary,
+                        onClick = { dev.shoreninth.rine.extra.BudgetDetailActivity.startForBudget(requireContext(), row.item.id) },
+                        onLongClick = { showBudgetOp(row.item) })
+                    Spacer(Modifier.height(8.dp))
+                }
+            }
+            if (budgetShowMore) {
+                TextButton(onClick = { BudgetActivity.start(requireContext()) }) {
+                    Text(stringResource(R.string.home_budget_list_foot), color = colors.onSurfaceVariant)
+                }
+            }
+        }
+    }
+
+    /** 模块 3：快捷入口宫格（支持长按拖动换位，末尾「全部」不可拖）。 */
+    @Composable
+    private fun QuickEntryModule() {
+        val context = LocalContext.current
+        val colors = MaterialTheme.colorScheme
+        val columnsCount = dev.shoreninth.rine.scheme.QuickEntryColumns.count(context)
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        val rowStepPx = with(density) { 72.dp.toPx() }
+        val colStepPx = with(density) { 72.dp.toPx() }
+        Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp)) {
+            LedgerCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.fillMaxWidth().padding(12.dp)) {
+                    quickTiles.chunked(columnsCount).forEach { row ->
+                        Row(
+                            Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            row.forEach { tile ->
+                                val dragging = draggingTile == tile.defId
+                                Box(
+                                    Modifier.weight(1f)
+                                        .zIndex(if (dragging) 1f else 0f)
+                                        .graphicsLayer {
+                                            translationX = if (dragging) dragOffsetX else 0f
+                                            translationY = if (dragging) dragOffsetY else 0f
+                                        }
+                                        .clickable { tile.onClick() }
+                                        .pointerInput(tile.defId, columnsCount) {
+                                            detectDragGesturesAfterLongPress(
+                                                onDragStart = {
+                                                    if (tile.defId >= 0) {
+                                                        draggingTile = tile.defId
+                                                        dragOffsetX = 0f
+                                                        dragOffsetY = 0f
+                                                    }
+                                                },
+                                                onDrag = { change, amount ->
+                                                    if (draggingTile != tile.defId) return@detectDragGesturesAfterLongPress
+                                                    val from = quickTiles.indexOfFirst { it.defId == tile.defId }
+                                                    if (from < 0) return@detectDragGesturesAfterLongPress
+                                                    change.consume()
+                                                    dragOffsetX += amount.x
+                                                    dragOffsetY += amount.y
+                                                    val shiftX = (dragOffsetX / colStepPx).roundToInt()
+                                                    val shiftY = (dragOffsetY / rowStepPx).roundToInt()
+                                                    val shift = shiftY * columnsCount + shiftX
+                                                    if (shift != 0) {
+                                                        val delta = moveQuickTile(from, shift)
+                                                        if (delta != 0) {
+                                                            val to = from + delta
+                                                            val colDelta = (to % columnsCount) - (from % columnsCount)
+                                                            val rowDelta = (to / columnsCount) - (from / columnsCount)
+                                                            dragOffsetX -= colDelta * colStepPx
+                                                            dragOffsetY -= rowDelta * rowStepPx
+                                                        }
+                                                    }
+                                                },
+                                                onDragEnd = {
+                                                    if (draggingTile == tile.defId) persistQuickEntryOrder()
+                                                    draggingTile = null
+                                                    dragOffsetX = 0f
+                                                    dragOffsetY = 0f
+                                                },
+                                                onDragCancel = {
+                                                    draggingTile = null
+                                                    dragOffsetX = 0f
+                                                    dragOffsetY = 0f
+                                                }
+                                            )
+                                        },
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Column(
+                                        horizontalAlignment = Alignment.CenterHorizontally,
+                                        modifier = Modifier.padding(vertical = 6.dp)
+                                    ) {
+                                        val icon = when (tile.defId) {
+                                            4 -> R.drawable.ic_ui_cycle
+                                            7 -> R.drawable.ic_ui_receipt
+                                            6 -> R.drawable.ic_ui_wallet
+                                            5 -> R.drawable.ic_ui_card
+                                            -1 -> R.drawable.ic_ui_grid
+                                            else -> tile.iconRes
+                                        }
+                                        Box(
+                                            Modifier.size(40.dp).clip(CircleShape).background(Color(tile.tint)),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Icon(
+                                                painterResource(icon), null, Modifier.size(22.dp),
+                                                tint = Color(tile.onTint)
+                                            )
+                                        }
+                                        Text(
+                                            tile.title,
+                                            Modifier.padding(top = 4.dp),
+                                            color = colors.onSurface,
+                                            fontSize = 11.sp,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if (quickTipVisible) {
+                Box(
+                    Modifier.fillMaxWidth().clickable { quickTipVisible = false }
+                        .padding(top = 8.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        stringResource(R.string.auto_widget_time),
+                        color = colors.onSurfaceVariant, fontSize = 12.sp
+                    )
+                }
+            }
+        }
+    }
+
+    private fun moveQuickTile(index: Int, shift: Int): Int {
+        val from = index
+        val to = (from + shift).coerceIn(0, quickTiles.lastIndex)
+        if (to == from || to < 0) return 0
+        if (quickTiles[from].defId < 0 || quickTiles[to].defId < 0) return 0
+        quickTiles = quickTiles.toMutableList().also {
+            val moved = it.removeAt(from)
+            it.add(to, moved)
+        }
+        return to - from
+    }
+
+    // ---------------- 交互 ----------------
+
+    private fun onPullRefresh() {
+        when (Settings.get(requireContext()).homeRefresh) {
+            1 -> {
+                isRefreshing = false
+                BackupDialogSheet.show(requireContext(), showMenu = true)
+            }
+            2 -> runImmediateBackup()
+            3 -> {
+                isRefreshing = false
+                startActivity(android.content.Intent(requireContext(), DetailCreateActivity::class.java))
+            }
+            4 -> {
+                isRefreshing = false
+                startActivity(android.content.Intent(requireContext(), DetailListActivity::class.java))
+            }
+            else -> {
+                viewLifecycleOwner.lifecycleScope.launch { reloadInternal() }
+            }
+        }
+    }
+
+    /** 原版下拉「立即自动备份」。 */
     private fun runImmediateBackup() {
         val ctx = requireContext().applicationContext
         viewLifecycleOwner.lifecycleScope.launch {
@@ -169,15 +555,8 @@ class HomeFragment : XxFragment<MainHomeFragmentBinding>() {
                     .onFailure { android.util.Log.w("XxHomeBackup", "下拉自动备份失败", it) }
             }
             if (!isAdded) return@launch
-            binding.refresh.isRefreshing = false
+            isRefreshing = false
         }
-    }
-
-    override fun onDestroyView() {
-        initialLoadDone = false
-        calendarCard = null
-        moduleContainers.clear()
-        super.onDestroyView()
     }
 
     private fun chooseBook() {
@@ -191,24 +570,6 @@ class HomeFragment : XxFragment<MainHomeFragmentBinding>() {
         }
     }
 
-    private var bookName by mutableStateOf("日常账本")
-
-    /** 首页模块容器：type -> 容器（0=明细、2=预算、3=快捷入口、8=今日日历）。 */
-    private val moduleContainers = LinkedHashMap<Int, LinearLayout>()
-
-    private var quickEntryCard: View? = null
-    private var quickEntryList: RecyclerView? = null
-    private var quickEntryAdapter: HomeQuickEntryAdapter? = null
-    private var quickTipView: View? = null
-    private var quickEntryRebuilding = false
-
-    private var budgetList: RecyclerView? = null
-    private var budgetAdapter: HomeBudgetAdapter? = null
-    private var budgetFoot: View? = null
-    private var budgetEmptyView: View? = null
-
-    private var calendarCard: ComposeView? = null
-
     private fun loadBookName() {
         viewLifecycleOwner.lifecycleScope.launch {
             val book = AppDatabase.get(requireContext()).accountBookDao().find(bookId)
@@ -216,27 +577,18 @@ class HomeFragment : XxFragment<MainHomeFragmentBinding>() {
         }
     }
 
-    // ---------------- 顶部封面卡 ----------------
-
     private fun openCover() {
         val settings = Settings.get(requireContext())
         if (settings.clickCoverToBook && !settings.hideBookBar) {
             chooseBook()
         } else {
-            startActivity(android.content.Intent(requireContext(), dev.shoreninth.rine.setting.HomeSettingActivity::class.java)
-                .putExtra("init", columnValues[0]).putExtra("init2", columnValues[1]).putExtra("init3", columnValues[2]))
+            startActivity(
+                android.content.Intent(requireContext(), dev.shoreninth.rine.setting.HomeSettingActivity::class.java)
+                    .putExtra("init", columnValues[0])
+                    .putExtra("init2", columnValues[1])
+                    .putExtra("init3", columnValues[2])
+            )
         }
-    }
-
-    private fun setupTopCard() {
-        binding.layoutBackup.ledgerContent {
-            BackupPrompt { TransferEntry.openBackup(requireContext()) }
-        }
-        listOf(binding.layoutRecycle, binding.layoutDraft, binding.layoutSms, binding.layoutPraise)
-            .forEach {
-                it.visibility = View.GONE
-                it.setText("")
-            }
     }
 
     private fun applyCover() {
@@ -246,7 +598,6 @@ class HomeFragment : XxFragment<MainHomeFragmentBinding>() {
             val book = dao.find(bookId)
             var icon = book?.icon?.takeIf { it.isNotEmpty() }
             if (icon == null) {
-                // 老版本只有一个全局封面：首次进首页时迁移到当前账本，然后清掉全局值
                 val legacy = Settings.get(ctx).homeCover
                 if (legacy.isNotEmpty() && book != null) {
                     book.icon = legacy
@@ -259,75 +610,9 @@ class HomeFragment : XxFragment<MainHomeFragmentBinding>() {
         }
     }
 
-    private fun module(type: Int): LinearLayout = moduleContainers.getOrPut(type) {
-        val container = LinearLayout(requireContext())
-        container.orientation = LinearLayout.VERTICAL
-        container.layoutParams = ViewGroup.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT
-        )
-        binding.contentLayout.addView(container)
-        container
-    }
-
-    /**
-     * 应用「首页模块顺序」（原版 HomeFragment.initContentLayout）。
-     * 支持 0 明细列表、2 预算、3 快捷入口、8 今日日历四个模块（原版 HomeOrderConfig）。
-     */
-    private fun applyHomeOrder() {
-        val order = SettingOptions.parseHomeOrder(Settings.get(requireContext()).homeOrder)
-        val sorted = moduleContainers.entries.sortedBy { entry ->
-            order.indexOf(entry.key).let { if (it < 0) Int.MAX_VALUE else it }
-        }
-        if (sorted.indices.all { binding.contentLayout.getChildAt(it) === sorted[it].value }) return
-        binding.contentLayout.removeAllViews()
-        sorted.forEach { binding.contentLayout.addView(it.value) }
-    }
-
-    // ---------------- 明细列表 ----------------
-
-    private fun setupList() {
-        listBinding = MainHomeFragmentDetailListBinding.inflate(layoutInflater, binding.contentLayout, false)
-        listBinding.recentHeader.ledgerContent {
-            RecentHeader { startActivity(android.content.Intent(requireContext(), DetailListActivity::class.java)) }
-        }
-        module(0).addView(listBinding.root)
-        adapter = HomeDayAdapter(
-            onClick = { detail -> dev.shoreninth.rine.detail.DetailOpen.open(requireContext(), detail) },
-            onLongClick = { detail -> showDetailActions(detail) }
-        )
-        listBinding.rvList.layoutManager = LinearLayoutManager(requireContext())
-        viewLifecycleOwner.lifecycleScope.launch {
-            val db = AppDatabase.get(requireContext())
-            adapter.accountNames = db.accountDao().all().associate { it.id to it.name }
-            val subCategories = db.subCategoryDao().all()
-            adapter.subCategoryIcons = subCategories.associate { it.id to it.icon }
-            adapter.subCategoryTints = subCategories.associate { it.id to it.tint }
-        }
-        val ctx = requireContext()
-        listBinding.rvList.addItemDecoration(MaterialDividerItemDecoration(ctx, RecyclerView.VERTICAL).apply {
-            dividerInsetStart = UiUtils.dp(ctx, 62f)
-            dividerInsetEnd = UiUtils.dp(ctx, 16f)
-            dividerColor = androidx.core.graphics.ColorUtils.setAlphaComponent(ctx.getColor(R.color.md_theme_onSurface), 18)
-            dividerThickness = UiUtils.dp(ctx, 0.75f).coerceAtLeast(1)
-            isLastItemDecorated = false
-        })
-        listBinding.rvList.adapter = adapter
-        listBinding.rvList.isNestedScrollingEnabled = false
-        listBinding.mainEmptyView.ledgerContent {
-            FirstEntry(onCreate = {
-                startActivity(android.content.Intent(requireContext(), dev.shoreninth.rine.main.entry.DetailCreateActivity::class.java))
-            }, onImport = { TransferEntry.openImport(requireContext()) })
-        }
-    }
-
-    /**
-     * 首页明细长按，对齐原版 main/home/HomeFragment.java:326-337 + main/home/h.java:
-     * 走 account/vm/b.u(..., z4=true, callback) 完整动态菜单；
-     * 「批量操作」跳明细页批量模式（DetailListActivity.startForBatch，定位到该明细记账月并预选）。
-     */
+    /** 首页明细长按：走完整动态菜单；「批量操作」跳明细页批量模式。 */
     private fun showDetailActions(detail: DetailEntity) {
-        val activity = requireActivity() as? AppCompatActivity ?: return
+        val activity = requireActivity() as? androidx.appcompat.app.AppCompatActivity ?: return
         DetailActions.show(
             activity,
             detail,
@@ -335,89 +620,7 @@ class HomeFragment : XxFragment<MainHomeFragmentBinding>() {
         ) { reload() }
     }
 
-    // ---------------- 预算模块 ----------------
-
-    /**
-     * 预算卡容器（原版 main_home_fragment_budget_item：rv_budget_list + empty_view）。
-     * 数据在 refreshBudgetList() 里按「首页显示」的预算列表重建（P0-2）。
-     */
-    private fun setupBudget() {
-        val card = layoutInflater.inflate(R.layout.main_home_fragment_budget_item, binding.contentLayout, false) as ViewGroup
-        // 原版 initContentLayout：type2 左右 content_margin、上下 card_margin
-        (card.layoutParams as? LinearLayout.LayoutParams)?.let { lp ->
-            val inset = resources.getDimensionPixelSize(R.dimen.content_margin)
-            lp.leftMargin = inset
-            lp.rightMargin = inset
-            lp.topMargin = resources.getDimensionPixelSize(R.dimen.card_margin)
-            card.layoutParams = lp
-        }
-        val list = card.findViewById<dev.shoreninth.rine.core.widget.EmptySwipeRecyclerView>(R.id.rv_budget_list)
-        val empty = card.findViewById<View>(R.id.empty_view)
-        list.layoutManager = LinearLayoutManager(requireContext())
-        list.isNestedScrollingEnabled = false
-        list.addItemDecoration(dev.shoreninth.rine.core.util.ListSpacing(UiUtils.dp(requireContext(), 2f)))
-        val budgetAdapter = HomeBudgetAdapter(
-            onItemClick = { item ->
-                dev.shoreninth.rine.extra.BudgetDetailActivity.startForBudget(requireContext(), item.id)
-            },
-            onItemLongClick = { item -> showBudgetOp(item) }
-        )
-        list.adapter = budgetAdapter
-        list.setEmptyView(empty)
-        empty.setOnClickListener { BudgetActivity.start(requireContext()) }
-        budgetList = list
-        this.budgetAdapter = budgetAdapter
-        budgetEmptyView = empty
-        module(2).addView(card)
-
-        // 「更多预算」foot（原版 home_budget_list_foot，点击进预算页）
-        val foot = MainHomeListFootBinding.inflate(layoutInflater, binding.contentLayout, false)
-        foot.tvFooterName.text = getString(R.string.home_budget_list_foot)
-        foot.root.setOnClickListener { BudgetActivity.start(requireContext()) }
-        (foot.root.layoutParams as? LinearLayout.LayoutParams)?.let { lp ->
-            lp.topMargin = UiUtils.dp(requireContext(), 2f)
-            foot.root.layoutParams = lp
-        }
-        module(2).addView(foot.root)
-        budgetFoot = foot.root
-    }
-
-    /** 重建首页预算列表；无「首页显示」预算时走 empty_view（原版 home_budget_foot）。 */
-    private fun refreshBudgetList() {
-        val list = budgetList ?: return
-        val settings = Settings.get(requireContext())
-        val visible = settings.showBudget && settings.homeBudgetItem
-        module(2).visibility = if (visible) View.VISIBLE else View.GONE
-        budgetFoot?.visibility = if (visible && !settings.homeBudgetHideMore) View.VISIBLE else View.GONE
-        if (!visible) return
-        viewLifecycleOwner.lifecycleScope.launch {
-            val ctx = context ?: return@launch
-            val repo = BudgetRepository.get(ctx)
-            val startDay = settings.monthStartDay
-            val weekDay = settings.weekStartDay
-            val rows = ArrayList<HomeBudgetAdapter.Row>()
-            for (detailType in intArrayOf(0, 1, 2)) {
-                val groups = try {
-                    repo.loadGroups(bookId, detailType, BudgetRepository.DATE_TYPE_ALL, year, month, startDay, weekDay)
-                } catch (e: Exception) {
-                    emptyList()
-                }
-                groups.forEach { group ->
-                    group.items.filter { it.showHome }.forEach { item ->
-                        rows.add(
-                            HomeBudgetAdapter.Row(
-                                item = item,
-                                summary = BudgetCalc.summaryWith(item, item.speeding, year, month, startDay, weekDay)
-                            )
-                        )
-                    }
-                }
-            }
-            budgetAdapter?.submit(rows)
-        }
-    }
-
-    /** 预算长按（原版 main/home/c.java）：隐藏更多预算时直接进预算页，否则弹 budget_op。 */
+    /** 预算长按（原版 main/home/c.java）。 */
     private fun showBudgetOp(item: BudgetItemEntity) {
         if (Settings.get(requireContext()).homeBudgetHideMore) {
             BudgetActivity.start(requireContext())
@@ -438,226 +641,48 @@ class HomeFragment : XxFragment<MainHomeFragmentBinding>() {
         ))
     }
 
-    // ---------------- 今日日历卡 ----------------
-
-    private fun setupCalendarCard() {
-        val margin = resources.getDimensionPixelSize(R.dimen.content_margin)
-        val params = LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
-        ).apply { setMargins(margin, UiUtils.dp(requireContext(), 10f), margin, 0) }
-        calendarCard = ComposeView(requireContext()).also { module(8).addView(it, params) }
-    }
-
-    private fun renderTodayCard(details: List<DetailEntity>) {
-        val card = calendarCard ?: return
-        val now = System.currentTimeMillis()
-        val start = DateUtils.dayStart(now)
-        val end = start + DAY_MS
-        var income = 0.0
-        var expense = 0.0
-        var count = 0
-        details.forEach { detail ->
-            if (detail.time < start || detail.time >= end) return@forEach
-            if (detail.isPre || detail.isNotInclude || detail.bx != DetailEntity.BX_NONE) return@forEach
-            if (detail.detailType == DetailEntity.TYPE_INCOME) income += detail.amount - detail.refundAmount
-            if (detail.detailType == DetailEntity.TYPE_SPEEDING) expense += detail.amount - detail.refundAmount
-            count++
-        }
-        val context = requireContext()
-        val hide = Settings.get(context).hideAmount
-        fun amount(value: Double) = if (hide) "••••" else AmountUtils.display(value, true)
-        fun color(type: Int) = Color(DetailFormat.amountColor(context, type, DetailEntity.BX_NONE, false))
-        card.ledgerContent {
-            TodayCard(DateUtils.dayHeader(now), count, amount(income), amount(expense),
-                color(DetailEntity.TYPE_INCOME), color(DetailEntity.TYPE_SPEEDING), ::openCalendar)
-        }
-    }
-
-    // ---------------- 快捷入口 ----------------
-
-    private fun refreshQuickEntry() {
-        val list = quickEntryList ?: return
-        if (quickEntryRebuilding) return
-        quickEntryRebuilding = true
-        viewLifecycleOwner.lifecycleScope.launch {
-            val ctx = context ?: run {
-                quickEntryRebuilding = false
-                return@launch
-            }
-            val settings = Settings.get(ctx)
-            // P1-2：开关关闭时整卡（不是只藏列表）GONE，原版 updateQuickEntry 直接 return
-            if (!settings.homeShowQuickEntry) {
-                quickEntryCard?.visibility = View.GONE
-                quickEntryRebuilding = false
-                return@launch
-            }
-            quickEntryCard?.visibility = View.VISIBLE
-            val ids = try {
-                dev.shoreninth.rine.scheme.QuickEntryStore.homeIds(ctx)
-            } catch (e: Exception) {
-                android.util.Log.w("XxHomeQuick", "读取快捷入口配置失败", e)
-                emptyList()
-            }
-            val defs = ids.mapNotNull { dev.shoreninth.rine.scheme.QuickEntryDefs.find(it) }
-            val counts = try {
-                dev.shoreninth.rine.scheme.QuickEntryCounts.load(ctx)
-            } catch (e: Exception) {
-                dev.shoreninth.rine.scheme.QuickEntryCounts.Counts()
-            }
-            val tiles = ArrayList<QuickTile>(defs.size + 1)
-            defs.forEach { def ->
-                val title = dev.shoreninth.rine.scheme.QuickEntryCounts.title(ctx, def.id, counts)
-                tiles.add(
-                    QuickTile(
-                        defId = def.id,
-                        title = title,
-                        iconRes = def.iconRes,
-                        tint = ctx.getColor(def.tintRes),
-                        onTint = ctx.getColor(def.onTintRes)
-                    ) { dev.shoreninth.rine.scheme.QuickEntryDefs.open(ctx, def.id) }
-                )
-            }
-            // 原版 d.b(context, true) 末尾固定追加「全部」（t3.a case 0：ic_photo_manage、type_10）
-            tiles.add(
-                QuickTile(
-                    defId = -1,
-                    title = ctx.getString(R.string.detail_type_all),
-                    iconRes = R.drawable.ic_photo_manage,
-                    tint = ctx.getColor(R.color.type_10),
-                    onTint = ctx.getColor(R.color.on_type_10)
-                ) { dev.shoreninth.rine.scheme.QuickEntryActivity.start(ctx) }
-            )
-            quickEntryAdapter?.submit(tiles)
-            list.visibility = View.VISIBLE
-            // 原版 updateQuickEntry：非 VIP 且 useDayCache>30 且已过 2026-03-05 时显示推广遮罩
-            val useDayCache = try {
-                AppDatabase.get(ctx).configDao().get()?.useDayCache ?: 0
-            } catch (e: Exception) {
-                0
-            }
-            val showTip = useDayCache > 30 && System.currentTimeMillis() >= TIP_CUTOFF
-            quickTipView?.visibility = if (showTip) View.VISIBLE else View.GONE
-            quickEntryRebuilding = false
-        }
-    }
-
-    /**
-     * 首页快捷入口长按拖拽排序（原版 main/home/HomeFragment.java:706：
-     * `rvList.setLongPressDragEnabled(true, new e(this))`，回调 main/entry/d.java:155-183）。
-     * 原版口径：只有同 viewType 才能换位、id 为 -1 的「全部」占位项不可拖；松手后整体落库。
-     */
-    private fun setupQuickEntryDrag(list: RecyclerView, adapter: HomeQuickEntryAdapter) {
-        val callback = object : ItemTouchHelper.SimpleCallback(
-            ItemTouchHelper.UP or ItemTouchHelper.DOWN or ItemTouchHelper.START or ItemTouchHelper.END, 0
-        ) {
-            override fun isLongPressDragEnabled(): Boolean = true
-
-            override fun onMove(
-                recyclerView: RecyclerView,
-                viewHolder: RecyclerView.ViewHolder,
-                target: RecyclerView.ViewHolder
-            ): Boolean {
-                val from = viewHolder.bindingAdapterPosition
-                val to = target.bindingAdapterPosition
-                if (from == RecyclerView.NO_POSITION || to == RecyclerView.NO_POSITION) return false
-                if (from == to) return false
-                // 原版 d.d：d()==-1 的「全部」项不参与交换
-                val fromId = adapter.tileAt(from)?.defId ?: return false
-                val toId = adapter.tileAt(to)?.defId ?: return false
-                if (fromId == -1 || toId == -1) return false
-                adapter.move(from, to)
-                return true
-            }
-
-            override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) = Unit
-
-            override fun clearView(recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder) {
-                super.clearView(recyclerView, viewHolder)
-                // 原版 d.e：拖拽结束后把整份 id 序列写回 home_quick_entry
-                persistQuickEntryOrder(adapter)
-            }
-        }
-        ItemTouchHelper(callback).attachToRecyclerView(list)
-    }
-
-    /** 落库首页快捷入口顺序（原版 main/entry/d.e：只存 id 数组，-1「全部」不入库）。 */
-    private fun persistQuickEntryOrder(adapter: HomeQuickEntryAdapter) {
-        val ids = adapter.currentIds().filter { it > 0 }
-        if (ids.isEmpty()) return
-        val ctx = context ?: return
-        viewLifecycleOwner.lifecycleScope.launch {
-            try {
-                dev.shoreninth.rine.scheme.QuickEntryStore.save(ctx, ids)
-            } catch (e: Exception) {
-                android.util.Log.w("XxHomeQuick", "保存快捷入口顺序失败", e)
-            }
-        }
-    }
-
-    private fun setupQuickEntry() {
-        val card = layoutInflater.inflate(R.layout.main_home_fragment_quick_entry, binding.contentLayout, false)
-        val list = card.findViewById<RecyclerView>(R.id.rv_list)
-        val tip = card.findViewById<View>(R.id.tv_quick_tip)
-        tip.visibility = View.GONE
-        tip.setOnClickListener {
-            // 原版点 tip 弹 VIP 弹窗；本版无 VIP 体系，点击后隐藏，避免遮罩挡住宫格
-            it.visibility = View.GONE
-        }
-        quickTipView = tip
-        list.clipToPadding = false
-        list.overScrollMode = View.OVER_SCROLL_NEVER
-        // 列数按屏宽动态计算（原版 main/entry/d.java:146-153），至少 4 列
-        list.layoutManager = GridLayoutManager(requireContext(), dev.shoreninth.rine.scheme.QuickEntryColumns.count(requireContext()))
-        list.itemAnimator = null
-        list.isNestedScrollingEnabled = false
-        val adapter = HomeQuickEntryAdapter()
-        list.adapter = adapter
-        quickEntryList = list
-        quickEntryAdapter = adapter
-        setupQuickEntryDrag(list, adapter)
-        // 与预算卡一致：原版快捷入口卡左右留 8dp、上方 12dp
-        (card.layoutParams as? LinearLayout.LayoutParams)?.let { lp ->
-            val inset = resources.getDimensionPixelSize(R.dimen.content_margin)
-            lp.leftMargin = inset
-            lp.rightMargin = inset
-            lp.topMargin = UiUtils.dp(requireContext(), 12f)
-            card.layoutParams = lp
-        }
-        quickEntryCard = card
-        module(3).addView(card)
-        refreshQuickEntry()
+    /** 点日历卡 → 日历视图（DetailCalendarActivity）。 */
+    private fun openCalendar() {
+        dev.shoreninth.rine.misc.DetailCalendarActivity.start(requireContext())
     }
 
     // ---------------- 数据加载 ----------------
 
     private fun reload() {
-        binding.refresh.isRefreshing = true
+        isRefreshing = true
         viewLifecycleOwner.lifecycleScope.launch { reloadInternal() }
     }
 
     private suspend fun reloadInternal() {
         val settings = Settings.get(requireContext())
         val db = AppDatabase.get(requireContext())
-        // 原版 HomeFragment.updateCover()：以当前账本 useCount 为准，而非全局设置
         coverTextDark = db.accountBookDao().find(bookId)?.useCount == 1L
         val range = DateUtils.monthRange(year, month, settings.monthStartDay)
         monthStart = range.first
         monthEnd = range.second
 
-        // isPre 的预记账不参与统计，隐藏的「余额变更」系统记录按设置过滤
         val alive = DetailVisibility.filter(db.detailDao().listRange(bookId, 0L, Long.MAX_VALUE), settings.hideSystemType)
         val normal = alive.filter { !it.isPre }
 
-        val columns = computeHomeColumns(settings, db, normal)
+        val computed = computeHomeColumns(settings, db, normal)
         currentCoroutineContext().ensureActive()
-        render(columns, normal)
+        render(computed, normal)
+        loadRowConfigs(db)
         refreshBudgetList()
         renderTodayCard(normal)
         applyCover()
         refreshHomeTips(normal)
-        applyHomeOrder()
-        binding.refresh.isRefreshing = false
+        homeOrder = SettingOptions.parseHomeOrder(settings.homeOrder)
+        isRefreshing = false
         initialLoadDone = true
+    }
+
+    private suspend fun loadRowConfigs(db: AppDatabase) {
+        accountNames = db.accountDao().all().associate { it.id to it.name }
+        val subCategories = db.subCategoryDao().all()
+        subCategoryIcons = subCategories.associate { it.id to it.icon }
+        subCategoryTints = subCategories.associate { it.id to it.tint }
+        locationAddresses = applyLocationAddresses(db)
     }
 
     /** 按当前账本 dataConfig（h1/h2/h3）计算封面卡三栏：标题 + 金额（P0-3）。 */
@@ -670,7 +695,6 @@ class HomeFragment : XxFragment<MainHomeFragmentBinding>() {
         val keys = intArrayOf(config.h1, config.h2, config.h3)
         val now = System.currentTimeMillis()
         val today = DateUtils.dayStart(now)
-        // 原版 q2/d.s(date)：本周起始按账本 weekStart（1=周一…7=周日）
         val weekStart = dev.shoreninth.rine.budget.BudgetPeriod.startOfWeek(now, settings.weekStartDay)
         val weekEnd = weekStart + 7 * DAY_MS
         val yearStart = Calendar.getInstance().apply {
@@ -687,7 +711,6 @@ class HomeFragment : XxFragment<MainHomeFragmentBinding>() {
             add(Calendar.YEAR, 1)
         }.timeInMillis
 
-        // 原版 c3/q.java：F = sum(amount) - sum(refundAmount)，只统计 isPre=0 / bx=0 / isNotInclude=0
         fun sum(type: Int, start: Long, end: Long): Double = details.asSequence()
             .filter {
                 it.detailType == type && it.bx == DetailEntity.BX_NONE && !it.isNotInclude &&
@@ -695,7 +718,6 @@ class HomeFragment : XxFragment<MainHomeFragmentBinding>() {
             }
             .sumOf { it.amount - it.refundAmount }
 
-        // 本月区间按账本 monthStartDay 口径（P2-6）
         val monthExpense = sum(DetailEntity.TYPE_SPEEDING, monthStart, monthEnd)
         val monthIncome = sum(DetailEntity.TYPE_INCOME, monthStart, monthEnd)
         val monthBalance = monthIncome - monthExpense
@@ -739,7 +761,6 @@ class HomeFragment : XxFragment<MainHomeFragmentBinding>() {
                 7 -> sum(DetailEntity.TYPE_INCOME, yearStart, yearEnd)
                 8 -> sum(DetailEntity.TYPE_INCOME, yearStart, yearEnd) - sum(DetailEntity.TYPE_SPEEDING, yearStart, yearEnd)
                 23 -> {
-                    // 原版 c3/q.java key 23：max(EPS, max(EPS, (剩余预算+本月已花)/剩余天数) - 本月已花)
                     val remain = budget?.remain ?: 0.0
                     val perDay = (remain + monthExpense) / remainDays.coerceAtLeast(epsilon)
                     Math.max(epsilon, Math.max(epsilon, perDay) - monthExpense)
@@ -784,44 +805,25 @@ class HomeFragment : XxFragment<MainHomeFragmentBinding>() {
         return (monthDays - day + startDay).coerceAtLeast(1)
     }
 
-    private fun render(columns: List<Pair<String, Double>>, details: List<DetailEntity>) {
+    private fun render(cols: List<Pair<String, Double>>, details: List<DetailEntity>) {
+        columnValues = cols.map { it.second }
+        columns = cols
         val settings = Settings.get(requireContext())
-        val hide = settings.hideAmount
-        columnValues = columns.map { it.second }
-        val values = columns.map { (title, value) -> title to if (hide) "••••" else AmountUtils.grouped(value) }
-        binding.cardTop.ledgerContent {
-            BalanceCard(values, hide, onToggle = {
-                settings.hideAmount = !settings.hideAmount
-                dev.shoreninth.rine.core.widget.WidgetConfig.hideAmount = settings.hideAmount
-                render(columns, details)
-                refreshBudgetList()
-                renderTodayCard(details)
-            }, onOpen = ::openCover, cover = coverKey, darkText = coverTextDark)
-        }
-
-        // P0-1：扁平最近明细（原版 loadRecentList，无日期分组、无时间范围）
         val count = settings.homeDetailCount.coerceIn(0, 6)
-        val recent = details.take(count)
-        adapter.submitDetails(recent, count)
-        val empty = details.isEmpty()
-        listBinding.recentCard.visibility = if (recent.isEmpty()) View.GONE else View.VISIBLE
-        listBinding.mainEmptyView.visibility = if (empty) View.VISIBLE else View.GONE
-        // P0-6：明细行地址按 location_show_detail 选 addressDetail / address
+        recentDetails = details.take(count)
         viewLifecycleOwner.lifecycleScope.launch {
-            applyLocationAddresses()
+            locationAddresses = applyLocationAddresses(AppDatabase.get(requireContext()))
         }
     }
 
-    private suspend fun applyLocationAddresses() {
-        val db = AppDatabase.get(requireContext())
-        // 与记账页同源：地址口径开关只存在 app_config 的 location_show_detail（原版 x9.d.d / c3/e.java:192），
-        // 不另设 SharedPreferences 副本，避免两套开关不一致。
+    /** P0-6：明细行地址按 location_show_detail 选 addressDetail / address。 */
+    private suspend fun applyLocationAddresses(db: AppDatabase): Map<Long, String> {
         val showDetail = try {
             db.appConfigDao().get("location_show_detail")?.toBoolean() ?: false
         } catch (e: Exception) {
             false
         }
-        val map = try {
+        return try {
             db.locationDao().all().associate { location ->
                 val text = if (showDetail) {
                     location.addressDetail?.takeIf { it.isNotEmpty() } ?: location.address.orEmpty()
@@ -833,24 +835,136 @@ class HomeFragment : XxFragment<MainHomeFragmentBinding>() {
         } catch (e: Exception) {
             emptyMap()
         }
-        adapter.locationAddresses = map
     }
 
-    /** 原版：点日历卡 → 日历视图（DetailCalendarActivity）。 */
-    private fun openCalendar() {
-        dev.shoreninth.rine.misc.DetailCalendarActivity.start(requireContext())
+    /** 重建首页预算列表；无「首页显示」预算时走空态（原版 home_budget_foot）。 */
+    private fun refreshBudgetList() {
+        val settings = Settings.get(requireContext())
+        budgetVisible = settings.showBudget && settings.homeBudgetItem
+        budgetShowMore = !settings.homeBudgetHideMore
+        if (!budgetVisible) return
+        viewLifecycleOwner.lifecycleScope.launch {
+            val ctx = context ?: return@launch
+            val repo = BudgetRepository.get(ctx)
+            val startDay = settings.monthStartDay
+            val weekDay = settings.weekStartDay
+            val rows = ArrayList<BudgetRow>()
+            for (detailType in intArrayOf(0, 1, 2)) {
+                val groups = try {
+                    repo.loadGroups(bookId, detailType, BudgetRepository.DATE_TYPE_ALL, year, month, startDay, weekDay)
+                } catch (e: Exception) {
+                    emptyList()
+                }
+                groups.forEach { group ->
+                    group.items.filter { it.showHome }.forEach { item ->
+                        rows.add(
+                            BudgetRow(
+                                item = item,
+                                summary = BudgetCalc.summaryWith(item, item.speeding, year, month, startDay, weekDay)
+                            )
+                        )
+                    }
+                }
+            }
+            budgetRows = rows
+        }
     }
 
-    /** P1-8：备份引导 / 回收站 / 草稿 / 短信四条提示（原版 showBackupGuideOrPraise + loadRecycleCount 等）。 */
+    private fun renderTodayCard(details: List<DetailEntity>) {
+        val now = System.currentTimeMillis()
+        val start = DateUtils.dayStart(now)
+        val end = start + DAY_MS
+        var income = 0.0
+        var expense = 0.0
+        var count = 0
+        details.forEach { detail ->
+            if (detail.time < start || detail.time >= end) return@forEach
+            if (detail.isPre || detail.isNotInclude || detail.bx != DetailEntity.BX_NONE) return@forEach
+            if (detail.detailType == DetailEntity.TYPE_INCOME) income += detail.amount - detail.refundAmount
+            if (detail.detailType == DetailEntity.TYPE_SPEEDING) expense += detail.amount - detail.refundAmount
+            count++
+        }
+        val context = requireContext()
+        val hide = Settings.get(context).hideAmount
+        fun amount(value: Double) = if (hide) "••••" else AmountUtils.display(value, true)
+        fun color(type: Int) = Color(DetailFormat.amountColor(context, type, DetailEntity.BX_NONE, false))
+        todayCard = TodayCardData(
+            DateUtils.dayHeader(now), count, amount(income), amount(expense),
+            color(DetailEntity.TYPE_INCOME), color(DetailEntity.TYPE_SPEEDING)
+        )
+    }
+
+    private fun refreshQuickEntry() {
+        val ctx = context ?: return
+        if (view == null) return
+        val settings = Settings.get(ctx)
+        quickVisible = settings.homeShowQuickEntry
+        if (!quickVisible) return
+        viewLifecycleOwner.lifecycleScope.launch {
+            val ids = try {
+                dev.shoreninth.rine.scheme.QuickEntryStore.homeIds(ctx)
+            } catch (e: Exception) {
+                android.util.Log.w("XxHomeQuick", "读取快捷入口配置失败", e)
+                emptyList()
+            }
+            val defs = ids.mapNotNull { dev.shoreninth.rine.scheme.QuickEntryDefs.find(it) }
+            val counts = try {
+                dev.shoreninth.rine.scheme.QuickEntryCounts.load(ctx)
+            } catch (e: Exception) {
+                dev.shoreninth.rine.scheme.QuickEntryCounts.Counts()
+            }
+            val tiles = ArrayList<QuickTile>(defs.size + 1)
+            defs.forEach { def ->
+                val title = dev.shoreninth.rine.scheme.QuickEntryCounts.title(ctx, def.id, counts)
+                tiles.add(
+                    QuickTile(
+                        defId = def.id,
+                        title = title,
+                        iconRes = def.iconRes,
+                        tint = ctx.getColor(def.tintRes),
+                        onTint = ctx.getColor(def.onTintRes)
+                    ) { dev.shoreninth.rine.scheme.QuickEntryDefs.open(ctx, def.id) }
+                )
+            }
+            tiles.add(
+                QuickTile(
+                    defId = -1,
+                    title = ctx.getString(R.string.detail_type_all),
+                    iconRes = R.drawable.ic_photo_manage,
+                    tint = ctx.getColor(R.color.type_10),
+                    onTint = ctx.getColor(R.color.on_type_10)
+                ) { dev.shoreninth.rine.scheme.QuickEntryActivity.start(ctx) }
+            )
+            quickTiles = tiles
+            val useDayCache = try {
+                AppDatabase.get(ctx).configDao().get()?.useDayCache ?: 0
+            } catch (e: Exception) {
+                0
+            }
+            quickTipVisible = useDayCache > 30 && System.currentTimeMillis() >= TIP_CUTOFF
+        }
+    }
+
+    /** 落库首页快捷入口顺序（原版 main/entry/d.e：只存 id 数组，-1「全部」不入库）。 */
+    private fun persistQuickEntryOrder() {
+        val ids = quickTiles.map { it.defId }.filter { it > 0 }
+        if (ids.isEmpty()) return
+        val ctx = context ?: return
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                dev.shoreninth.rine.scheme.QuickEntryStore.save(ctx, ids)
+            } catch (e: Exception) {
+                android.util.Log.w("XxHomeQuick", "保存快捷入口顺序失败", e)
+            }
+        }
+    }
+
+    /** P1-8：备份引导 / 回收站 / 草稿 / 短信四条提示。 */
     private fun refreshHomeTips(details: List<DetailEntity>) {
         val ctx = requireContext()
         val prefs = TransferPrefs.get(ctx)
+        backupGuide = details.size >= 3 && !prefs.autoBackupLocal && !prefs.autoBackupWeb
 
-        // 备份引导：有≥3条明细且两路自动备份都未开启（原版 getBackupGuide == 1）
-        val backupGuide = details.size >= 3 && !prefs.autoBackupLocal && !prefs.autoBackupWeb
-        binding.layoutBackup.visibility = if (backupGuide) View.VISIBLE else View.GONE
-
-        // 切换账本或导入后会重建首页。查询内部可能将取消转成默认值，更新视图前检查生命周期。
         val requestedBook = bookId
         viewLifecycleOwner.lifecycleScope.launch {
             val db = AppDatabase.get(ctx)
@@ -861,52 +975,22 @@ class HomeFragment : XxFragment<MainHomeFragmentBinding>() {
             }
             ensureActive()
             if (requestedBook != bookId) return@launch
-            binding.layoutRecycle.visibility = if (recycle > 500) View.VISIBLE else View.GONE
-            if (recycle > 500) {
-                binding.layoutRecycle.setText(R.string.setting_recycle_tip_msg)
-                binding.layoutRecycle.removeCloseButton()
-                binding.layoutRecycle.setOnClickListener {
-                    dev.shoreninth.rine.detail.RecycleActivity.start(ctx)
-                }
-            }
-        }
-
-        // 草稿 / 短信未读数
-        viewLifecycleOwner.lifecycleScope.launch {
-            val db = AppDatabase.get(ctx)
+            recycleTip = if (recycle > 500) getString(R.string.setting_recycle_tip_msg) else null
             val draft = try {
                 db.autoDao().unreadCount()
             } catch (e: Exception) {
                 0
             }
             ensureActive()
-            binding.layoutDraft.visibility = if (draft > 0) View.VISIBLE else View.GONE
-            if (draft > 0) {
-                binding.layoutDraft.setText(ctx.getString(R.string.auto_draft_home_tip, draft))
-                binding.layoutDraft.showCloseButton()
-                binding.layoutDraft.setOnClickCloseButtonListener { binding.layoutDraft.hide() }
-                binding.layoutDraft.setOnClickListener {
-                    dev.shoreninth.rine.auto.AutoDraftActivity.start(ctx)
-                }
-            }
+            draftTip = if (draft > 0) ctx.getString(R.string.auto_draft_home_tip, draft) else null
             val sms = try {
                 dev.shoreninth.rine.sms.SmsStore.unreadCount(ctx)
             } catch (e: Exception) {
                 0
             }
             ensureActive()
-            binding.layoutSms.visibility = if (sms > 0) View.VISIBLE else View.GONE
-            if (sms > 0) {
-                binding.layoutSms.setText(ctx.getString(R.string.sms_home_tip, sms))
-                binding.layoutSms.showCloseButton()
-                binding.layoutSms.setOnClickCloseButtonListener { binding.layoutSms.hide() }
-                binding.layoutSms.setOnClickListener {
-                    dev.shoreninth.rine.sms.SmsActivity.start(ctx)
-                }
-            }
+            smsTip = if (sms > 0) ctx.getString(R.string.sms_home_tip, sms) else null
         }
-        // 评分引导（praise）依赖原版 PraiseModel / 远程配置，本版无对应实现，保持隐藏
-        binding.layoutPraise.visibility = View.GONE
     }
 
     private fun toast(message: String) {
@@ -921,17 +1005,15 @@ class HomeFragment : XxFragment<MainHomeFragmentBinding>() {
         super.onResume()
         if (!::repository.isInitialized) return
         val settings = Settings.get(requireContext())
-        // 从账本管理切换账本后，重新读取当前账本并刷新
+        hideAmount = settings.hideAmount
         val bookChanged = settings.currentBookId != bookId
         if (bookChanged) {
             bookId = settings.currentBookId
             loadBookName()
         }
-        // P2-1：首次进入时 initView 已在加载，onResume 不再重复刷新
         if (bookChanged || initialLoadDone) reload()
-        // 快捷入口配置与首页模块顺序可能刚在设置里改过
         refreshQuickEntry()
-        applyHomeOrder()
+        homeOrder = SettingOptions.parseHomeOrder(settings.homeOrder)
     }
 
     private companion object {

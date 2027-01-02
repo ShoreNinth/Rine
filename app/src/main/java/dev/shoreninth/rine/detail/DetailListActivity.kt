@@ -1,36 +1,73 @@
+@file:OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+
 package dev.shoreninth.rine.detail
 
-import dev.shoreninth.rine.ui.inputLedgerText
-import dev.shoreninth.rine.ui.showLedgerMessage
-import dev.shoreninth.rine.ui.chooseOne
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.view.Menu
-import android.view.MenuItem
-import android.view.View
+import android.widget.Toast
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import android.widget.Toast
-import androidx.appcompat.widget.SearchView
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.LinearLayoutManager
 import dev.shoreninth.rine.R
+import dev.shoreninth.rine.chart.DetailPeriodBar
 import dev.shoreninth.rine.core.Settings
 import dev.shoreninth.rine.core.base.BaseActivity
-import dev.shoreninth.rine.core.util.DateUtils
 import dev.shoreninth.rine.core.util.AmountUtils
+import dev.shoreninth.rine.core.util.DateUtils
 import dev.shoreninth.rine.data.AppDatabase
 import dev.shoreninth.rine.data.entity.AppConfigEntity
 import dev.shoreninth.rine.data.entity.DetailEntity
 import dev.shoreninth.rine.data.repo.LedgerRepository
-import dev.shoreninth.rine.databinding.DetailListActivityBinding
 import dev.shoreninth.rine.detail.search.SearchActivity
-import dev.shoreninth.rine.chart.DetailPeriodBar
-import dev.shoreninth.rine.ui.ledgerContent
 import dev.shoreninth.rine.main.entry.DetailCreateActivity
+import dev.shoreninth.rine.ui.chooseOne
+import dev.shoreninth.rine.ui.inputLedgerText
+import dev.shoreninth.rine.ui.ledgerContent
+import dev.shoreninth.rine.ui.showLedgerMessage
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import java.util.Calendar
@@ -38,19 +75,14 @@ import java.util.Calendar
 /**
  * 明细列表页（原版 detail/DetailListActivity）。
  *
- * 布局：res/layout/detail_list_activity.xml
- * - 顶部工具栏：返回 + 月份标题（可点开切月）+ 搜索菜单（排序入口在统计卡下方 tvSort）
- * - 列表：统计卡（detail_list_header）+ 按日分组（detail_list_group）+ 明细行（detail_list_item）
- * - 底部日期条：左右箭头切月、可左右滑动切月、点标题选月
- * - 空态 EmptyView、FAB 记一笔
+ * MD3E 化：迁移 [BaseActivity] + Compose 页面，删除 `detail_list_activity.xml` 的布局依赖，
+ * 统计卡 / 日分组 / 年分组 / 批量条 / 关联组底栏全部走 [DetailListCompose.kt] 与 [DetailRow]，
+ * 底部日期条复用 [DetailPeriodBar]。业务查询、筛选、批量与关联组口径保持不变。
  *
- * 批量模式（DetailBatchBars）、高级筛选（SearchFilterActivity）、报表下钻均已接入；
+ * 批量模式（DetailBatchBars 口径）、高级筛选（SearchFilterActivity）、报表下钻均已接入；
  * 「年视图」按原版归到明细日历页与报表页，本页保持月/日列表。
  */
 open class DetailListActivity : BaseActivity() {
-
-    private lateinit var binding: DetailListActivityBinding
-    private lateinit var adapter: DetailListAdapter
 
     private var bookId: Long = 0L
     private var year: Int = 0
@@ -65,12 +97,10 @@ open class DetailListActivity : BaseActivity() {
 
     /** 日期栏滑动提示是否在本次页面内被关掉（避免异步读配置回来又把提示显示出来）。 */
     private var dateTipDismissed = false
-    private var showDateTip by mutableStateOf(false)
-    private var periodLabel by mutableStateOf("")
-    private var canShift by mutableStateOf(true)
 
     private var loadJob: Job? = null
     private var firstResume = true
+    private var initialized = false
 
     /** 来源页过滤（原版 DetailQueryModel.from，-1 = 不过滤）。 */
     private var filterFrom: Int = -1
@@ -84,8 +114,9 @@ open class DetailListActivity : BaseActivity() {
     private var customTitle: String? = null
 
     /** 批量选择状态与原版底部操作条。 */
-    private var selectionMode: Boolean = false
-    private var loadedDetails: List<dev.shoreninth.rine.data.entity.DetailEntity> = emptyList()
+    private var selectionMode by mutableStateOf(false)
+    private var selected by mutableStateOf<Set<Long>>(emptySet())
+    private var loadedDetails: List<DetailEntity> = emptyList()
     /** 不限月份（原版 DetailQueryModel 时间区间为空）。 */
     private var allTime: Boolean = false
 
@@ -95,7 +126,6 @@ open class DetailListActivity : BaseActivity() {
     private var linkDetailId: Long = -1L
     /** 关联组名（原版 DetailLinkActivity.mLinkEntity.name）。 */
     private var linkName: String? = null
-    private var linkBottom: dev.shoreninth.rine.databinding.WidgetLinkBottomLayoutBinding? = null
     /** 周期明细模式（原版 CycleListActivity extends DetailListActivity）：只看该周期任务生成的明细。 */
     private var cycleId: Long = 0L
 
@@ -105,14 +135,36 @@ open class DetailListActivity : BaseActivity() {
     /** startForBatch 传入的待预选明细；等首次加载完成后再进入批量模式。 */
     private var pendingBatchDetail: DetailEntity? = null
 
+    // ---------------- Compose 状态 ----------------
+
+    private var tick by mutableIntStateOf(0)
+    private var groups by mutableStateOf<List<DetailGroup>>(emptyList())
+    private var stats by mutableStateOf(DetailStats())
+    private var periodLabel by mutableStateOf("")
+    private var canShift by mutableStateOf(true)
+    private var showDateTip by mutableStateOf(false)
+    private var titleText by mutableStateOf("")
+    private var subtitleText by mutableStateOf<String?>(null)
+    private var accountNames by mutableStateOf<Map<Long, String>>(emptyMap())
+    private var subCategoryIcons by mutableStateOf<Map<Long, String?>>(emptyMap())
+    private var showDateInRow by mutableStateOf(false)
+    private var showStats by mutableStateOf(true)
+    private var showSortRow by mutableStateOf(true)
+    private var statsClickable by mutableStateOf(true)
+    private var expandedMonths by mutableStateOf<Set<Long>>(emptySet())
+    private var linkDetailName by mutableStateOf<String?>(null)
+    private var showLinkRename by mutableStateOf(true)
+    private var searchOpen by mutableStateOf(false)
+    private var sortMenuOpen by mutableStateOf(false)
+
     private val settings: Settings get() = Settings.get(this)
 
     override fun initContentView() {
-        binding = DetailListActivityBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+        setContentView(ComposeView(this).apply { ledgerContent { DetailListScreen() } })
     }
 
     override fun initView(savedInstanceState: Bundle?) {
+        initialized = true
         bookId = settings.currentBookId
         val now = Calendar.getInstance()
         year = now.get(Calendar.YEAR)
@@ -138,17 +190,9 @@ open class DetailListActivity : BaseActivity() {
             crossBook = true
         }
 
-        setupActionBar()
-        setupDateBar()
-        setupList()
-        setupFab()
-        setupLinkBar()
-        applyWindowInsets()
-        // 原版 searchModel.f1848e：关联组页 DetailLinkActivity.java:84、周期页 CycleListActivity.java:28、
-        // 自动记账明细 o.java:86、导入批次明细 export/q.java:33 都为 false → 这些查询页不显示 FAB。
-        binding.fab.visibility = if (hasDateBar) View.VISIBLE else View.GONE
+        titleText = customTitle ?: getString(R.string.detail_list)
+        updateDateTitle()
         applyQueryPageModel()
-
         lifecycleScope.launch {
             val db = AppDatabase.get(this@DetailListActivity)
             if (bookId <= 0L) {
@@ -173,86 +217,289 @@ open class DetailListActivity : BaseActivity() {
             }
             reload()
         }
-    }
-
-    // ---------------- 工具栏 ----------------
-
-    private fun setupActionBar() {
-        setupToolbar(binding.toolbar)
-        // 走 supportActionBar 设置标题：onCreate 里直接改 toolbar.title 会在 onPostCreate 被 Activity 标签覆盖。
-        customTitle?.let { setActionBarTitle(it) }
-        binding.toolbar.setNavigationOnClickListener { finish() }
-        // 菜单必须在 onCreateOptionsMenu 里声明：setupToolbar() 之后直接 inflateMenu 会被 ActionBar 覆盖。
-        binding.toolbar.setOnMenuItemClickListener { item: MenuItem ->
-            when (item.itemId) {
-                R.id.action_search_all -> {
-                    SearchActivity.start(this)
-                    true
-                }
-                MENU_EDIT -> {
-                    openCycleEdit()
-                    true
-                }
-                else -> false
-            }
-        }
-        updateDateTitle()
-    }
-
-    /**
-     * 原版 DetailListActivity.onCreateOptionsMenu：只有搜索 + 全局搜索两项，
-     * 没有「排序 / 筛选」（排序入口是统计卡下方的 tvSort，筛选入口在搜索页）。
-     */
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        // 原版 setting/cycle/CycleListActivity.java:56-82：周期明细页的菜单只有 common_action_menu_edit
-        // （f1849f=false，没有搜索与全局搜索），非分期任务的周期明细页右上角才有「编辑」
-        if (cycleId > 0L) {
-            menu.add(Menu.NONE, MENU_EDIT, MENU_EDIT_ORDER, R.string.action_edit)
-            return true
-        }
-        menuInflater.inflate(R.menu.activity_menu_detail_list, menu)
-        val searchItem = menu.findItem(R.id.action_search)
-        val searchView = searchItem?.actionView as? SearchView
-        searchView?.queryHint = getString(R.string.action_search)
-        // 原版 DetailListActivity.java:101：searchView.setMaxWidth(f1.b.m())（屏幕短边）
-        searchView?.maxWidth = minOf(
-            resources.displayMetrics.widthPixels,
-            resources.displayMetrics.heightPixels
-        )
-        searchView?.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
-            override fun onQueryTextSubmit(query: String?): Boolean = false
-
-            override fun onQueryTextChange(newText: String?): Boolean {
-                keyword = newText.orEmpty()
-                reload()
-                return true
-            }
-        })
-        // 原版 showSearchAll()：关联组页（DetailLinkActivity）返回 false → 隐藏「全局搜索」
-        if (linkId > 0L) menu.findItem(R.id.action_search_all)?.isVisible = false
-        return true
-    }
-
-    // ---------------- 底部日期条 ----------------
-
-    private fun setupDateBar() {
-        binding.layoutTime.visibility = if (hasDateBar) View.VISIBLE else View.GONE
-        if (!hasDateBar) return
-        binding.layoutTime.ledgerContent {
-            DetailPeriodBar(periodLabel, canShift, showDateTip,
-                onDate = {
-                    hideDateTip()
-                    showMonthPicker()
-                },
-                onShift = { offset ->
-                    hideDateTip()
-                    shiftDate(offset)
-                })
-        }
         lifecycleScope.launch {
             val dismissed = AppDatabase.get(this@DetailListActivity).appConfigDao()
                 .get(KEY_DATE_TIP)?.toBoolean() ?: false
             if (!dismissed && !dateTipDismissed) showDateTip = true
+        }
+    }
+
+    // ---------------- 页面组合 ----------------
+
+    @Composable
+    private fun DetailListScreen() {
+        val colors = MaterialTheme.colorScheme
+        Scaffold(
+            topBar = { DetailTopBar() },
+            bottomBar = { DetailBottomBar() }
+        ) { padding ->
+            Box(Modifier.fillMaxSize().padding(padding)) {
+                Column(Modifier.fillMaxSize().background(colors.background)) {
+                    if (searchOpen) {
+                        OutlinedTextField(
+                            value = keyword,
+                            onValueChange = { keyword = it; reload() },
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
+                            singleLine = true,
+                            placeholder = { Text(stringResource(R.string.action_search), color = colors.onSurfaceVariant) }
+                        )
+                    }
+                    LazyColumn(
+                        Modifier.fillMaxSize().imePadding(),
+                        contentPadding = PaddingValues(bottom = 12.dp)
+                    ) {
+                        @Suppress("UNUSED_VARIABLE")
+                        val t = tick
+                        if (showStats || showSortRow) {
+                            item(key = "stats") {
+                                DetailStatsCard(
+                                    stats = stats,
+                                    showStats = showStats,
+                                    showSortRow = showSortRow,
+                                    clickable = statsClickable,
+                                    onStatsClick = ::openStatsChart,
+                                    onSortClick = { sortMenuOpen = true }
+                                )
+                            }
+                        }
+                        if (groups.isEmpty()) {
+                            item(key = "empty") {
+                                Text(
+                                    stringResource(emptyTipRes),
+                                    Modifier.fillMaxWidth().padding(vertical = 96.dp),
+                                    color = colors.onSurfaceVariant,
+                                    fontSize = 15.sp,
+                                    textAlign = TextAlign.Center
+                                )
+                            }
+                        } else {
+                            val rowConfig = DetailRowConfig(
+                                showDate = showDateInRow,
+                                accountNames = accountNames,
+                                subCategoryIcons = subCategoryIcons
+                            )
+                            groups.forEach { group ->
+                                if (dateMode == 1) {
+                                    item(key = "month_${group.dayStart}") {
+                                        DetailYearGroupHeader(
+                                            group = group,
+                                            expanded = group.dayStart in expandedMonths,
+                                            onClick = { toggleMonth(group.dayStart) }
+                                        )
+                                    }
+                                    if (group.dayStart in expandedMonths) {
+                                        items(group.items, key = { "d_${it.id}" }) { detail ->
+                                            DetailRowItem(detail, rowConfig)
+                                        }
+                                    }
+                                } else {
+                                    item(key = "day_${group.dayStart}_${group.title}") {
+                                        DetailDayGroupHeader(group) { createNewOnDay(group) }
+                                    }
+                                    items(group.items, key = { "d_${it.id}" }) { detail ->
+                                        DetailRowItem(detail, rowConfig)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                if (hasDateBar && !selectionMode) {
+                    AddEntryFab(
+                        modifier = Modifier.align(Alignment.BottomEnd)
+                            .padding(end = 16.dp, bottom = 16.dp)
+                    )
+                }
+            }
+        }
+        if (sortMenuOpen) {
+            val labels = resources.getStringArray(R.array.detail_list_sort)
+            DropdownMenu(
+                expanded = true,
+                onDismissRequest = { sortMenuOpen = false }
+            ) {
+                labels.forEachIndexed { index, label ->
+                    DropdownMenuItem(
+                        text = { Text(label, color = colors.onSurface) },
+                        onClick = {
+                            sortType = index
+                            sortMenuOpen = false
+                            reload()
+                        }
+                    )
+                }
+            }
+        }
+    }
+
+    @Composable
+    private fun DetailTopBar() {
+        val colors = MaterialTheme.colorScheme
+        Row(
+            Modifier.fillMaxWidth().background(colors.surface)
+                .statusBarsPadding()
+                .padding(horizontal = 4.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            IconButton(onClick = { performBackPressed() }) {
+                Icon(
+                    painterResource(R.drawable.ic_ui_back), "返回",
+                    Modifier.size(24.dp), tint = colors.onSurface
+                )
+            }
+            Column(
+                Modifier.weight(1f).clickable(onClick = ::onTitleClick)
+                    .padding(horizontal = 4.dp)
+            ) {
+                Text(
+                    titleText,
+                    color = colors.onSurface,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                if (!subtitleText.isNullOrEmpty()) {
+                    Text(
+                        subtitleText.orEmpty(),
+                        color = colors.onSurfaceVariant,
+                        fontSize = 12.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+            if (cycleId > 0L) {
+                IconButton(onClick = { openCycleEdit() }) {
+                    Icon(
+                        painterResource(R.drawable.ic_ui_edit), stringResource(R.string.action_edit),
+                        Modifier.size(22.dp), tint = colors.onSurface
+                    )
+                }
+            } else {
+                IconButton(onClick = { searchOpen = !searchOpen }) {
+                    Icon(
+                        painterResource(R.drawable.ic_ui_search), stringResource(R.string.action_search),
+                        Modifier.size(22.dp), tint = colors.onSurface
+                    )
+                }
+                if (linkId <= 0L) {
+                    IconButton(onClick = { SearchActivity.start(this@DetailListActivity) }) {
+                        Icon(
+                            painterResource(R.drawable.ic_ui_search), stringResource(R.string.action_search_all),
+                            Modifier.size(22.dp), tint = colors.onSurface
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    @Composable
+    private fun DetailBottomBar() {
+        when {
+            selectionMode -> DetailBatchBar(
+                count = selected.size,
+                totalText = batchTotalText(),
+                allSelected = selected.isNotEmpty() && selected.size == loadedDetails.size,
+                actions = batchActions(),
+                onSelectAll = { checked ->
+                    selected = if (checked) loadedDetails.map { it.id }.toSet() else emptySet()
+                }
+            )
+            linkId > 0L -> DetailLinkBottomBar(
+                currentDetailName = linkDetailName,
+                showRename = showLinkRename,
+                onOpenCurrent = { openCurrentLinkDetail() },
+                onRename = { showRenameDialog() },
+                onLinkOff = { linkOff() },
+                onCopy = { copyAll() },
+                onBatch = { enterSelection(null) }
+            )
+            hasDateBar -> DetailPeriodBar(
+                periodLabel, canShift, showDateTip,
+                onDate = { hideDateTip(); showMonthPicker() },
+                onShift = { offset -> hideDateTip(); shiftDate(offset) }
+            )
+        }
+    }
+
+    @Composable
+    private fun DetailRowItem(detail: DetailEntity, config: DetailRowConfig) {
+        DetailRow(
+            detail = detail,
+            config = config,
+            selectable = selectionMode,
+            checked = detail.id in selected,
+            cornerFirst = true,
+            cornerLast = true,
+            onClick = { if (selectionMode) toggleSelect(detail) else openDetail(detail) },
+            onLongClick = {
+                if (selectionMode) toggleSelect(detail) else showDetailActionMenu(detail)
+            }
+        )
+    }
+
+    @Composable
+    private fun AddEntryFab(modifier: Modifier = Modifier) {
+        val colors = MaterialTheme.colorScheme
+        Surface(
+            modifier = modifier.size(56.dp)
+                .combinedClickable(
+                    onClick = { startActivity(Intent(this, DetailCreateActivity::class.java)) },
+                    onLongClick = { dev.shoreninth.rine.voice.VoiceEntryActivity.start(this) }
+                ),
+            shape = CircleShape,
+            color = colors.primaryContainer,
+            contentColor = colors.onPrimaryContainer,
+            shadowElevation = 6.dp
+        ) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Icon(
+                    painterResource(R.drawable.ic_ui_add), stringResource(R.string.action_add),
+                    Modifier.size(24.dp)
+                )
+            }
+        }
+    }
+
+    @Composable
+    private fun batchTotalText(): String {
+        val total = loadedDetails.filter { it.id in selected }
+            .filter { it.detailType == DetailEntity.TYPE_SPEEDING }
+            .sumOf { it.amount }
+        return if (settings.hideAmount) DetailFormat.HIDE_TEXT else AmountUtils.display(total, settings.amountCompact)
+    }
+
+    @Composable
+    private fun batchActions(): List<DetailBatchAction> {
+        val enabled = selected.isNotEmpty()
+        val multi = selected.size >= 2
+        return listOf(
+            DetailBatchAction(getString(R.string.action_migrate), R.drawable.ic_book_move, enabled,
+                onClick = ::migrateSelected),
+            DetailBatchAction(getString(R.string.action_edit), R.drawable.ic_ui_edit, enabled,
+                onClick = ::openBatchEdit),
+            DetailBatchAction(getString(R.string.detail_merge), R.drawable.ic_merge, multi,
+                onClick = ::confirmMergeSelected),
+            DetailBatchAction(getString(R.string.detail_link), R.drawable.ic_link, multi,
+                onClick = ::confirmLinkSelected),
+            DetailBatchAction(getString(R.string.action_check), R.drawable.ic_check_circle_outline, enabled,
+                onClick = ::markSelectedChecked),
+            DetailBatchAction(getString(R.string.action_delete), R.drawable.ic_ui_trash, enabled,
+                destructive = true, onClick = ::confirmDeleteSelected),
+            DetailBatchAction(getString(R.string.action_export), R.drawable.ic_export, enabled,
+                onClick = ::exportSelected)
+        )
+    }
+
+    // ---------------- 日期标题 ----------------
+
+    private fun onTitleClick() {
+        if (linkId > 0L) {
+            if (linkName != LINK_NAME_REFUND) showRenameDialog()
+        } else {
+            showMonthPicker()
         }
     }
 
@@ -268,19 +515,9 @@ open class DetailListActivity : BaseActivity() {
             2 -> DetailFormat.rangeTitle(customStart, customEnd)
             else -> DetailFormat.monthTitle(year, month)
         }
-        setActionBarTitle(fullTitle)
+        titleText = fullTitle
         periodLabel = fullTitle
         canShift = dateMode != 2 || (customStart > 0L && customEnd > 0L)
-        // 工具栏标题也可点击切月（原版的切月入口在底部日期条，这里额外补一个入口）；
-        // 关联组页的标题点击是「重命名」（见 bindLinkTitleClick），不装切月。
-        if (linkId > 0L) return
-        binding.toolbar.post {
-            val titleView = (0 until binding.toolbar.childCount)
-                .map { binding.toolbar.getChildAt(it) }
-                .filterIsInstance<android.widget.TextView>()
-                .firstOrNull { it.text?.toString() == fullTitle }
-            titleView?.setOnClickListener { showMonthPicker() }
-        }
     }
 
     /** 左右箭头：月模式切月、年模式切年、自定义区间整体平移（原版 DetailListViewModel.updateDate）。 */
@@ -341,30 +578,7 @@ open class DetailListActivity : BaseActivity() {
         }
     }
 
-    // ---------------- 列表 ----------------
-
-    private fun setupList() {
-        adapter = DetailListAdapter(
-            onItemClick = { detail -> if (selectionMode) adapter.toggleSelect(detail) else openDetail(detail) },
-            // 原版：长按明细弹出操作菜单（批量操作/复制/拆分/退款/更多/删除），
-            // 不是直接进批量选择模式
-            onItemLongClick = { detail -> showDetailActionMenu(detail) },
-            // 原版 detail/e0.java:34-37 + DetailListActivity.java:56-58：
-            // 左卡(收入)→chart_type_income，中卡(支出)→chart_type_speeding_item，右卡(结余)→chart_type_balance_day
-            onStatsClick = { index -> openStatsChart(index) },
-            onSortClick = { anchor -> showSortPopup(anchor) },
-            onGroupClick = { group -> createNewOnDay(group) }
-        )
-        binding.rvList.layoutManager = LinearLayoutManager(this)
-        binding.rvList.adapter = adapter
-        setupBatchBar()
-        // 原版 DetailListActivity.java:320 setHasFixedSize(true)；
-        // :322-323 只关变更动画，保留插入/删除动画
-        binding.rvList.setHasFixedSize(true)
-        (binding.rvList.itemAnimator as? androidx.recyclerview.widget.SimpleItemAnimator)
-            ?.supportsChangeAnimations = false
-        binding.emptyView.setText(R.string.detail_empty_tip)
-    }
+    // ---------------- 统计卡点击 ----------------
 
     /**
      * 统计卡点击进报表（原版 detail/e0.java:26-37 + DetailListActivity.java:50-58）：
@@ -372,10 +586,6 @@ open class DetailListActivity : BaseActivity() {
      * 原版 e0 把左卡映射到 startChart(1)=chart_type_income，中卡映射到 startChart(0)=chart_type_speeding_item。
      */
     private fun openStatsChart(index: Int) {
-        // 原版 DetailListActivity.java:50-58 startChart：把 isYearDate()/isCustomDate()/
-        // getStartDate()/getEndDate() 原样传给报表页。
-        // 注意 year/month 里 month 已是 0 基，旧代码又 set(year, month - 1, 1) 再取 MONTH，
-        // 导致所有月份都被多减了 1；年账单/自定义区间也被丢弃。
         val now = java.util.Calendar.getInstance()
         val chartYear = if (year > 0) year else now.get(java.util.Calendar.YEAR)
         val chartMonth = month.coerceIn(0, 11)
@@ -389,12 +599,12 @@ open class DetailListActivity : BaseActivity() {
         val rangeEnd = if (dateMode == 2 && customEnd > 0L) customEnd + 1 else 0L
         when (index) {
             0 -> dev.shoreninth.rine.chart.ChartListActivity.start(
-                this, getString(R.string.chart_type_income), dev.shoreninth.rine.data.entity.DetailEntity.TYPE_INCOME,
+                this, getString(R.string.chart_type_income), DetailEntity.TYPE_INCOME,
                 chartYear, chartMonth, dateType = dateType, rangeStart = rangeStart, rangeEnd = rangeEnd,
                 from = 5
             )
             1 -> dev.shoreninth.rine.chart.ChartListActivity.start(
-                this, getString(R.string.chart_type_speeding_item), dev.shoreninth.rine.data.entity.DetailEntity.TYPE_SPEEDING,
+                this, getString(R.string.chart_type_speeding_item), DetailEntity.TYPE_SPEEDING,
                 chartYear, chartMonth, dateType = dateType, rangeStart = rangeStart, rangeEnd = rangeEnd,
                 from = 5
             )
@@ -406,76 +616,7 @@ open class DetailListActivity : BaseActivity() {
         }
     }
 
-    private fun setupFab() {
-        binding.fab.setOnClickListener {
-            startActivity(Intent(this, DetailCreateActivity::class.java))
-        }
-        // 原版 DetailListActivity.java:41/350：mVoiceRecordHelper.d(this, fab) → 长按 FAB 语音记账
-        binding.fab.setOnLongClickListener {
-            dev.shoreninth.rine.voice.VoiceEntryActivity.start(this)
-            true
-        }
-    }
-
     // ---------------- 关联组页底部操作条 ----------------
-
-    /**
-     * 关联组页底部操作条，对齐原版 detail/DetailLinkActivity.java:179-198 initView：
-     * 当前明细入口 + 重命名 / 取消关联 / 整体复制 / 批量，底部条 paddingBottom = 导航栏 inset
-     * （原版 u2.b.b(0, mBottomBinding.bottomBar)）。
-     */
-    private fun setupLinkBar() {
-        if (linkId <= 0L) return
-        val bottom = dev.shoreninth.rine.databinding.WidgetLinkBottomLayoutBinding.inflate(layoutInflater)
-        linkBottom = bottom
-        bottom.tvLinkOff.setOnClickListener { linkOff() }
-        bottom.tvCopy.setOnClickListener { copyAll() }
-        // 原版 c0.java case 0 → mBatchUiHelper.d(null)：进批量模式但不预选任何明细
-        bottom.tvBatch.setOnClickListener { enterSelection(null) }
-        bottom.tvRename.setOnClickListener { showRenameDialog() }
-        binding.customBottomLayout.visibility = View.VISIBLE
-        binding.customBottomLayout.addView(bottom.root)
-        dev.shoreninth.rine.core.util.InsetsUtils.setNavigationBarPadding(bottom.bottomBar)
-        updateCurrentDetail()
-    }
-
-    /** 原版 DetailLinkActivity:188-192：组名是「退款关联」时隐藏重命名按钮。 */
-    private fun updateLinkBar() {
-        val bottom = linkBottom ?: return
-        bottom.tvRename.visibility = if (linkName == LINK_NAME_REFUND) View.GONE else View.VISIBLE
-    }
-
-    /** 原版 DetailLinkActivity.updateCurrentDetail:98-106：底部条显示当前明细分类，点击进编辑页。 */
-    private fun updateCurrentDetail() {
-        val bottom = linkBottom ?: return
-        if (linkDetailId <= 0L) {
-            bottom.tvDetail.visibility = View.GONE
-            return
-        }
-        lifecycleScope.launch {
-            val detail = AppDatabase.get(this@DetailListActivity).detailDao().findById(linkDetailId)
-            if (detail == null) {
-                bottom.tvDetail.visibility = View.GONE
-                return@launch
-            }
-            bottom.tvDetail.visibility = View.VISIBLE
-            bottom.tvDetail.text = detail.itemTypeName
-            bottom.tvDetail.setOnClickListener { DetailOpen.open(this@DetailListActivity, detail) }
-        }
-    }
-
-    /** 原版 DetailLinkActivity.setupToolbarTitleAutoSize + showRenameDialog:50-75：点标题重命名。 */
-    private fun bindLinkTitleClick() {
-        if (linkName == LINK_NAME_REFUND) return
-        val title = binding.toolbar.title?.toString() ?: return
-        binding.toolbar.post {
-            (0 until binding.toolbar.childCount)
-                .map { binding.toolbar.getChildAt(it) }
-                .filterIsInstance<android.widget.TextView>()
-                .firstOrNull { it.text?.toString() == title }
-                ?.setOnClickListener { showRenameDialog() }
-        }
-    }
 
     private fun showRenameDialog() {
         val id = linkId
@@ -493,9 +634,30 @@ open class DetailListActivity : BaseActivity() {
                     db.detailLinkDao().update(it)
                 }
                 linkName = name
-                binding.toolbar.title = name
+                titleText = name
                 reload()
             }
+        }
+    }
+
+    /** 原版 DetailLinkActivity.updateCurrentDetail:98-106：底部条显示当前明细分类，点击进编辑页。 */
+    private fun updateCurrentDetail() {
+        if (linkDetailId <= 0L) {
+            linkDetailName = null
+            return
+        }
+        lifecycleScope.launch {
+            val detail = AppDatabase.get(this@DetailListActivity).detailDao().findById(linkDetailId)
+            linkDetailName = detail?.itemTypeName
+        }
+    }
+
+    private fun openCurrentLinkDetail() {
+        if (linkDetailId <= 0L) return
+        lifecycleScope.launch {
+            val detail = AppDatabase.get(this@DetailListActivity).detailDao().findById(linkDetailId)
+                ?: return@launch
+            DetailOpen.open(this@DetailListActivity, detail)
         }
     }
 
@@ -580,7 +742,6 @@ open class DetailListActivity : BaseActivity() {
         if (link == null) return null
         val details = db.detailDao().listByLink(link.id)
         if (details.size < 2 || link.name == LINK_NAME_BX) return null
-        // 原版 DetailLinkEntity.a()：退款关联取 refundAmount>0 ? refundAmount : amount
         val sum = details.sumOf { detail ->
             if (link.name == LINK_NAME_REFUND && detail.refundAmount > 0.0) detail.refundAmount
             else detail.amount
@@ -594,18 +755,12 @@ open class DetailListActivity : BaseActivity() {
         }
     }
 
-    /**
-     * 长按明细的操作菜单，对齐原版 `account/vm/b.java:532-568 u(activity, detail, true, callback)`：
-     * 动态菜单（批量操作/复制/拆分/退款/分期/取消关联/更多操作/删除），删除走逻辑删除。
-     */
+    /** 长按明细的操作菜单，对齐原版 `account/vm/b.java:532-568 u(activity, detail, true, callback)`。 */
     private fun showDetailActionMenu(detail: DetailEntity) {
         DetailActions.show(this, detail, onBatch = { enterSelection(detail) }) { reload() }
     }
 
-    /**
-     * 条目点击，复刻原版 `DetailCreateStarter`：
-     * 「优先查看关联明细」开启且该笔属于有效关联组（未删除 ≥2 笔）时进关联组页，否则进编辑页。
-     */
+    /** 条目点击，复刻原版 `DetailCreateStarter`。 */
     protected open fun openDetail(detail: DetailEntity) {
         // 原版 detail/DetailLinkActivity.java:139-141 startEdit：
         // 关联组页里点某一笔直接进编辑页，而不是再次进同一个关联组页。
@@ -614,19 +769,6 @@ open class DetailListActivity : BaseActivity() {
             return
         }
         DetailOpen.open(this, detail)
-    }
-
-    /** 原版 h0.java case 2 + widget.dialog.d.q：锚定 tvSort 的 PopupMenu，无标题、无选中标记。 */
-    private fun showSortPopup(anchor: View) {
-        val labels = resources.getStringArray(R.array.detail_list_sort)
-        val popup = androidx.appcompat.widget.PopupMenu(this, anchor, android.view.Gravity.RIGHT)
-        labels.forEachIndexed { index, label -> popup.menu.add(0, 1000 + index, index, label) }
-        popup.setOnMenuItemClickListener { item ->
-            sortType = item.order
-            reload()
-            true
-        }
-        popup.show()
     }
 
     /** 原版 j0.java:80-94：点日分组标题 → 按该组第一笔的日期新建一笔（保留当前时分）。 */
@@ -643,11 +785,9 @@ open class DetailListActivity : BaseActivity() {
         DetailCreateActivity.startAt(this, target.timeInMillis)
     }
 
-    private fun applyWindowInsets() {
-        // 批量选择时日期栏收起，操作栏直接贴近系统导航区。
-        dev.shoreninth.rine.core.util.InsetsUtils.setNavigationBarPadding(binding.layoutEdit.root)
-        dev.shoreninth.rine.core.util.InsetsUtils.setNavigationBarPadding(binding.rvList)
-        dev.shoreninth.rine.core.util.InsetsUtils.setNavigationBarMargin(binding.fab, dp(12))
+    /** 年账单月份分组展开/收起（原版 expandFirstParent + ExpandableAdapter）。 */
+    private fun toggleMonth(dayStart: Long) {
+        expandedMonths = if (dayStart in expandedMonths) expandedMonths - dayStart else expandedMonths + dayStart
     }
 
     /**
@@ -659,24 +799,23 @@ open class DetailListActivity : BaseActivity() {
      * - 导入批次明细 setting/export/q.java:26-37：d=false、g=true → 只有排序行没有统计卡。
      */
     private fun applyQueryPageModel() {
-        // 原版 DetailListViewModel.isTopCardClickable()：只有主入口（含批量入口）可点，查询页展示但不可点。
-        adapter.statsClickable = hasDateBar
+        statsClickable = hasDateBar
         when {
             hasDateBar || linkId > 0L || queryFilter != null -> {
-                adapter.showStats = true
-                adapter.showSortRow = true
+                showStats = true
+                showSortRow = true
             }
             cycleId > 0L -> {
-                adapter.showStats = true
-                adapter.showSortRow = false
+                showStats = true
+                showSortRow = false
             }
             filterFrom == DetailEntity.FROM_AUTO -> {
-                adapter.showStats = false
-                adapter.showSortRow = false
+                showStats = false
+                showSortRow = false
             }
             else -> {
-                adapter.showStats = false
-                adapter.showSortRow = true
+                showStats = false
+                showSortRow = true
             }
         }
     }
@@ -746,32 +885,32 @@ open class DetailListActivity : BaseActivity() {
             if (linkId > 0L) {
                 val link = db.detailLinkDao().find(linkId)
                 linkName = link?.name ?: getString(R.string.detail_link_default_name)
-                binding.toolbar.title = linkName
-                binding.toolbar.subtitle = linkSubtitle(db, link)
-                updateLinkBar()
-                bindLinkTitleClick()
+                titleText = linkName.orEmpty()
+                subtitleText = linkSubtitle(db, link)
+                showLinkRename = linkName != LINK_NAME_REFUND
                 updateCurrentDetail()
             }
             // 原版 DetailListViewModel.transformData：年账单按「年+月」分组（DetailYearListAdapter），
             // 其余按月内按日分组。
-            adapter.yearMode = dateMode == 1
-            val groups =
-                if (dateMode == 1) DetailGrouping.buildMonths(list)
+            val yearMode = dateMode == 1
+            val built =
+                if (yearMode) DetailGrouping.buildMonths(list)
                 else DetailGrouping.build(list, sortType)
+            if (yearMode && expandedMonths.isEmpty() && built.isNotEmpty()) {
+                expandedMonths = setOf(built.first().dayStart)
+            }
             // 原版 needShowAvg()：开始日期有效且区间大于 1 天才显示日均（「全部」区间不显示）
             val days = if (start > 0L) DetailGrouping.daysOf(start, end) else 1
-            val stats = DetailGrouping.stats(list, start > 0L && days > 1, days, sortText(list.size))
-            adapter.renderer.apply {
-                // 原版 DetailListViewModel.showItemDate() = isSortByAmount() || searchModel.f1866y：
-                // 金额排序时行内显示日期；自动记账明细页（setting/auto/o.java:86）f1866y=true 恒显示日期
-                // 年账单模式下分组成员是月份，行内必须带日期（原版 DetailYearListAdapter.ChildHolder 固定 true）
-                showDate = DetailGrouping.isSortByAmount(sortType) ||
-                    filterFrom == DetailEntity.FROM_AUTO || dateMode == 1
-                accountNames = loadAccountNames()
-                subCategoryIcons = loadSubCategoryIcons()
-            }
-            adapter.submit(groups, stats)
-            renderEmpty(list.isEmpty())
+            // 原版 DetailListViewModel.showItemDate() = isSortByAmount() || searchModel.f1866y：
+            // 金额排序时行内显示日期；自动记账明细页（setting/auto/o.java:86）f1866y=true 恒显示日期；
+            // 年账单模式下分组成员是月份，行内必须带日期（原版 DetailYearListAdapter.ChildHolder 固定 true）
+            showDateInRow = DetailGrouping.isSortByAmount(sortType) ||
+                filterFrom == DetailEntity.FROM_AUTO || yearMode
+            accountNames = db.accountDao().all().associate { it.id to it.name }
+            subCategoryIcons = db.subCategoryDao().all().associate { it.id to it.icon }
+            groups = built
+            stats = DetailGrouping.stats(list, start > 0L && days > 1, days, sortText(list.size))
+            tick++
             pendingBatchDetail?.let { target ->
                 pendingBatchDetail = null
                 if (loadedDetails.any { it.id == target.id }) enterSelection(target)
@@ -779,89 +918,26 @@ open class DetailListActivity : BaseActivity() {
         }
     }
 
-    /** 原版底部批量操作条（detail_batch_edit_layout）。 */
-    private fun setupBatchBar() {
-        binding.layoutEdit.root.visibility = View.GONE
-        adapter.onSelectionChanged = { updateBatchBar() }
-        binding.layoutEdit.ckbAll.setOnClickListener {
-            if (binding.layoutEdit.ckbAll.isChecked) {
-                adapter.selectAll(loadedDetails)
-            } else {
-                adapter.clearSelection()
-            }
-        }
-        binding.layoutEdit.tvRemove.setOnClickListener { confirmDeleteSelected() }
-        binding.layoutEdit.tvCheck.setOnClickListener { markSelectedChecked() }
-        binding.layoutEdit.tvEdit.setOnClickListener { openBatchEdit() }
-        binding.layoutEdit.tvMigrate.setOnClickListener { migrateSelected() }
-        binding.layoutEdit.tvMerge.setOnClickListener { confirmMergeSelected() }
-        binding.layoutEdit.tvLink.setOnClickListener { confirmLinkSelected() }
-        binding.layoutEdit.tvExport.setOnClickListener { exportSelected() }
-    }
+    // ---------------- 批量模式 ----------------
 
     /** 长按明细进入批量模式（原版行为）；detail 为 null 表示关联组页「批量」按钮进入（不预选）。 */
-    private fun enterSelection(detail: dev.shoreninth.rine.data.entity.DetailEntity?) {
+    private fun enterSelection(detail: DetailEntity?) {
         if (selectionMode) return
         selectionMode = true
-        adapter.selectionMode = true
-        detail?.let { adapter.selected.add(it.id) }
-        adapter.notifyDataSetChanged()
-        binding.layoutEdit.root.visibility = View.VISIBLE
-        applyBatchChrome()
-        // 导航栏内边距已在 applyWindowInsets() 里按绝对值设好，这里不再累加（原版 u2.b.a 幂等）
-        updateBatchBar()
+        selected = detail?.let { setOf(it.id) } ?: emptySet()
     }
 
     private fun exitSelection() {
         selectionMode = false
-        adapter.selectionMode = false
-        binding.layoutEdit.root.visibility = View.GONE
-        binding.fab.visibility = if (hasDateBar) View.VISIBLE else View.GONE
-        binding.layoutTime.visibility = if (hasDateBar) View.VISIBLE else View.GONE
-        if (linkId > 0L) {
-            // 原版 DetailLinkActivity.onHideBatch：批量条退出后底部操作条滑入
-            binding.customBottomLayout.visibility = View.VISIBLE
-            binding.customBottomLayout.startAnimation(
-                android.view.animation.AnimationUtils.loadAnimation(this, R.anim.batch_edit_in)
-            )
-        }
-        updateBatchBar()
+        selected = emptySet()
     }
 
-    /** 批量模式隐藏 FAB 与底部日期条（原版由 MainActivity 底部栏让位）。 */
-    private fun applyBatchChrome() {
-        binding.fab.visibility = View.GONE
-        binding.layoutTime.visibility = View.GONE
-        if (linkId > 0L) {
-            // 原版 DetailLinkActivity.onShowBatch(true)：底部操作条隐藏并滑出
-            binding.customBottomLayout.visibility = View.GONE
-            binding.customBottomLayout.startAnimation(
-                android.view.animation.AnimationUtils.loadAnimation(this, R.anim.batch_edit_out)
-            )
-        }
-    }
-
-    private fun updateBatchBar() {
-        if (!selectionMode) return
-        val count = adapter.selected.size
-        binding.layoutEdit.tvCount.text = getString(R.string.batch_count, count)
-        val total = loadedDetails.filter { adapter.selected.contains(it.id) }
-            .filter { it.detailType == dev.shoreninth.rine.data.entity.DetailEntity.TYPE_SPEEDING }
-            .sumOf { it.amount }
-        binding.layoutEdit.tvAmount.text = if (settings.hideAmount) DetailFormat.HIDE_TEXT else AmountUtils.display(total, settings.amountCompact)
-        binding.layoutEdit.ckbAll.isChecked = count > 0 && count == loadedDetails.size
-        val enabled = count > 0
-        binding.layoutEdit.tvRemove.isEnabled = enabled
-        binding.layoutEdit.tvCheck.isEnabled = enabled
-        binding.layoutEdit.tvEdit.isEnabled = enabled
-        binding.layoutEdit.tvExport.isEnabled = enabled
-        binding.layoutEdit.tvMigrate.isEnabled = enabled
-        binding.layoutEdit.tvMerge.isEnabled = count >= 2
-        binding.layoutEdit.tvLink.isEnabled = count >= 2
+    private fun toggleSelect(detail: DetailEntity) {
+        selected = if (detail.id in selected) selected - detail.id else selected + detail.id
     }
 
     private fun confirmDeleteSelected() {
-        val ids = adapter.selected.toList()
+        val ids = selected.toList()
         if (ids.isEmpty()) return
         showLedgerMessage(getText(R.string.action_delete), String.format("确定删除选中的 %d 笔明细吗？", ids.size),
             getText(R.string.action_delete)) {
@@ -884,10 +960,9 @@ open class DetailListActivity : BaseActivity() {
         return super.onBackPressedCompat()
     }
 
-
     /** 批量对账：把选中明细标记为已核对（口径同 ExtraReconciliation：refundAccountId == -100）。 */
     private fun markSelectedChecked() {
-        val ids = adapter.selected.toList()
+        val ids = selected.toList()
         if (ids.isEmpty()) return
         lifecycleScope.launch {
             val db = AppDatabase.get(this@DetailListActivity)
@@ -904,7 +979,7 @@ open class DetailListActivity : BaseActivity() {
 
     /** 批量迁出：把选中明细移动到其它账本。 */
     private fun migrateSelected() {
-        val ids = adapter.selected.toList()
+        val ids = selected.toList()
         if (ids.isEmpty()) return
         lifecycleScope.launch {
             val db = AppDatabase.get(this@DetailListActivity)
@@ -931,7 +1006,7 @@ open class DetailListActivity : BaseActivity() {
 
     /** 合并明细：把选中明细合成一笔（金额相加，保留最早那笔的分类/账户）。 */
     private fun confirmMergeSelected() {
-        val ids = adapter.selected.toList()
+        val ids = selected.toList()
         if (ids.size < 2) return
         showLedgerMessage(getText(R.string.detail_merge), getString(R.string.detail_merge_msg, ids.size)) {
             lifecycleScope.launch {
@@ -953,18 +1028,17 @@ open class DetailListActivity : BaseActivity() {
 
     /** 导出明细：把选中明细拼成 CSV 文本分享。 */
     private fun exportSelected() {
-        val details = loadedDetails.filter { adapter.selected.contains(it.id) }
+        val details = loadedDetails.filter { it.id in selected }
         if (details.isEmpty()) return
-        val accounts = adapter.renderer.accountNames
         val fmt = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.getDefault())
         val sb = StringBuilder()
         sb.append("日期,类型,分类,账户,金额,备注\n")
         details.forEach { d ->
-            val type = if (d.detailType == dev.shoreninth.rine.data.entity.DetailEntity.TYPE_INCOME) "收入" else "支出"
+            val type = if (d.detailType == DetailEntity.TYPE_INCOME) "收入" else "支出"
             sb.append(fmt.format(java.util.Date(d.time))).append(',')
                 .append(type).append(',')
                 .append(d.typeName ?: "").append(',')
-                .append(accounts[d.accountId] ?: "").append(',')
+                .append(accountNames[d.accountId] ?: "").append(',')
                 .append(AmountUtils.plain(d.amount)).append(',')
                 .append((d.remark ?: "").replace(",", " ")).append('\n')
         }
@@ -980,13 +1054,11 @@ open class DetailListActivity : BaseActivity() {
 
     /** 关联明细：给选中的多笔明细打上同一个 linkId（行内会显示关联图标）。 */
     private fun confirmLinkSelected() {
-        val ids = adapter.selected.toList()
+        val ids = selected.toList()
         if (ids.size < 2) return
         showLedgerMessage(getText(R.string.detail_link), getString(R.string.batch_link, ids.size)) {
             lifecycleScope.launch {
                 val db = AppDatabase.get(this@DetailListActivity)
-                // 原版 batch/base.a：先建 DetailLinkEntity("关联明细") 拿新组 id，再把这几笔挂上去。
-                // 不能用 ids.min()：detail 与 detail_link 是两张表的自增 id，会互相撞号。
                 val linkId = db.detailLinkDao().insert(
                     dev.shoreninth.rine.data.entity.DetailLinkEntity(
                         name = getString(R.string.detail_link_default_name)
@@ -1006,15 +1078,11 @@ open class DetailListActivity : BaseActivity() {
         }
     }
 
-
-    /**
-     * 批量编辑入口，对齐原版 `detail/base/i.java case 2`：
-     * 按 detailType 分组（跳过系统明细 4），单一类型直接进页面，多类型先弹类型选择。
-     */
+    /** 批量编辑入口，对齐原版 `detail/base/i.java case 2`。 */
     private fun openBatchEdit() {
-        val selected = adapter.selected.toSet()
-        if (selected.isEmpty()) return
-        val byType = loadedDetails.filter { selected.contains(it.id) && it.detailType != DetailEntity.TYPE_SYSTEM }
+        val selectedIds = selected.toSet()
+        if (selectedIds.isEmpty()) return
+        val byType = loadedDetails.filter { selectedIds.contains(it.id) && it.detailType != DetailEntity.TYPE_SYSTEM }
             .groupBy { it.detailType }
         if (byType.isEmpty()) {
             toast(getString(R.string.batch_no_change))
@@ -1022,7 +1090,6 @@ open class DetailListActivity : BaseActivity() {
         }
         if (byType.size > 1) {
             val types = byType.keys.toList()
-            // 原版 DetailBatchEditDialog：标题 batch_edit_dialog_title，每项 batch_edit_item(%d笔%s)
             val labels = types.map {
                     getString(R.string.batch_edit_item, byType.getValue(it).size, batchTypeLabel(it))
                 }
@@ -1043,12 +1110,6 @@ open class DetailListActivity : BaseActivity() {
         else -> "支出"
     }
 
-    private suspend fun loadAccountNames(): Map<Long, String> =
-        AppDatabase.get(this).accountDao().all().associate { it.id to it.name }
-
-    private suspend fun loadSubCategoryIcons(): Map<Long, String?> =
-        AppDatabase.get(this).subCategoryDao().all().associate { it.id to it.icon }
-
     private fun matches(detail: DetailEntity, keyword: String): Boolean {
         val kw = keyword.trim()
         if (kw.isEmpty()) return true
@@ -1068,12 +1129,6 @@ open class DetailListActivity : BaseActivity() {
         return getString(R.string.detail_sort_amount, count) + " " + label
     }
 
-    private fun renderEmpty(empty: Boolean) {
-        binding.rvList.visibility = if (empty) View.GONE else View.VISIBLE
-        binding.emptyLayout.visibility = if (empty) View.VISIBLE else View.GONE
-        if (empty) binding.emptyView.setText(emptyTipRes)
-    }
-
     // ---------------- 生命周期 ----------------
 
     override fun onResume() {
@@ -1082,20 +1137,14 @@ open class DetailListActivity : BaseActivity() {
             firstResume = false
             return
         }
-        if (::adapter.isInitialized && bookId > 0L) reload()
+        if (initialized && bookId > 0L) reload()
     }
-
-    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 
     private fun toast(message: String) {
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
     }
 
     companion object {
-        private const val MENU_EDIT = 1003
-        private const val MENU_EDIT_ORDER = 130
-
-        /** 原版 AppConfig 键 tip_date_select_bottom_layout2（明细页与图表明细页共用）。 */
         private const val KEY_DATE_TIP = "tip_date_select_bottom_layout2"
 
         private const val EXTRA_FROM = "from"
@@ -1122,10 +1171,7 @@ open class DetailListActivity : BaseActivity() {
                 .putExtra(EXTRA_LINK_ID, linkId)
                 .putExtra(EXTRA_LINK_DETAIL_ID, detailId)
                 .putExtra(EXTRA_TITLE, context.getString(R.string.detail_link_default_name))
-                // 原版 searchModel.f1847b = detail_link_empty：空态「暂无关联明细」
                 .putExtra(EXTRA_EMPTY_TIP, R.string.detail_link_empty)
-                // 原版 DetailLinkActivity.java:77-96：F=true 跨账本、G=true 全类型、
-                // 起止日期为 null → 全时段。关联组页不能沿用「当前账本 + 当前月」。
                 .putExtra(EXTRA_ALL_TIME, true)
                 .putExtra(EXTRA_CROSS_BOOK, true)
             if (context !is Activity) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -1149,10 +1195,7 @@ open class DetailListActivity : BaseActivity() {
             context.startActivity(intent)
         }
 
-        /**
-         * 批量入口（原版 DetailListActivity.startForBatch(context, detailId)）：
-         * 定位到明细所在记账月并预选该明细进入批量模式。
-         */
+        /** 批量入口（原版 DetailListActivity.startForBatch(context, detailId)）。 */
         fun startForBatch(context: Context, detail: DetailEntity) {
             val intent = Intent(context, DetailListActivity::class.java)
                 .putExtra(EXTRA_BATCH_DETAIL_ID, detail.id)
@@ -1167,10 +1210,7 @@ open class DetailListActivity : BaseActivity() {
             context.startActivity(intent)
         }
 
-        /**
-         * 带来源过滤的明细入口（原版 DetailQueryModel：from 来源、跨账本、上限、标题、空态文案）。
-         * 供自动记账「已保存的明细」等页面使用。
-         */
+        /** 带来源过滤的明细入口（原版 DetailQueryModel）。 */
         fun startFiltered(
             context: Context,
             from: Int,

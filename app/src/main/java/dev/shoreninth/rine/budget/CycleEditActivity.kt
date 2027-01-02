@@ -133,8 +133,8 @@ class CycleEditActivity : GlassPage() {
 
     @Composable
     override fun Content() {
-        // 读取 tick：任何字段变更后触发本页重组
-        val t = tick
+        // 读取 tick 并透传到各 item / 预览，防止 Strong Skipping 跳过可变实体更新
+        val renderTick = tick
         Page(
             getString(R.string.cycle_add_cycle),
             bottomBar = {
@@ -166,52 +166,52 @@ class CycleEditActivity : GlassPage() {
                         .fillMaxWidth()
                         .clickable(enabled = loaded) { showDetailMenu() }
                 ) {
-                    DetailPreview()
+                    DetailPreview(renderTick)
                 }
             }
             item {
+                val startText = if (renderTick >= 0) formatDate(cycle.startTime) else ""
+                val freqText = typeItems[CycleSchedule.frequencyIndex(cycle).coerceIn(0, typeItems.size - 1)]
+                val customType = cycle.type == CycleEntity.CUSTOM
+                val customDays = cycle.num
+                val endMode = cycle.endMode
+                val endText = if (endMode == CycleEntity.END_COUNT) {
+                    getString(R.string.cycle_end_count, cycle.executeCount)
+                } else {
+                    formatDate(cycle.endTime)
+                }
                 SmallTitle(getString(R.string.cycle_setting))
                 LedgerCard(Modifier.padding(horizontal = 12.dp).padding(bottom = 12.dp)) {
                     ArrowPreference(
                         title = getString(R.string.cycle_start_time),
-                        endActions = { ValueText(formatDate(cycle.startTime)) },
+                        endActions = { ValueText(startText) },
                         onClick = { pickStartTime() }
                     )
                     ArrowPreference(
                         title = getString(R.string.cycle_cycle),
-                        endActions = {
-                            ValueText(typeItems[CycleSchedule.frequencyIndex(cycle).coerceIn(0, typeItems.size - 1)])
-                        },
+                        endActions = { ValueText(freqText) },
                         onClick = { pickType() }
                     )
-                    if (cycle.type == CycleEntity.CUSTOM) {
+                    if (customType) {
                         ArrowPreference(
                             title = getString(R.string.custom),
-                            endActions = { ValueText(getString(R.string.cycle_end_custom, cycle.num)) },
+                            endActions = { ValueText(getString(R.string.cycle_end_custom, customDays)) },
                             onClick = { pickCustomDays() }
                         )
                     }
                     ArrowPreference(
                         title = "结束条件",
-                        endActions = { ValueText(endModeItems[cycle.endMode.coerceIn(0, endModeItems.size - 1)]) },
+                        endActions = { ValueText(endModeItems[endMode.coerceIn(0, endModeItems.size - 1)]) },
                         onClick = { pickEndMode() }
                     )
-                    if (cycle.endMode != CycleEntity.END_NEVER) {
+                    if (endMode != CycleEntity.END_NEVER) {
                         ArrowPreference(
-                            title = if (cycle.endMode == CycleEntity.END_COUNT) {
+                            title = if (endMode == CycleEntity.END_COUNT) {
                                 getString(R.string.cycle_end_count_edit_title)
                             } else {
                                 getString(R.string.cycle_end_time)
                             },
-                            endActions = {
-                                ValueText(
-                                    if (cycle.endMode == CycleEntity.END_COUNT) {
-                                        getString(R.string.cycle_end_count, cycle.executeCount)
-                                    } else {
-                                        formatDate(cycle.endTime)
-                                    }
-                                )
-                            },
+                            endActions = { ValueText(endText) },
                             onClick = { pickEndTime() }
                         )
                     }
@@ -222,7 +222,7 @@ class CycleEditActivity : GlassPage() {
 
     /** 明细模板预览（原版 layout_top 内嵌 detail_list_item + tvAmount 金额覆写）。 */
     @Composable
-    private fun DetailPreview() {
+    private fun DetailPreview(@Suppress("UNUSED_PARAMETER") renderTick: Int) {
         val current = template
         if (current == null || current.itemTypeId <= 0L) {
             // 原版 tv_empty：居中 + ic_ui_add + cycle_detail_empty，高 76dp
