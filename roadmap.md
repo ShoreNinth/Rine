@@ -127,7 +127,8 @@ flowchart LR
 - [ ] **全量 Edge-to-Edge 与 Insets 规范化**：随页面迁入 `LedgerPage` / `Scaffold` 统一消费状态栏、手势导航栏、挖孔与 IME 软键盘 Insets，消除旧 `fitsSystemWindows` 与手动 `InsetsUtils` 补丁及底部按钮遮挡问题。
 - [ ] **接入官方 SplashScreen API**：`StartupActivity` 迁往 `androidx.core:core-splashscreen`（`installSplashScreen()` + `setKeepOnScreenCondition`），消除 Android 12+ 双启动屏闪烁并清理 `startup_activity.xml`。
 - [ ] **大屏 / 折叠屏 / 自由窗口适应性（Android 16 API 36+）**：逐步审计并解除 `AndroidManifest.xml` 中非必要的 `android:screenOrientation="portrait"` 锁定，验证旋转、分屏与窗口尺寸变化下的状态保持与排版自适应。
-- [ ] **主题与视觉体系彻底统一**：在 `LedgerTheme` 中评估补齐非动态色下的品牌静态色板（对齐原 `Theme.OenTap` 的 `@color/md_theme_*`），消除 XML 与 Compose 共存期及全量迁移后的色彩与动效割裂；核查 `FontScaleHelper` 与 Android 14+ 200% 非线性字体缩放的协作表现。
+- [x] **静态品牌色板统一**：`LedgerTheme` 已将非动态色浅/深回退色板对齐 `res/values(-night)/colors.xml` 的 `md_theme_*`（`RineLightColorScheme` / `RineDarkColorScheme`），消除 Compose 与 XML 页面/键盘/弹窗间的蓝紫色彩割裂。
+- [ ] **非线性字体缩放核查**：检查 `FontScaleHelper` 与 Android 14+ 200% 非线性字体缩放的协作表现。
 - [ ] **系统生态特性（按需补齐）**：为自适应启动图标补充 `<monochrome>` 层适配 Material You 主题图标；配置 `locales_config.xml` + `android:localeConfig` 支持 Android 13+ 按应用语言设置；评估将标准小组件（`AppWidget` / `AppWidget2`）迁往 Jetpack Glance 并适配 Android 17 小组件位图内存与刷新约束（MIUI 小组件按兼容性单独评估）。
 
 #### 4. 依赖治理、数据健壮性与质量基线

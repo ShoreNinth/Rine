@@ -46,6 +46,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -60,16 +61,120 @@ import dev.shoreninth.rine.R
 import dev.shoreninth.rine.core.Settings
 import dev.shoreninth.rine.extra.ExtraBookCover
 
-/** 主题入口：MD3E 主题（动态取色 + 深浅色 + Expressive 动效）。 */
+/** 静态浅色品牌色板（与 res/values/colors.xml 的 md_theme_* 保持 1:1 一致）。 */
+private val RineLightColorScheme = lightColorScheme(
+    primary = Color(0xFF1766E9),
+    onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFDCEAFF),
+    onPrimaryContainer = Color(0xFF153E86),
+    inversePrimary = Color(0xFFA0CAFD),
+    secondary = Color(0xFF535F70),
+    onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFFD6E4F7),
+    onSecondaryContainer = Color(0xFF3B4858),
+    tertiary = Color(0xFF6A5778),
+    onTertiary = Color(0xFFFFFFFF),
+    tertiaryContainer = Color(0xFFDFECFF),
+    onTertiaryContainer = Color(0xFF254D80),
+    background = Color(0xFFF3F5F9),
+    onBackground = Color(0xFF191C20),
+    surface = Color(0xFFF3F5F9),
+    onSurface = Color(0xFF16213A),
+    surfaceVariant = Color(0xFFDFE2EB),
+    onSurfaceVariant = Color(0xFF59647A),
+    surfaceTint = Color(0xFF1766E9),
+    inverseSurface = Color(0xFF2E3135),
+    inverseOnSurface = Color(0xFFEFF0F7),
+    error = Color(0xFFBA1A1A),
+    onError = Color(0xFFFFFFFF),
+    errorContainer = Color(0xFFFFDAD6),
+    onErrorContainer = Color(0xFF93000A),
+    outline = Color(0xFF73777F),
+    outlineVariant = Color(0xFFC3C7CF),
+    surfaceBright = Color(0xFFF8F9FF),
+    surfaceDim = Color(0xFFD8DAE0),
+    surfaceContainer = Color(0xFFEAF0F8),
+    surfaceContainerHigh = Color(0xFFE2E9F4),
+    surfaceContainerHighest = Color(0xFFDBE4F0),
+    surfaceContainerLow = Color(0xFFFFFFFF),
+    surfaceContainerLowest = Color(0xFFFFFFFF),
+    primaryFixed = Color(0xFFD1E4FF),
+    primaryFixedDim = Color(0xFFA0CAFD),
+    onPrimaryFixed = Color(0xFF001D36),
+    onPrimaryFixedVariant = Color(0xFF184974),
+    secondaryFixed = Color(0xFFD6E4F7),
+    secondaryFixedDim = Color(0xFFBAC8DB),
+    onSecondaryFixed = Color(0xFF0F1C2B),
+    onSecondaryFixedVariant = Color(0xFF3B4858),
+    tertiaryFixed = Color(0xFFF2DAFF),
+    tertiaryFixedDim = Color(0xFFD6BEE5),
+    onTertiaryFixed = Color(0xFF251432),
+    onTertiaryFixedVariant = Color(0xFF52405F)
+)
+
+/** 静态深色品牌色板（与 res/values-night/colors.xml 的 md_theme_* 保持 1:1 一致）。 */
+private val RineDarkColorScheme = darkColorScheme(
+    primary = Color(0xFF96BCFF),
+    onPrimary = Color(0xFF003258),
+    primaryContainer = Color(0xFF1E407A),
+    onPrimaryContainer = Color(0xFFD5E5FF),
+    inversePrimary = Color(0xFF35618E),
+    secondary = Color(0xFFBAC8DB),
+    onSecondary = Color(0xFF253140),
+    secondaryContainer = Color(0xFF3B4858),
+    onSecondaryContainer = Color(0xFFD6E4F7),
+    tertiary = Color(0xFFD6BEE5),
+    onTertiary = Color(0xFF3B2948),
+    tertiaryContainer = Color(0xFF263E62),
+    onTertiaryContainer = Color(0xFFC9E1FF),
+    background = Color(0xFF0C1019),
+    onBackground = Color(0xFFE1E2E8),
+    surface = Color(0xFF0C1019),
+    onSurface = Color(0xFFF1F5FF),
+    surfaceVariant = Color(0xFF42474E),
+    onSurfaceVariant = Color(0xFFB1BDD6),
+    surfaceTint = Color(0xFF96BCFF),
+    inverseSurface = Color(0xFFE1E2E8),
+    inverseOnSurface = Color(0xFF2E3135),
+    error = Color(0xFFFFB4AB),
+    onError = Color(0xFF690005),
+    errorContainer = Color(0xFF93000A),
+    onErrorContainer = Color(0xFFFFDAD6),
+    outline = Color(0xFF8D9199),
+    outlineVariant = Color(0xFF42474E),
+    surfaceBright = Color(0xFF36393E),
+    surfaceDim = Color(0xFF101418),
+    surfaceContainer = Color(0xFF202738),
+    surfaceContainerHigh = Color(0xFF293244),
+    surfaceContainerHighest = Color(0xFF303B50),
+    surfaceContainerLow = Color(0xFF191F2C),
+    surfaceContainerLowest = Color(0xFF0B0E13),
+    primaryFixed = Color(0xFFD1E4FF),
+    primaryFixedDim = Color(0xFFA0CAFD),
+    onPrimaryFixed = Color(0xFF001D36),
+    onPrimaryFixedVariant = Color(0xFF184974),
+    secondaryFixed = Color(0xFFD6E4F7),
+    secondaryFixedDim = Color(0xFFBAC8DB),
+    onSecondaryFixed = Color(0xFF0F1C2B),
+    onSecondaryFixedVariant = Color(0xFF3B4858),
+    tertiaryFixed = Color(0xFFF2DAFF),
+    tertiaryFixedDim = Color(0xFFD6BEE5),
+    onTertiaryFixed = Color(0xFF251432),
+    onTertiaryFixedVariant = Color(0xFF52405F)
+)
+
+/** 主题入口：MD3E 主题（动态取色 + Rine 品牌静态深浅色板 + Expressive 动效）。 */
 @Composable
 fun LedgerTheme(content: @Composable () -> Unit) {
     val context = LocalContext.current
     val darkTheme = isSystemInDarkTheme()
-    val useDynamic = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && Settings.get(context).dynamicTheme
+    val useDynamic = !LocalInspectionMode.current &&
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+        Settings.get(context).dynamicTheme
     val colorScheme = when {
         useDynamic -> if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        darkTheme -> darkColorScheme()
-        else -> lightColorScheme()
+        darkTheme -> RineDarkColorScheme
+        else -> RineLightColorScheme
     }
     MaterialExpressiveTheme(
         colorScheme = colorScheme,

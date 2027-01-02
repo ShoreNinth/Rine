@@ -1,7 +1,6 @@
 package dev.shoreninth.rine.extra
 
 import android.content.res.Configuration
-import android.os.Build
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -25,9 +24,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -41,7 +38,6 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.shoreninth.rine.R
-import dev.shoreninth.rine.core.Settings
 import dev.shoreninth.rine.core.util.AmountUtils
 import dev.shoreninth.rine.ui.LedgerTheme
 
@@ -78,100 +74,77 @@ fun AccountBalanceNotifyContent(
     onSave: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val context = LocalContext.current
-    val useDynamic = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && Settings.get(context).dynamicTheme
-    val colorScheme = if (useDynamic) {
-        MaterialTheme.colorScheme
-    } else {
-        MaterialTheme.colorScheme.copy(
-            primary = colorResource(R.color.md_theme_primary),
-            onPrimary = colorResource(R.color.md_theme_onPrimary),
-            primaryContainer = colorResource(R.color.md_theme_primaryContainer),
-            onPrimaryContainer = colorResource(R.color.md_theme_onPrimaryContainer),
-            surface = colorResource(R.color.md_theme_surface),
-            onSurface = colorResource(R.color.md_theme_onSurface),
-            surfaceVariant = colorResource(R.color.md_theme_surfaceVariant),
-            onSurfaceVariant = colorResource(R.color.md_theme_onSurfaceVariant),
-            surfaceContainerLow = colorResource(R.color.md_theme_surfaceContainerLow),
-            surfaceContainerHighest = colorResource(R.color.md_theme_surfaceContainerHighest),
-            outline = colorResource(R.color.md_theme_outline),
-            outlineVariant = colorResource(R.color.md_theme_outlineVariant)
-        )
-    }
-
     val subTitleRes = if (state.isCredit) {
         R.string.account_balance_open_sub_credit
     } else {
         R.string.account_balance_open_sub
     }
 
-    MaterialTheme(colorScheme = colorScheme) {
-        Column(
-            modifier = modifier
-                .fillMaxWidth()
-                .testTag(AccountBalanceNotifyTestTags.ROOT)
-        ) {
-            BalanceNotifySwitchRow(
-                title = stringResource(R.string.account_balance_open),
-                subTitle = stringResource(subTitleRes),
-                checked = state.enabled,
-                onCheckedChange = onEnabledChange,
-                modifier = Modifier.testTag(AccountBalanceNotifyTestTags.SWITCH_ROW)
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag(AccountBalanceNotifyTestTags.ROOT)
+    ) {
+        BalanceNotifySwitchRow(
+            title = stringResource(R.string.account_balance_open),
+            subTitle = stringResource(subTitleRes),
+            checked = state.enabled,
+            onCheckedChange = onEnabledChange,
+            modifier = Modifier.testTag(AccountBalanceNotifyTestTags.SWITCH_ROW)
+        )
+
+        if (state.enabled) {
+            val directionText = stringResource(
+                if (state.isGreater) R.string.account_balance_greater else R.string.account_balance_less
             )
-
-            if (state.enabled) {
-                val directionText = stringResource(
-                    if (state.isGreater) R.string.account_balance_greater else R.string.account_balance_less
-                )
-                val conditionText = directionText + AmountUtils.display(state.amount, state.amountCompact)
-                val previewRes = if (state.isCredit) {
-                    R.string.account_balance_preview_credit
-                } else {
-                    R.string.account_balance_preview
-                }
-                val previewText = stringResource(previewRes, state.accountName, conditionText)
-                val amountText = AmountUtils.trim(state.amount)
-                val customAmountFont = remember { FontFamily(Font(R.font.font)) }
-                val amountFontFamily = if (state.useSystemFont) FontFamily.Default else customAmountFont
-
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag(AccountBalanceNotifyTestTags.SETTINGS_CONTAINER)
-                ) {
-                    BalanceNotifyPreviewCard(
-                        text = previewText,
-                        modifier = Modifier.testTag(AccountBalanceNotifyTestTags.PREVIEW_CARD)
-                    )
-
-                    BalanceNotifyValueRow(
-                        title = stringResource(R.string.account_balance_type),
-                        value = directionText,
-                        iconRes = R.drawable.ic_arrow_up_down,
-                        onClick = onChooseType,
-                        modifier = Modifier.testTag(AccountBalanceNotifyTestTags.TYPE_ROW)
-                    )
-
-                    BalanceNotifyValueRow(
-                        title = stringResource(R.string.account_balance_amount),
-                        value = amountText,
-                        iconRes = R.drawable.ic_arrow_right,
-                        valueFontFamily = amountFontFamily,
-                        onClick = onInputAmount,
-                        modifier = Modifier.testTag(AccountBalanceNotifyTestTags.AMOUNT_ROW)
-                    )
-                }
+            val conditionText = directionText + AmountUtils.display(state.amount, state.amountCompact)
+            val previewRes = if (state.isCredit) {
+                R.string.account_balance_preview_credit
+            } else {
+                R.string.account_balance_preview
             }
+            val previewText = stringResource(previewRes, state.accountName, conditionText)
+            val amountText = AmountUtils.trim(state.amount)
+            val customAmountFont = remember { FontFamily(Font(R.font.font)) }
+            val amountFontFamily = if (state.useSystemFont) FontFamily.Default else customAmountFont
 
-            Button(
-                onClick = onSave,
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = 16.dp, top = 16.dp, end = 16.dp)
-                    .testTag(AccountBalanceNotifyTestTags.SAVE_BUTTON)
+                    .testTag(AccountBalanceNotifyTestTags.SETTINGS_CONTAINER)
             ) {
-                Text(text = stringResource(R.string.action_save))
+                BalanceNotifyPreviewCard(
+                    text = previewText,
+                    modifier = Modifier.testTag(AccountBalanceNotifyTestTags.PREVIEW_CARD)
+                )
+
+                BalanceNotifyValueRow(
+                    title = stringResource(R.string.account_balance_type),
+                    value = directionText,
+                    iconRes = R.drawable.ic_arrow_up_down,
+                    onClick = onChooseType,
+                    modifier = Modifier.testTag(AccountBalanceNotifyTestTags.TYPE_ROW)
+                )
+
+                BalanceNotifyValueRow(
+                    title = stringResource(R.string.account_balance_amount),
+                    value = amountText,
+                    iconRes = R.drawable.ic_arrow_right,
+                    valueFontFamily = amountFontFamily,
+                    onClick = onInputAmount,
+                    modifier = Modifier.testTag(AccountBalanceNotifyTestTags.AMOUNT_ROW)
+                )
             }
+        }
+
+        Button(
+            onClick = onSave,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 16.dp, top = 16.dp, end = 16.dp)
+                .testTag(AccountBalanceNotifyTestTags.SAVE_BUTTON)
+        ) {
+            Text(text = stringResource(R.string.action_save))
         }
     }
 }

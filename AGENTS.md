@@ -92,7 +92,7 @@ Rine（`dev.shoreninth.rine`，原 OenTap / 一点记）是一个以本地优先
 - **Compose 页面与 Fragment**：
   - Activity 优先继承 `LedgerPage`（`ui/LedgerPage.kt`）；需要自定义外壳或特殊结构的可继承 `BaseActivity` + `ComposeView`（注意：自定义顶栏需显式加 `statusBarsPadding()`，动态创建的 `ViewPager`/`ViewPager2` 必须设置非 `NO_ID` 的 View ID，如 `R.id.viewpager`）。
   - 纯 Compose Fragment 继承 `ComposeFragment`（`core/base/ComposeFragment.kt`），保留 `XxFragment` 的 `onShow`/`onHide`/`onBackPressed` 契约；在 `ComposeView.apply` 内调用子类内容时必须显式写 `this@ComposeFragment.Content()`，避免遮蔽到 `ComposeView.Content()` 造成无限递归。
-  - `LedgerTheme` 提供 MD3E 主题：`MaterialExpressiveTheme` + `MotionScheme.expressive()` + `dynamicLight/DarkColorScheme`（SDK < 31 回退 `lightColorScheme()`/`darkColorScheme()`），并在 `LedgerPage.onCreate` 中 `enableEdgeToEdge()`。
+  - `LedgerTheme` 提供 MD3E 主题：`MaterialExpressiveTheme` + `MotionScheme.expressive()` + `dynamicLight/DarkColorScheme`（未开启动态色或 SDK < 31 回退与 `md_theme_*` 对齐的 `RineLightColorScheme`/`RineDarkColorScheme`），并在 `LedgerPage.onCreate` 中 `enableEdgeToEdge()`。
   - `Page(title, actions, bottomBar) { ... }`：`LargeFlexibleTopAppBar` + `exitUntilCollapsedScrollBehavior` + `nestedScroll`，内容 lambda 为 `LazyListScope`，顶部栏随内容折叠。
   - `ListPage(title, actions) { ... }`：用于由内部容器自己处理滚动的页面，使用固定小 `TopAppBar`，内容 lambda 为 `ColumnScope`。
 - **Compose 状态与 Strong Skipping 陷阱（Kotlin 2.5 默认启用）**：
