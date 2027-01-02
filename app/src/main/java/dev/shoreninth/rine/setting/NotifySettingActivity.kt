@@ -5,7 +5,16 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
-import android.os.Bundle
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
@@ -13,9 +22,12 @@ import androidx.work.Worker
 import androidx.work.WorkerParameters
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.core.Settings
-import dev.shoreninth.rine.core.base.XxSettingActivity
 import dev.shoreninth.rine.data.AppDatabase
-import dev.shoreninth.rine.databinding.SettingNotifyActivityBinding
+import dev.shoreninth.rine.ui.ArrowPreference
+import dev.shoreninth.rine.ui.BasicComponent
+import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerCard
+import dev.shoreninth.rine.ui.SmallTitle
 import java.util.Calendar
 
 /**
@@ -29,94 +41,138 @@ import java.util.Calendar
  *
  * 提醒排期为 WorkManager 一次性任务：到点判断当天是否有明细，没有才发通知并排下一天。
  */
-class NotifySettingActivity : XxSettingActivity() {
+class NotifySettingActivity : GlassPage() {
 
-    private lateinit var binding: SettingNotifyActivityBinding
     private val settings by lazy { Settings.get(this) }
 
-    /** 程序化改开关状态时跳过监听（原版 setChecked 也会回调监听，这里显式屏蔽）。 */
-    private var syncingCreate = false
+    private var createOn by mutableStateOf(false)
+    private var createHour by mutableStateOf(20)
+    private var creditOn by mutableStateOf(false)
+    private var creditHour by mutableStateOf(6)
+    private var borrowOn by mutableStateOf(false)
+    private var borrowHour by mutableStateOf(6)
 
-    override fun initContentView() {
-        binding = SettingNotifyActivityBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-    }
-
-    override fun initView(savedInstanceState: Bundle?) {
-        toolbar.title = getString(R.string.setting_notify_activity)
-
-        binding.layoutNotify.setOnClickListener {
-            startActivity(
-                Intent(this, dev.shoreninth.rine.auto.AutoNotifySettingActivity::class.java)
-            )
-        }
-
+    override fun onStart() {
+        super.onStart()
+        createOn = settings.notifyCreate
+        createHour = settings.notifyCreateTime.coerceIn(0, 23)
+        creditOn = settings.notifyCredit
+        creditHour = settings.notifyCreditTime.coerceIn(0, 23)
+        borrowOn = settings.notifyBorrow
+        borrowHour = settings.notifyBorrowTime.coerceIn(0, 23)
         // 进入页面时按当前配置补齐排期（重装/系统清理掉任务后仍能恢复）
         NotifyReminder.sync(this)
-
-        // 开关自身的触摸转发会再触发整行点击（弹出时间选择），这里断开，保持「点开关=启用、点行=改时间」
-        binding.layoutNotifyCreate.getSwitch().setOnTouchListener(null)
-        binding.switchNotifyCredit.getSwitch().setOnTouchListener(null)
-        binding.switchNotifyBorrow.getSwitch().setOnTouchListener(null)
-
-        // 每日记账提醒（原版 main/budget/g case 1：拨开即用已存时间生效并排期）
-        binding.layoutNotifyCreate.setCheckedWithoutAnim(settings.notifyCreate)
-        binding.layoutNotifyCreate.setOnCheckedChangeListener { _, checked ->
-            if (syncingCreate) return@setOnCheckedChangeListener
-            if (!checked) {
-                settings.notifyCreate = false
-                NotifyReminder.sync(this)
-                return@setOnCheckedChangeListener
-            }
-            val hour = settings.notifyCreateTime.coerceIn(0, 23)
-            settings.notifyCreate = true
-            setNotifyCreateChecked(true)
-            updateSubTitle(binding.layoutNotifyCreate, hour)
-            NotifyReminder.sync(this)
-            // 原版 e1 case 0：拨开即启用已保存时间，并弹「判断规则」说明
-            SettingNav.message(
-                this,
-                getString(R.string.tip),
-                getString(R.string.setting_notify_create_tip, SettingOptions.hourLabel(hour))
-            )
-            requestNotificationPermission()
-        }
-        updateSubTitle(binding.layoutNotifyCreate, settings.notifyCreateTime)
-        binding.layoutNotifyCreate.setOnClickListener { pickHour { hour ->
-            settings.notifyCreateTime = hour
-            updateSubTitle(binding.layoutNotifyCreate, hour)
-            NotifyReminder.sync(this)
-        } }
-
-        // 信用账户还款提醒
-        binding.switchNotifyCredit.setCheckedWithoutAnim(settings.notifyCredit)
-        binding.switchNotifyCredit.setOnCheckedChangeListener { _, checked ->
-            settings.notifyCredit = checked
-            DueNotify.syncCredit(this)
-        }
-        updateSubTitle(binding.switchNotifyCredit, settings.notifyCreditTime)
-        binding.switchNotifyCredit.setOnClickListener { pickHour { hour ->
-            settings.notifyCreditTime = hour
-            updateSubTitle(binding.switchNotifyCredit, hour)
-            DueNotify.syncCredit(this)
-        } }
-
-        // 借贷收还款提醒
-        binding.switchNotifyBorrow.setCheckedWithoutAnim(settings.notifyBorrow)
-        binding.switchNotifyBorrow.setOnCheckedChangeListener { _, checked ->
-            settings.notifyBorrow = checked
-            DueNotify.syncBorrow(this)
-        }
-        updateSubTitle(binding.switchNotifyBorrow, settings.notifyBorrowTime)
-        binding.switchNotifyBorrow.setOnClickListener { pickHour { hour ->
-            settings.notifyBorrowTime = hour
-            updateSubTitle(binding.switchNotifyBorrow, hour)
-            DueNotify.syncBorrow(this)
-        } }
     }
 
-    private fun updateSubTitle(view: dev.shoreninth.rine.widget.CommonSettingSwitch, hour: Int) {
-        view.setSubTitle(getString(R.string.setting_notify_create_sub_title, SettingOptions.hourLabel(hour)))
+    @Composable
+    override fun Content() {
+        Page(getString(R.string.setting_notify_activity)) {
+            item {
+                SmallTitle("通知")
+                LedgerCard(Modifier.padding(horizontal = 12.dp).padding(bottom = 12.dp)) {
+                    ArrowPreference(
+                        title = getString(R.string.auto_notify_label),
+                        onClick = {
+                            startActivity(
+                                Intent(this@NotifySettingActivity,
+                                    dev.shoreninth.rine.auto.AutoNotifySettingActivity::class.java)
+                            )
+                        }
+                    )
+                }
+            }
+            item {
+                SmallTitle("提醒")
+                LedgerCard(Modifier.padding(horizontal = 12.dp)) {
+                    // 每日记账提醒（原版 main/budget/g case 1：拨开即用已存时间生效并排期）
+                    ReminderRow(
+                        title = getString(R.string.setting_notify_create),
+                        checked = createOn,
+                        hour = createHour,
+                        onToggle = { checked -> onNotifyCreateToggle(checked) },
+                        onPickTime = { pickHour { hour ->
+                            createHour = hour
+                            settings.notifyCreateTime = hour
+                            NotifyReminder.sync(this@NotifySettingActivity)
+                        } }
+                    )
+                    // 信用账户还款提醒
+                    ReminderRow(
+                        title = getString(R.string.setting_notify_credit),
+                        checked = creditOn,
+                        hour = creditHour,
+                        onToggle = { checked ->
+                            creditOn = checked
+                            settings.notifyCredit = checked
+                            DueNotify.syncCredit(this@NotifySettingActivity)
+                        },
+                        onPickTime = { pickHour { hour ->
+                            creditHour = hour
+                            settings.notifyCreditTime = hour
+                            DueNotify.syncCredit(this@NotifySettingActivity)
+                        } }
+                    )
+                    // 借贷收还款提醒
+                    ReminderRow(
+                        title = getString(R.string.setting_notify_borrow),
+                        checked = borrowOn,
+                        hour = borrowHour,
+                        onToggle = { checked ->
+                            borrowOn = checked
+                            settings.notifyBorrow = checked
+                            DueNotify.syncBorrow(this@NotifySettingActivity)
+                        },
+                        onPickTime = { pickHour { hour ->
+                            borrowHour = hour
+                            settings.notifyBorrowTime = hour
+                            DueNotify.syncBorrow(this@NotifySettingActivity)
+                        } }
+                    )
+                }
+            }
+        }
+    }
+
+    /** 开关行：点开关 = 启用/停用，点整行 = 改提醒时间（原版断开开关触摸转发的交互）。 */
+    @Composable
+    private fun ReminderRow(
+        title: String,
+        checked: Boolean,
+        hour: Int,
+        onToggle: (Boolean) -> Unit,
+        onPickTime: () -> Unit
+    ) {
+        BasicComponent(
+            title = title,
+            summary = getString(R.string.setting_notify_create_sub_title, SettingOptions.hourLabel(hour)),
+            onClick = onPickTime,
+            role = Role.Button,
+            endActions = {
+                Switch(checked = checked, onCheckedChange = onToggle,
+                    modifier = Modifier.padding(start = 8.dp))
+            }
+        )
+    }
+
+    private fun onNotifyCreateToggle(checked: Boolean) {
+        if (!checked) {
+            createOn = false
+            settings.notifyCreate = false
+            NotifyReminder.sync(this)
+            return
+        }
+        val hour = settings.notifyCreateTime.coerceIn(0, 23)
+        createOn = true
+        createHour = hour
+        settings.notifyCreate = true
+        NotifyReminder.sync(this)
+        // 原版 e1 case 0：拨开即启用已保存时间，并弹「判断规则」说明
+        SettingNav.message(
+            this,
+            getString(R.string.tip),
+            getString(R.string.setting_notify_create_tip, SettingOptions.hourLabel(hour))
+        )
+        requestNotificationPermission()
     }
 
     /** 原版 d.m(setting_notify_create_time_title, setting_notify_create_time, true)。 */
@@ -130,17 +186,6 @@ class NotifySettingActivity : XxSettingActivity() {
             onCancel = onCancel
         ) { which ->
             onPick(which)
-        }
-    }
-
-    /** 程序化勾选/取消「每日记账提醒」，不重复触发监听。 */
-    private fun setNotifyCreateChecked(checked: Boolean) {
-        syncingCreate = true
-        binding.layoutNotifyCreate.setCheckedWithoutAnim(checked)
-        syncingCreate = false
-        if (!checked) {
-            settings.notifyCreate = false
-            NotifyReminder.sync(this)
         }
     }
 

@@ -60,7 +60,7 @@ Rine（`dev.shoreninth.rine`，原 OenTap / 一点记）是一个以本地优先
 | `voice` | `VoiceEntryActivity`、`VoiceParser`、`VoiceMatcher` |
 | `transfer` | `backup/`（`BackupManager`、`BackupWorker`、`LocalBackupStore`、`WebDavBackupStore`）、`export/`（CSV/Excel）、`import/`（`ImportEngine`、`BillParser`、`TableReader`、`CsvReader`、`SpreadsheetReader`）、`lch/`（`.lch` ObjectBox 导入器）、`webdav/` |
 | `manage` | 账本、分类、子分类、标签、商家、成员以及详情操作配置的 CRUD 管理 |
-| `setting` | 应用设置界面、隐私/锁（`PasswordActivity`、`GestureLockActivity`、`LockStore`）、`DueNotify`、`AboutActivity` |
+| `setting` | 应用设置界面（全部页面已迁移 `GlassPage` + `LedgerPreference`）、隐私/锁（`PasswordActivity`、`GestureLockActivity`、`LockStore`）、`DueNotify`、`AboutActivity` |
 | `scheme` | 深链接（`rine://`、兼容 `xxjz://`，经由 `SchemeEntryActivity`）、模板和快捷入口 |
 | `appwidget` | 标准（`AppWidget`、`AppWidget2`）和 MIUI（`MiuiWidget`、`MiuiWidget2`）小组件、`AppWidgetRefresher`、`SystemTimeReceiver` |
 | `misc` | 币种、日历视图、照片查看/裁剪（`DetailPhotoStore`、uCrop） |

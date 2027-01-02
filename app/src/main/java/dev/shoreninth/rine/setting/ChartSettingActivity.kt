@@ -1,70 +1,101 @@
 package dev.shoreninth.rine.setting
 
 import android.content.Intent
-import android.os.Bundle
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.core.Settings
-import dev.shoreninth.rine.core.base.XxSettingActivity
-import dev.shoreninth.rine.databinding.ChartSettingActivityBinding
 import dev.shoreninth.rine.extra.ChartHomeSettingActivity
+import dev.shoreninth.rine.ui.ArrowPreference
+import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerCard
+import dev.shoreninth.rine.ui.SmallTitle
 import dev.shoreninth.rine.widget.DayPickerDialog
 
 /**
  * 报表与统计（原版 com.cxincx.xxjz.setting.SettingChartActivity，布局 chart_setting_activity.xml）。
  *
  * 原版 initView：自定义报表首页入口 + 每月起始日 / 每周起始日两个条目列表；
- * 报表首页改动后返回当前页会刷新两项文案（原版 EventBus，这里 onResume 同步）。
+ * 报表首页改动后返回当前页会刷新两项文案（原版 EventBus，这里 onStart 同步）。
  */
-class ChartSettingActivity : XxSettingActivity() {
+class ChartSettingActivity : GlassPage() {
 
-    private lateinit var binding: ChartSettingActivityBinding
     private val settings by lazy { Settings.get(this) }
+    private var monthStart by mutableStateOf(1)
+    private var weekStartIndex by mutableStateOf(0)
 
-    override fun initContentView() {
-        binding = ChartSettingActivityBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+    override fun onStart() {
+        super.onStart()
+        syncValues()
     }
 
-    override fun initView(savedInstanceState: Bundle?) {
-        // 原版设置页不动 chart_click_tip（grep setting/ChartSettingActivity.java 无命中）：
-        // 气泡只由「首次点击支出报表卡片」关闭，见 chart/ChartFragment.dismissChartTip()
-        toolbar.title = getString(R.string.setting_chart)
-
-        // 原版 layoutChart -> ChartHomeSettingActivity
-        binding.layoutChart.setOnClickListener {
-            startActivity(Intent(this, ChartHomeSettingActivity::class.java))
-        }
-
-        updateMonthStart()
-        binding.tvMonthStart.setOnClickListener {
-            DayPickerDialog.show(this, null, 28) { which, _ ->
-                settings.monthStartDay = which + 1
-                updateMonthStart()
-            }
-        }
-
+    @Composable
+    override fun Content() {
         val weekNames = resources.getStringArray(R.array.week_arr)
-        binding.tvWeekStart.setText(weekNames[SettingOptions.weekStartIndex(settings.weekStartDay)])
-        binding.tvWeekStart.setOnClickListener {
-            SettingNav.listArray(this, R.array.week_arr) { which ->
-                settings.weekStartDay = SettingOptions.weekStartDayFromIndex(which)
-                binding.tvWeekStart.setText(weekNames[which])
+        val colors = MaterialTheme.colorScheme
+        Page(getString(R.string.setting_chart)) {
+            item {
+                SmallTitle("报表")
+                LedgerCard(Modifier.padding(horizontal = 12.dp).padding(bottom = 12.dp)) {
+                    // 原版 layoutChart -> ChartHomeSettingActivity
+                    ArrowPreference(
+                        title = getString(R.string.setting_chart_home),
+                        onClick = { startActivity(Intent(this@ChartSettingActivity, ChartHomeSettingActivity::class.java)) }
+                    )
+                }
+            }
+            item {
+                SmallTitle("统计")
+                LedgerCard(Modifier.padding(horizontal = 12.dp)) {
+                    ArrowPreference(
+                        title = getString(R.string.setting_month_start),
+                        summary = getString(R.string.setting_month_start_sub),
+                        endActions = {
+                            Text(
+                                getString(R.string.setting_month_start_day, monthStart),
+                                Modifier.padding(end = 6.dp),
+                                color = colors.onSurfaceVariant
+                            )
+                        },
+                        onClick = {
+                            DayPickerDialog.show(this@ChartSettingActivity, null, 28) { which, _ ->
+                                settings.monthStartDay = which + 1
+                                monthStart = settings.monthStartDay
+                            }
+                        }
+                    )
+                    ArrowPreference(
+                        title = getString(R.string.setting_week_start),
+                        summary = getString(R.string.setting_week_start_sub),
+                        endActions = {
+                            Text(
+                                weekNames[weekStartIndex],
+                                Modifier.padding(end = 6.dp),
+                                color = colors.onSurfaceVariant
+                            )
+                        },
+                        onClick = {
+                            SettingNav.listArray(this@ChartSettingActivity, R.array.week_arr) { which ->
+                                settings.weekStartDay = SettingOptions.weekStartDayFromIndex(which)
+                                weekStartIndex = which
+                            }
+                        }
+                    )
+                }
             }
         }
     }
 
-    override fun onResume() {
-        super.onResume()
-        if (::binding.isInitialized) {
-            updateMonthStart()
-            val weekNames = resources.getStringArray(R.array.week_arr)
-            binding.tvWeekStart.setText(weekNames[SettingOptions.weekStartIndex(settings.weekStartDay)])
-        }
-    }
-
-    private fun updateMonthStart() {
-        binding.tvMonthStart.setText(
-            getString(R.string.setting_month_start_day, settings.monthStartDay)
-        )
+    /** 报表首页设置可能改动起始日，返回本页时同步（原版 onResume 兜底）。 */
+    private fun syncValues() {
+        monthStart = settings.monthStartDay
+        weekStartIndex = SettingOptions.weekStartIndex(settings.weekStartDay)
     }
 }

@@ -2,29 +2,56 @@ package dev.shoreninth.rine.setting
 
 import android.app.Activity
 import android.content.Intent
-import android.graphics.Rect
-import android.os.Bundle
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
+import android.widget.ImageView
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.ItemTouchHelper
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.core.Settings
-import dev.shoreninth.rine.core.base.XxSettingActivity
 import dev.shoreninth.rine.core.util.AmountUtils
-import dev.shoreninth.rine.core.util.UiUtils
 import dev.shoreninth.rine.data.AppDatabase
-import dev.shoreninth.rine.databinding.HomeOrderItemBinding
-import dev.shoreninth.rine.databinding.SettingHomeDataActivityBinding
 import dev.shoreninth.rine.extra.BookCoverActivity
 import dev.shoreninth.rine.extra.ExtraBookCover
 import dev.shoreninth.rine.main.home.BookDataConfig
+import dev.shoreninth.rine.ui.ArrowPreference
+import dev.shoreninth.rine.ui.BalanceCard
+import dev.shoreninth.rine.ui.BasicComponent
+import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerCard
+import dev.shoreninth.rine.ui.LedgerNotice
+import dev.shoreninth.rine.ui.SmallTitle
+import dev.shoreninth.rine.ui.SwitchPreference
 import kotlinx.coroutines.launch
-import java.math.BigDecimal
-import java.math.RoundingMode
+import kotlin.math.roundToInt
 
 /**
  * 自定义首页（原版 com.cxincx.xxjz.setting.HomeDataSettingActivity，布局 setting_home_data_activity.xml）。
@@ -35,11 +62,11 @@ import java.math.RoundingMode
  * - 最近明细数量 4/5/6 条、首页下拉操作、显示快捷入口、显示预算 / 隐藏「更多预算」、点击封面切换账本；
  * - 卡片顺序：长按拖动排序，退出时保存；
  * - 预算功能关闭时隐藏两个预算开关，账本功能关闭时隐藏「点击封面切换账本」。
+ *
+ * 迁移说明：顶部预览卡复用主页的 [BalanceCard]；卡片顺序改为 Compose 长按拖动。
  */
-class HomeSettingActivity : XxSettingActivity() {
+class HomeSettingActivity : GlassPage() {
 
-    private lateinit var binding: SettingHomeDataActivityBinding
-    private lateinit var adapter: OrderAdapter
     private val settings by lazy { Settings.get(this) }
     private val database by lazy { AppDatabase.get(this) }
 
@@ -49,194 +76,228 @@ class HomeSettingActivity : XxSettingActivity() {
     /** dataConfig 是否已从数据库读出；未读出前禁止改栏位，避免用默认值覆盖已保存配置。 */
     private var dataConfigReady = false
 
-    override fun initContentView() {
-        binding = SettingHomeDataActivityBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-    }
-
-    override fun initView(savedInstanceState: Bundle?) {
-        toolbar.title = getString(R.string.setting_home_data)
-
-        setupPreview()
-        setupCover()
-        setupColumns()
-        setupList()
-
-        val countNames = arrayOf("4条", "5条", "6条")
-        binding.tvDetailCount.setText(countNames[(settings.homeDetailCount - 4).coerceIn(0, 2)])
-        // 原版 k0 case 1 -> dialog.d.q：PopupMenu 贴在「4条」上，不是对话框
-        binding.tvDetailCount.setOnClickListener { view ->
-            SettingNav.popup(view, countNames, 5) { which ->
-                settings.homeDetailCount = which + 4
-                binding.tvDetailCount.setText(countNames[which])
-            }
-        }
-
-        binding.switchQuickEntry.setCheckedWithoutAnim(settings.homeShowQuickEntry)
-        binding.switchQuickEntry.setOnCheckedChangeListener { _, checked ->
-            settings.homeShowQuickEntry = checked
-        }
-
-        // 预算功能关闭时整行隐藏（原版 x9.d.v()）
-        if (!settings.showBudget) {
-            binding.switchBudgetItem.visibility = View.GONE
-            binding.switchBudgetHideMore.visibility = View.GONE
-        } else {
-            binding.switchBudgetItem.setCheckedWithoutAnim(settings.homeBudgetItem)
-            binding.switchBudgetItem.setOnCheckedChangeListener { _, checked ->
-                settings.homeBudgetItem = checked
-                binding.switchBudgetHideMore.visibility = if (checked) View.VISIBLE else View.GONE
-            }
-            binding.switchBudgetHideMore.visibility =
-                if (settings.homeBudgetItem) View.VISIBLE else View.GONE
-            binding.switchBudgetHideMore.setCheckedWithoutAnim(settings.homeBudgetHideMore)
-            binding.switchBudgetHideMore.setOnCheckedChangeListener { _, checked ->
-                settings.homeBudgetHideMore = checked
-            }
-        }
-
-        // 账本功能关闭时隐藏（原版 x9.d.I）
-        if (settings.hideBookBar) {
-            binding.switchEnterBook.visibility = View.GONE
-        } else {
-            binding.switchEnterBook.setCheckedWithoutAnim(settings.clickCoverToBook)
-            binding.switchEnterBook.setOnCheckedChangeListener { _, checked ->
-                settings.clickCoverToBook = checked
-            }
-        }
-
-        val refreshNames = resources.getStringArray(R.array.setting_refresh)
-        binding.tvRefresh.setText(refreshNames[settings.homeRefresh.coerceIn(0, refreshNames.size - 1)])
-        // 原版 k0 case 0 -> dialog.d.l：无标题、无「取消」的条目列表
-        binding.tvRefresh.setOnClickListener {
-            SettingNav.list(this, null, refreshNames) { which ->
-                settings.homeRefresh = which
-                binding.tvRefresh.setText(refreshNames[which])
-            }
-        }
-    }
+    // Compose 状态
+    private var coverKey by mutableStateOf<String?>(null)
+    private var coverTextDark by mutableStateOf(false)
+    private var coverTick by mutableIntStateOf(0)   // 封面变化后强制重载缩略图
+    private var columnsTick by mutableIntStateOf(0) // dataConfig 变化后刷新三栏文案
+    private val order = mutableStateListOf<Int>()
 
     override fun onStart() {
         super.onStart()
-        if (::binding.isInitialized) lifecycleScope.launch { loadBookCover() }
-    }
-
-    override fun onBackPressedCompat(): Boolean {
-        if (::adapter.isInitialized) adapter.persist()
-        return false
-    }
-
-    // ---------------- 封面 ----------------
-
-    private suspend fun loadBookCover() {
-        // 原版 HomeDataSettingActivity：封面图唯一来源是账本 a3.icon（不再读全局 homeCover）
-        val book = database.accountBookDao().find(settings.currentBookId)
-        val key = book?.icon?.takeIf { it.isNotEmpty() }
-        ExtraBookCover.load(this, key, binding.imgCover)
-        ExtraBookCover.load(this, key, binding.imgTop)
-        val dark = if (book != null) book.useCount == 1L else settings.coverTextDark
-        applyCoverTextColor(dark)
-    }
-
-    private fun setupCover() {
-        binding.layoutCover.setOnClickListener {
-            lifecycleScope.launch {
-                val cover = database.accountBookDao().find(settings.currentBookId)?.icon
-                BookCoverActivity.start(this@HomeSettingActivity, REQ_COVER, cover)
-            }
-        }
-        // 原版：点行切换封面文字深浅，写账本 useCount 0/1
-        binding.layoutCoverText.setOnClickListener {
-            lifecycleScope.launch {
-                val book = database.accountBookDao().find(settings.currentBookId)
-                val dark = if (book != null) book.useCount != 1L else !settings.coverTextDark
-                if (book != null) {
-                    book.useCount = if (dark) 1L else 0L
-                    database.accountBookDao().update(book)
-                }
-                settings.coverTextDark = dark
-                applyCoverTextColor(dark)
-            }
-        }
-    }
-
-    private fun applyCoverTextColor(dark: Boolean) {
-        val names = resources.getStringArray(R.array.book_cover_text)
-        binding.layoutCoverText.setText(names[if (dark) 1 else 0])
-        val contentColor = getColor(
-            if (dark) R.color.main_app_bar_text_content2 else R.color.main_app_bar_text_content
-        )
-        val titleColor = getColor(
-            if (dark) R.color.main_app_bar_text_title2 else R.color.main_app_bar_text_title
-        )
-        binding.tvMonthBalance1.setTextColor(contentColor)
-        binding.tvMonthBalance2.setTextColor(contentColor)
-        binding.tvMonthIncome.setTextColor(contentColor)
-        binding.tvMonthSpeeding.setTextColor(contentColor)
-        binding.tvTitle1.setTextColor(titleColor)
-        binding.tvTitle2.setTextColor(titleColor)
-        binding.tvTitle3.setTextColor(titleColor)
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode != REQ_COVER || resultCode != Activity.RESULT_OK || data == null) return
-        val key = data.getStringExtra(BookCoverActivity.EXTRA_RESULT) ?: return
+        if (order.isEmpty()) order.addAll(SettingOptions.parseHomeOrder(settings.homeOrder))
+        lifecycleScope.launch { loadBookCover() }
         lifecycleScope.launch {
-            val book = database.accountBookDao().find(settings.currentBookId)
-            if (book != null) {
-                book.icon = key
-                database.accountBookDao().update(book)
-            }
-            // 原版 setting/HomeDataSettingActivity.java:169-183 只写账本 icon；
-            // settings.homeCover 仅作老数据迁移兼容，不再写入（P1-5）
-            loadBookCover()
-        }
-    }
-
-    // ---------------- 三栏口径 ----------------
-
-    private fun setupPreview() {
-        renderPreview(
-            intent.getDoubleExtra("init", 0.0),
-            intent.getDoubleExtra("init2", 0.0),
-            intent.getDoubleExtra("init3", 0.0)
-        )
-        // P0-3：三栏口径按当前账本 dataConfig（原版 ConfigEntity.DataConfig，缺省从旧全局设置迁移）
-        lifecycleScope.launch {
+            // P0-3：三栏口径按当前账本 dataConfig（原版 ConfigEntity.DataConfig，缺省从旧全局设置迁移）
             dataConfig = BookDataConfig.load(database, settings.currentBookId, settings)
             dataConfigReady = true
-            refreshColumnText()
+            columnsTick++
         }
     }
 
-    private fun renderPreview(balance: Double, income: Double, expense: Double) {
-        // 原版 HomeDataSettingActivity.updateView 用 utils.b.e：结余/收入/支出全部千分位
-        val text = AmountUtils.grouped(balance)
-        val dot = text.lastIndexOf('.')
-        binding.tvMonthBalance1.text = text.substring(0, dot)
-        binding.tvMonthBalance2.text = text.substring(dot)
-        binding.tvMonthIncome.text = AmountUtils.grouped(income)
-        binding.tvMonthSpeeding.text = AmountUtils.grouped(expense)
+    override fun onBackPressed() {
+        persistOrder()
+        super.onBackPressed()
     }
 
-    private fun refreshColumnText() {
-        // 原版 HomeFragment.updateMonthInfo 用 DataConfig.getH1Name()/getH2Name()/getH3Name()
-        val c1 = SettingOptions.homeColumnName(dataConfig.h1)
-        val c2 = SettingOptions.homeColumnName(dataConfig.h2)
-        val c3 = SettingOptions.homeColumnName(dataConfig.h3)
-        binding.tvTitle1.text = c1
-        binding.tvTitle2.text = c2
-        binding.tvTitle3.text = c3
-        binding.layout1.setText(c1)
-        binding.layout2.setText(c2)
-        binding.layout3.setText(c3)
+    @Composable
+    override fun Content() {
+        val colors = MaterialTheme.colorScheme
+        val coverTextNames = resources.getStringArray(R.array.book_cover_text)
+        val refreshNames = resources.getStringArray(R.array.setting_refresh)
+        val countNames = arrayOf("4条", "5条", "6条")
+        val showBudget = settings.showBudget
+        val hideBookBar = settings.hideBookBar
+        // 读取两处 tick 状态：dataConfig / 封面变化后触发本页重组，刷新文案与缩略图
+        val columns = columnsTick
+        val coverTickLocal = coverTick
+        // 显示设置区的本地开关/取值状态（直接读 settings 不会触发重组）
+        var homeRefresh by remember { mutableStateOf(settings.homeRefresh) }
+        var homeDetailCount by remember { mutableStateOf(settings.homeDetailCount) }
+        var homeShowQuickEntry by remember { mutableStateOf(settings.homeShowQuickEntry) }
+        var homeBudgetItem by remember { mutableStateOf(settings.homeBudgetItem) }
+        var homeBudgetHideMore by remember { mutableStateOf(settings.homeBudgetHideMore) }
+        var clickCoverToBook by remember { mutableStateOf(settings.clickCoverToBook) }
+
+        Page(getString(R.string.setting_home_data)) {
+            item {
+                // 顶部预览卡（复用主页 BalanceCard；金额取进入页面时传入的示例值）
+                Column(Modifier.padding(horizontal = 12.dp).padding(top = 4.dp, bottom = 12.dp)) {
+                    BalanceCard(
+                        amounts = listOf(
+                            SettingOptions.homeColumnName(dataConfig.h1) to
+                                AmountUtils.grouped(intent.getDoubleExtra("init", 0.0)),
+                            SettingOptions.homeColumnName(dataConfig.h2) to
+                                AmountUtils.grouped(intent.getDoubleExtra("init2", 0.0)),
+                            SettingOptions.homeColumnName(dataConfig.h3) to
+                                AmountUtils.grouped(intent.getDoubleExtra("init3", 0.0))
+                        ),
+                        hidden = false,
+                        onToggle = {},
+                        onOpen = {},
+                        cover = coverKey,
+                        darkText = coverTextDark
+                    )
+                }
+            }
+            item {
+                LedgerCard(Modifier.padding(horizontal = 12.dp).padding(bottom = 12.dp)) {
+                    ArrowPreference(
+                        title = getString(R.string.setting_data1),
+                        endActions = { ValueText(SettingOptions.homeColumnName(dataConfig.h1)) },
+                        onClick = { pickColumn(1) }
+                    )
+                    ArrowPreference(
+                        title = getString(R.string.setting_data2),
+                        endActions = { ValueText(SettingOptions.homeColumnName(dataConfig.h2)) },
+                        onClick = { pickColumn(2) }
+                    )
+                    ArrowPreference(
+                        title = getString(R.string.setting_data3),
+                        endActions = { ValueText(SettingOptions.homeColumnName(dataConfig.h3)) },
+                        onClick = { pickColumn(3) }
+                    )
+                    // 封面（点行进 BookCoverActivity 选图，回传 result 写入账本 icon）
+                    BasicComponent(
+                        title = getString(R.string.book_cover),
+                        onClick = {
+                            lifecycleScope.launch {
+                                val cover = database.accountBookDao().find(settings.currentBookId)?.icon
+                                BookCoverActivity.start(this@HomeSettingActivity, REQ_COVER, cover)
+                            }
+                        },
+                        endActions = {
+                            CoverThumb(coverKey, coverTickLocal)
+                            Icon(painterResource(R.drawable.ic_ui_arrow), null,
+                                Modifier.padding(start = 8.dp).size(18.dp), tint = colors.onSurfaceVariant)
+                        }
+                    )
+                    // 原版：点行切换封面文字深浅，写账本 useCount 0/1
+                    ArrowPreference(
+                        title = getString(R.string.book_cover_text),
+                        endActions = { ValueText(coverTextNames[if (coverTextDark) 1 else 0]) },
+                        onClick = {
+                            lifecycleScope.launch {
+                                val book = database.accountBookDao().find(settings.currentBookId)
+                                val dark = if (book != null) book.useCount != 1L else !settings.coverTextDark
+                                if (book != null) {
+                                    book.useCount = if (dark) 1L else 0L
+                                    database.accountBookDao().update(book)
+                                }
+                                settings.coverTextDark = dark
+                                coverTextDark = dark
+                            }
+                        }
+                    )
+                }
+            }
+            item {
+                SmallTitle(getString(R.string.home_show_setting))
+                LedgerCard(Modifier.padding(horizontal = 12.dp).padding(bottom = 12.dp)) {
+                    ArrowPreference(
+                        title = getString(R.string.setting_refresh),
+                        endActions = {
+                            ValueText(refreshNames[homeRefresh.coerceIn(0, refreshNames.size - 1)])
+                        },
+                        onClick = {
+                            // 原版 k0 case 0 -> dialog.d.l：无标题、无「取消」的条目列表
+                            SettingNav.list(this@HomeSettingActivity, null, refreshNames) { which ->
+                                homeRefresh = which
+                                settings.homeRefresh = which
+                            }
+                        }
+                    )
+                    ArrowPreference(
+                        title = getString(R.string.setting_detail_count1),
+                        endActions = {
+                            ValueText(countNames[(homeDetailCount - 4).coerceIn(0, 2)])
+                        },
+                        onClick = {
+                            // 原版 k0 case 1 -> dialog.d.q：PopupMenu 贴在值上，这里用条目列表承载同一交互
+                            SettingNav.list(this@HomeSettingActivity, null, countNames) { which ->
+                                homeDetailCount = which + 4
+                                settings.homeDetailCount = which + 4
+                            }
+                        }
+                    )
+                    SwitchPreference(
+                        checked = homeShowQuickEntry,
+                        onCheckedChange = {
+                            homeShowQuickEntry = it
+                            settings.homeShowQuickEntry = it
+                        },
+                        title = getString(R.string.home_show_quick)
+                    )
+                    // 预算功能关闭时整组隐藏（原版 x9.d.v()）
+                    if (showBudget) {
+                        SwitchPreference(
+                            checked = homeBudgetItem,
+                            onCheckedChange = {
+                                homeBudgetItem = it
+                                settings.homeBudgetItem = it
+                            },
+                            title = getString(R.string.home_show_budget_item)
+                        )
+                        if (homeBudgetItem) {
+                            SwitchPreference(
+                                checked = homeBudgetHideMore,
+                                onCheckedChange = {
+                                    homeBudgetHideMore = it
+                                    settings.homeBudgetHideMore = it
+                                },
+                                title = "隐藏「更多预算」按钮",
+                                summary = "隐藏后可通过长按预算进入更多预算界面"
+                            )
+                        }
+                    }
+                    // 账本功能关闭时隐藏（原版 x9.d.I）
+                    if (!hideBookBar) {
+                        SwitchPreference(
+                            checked = clickCoverToBook,
+                            onCheckedChange = {
+                                clickCoverToBook = it
+                                settings.clickCoverToBook = it
+                            },
+                            title = "点击封面切换账本",
+                            summary = "开启后点击封面可直接切换账本，「自定义首页」则通过「设置-主题与显示」进入"
+                        )
+                    }
+                }
+            }
+            item {
+                SmallTitle(getString(R.string.home_order_setting))
+                OrderList()
+                LedgerNotice(
+                    message = getString(R.string.home_order_setting_tip),
+                    icon = R.drawable.ic_ui_tune,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                )
+            }
+        }
     }
 
-    private fun setupColumns() {
-        binding.layout1.setOnClickListener { pickColumn(1) }
-        binding.layout2.setOnClickListener { pickColumn(2) }
-        binding.layout3.setOnClickListener { pickColumn(3) }
+    @Composable
+    private fun ValueText(text: String) {
+        Text(
+            text,
+            Modifier.padding(end = 6.dp),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontSize = 14.sp
+        )
+    }
+
+    /** 小封面缩略图（60x30dp，圆角 8dp，Glide 加载，与原版 CardView 一致）。 */
+    @Composable
+    private fun CoverThumb(key: String?, tick: Int) {
+        Surface(shape = RoundedCornerShape(8.dp), modifier = Modifier.padding(end = 8.dp)) {
+            AndroidView(
+                factory = { context ->
+                    ImageView(context).apply { scaleType = ImageView.ScaleType.CENTER_CROP }
+                },
+                update = { ExtraBookCover.load(it.context, key, it) },
+                modifier = Modifier.size(60.dp, 30.dp)
+            )
+        }
     }
 
     /** 原版 showItems：无标题的条目列表（ConfigEntity.k() 的口径名），选中的下标再映射回口径 key。 */
@@ -262,85 +323,118 @@ class HomeSettingActivity : XxSettingActivity() {
                 settings.homeColumn1 = dataConfig.h1
                 settings.homeColumn2 = dataConfig.h2
                 settings.homeColumn3 = dataConfig.h3
-                refreshColumnText()
+                columnsTick++
             }
         }
     }
 
-    // ---------------- 卡片顺序 ----------------
+    // ---------------- 卡片顺序（原版 OrderAdapter + ItemTouchHelper） ----------------
 
-    private fun setupList() {
-        adapter = OrderAdapter(this)
-        binding.rvList.layoutManager = LinearLayoutManager(this)
-        binding.rvList.isNestedScrollingEnabled = false
-        binding.rvList.addItemDecoration(object : RecyclerView.ItemDecoration() {
-            override fun getItemOffsets(
-                outRect: Rect,
-                view: View,
-                parent: RecyclerView,
-                state: RecyclerView.State
-            ) {
-                outRect.bottom = UiUtils.dp(this@HomeSettingActivity, 8f)
-            }
-        })
-        binding.rvList.adapter = adapter
-        ItemTouchHelper(object : ItemTouchHelper.SimpleCallback(
-            ItemTouchHelper.UP or ItemTouchHelper.DOWN, 0
+    /** 长按拖动排序的首页模块卡（日历 → 明细 → 预算 → 快捷入口）。 */
+    @Composable
+    private fun OrderList() {
+        val colors = MaterialTheme.colorScheme
+        val density = LocalDensity.current
+        val stepPx = with(density) { 56.dp.toPx() } // 卡 48dp + 间距 8dp
+        var draggingIndex by mutableIntStateOf(-1)
+        var dragFrom by mutableIntStateOf(-1)
+        var dragOffset by mutableStateOf(0f)
+
+        Column(
+            Modifier.padding(horizontal = 12.dp).padding(bottom = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            override fun isLongPressDragEnabled(): Boolean = true
-
-            override fun onMove(
-                recyclerView: RecyclerView,
-                viewHolder: RecyclerView.ViewHolder,
-                target: RecyclerView.ViewHolder
-            ): Boolean {
-                val from = viewHolder.bindingAdapterPosition
-                val to = target.bindingAdapterPosition
-                if (from == RecyclerView.NO_POSITION || to == RecyclerView.NO_POSITION) return false
-                if (from == to) return false
-                adapter.move(from, to)
-                return true
+            order.forEachIndexed { index, type ->
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = colors.surfaceContainer,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(48.dp)
+                        .graphicsLayer { translationY = if (index == draggingIndex) dragOffset else 0f }
+                        .pointerInput(order.size) {
+                            detectDragGesturesAfterLongPress(
+                                onDragStart = {
+                                    draggingIndex = index
+                                    dragFrom = index
+                                    dragOffset = 0f
+                                },
+                                onDrag = { change, drag ->
+                                    change.consume()
+                                    dragOffset += drag.y
+                                    val shift = (dragOffset / stepPx).roundToInt()
+                                    val target = (dragFrom + shift).coerceIn(0, order.size - 1)
+                                    if (target != draggingIndex) {
+                                        val moved = order.removeAt(draggingIndex)
+                                        order.add(target, moved)
+                                        dragOffset -= (target - draggingIndex) * stepPx
+                                        draggingIndex = target
+                                    }
+                                },
+                                onDragEnd = {
+                                    persistOrder()
+                                    draggingIndex = -1
+                                    dragFrom = -1
+                                    dragOffset = 0f
+                                },
+                                onDragCancel = {
+                                    draggingIndex = -1
+                                    dragFrom = -1
+                                    dragOffset = 0f
+                                }
+                            )
+                        }
+                ) {
+                    Row(
+                        Modifier.fillMaxSize().padding(horizontal = 16.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            SettingOptions.homeOrderName(this@HomeSettingActivity, type),
+                            Modifier.weight(1f),
+                            color = colors.onSurface, fontSize = 15.sp, fontWeight = FontWeight.Medium
+                        )
+                        Icon(
+                            painterResource(R.drawable.ic_sort), null,
+                            Modifier.size(18.dp), tint = colors.onSurfaceVariant
+                        )
+                    }
+                }
             }
-
-            override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) = Unit
-
-            override fun clearView(recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder) {
-                super.clearView(recyclerView, viewHolder)
-                // 松手后把整份卡片顺序落库
-                adapter.persist()
-            }
-        }).attachToRecyclerView(binding.rvList)
+        }
     }
 
-    private class OrderAdapter(private val host: HomeSettingActivity) :
-        RecyclerView.Adapter<OrderAdapter.Holder>() {
+    /** 松手后把整份卡片顺序落库（原版 OrderAdapter.persist / onBackPressedCompat）。 */
+    private fun persistOrder() {
+        if (order.isEmpty()) return
+        settings.homeOrder = SettingOptions.joinHomeOrder(order)
+    }
 
-        val items: MutableList<Int> = SettingOptions.parseHomeOrder(Settings.get(host).homeOrder)
-
-        class Holder(val itemBinding: HomeOrderItemBinding) :
-            RecyclerView.ViewHolder(itemBinding.root)
-
-        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder =
-            Holder(HomeOrderItemBinding.inflate(LayoutInflater.from(parent.context), parent, false))
-
-        override fun getItemCount(): Int = items.size
-
-        override fun onBindViewHolder(holder: Holder, position: Int) {
-            holder.itemBinding.tvName.text =
-                SettingOptions.homeOrderName(host, items[position])
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != REQ_COVER || resultCode != Activity.RESULT_OK || data == null) return
+        val key = data.getStringExtra(BookCoverActivity.EXTRA_RESULT) ?: return
+        lifecycleScope.launch {
+            val book = database.accountBookDao().find(settings.currentBookId)
+            if (book != null) {
+                book.icon = key
+                database.accountBookDao().update(book)
+            }
+            // 原版 setting/HomeDataSettingActivity.java:169-183 只写账本 icon；
+            // settings.homeCover 仅作老数据迁移兼容，不再写入（P1-5）
+            loadBookCover()
         }
+    }
 
-        fun move(from: Int, to: Int) {
-            if (from == to) return
-            if (from < 0 || to < 0 || from >= items.size || to >= items.size) return
-            val value = items.removeAt(from)
-            items.add(to, value)
-            notifyItemMoved(from, to)
-        }
+    // ---------------- 封面 ----------------
 
-        fun persist() {
-            Settings.get(host).homeOrder = SettingOptions.joinHomeOrder(items)
-        }
+    private suspend fun loadBookCover() {
+        // 原版 HomeDataSettingActivity：封面图唯一来源是账本 a3.icon（不再读全局 homeCover）
+        val book = database.accountBookDao().find(settings.currentBookId)
+        val key = book?.icon?.takeIf { it.isNotEmpty() }
+        coverKey = key
+        coverTextDark = if (book != null) book.useCount == 1L else settings.coverTextDark
+        coverTick++
     }
 
     companion object {

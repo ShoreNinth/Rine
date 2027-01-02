@@ -1,12 +1,26 @@
 package dev.shoreninth.rine.setting
 
 import android.content.Intent
-import android.os.Bundle
-import android.view.View
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.foundation.layout.widthIn
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.core.Settings
-import dev.shoreninth.rine.core.base.XxSettingActivity
-import dev.shoreninth.rine.databinding.SettingBillActivityBinding
+import dev.shoreninth.rine.ui.ArrowPreference
+import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerCard
+import dev.shoreninth.rine.ui.SmallTitle
+import dev.shoreninth.rine.ui.SwitchPreference
 
 /**
  * 记账设置（原版 com.cxincx.xxjz.setting.SettingCreateActivity，布局 setting_bill_activity.xml）。
@@ -14,65 +28,102 @@ import dev.shoreninth.rine.databinding.SettingBillActivityBinding
  * 原版 initView：长按记账按钮 / 记账按钮位置 两个条目列表，记账 / 报销 / 关联 / 币种 四个入口，
  * 语音备注开关；币种管理在「多币种」关闭时整行隐藏。
  */
-class CreateSettingActivity : XxSettingActivity() {
+class CreateSettingActivity : GlassPage() {
 
-    private lateinit var binding: SettingBillActivityBinding
     private val settings by lazy { Settings.get(this) }
+    private var longClickAction by mutableStateOf(-1)
+    private var voiceRemark by mutableStateOf(false)
 
-    override fun initContentView() {
-        binding = SettingBillActivityBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+    override fun onStart() {
+        super.onStart()
+        longClickAction = settings.longClickAction
+        voiceRemark = settings.voiceRemark
     }
 
-    override fun initView(savedInstanceState: Bundle?) {
-        toolbar.title = getString(R.string.setting_create_title)
-
-        updateLongClickText()
-        binding.layoutLongClick.setOnClickListener {
-            // 原版 d.k：直接列出 setting_long_click，选中即保存索引（-1 表示未设置）
-            SettingNav.listArray(this, R.array.setting_long_click) { which ->
-                settings.longClickAction = which
-                updateLongClickText()
-            }
-        }
-
+    @Composable
+    override fun Content() {
+        val colors = MaterialTheme.colorScheme
+        val longClickNames = resources.getStringArray(R.array.setting_long_click)
         val fabNames = resources.getStringArray(R.array.fab_position)
-        binding.layoutFabPosition.setText(fabNames[settings.fabPosition.coerceIn(0, fabNames.size - 1)])
-        binding.layoutFabPosition.setOnClickListener {
-            SettingNav.listArray(this, R.array.fab_position) { which ->
-                settings.fabPosition = which
-                binding.layoutFabPosition.setText(fabNames[which])
+        var fabPosition by remember { mutableStateOf(settings.fabPosition) }
+        fun longClickText(): String = if (longClickAction < 0) {
+            getString(R.string.no_set)
+        } else {
+            longClickNames[longClickAction.coerceIn(0, longClickNames.size - 1)]
+        }
+
+        Page(getString(R.string.setting_create_title)) {
+            item {
+                LedgerCard(Modifier.padding(horizontal = 12.dp).padding(top = 4.dp)) {
+                    // 原版 d.k：直接列出 setting_long_click，选中即保存索引（-1 表示未设置）
+                    ArrowPreference(
+                        title = getString(R.string.setting_long_click),
+                        endActions = {
+                            Text(longClickText(), Modifier.padding(end = 6.dp),
+                                color = colors.onSurfaceVariant, fontSize = 14.sp)
+                        },
+                        onClick = {
+                            SettingNav.listArray(this@CreateSettingActivity, R.array.setting_long_click) { which ->
+                                settings.longClickAction = which
+                                longClickAction = which
+                            }
+                        }
+                    )
+                    ArrowPreference(
+                        title = getString(R.string.setting_fab_position),
+                        endActions = {
+                            Text(fabNames[fabPosition.coerceIn(0, fabNames.size - 1)],
+                                Modifier.padding(end = 6.dp),
+                                color = colors.onSurfaceVariant, fontSize = 14.sp)
+                        },
+                        onClick = {
+                            SettingNav.listArray(this@CreateSettingActivity, R.array.fab_position) { which ->
+                                fabPosition = which
+                                settings.fabPosition = which
+                            }
+                        }
+                    )
+                }
+            }
+            item {
+                SmallTitle("记账")
+                LedgerCard(Modifier.padding(horizontal = 12.dp).padding(bottom = 12.dp)) {
+                    ArrowPreference(
+                        title = getString(R.string.setting_create_title2),
+                        summary = "记账选项、数字键盘、地理位置",
+                        onClick = { startActivity(Intent(this@CreateSettingActivity, DetailSettingActivity::class.java)) }
+                    )
+                    ArrowPreference(
+                        title = getString(R.string.setting_bx),
+                        onClick = { startActivity(Intent(this@CreateSettingActivity, BxSettingActivity::class.java)) }
+                    )
+                    ArrowPreference(
+                        title = getString(R.string.setting_link),
+                        onClick = { startActivity(Intent(this@CreateSettingActivity, LinkSettingActivity::class.java)) }
+                    )
+                    // 原版：tvCurrency.setVisibility(x9.d.O ? 8 : 0)
+                    if (settings.showCurrency) {
+                        ArrowPreference(
+                            title = getString(R.string.currency_label),
+                            onClick = { SettingNav.open(this@CreateSettingActivity,
+                                "dev.shoreninth.rine.misc.CurrencyManageActivity") }
+                        )
+                    }
+                }
+            }
+            item {
+                SmallTitle("语音")
+                LedgerCard(Modifier.padding(horizontal = 12.dp)) {
+                    SwitchPreference(
+                        checked = voiceRemark,
+                        onCheckedChange = {
+                            voiceRemark = it
+                            settings.voiceRemark = it
+                        },
+                        title = getString(R.string.setting_voice_remark)
+                    )
+                }
             }
         }
-
-        binding.tvDetailCreate.setOnClickListener {
-            startActivity(Intent(this, DetailSettingActivity::class.java))
-        }
-        binding.layoutBx.setOnClickListener {
-            startActivity(Intent(this, BxSettingActivity::class.java))
-        }
-        binding.layoutLink.setOnClickListener {
-            startActivity(Intent(this, LinkSettingActivity::class.java))
-        }
-        binding.tvCurrency.setOnClickListener {
-            SettingNav.open(this, "dev.shoreninth.rine.misc.CurrencyManageActivity")
-        }
-        // 原版：tvCurrency.setVisibility(x9.d.O ? 8 : 0)
-        binding.tvCurrency.visibility = if (settings.showCurrency) View.VISIBLE else View.GONE
-
-        binding.layoutRemark.setCheckedWithoutAnim(settings.voiceRemark)
-        binding.layoutRemark.setOnCheckedChangeListener { _, checked ->
-            settings.voiceRemark = checked
-        }
-    }
-
-    private fun updateLongClickText() {
-        val action = settings.longClickAction
-        if (action < 0) {
-            binding.layoutLongClick.setText(R.string.no_set)
-            return
-        }
-        val names = resources.getStringArray(R.array.setting_long_click)
-        binding.layoutLongClick.setText(names[action.coerceIn(0, names.size - 1)])
     }
 }

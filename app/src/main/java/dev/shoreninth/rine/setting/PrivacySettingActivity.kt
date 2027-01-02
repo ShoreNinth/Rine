@@ -1,77 +1,114 @@
 package dev.shoreninth.rine.setting
 
-import dev.shoreninth.rine.ui.showLedgerMessage
 import androidx.biometric.BiometricPrompt
-import android.os.Bundle
-import android.view.Menu
-import android.view.MenuItem
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
 import dev.shoreninth.rine.R
-import dev.shoreninth.rine.core.base.XxSettingActivity
-import dev.shoreninth.rine.databinding.LockConfigActivityBinding
 import dev.shoreninth.rine.extra.HelpActivity
+import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerCard
+import dev.shoreninth.rine.ui.SwitchPreference
+import dev.shoreninth.rine.ui.showLedgerMessage
 
 /**
  * 应用锁（原版 com.cxincx.xxjz.setting.SettingLockActivity，布局 lock_config_activity.xml）。
  *
  * 与原版一致的三行：指纹解锁、手势解锁、未解锁时允许快捷记账。
- * 右上角 info 菜单（原版 common_action_menu_info_circle）打开应用锁帮助页
- * （asset support/common/12.html）；onResume 复核手势状态（原版同款兜底）。
+ * 右上角 info 菜单打开应用锁帮助页（asset support/common/12.html）；
+ * onResume 复核手势/指纹状态（原版同款兜底）。
  */
-class PrivacySettingActivity : XxSettingActivity() {
-
-    private lateinit var binding: LockConfigActivityBinding
-    private var syncing = false
+class PrivacySettingActivity : GlassPage() {
 
     /** 正在显示的指纹验证（用于离开页面时取消）。 */
     private var fingerprintActive = false
     private var prompt: BiometricPrompt? = null
 
-    override fun initContentView() {
-        binding = LockConfigActivityBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+    private var fingerOn by mutableStateOf(false)
+    private var gestureOn by mutableStateOf(false)
+    private var canCreateOn by mutableStateOf(false)
+
+    override fun onStart() {
+        super.onStart()
+        syncFromStore()
     }
 
-    override fun initView(savedInstanceState: Bundle?) {
-        toolbar.title = getString(R.string.setting_lock)
-
-        binding.switchLockCanCreate.setCheckedWithoutAnim(LockStore.canCreateWhenLocked(this))
-        binding.switchLockCanCreate.setOnCheckedChangeListener { _, checked ->
-            LockStore.setCanCreateWhenLocked(this, checked)
-        }
-
-        binding.switchLock.setCheckedWithoutAnim(LockStore.hasGesture(this))
-        binding.switchLock.setOnCheckedChangeListener { _, checked ->
-            if (checked) {
-                GestureLockActivity.start(this, GestureLockActivity.MODE_CREATE)
-            } else {
-                // 原版 a1 case 0：关闭时只清空手势密码，不弹提示
-                if (LockStore.hasGesture(this)) {
-                    LockStore.setGesture(this, "")
+    @Composable
+    override fun Content() {
+        Page(
+            title = getString(R.string.setting_lock),
+            actions = {
+                IconButton(onClick = { HelpActivity.start(this@PrivacySettingActivity, LOCK_HELP_URL) }) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_action_info),
+                        contentDescription = getString(R.string.auto_wiki),
+                        modifier = Modifier.size(22.dp)
+                    )
+                }
+            }
+        ) {
+            item {
+                LedgerCard(Modifier.padding(horizontal = 12.dp).padding(top = 4.dp)) {
+                    // 原版 SettingLockActivity：指纹开关勾选状态来自 lock_finger；打开时先做硬件
+                    // 校验，再弹 BiometricPrompt，验证成功才写 lock_finger=true（setting/a1.java + b1.java）。
+                    SwitchPreference(
+                        checked = fingerOn,
+                        onCheckedChange = { checked -> onFingerChange(checked) },
+                        title = getString(R.string.setting_finger)
+                    )
+                    SwitchPreference(
+                        checked = gestureOn,
+                        onCheckedChange = { checked ->
+                            if (checked) {
+                                GestureLockActivity.start(this@PrivacySettingActivity, GestureLockActivity.MODE_CREATE)
+                            } else {
+                                // 原版 a1 case 0：关闭时只清空手势密码，不弹提示
+                                if (LockStore.hasGesture(this@PrivacySettingActivity)) {
+                                    LockStore.setGesture(this@PrivacySettingActivity, "")
+                                }
+                                gestureOn = false
+                            }
+                        },
+                        title = getString(R.string.lock_title)
+                    )
+                    SwitchPreference(
+                        checked = canCreateOn,
+                        onCheckedChange = { checked ->
+                            canCreateOn = checked
+                            LockStore.setCanCreateWhenLocked(this@PrivacySettingActivity, checked)
+                        },
+                        title = getString(R.string.lock_can_create)
+                    )
                 }
             }
         }
+    }
 
-        // 原版 SettingLockActivity：指纹开关勾选状态来自 lock_finger；打开时先做 VIP/硬件
-        // 校验，再弹 BiometricPrompt，验证成功才写 lock_finger=true（setting/a1.java + b1.java）。
-        binding.switchFinger.setCheckedWithoutAnim(LockStore.fingerEnabled(this))
-        binding.switchFinger.setOnCheckedChangeListener { _, checked ->
-            if (syncing) return@setOnCheckedChangeListener
-            if (!checked) {
-                LockStore.setFingerEnabled(this, false)
-                return@setOnCheckedChangeListener
-            }
-            if (!hasFingerprint()) {
-                resetFingerSwitch()
-                SettingNav.toast(this, getString(R.string.lock_finger_not_support))
-                return@setOnCheckedChangeListener
-            }
-            if (!hasEnrolledFingerprint()) {
-                resetFingerSwitch()
-                SettingNav.toast(this, getString(R.string.lock_finger_not_set))
-                return@setOnCheckedChangeListener
-            }
-            showFingerprintPrompt()
+    private fun onFingerChange(checked: Boolean) {
+        if (!checked) {
+            LockStore.setFingerEnabled(this, false)
+            fingerOn = false
+            return
         }
+        if (!hasFingerprint()) {
+            fingerOn = false
+            SettingNav.toast(this, getString(R.string.lock_finger_not_support))
+            return
+        }
+        if (!hasEnrolledFingerprint()) {
+            fingerOn = false
+            SettingNav.toast(this, getString(R.string.lock_finger_not_set))
+            return
+        }
+        showFingerprintPrompt()
     }
 
     override fun onStop() {
@@ -79,7 +116,8 @@ class PrivacySettingActivity : XxSettingActivity() {
         if (fingerprintActive) {
             prompt?.cancelAuthentication()
             fingerprintActive = false
-            resetFingerSwitch()
+            fingerOn = false
+            LockStore.setFingerEnabled(this, false)
         }
         super.onStop()
     }
@@ -87,24 +125,13 @@ class PrivacySettingActivity : XxSettingActivity() {
     override fun onResume() {
         super.onResume()
         // 从手势设置/验证页返回后复核状态（原版 onResume 兜底）
-        if (::binding.isInitialized && binding.switchLock.getSwitch().isChecked && !LockStore.hasGesture(this)) {
-            syncing = true
-            binding.switchLock.setCheckedWithoutAnim(false)
-            syncing = false
-        }
+        syncFromStore()
     }
 
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menuInflater.inflate(R.menu.common_action_menu_info_circle, menu)
-        return true
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == R.id.action_info) {
-            HelpActivity.start(this, LOCK_HELP_URL)
-            return true
-        }
-        return super.onOptionsItemSelected(item)
+    private fun syncFromStore() {
+        fingerOn = LockStore.fingerEnabled(this)
+        gestureOn = LockStore.hasGesture(this)
+        canCreateOn = LockStore.canCreateWhenLocked(this)
     }
 
     private fun hasFingerprint(): Boolean = packageManager.hasSystemFeature(
@@ -129,10 +156,14 @@ class PrivacySettingActivity : XxSettingActivity() {
 
     private fun onFingerprintSuccess() {
         LockStore.setFingerEnabled(this, true)
+        fingerOn = true
         if (!LockStore.hasGesture(this)) {
             // 原版 main/home/f.java:72-82：无手势密码时提示继续设置手势，确认后打开手势开关
             showLedgerMessage(getText(R.string.lock_create_success_title), getText(R.string.setting_finger_success),
-                cancelable = false) { binding.switchLock.setChecked(true) }
+                cancelable = false) {
+                gestureOn = true
+                GestureLockActivity.start(this@PrivacySettingActivity, GestureLockActivity.MODE_CREATE)
+            }
         } else {
             SettingNav.toast(this, getString(R.string.lock_create_success_title))
         }
@@ -141,23 +172,14 @@ class PrivacySettingActivity : XxSettingActivity() {
     /** 原版失败：硬件未录入 → lock_finger_not_set；不支持 → lock_finger_not_support，并复位开关。 */
     private fun onFingerprintError(errorCode: Int) {
         // 5=CANCELED / 10=USER_CANCELED / 13=NEGATIVE_BUTTON：用户主动取消，不弹提示
-        if (errorCode == 5 || errorCode == 10 || errorCode == 13) {
-            resetFingerSwitch()
-            return
-        }
-        resetFingerSwitch()
+        fingerOn = false
+        LockStore.setFingerEnabled(this, false)
+        if (errorCode == 5 || errorCode == 10 || errorCode == 13) return
         if (errorCode == 11 || errorCode == 12) {
             SettingNav.toast(this, getString(R.string.lock_finger_not_set))
         } else {
             SettingNav.toast(this, getString(R.string.lock_finger_not_set2))
         }
-    }
-
-    private fun resetFingerSwitch() {
-        syncing = true
-        binding.switchFinger.setCheckedWithoutAnim(false)
-        syncing = false
-        LockStore.setFingerEnabled(this, false)
     }
 
     companion object {

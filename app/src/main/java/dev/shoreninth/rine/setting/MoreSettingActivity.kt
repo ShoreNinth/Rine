@@ -1,15 +1,24 @@
 package dev.shoreninth.rine.setting
 
 import android.content.Intent
-import android.os.Bundle
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.core.content.pm.ShortcutManagerCompat
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.appwidget.AppWidgetDataSettingActivity
 import dev.shoreninth.rine.core.Settings
-import dev.shoreninth.rine.core.base.XxSettingActivity
 import dev.shoreninth.rine.core.util.applyRecentsSetting
-import dev.shoreninth.rine.databinding.SettingMoreActivityBinding
 import dev.shoreninth.rine.extra.HelpActivity
+import dev.shoreninth.rine.ui.ArrowPreference
+import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerCard
+import dev.shoreninth.rine.ui.SmallTitle
+import dev.shoreninth.rine.ui.SwitchPreference
 
 /**
  * 扩展功能（原版 com.cxincx.xxjz.setting.SettingMoreActivity，布局 setting_more_activity.xml）。
@@ -17,40 +26,65 @@ import dev.shoreninth.rine.extra.HelpActivity
  * 原版 initView：桌面小组件设置入口 / 创建「记一笔」快捷方式 / 隐藏后台开关 /
  * URL Scheme 开关 + 接口文档（asset support/scheme.html）。
  */
-class MoreSettingActivity : XxSettingActivity() {
+class MoreSettingActivity : GlassPage() {
 
-    private lateinit var binding: SettingMoreActivityBinding
     private val settings by lazy { Settings.get(this) }
+    private var removeRecent by mutableStateOf(false)
+    private var enableScheme by mutableStateOf(false)
 
-    override fun initContentView() {
-        binding = SettingMoreActivityBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+    override fun onStart() {
+        super.onStart()
+        removeRecent = settings.removeRecent
+        enableScheme = settings.enableScheme
     }
 
-    override fun initView(savedInstanceState: Bundle?) {
-        toolbar.title = getString(R.string.setting_app_more)
-
-        // 原版 tvAppWidget -> AppWidgetDataSettingActivity
-        binding.tvAppWidget.setOnClickListener {
-            startActivity(Intent(this, AppWidgetDataSettingActivity::class.java))
-        }
-
-        binding.ckbScheme.setCheckedWithoutAnim(settings.enableScheme)
-        binding.ckbScheme.setOnCheckedChangeListener { _, checked ->
-            settings.enableScheme = checked
-        }
-
-        // 原版 tvSchemeDoc -> HelpActivity.start(asset support/scheme.html)
-        binding.tvSchemeDoc.setOnClickListener {
-            HelpActivity.start(this, SCHEME_DOC_URL)
-        }
-
-        binding.tvShortcut.setOnClickListener { requestPinShortcut() }
-
-        binding.switchRemoveRecent.setCheckedWithoutAnim(settings.removeRecent)
-        binding.switchRemoveRecent.setOnCheckedChangeListener { _, checked ->
-            settings.removeRecent = checked
-            applyRecentsSetting()
+    @Composable
+    override fun Content() {
+        Page(getString(R.string.setting_app_more)) {
+            item {
+                SmallTitle(getString(R.string.setting_app_title))
+                LedgerCard(Modifier.padding(horizontal = 12.dp).padding(bottom = 12.dp)) {
+                    // 原版 tvAppWidget -> AppWidgetDataSettingActivity
+                    ArrowPreference(
+                        title = getString(R.string.setting_app_widget),
+                        summary = "在桌面上长按可添加小组件",
+                        onClick = { startActivity(Intent(this@MoreSettingActivity, AppWidgetDataSettingActivity::class.java)) }
+                    )
+                    ArrowPreference(
+                        title = getString(R.string.setting_shortcut),
+                        onClick = { requestPinShortcut() }
+                    )
+                    SwitchPreference(
+                        checked = removeRecent,
+                        onCheckedChange = {
+                            removeRecent = it
+                            settings.removeRecent = it
+                            applyRecentsSetting()
+                        },
+                        title = getString(R.string.auto_remove_recent),
+                        summary = getString(R.string.auto_remove_recent_sub)
+                    )
+                }
+            }
+            item {
+                SmallTitle("接口")
+                LedgerCard(Modifier.padding(horizontal = 12.dp)) {
+                    SwitchPreference(
+                        checked = enableScheme,
+                        onCheckedChange = {
+                            enableScheme = it
+                            settings.enableScheme = it
+                        },
+                        title = getString(R.string.scheme2),
+                        summary = getString(R.string.scheme_sub)
+                    )
+                    // 原版 tvSchemeDoc -> HelpActivity.start(asset support/scheme.html)
+                    ArrowPreference(
+                        title = getString(R.string.scheme_doc),
+                        onClick = { HelpActivity.start(this@MoreSettingActivity, SCHEME_DOC_URL) }
+                    )
+                }
+            }
         }
     }
 

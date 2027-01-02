@@ -169,14 +169,16 @@ flowchart LR
 
 ---
 
-## Phase 3：XML 页面分批迁往 Compose（暂缓 / 按需推进）
+## Phase 3：XML 页面分批迁往 Compose（进行中 / 按需推进）
 
-> **状态**：暂缓。试用期内不主动启动大规模 XML → Compose 迁移；仅在某个页面因修 Bug 或体验改造确实需要重写时，再顺手迁到 MD3E Compose。
+> **状态**：已按需重启第一批。`setting/` 设置模块全部页面（主设置页 + 17 个二级页）已于 2027-01-02 完成 MD3E Compose 迁移、删除 14 个旧布局 XML（`home_order_item.xml` 仍被 `extra/ChartHomeSettingActivity` 使用而保留）并通过 `compileDebugKotlin` / `testDebugUnitTest` / `assembleDebug` / `assemblePreview` 验证；其余模块仍按需推进。
 
 **目标**：后续如决定继续推进，可逐步消灭剩余 XML/ViewBinding 页面，统一 Android 端 UI 技术栈。
 
 按“从简单到复杂”的顺序分批迁移（每迁完一个包就删除对应的 XML 和 RecyclerView Adapter）：
-1. **第一批（静态/表单为主）**：`setting/`（设置页）、`manage/`（分类/标签/商家/成员/账本管理）。
+1. **第一批（静态/表单为主）**：
+   - [x] `setting/`（设置主页面及全部二级页已迁移 `GlassPage` + `LedgerPreference`，并清理 14 个废弃布局 XML；`home_order_item.xml` 及 `CommonSettingSwitch` / `CommonSettingTextView` / `CommonTextTipView` 仍被其他模块引用故保留）
+   - [ ] `manage/`（分类/标签/商家/成员/账本管理）
 2. **第二批（列表与卡片）**：`budget/`（预算与周期）、`bx/`（报销与预收支）、`account/`（账户页与详情）。
 3. **第三批（核心高频页）**：`detail/`（明细列表、搜索、回收站）、`chart/`（报表页）、`main/`（`HomeFragment` 与记一笔 `DetailCreateFragment`）。
 

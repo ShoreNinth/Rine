@@ -1,70 +1,103 @@
 package dev.shoreninth.rine.setting
 
-import android.os.Bundle
-import android.view.View
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import dev.shoreninth.rine.R
 import dev.shoreninth.rine.core.Settings
-import dev.shoreninth.rine.core.base.XxActivity
-import dev.shoreninth.rine.databinding.SettingFontScaleActivityBinding
+import dev.shoreninth.rine.ui.GlassPage
+import dev.shoreninth.rine.ui.LedgerCard
 
 /**
  * 字体大小（原版 com.cxincx.xxjz.setting.SettingFontScaleActivity，布局 setting_font_scale_activity.xml）。
  *
  * 滑块 9 ~ 13 对应 0.9f ~ 1.3f；示例文字按比例缩放并显示档位名（小号/标准/大号/超大/特大）。
- * 原版在 onBackPressedCompat / onStop 里落库，这里同样两处都保存，拖动时也实时保存，
- * 未返回就退出应用也不会丢。
+ * 原版用 px 直接乘缩放（16f * scale textSize），这里用 dp 转 sp 保持同一语义，
+ * 避免页面上下文的 fontScale（GlassPage attachBaseContext 已应用）造成二次缩放。
+ * 拖动时实时保存，未返回就退出应用也不会丢（原版 onStop 兜底）。
  */
-class FontScaleActivity : XxActivity() {
+class FontScaleActivity : GlassPage() {
 
-    private lateinit var binding: SettingFontScaleActivityBinding
     private val settings by lazy { Settings.get(this) }
+    private var sliderValue by mutableFloatStateOf(10f)
 
-    override fun initContentView() {
-        binding = SettingFontScaleActivityBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-    }
-
-    override fun getAppBarLiftTargetView(view: View?): View? = null
-
-    override fun initView(savedInstanceState: Bundle?) {
-        toolbar.title = getString(R.string.setting_font_scale)
-
-        binding.slider.valueFrom = 9f
-        binding.slider.valueTo = 13f
-        binding.slider.stepSize = 1f
-        binding.slider.value = SettingOptions.fontScaleSlider(settings.fontScale).toFloat()
-        updateView(settings.fontScale)
-
-        binding.slider.addOnChangeListener { _, value, fromUser ->
-            if (fromUser) {
-                val scale = SettingOptions.fontScaleValue(value.toInt())
-                updateView(scale)
-                settings.fontScale = scale
-            }
-        }
-    }
-
-    private fun updateView(scale: Float) {
-        binding.tv1.textSize = 16f * scale
-        binding.tv2.textSize = 14f * scale
-        binding.tv3.textSize = 11f * scale
-        binding.tvValue.textSize = 18f * scale
-        binding.tvValue.text = SettingOptions.fontScaleName(scale)
-    }
-
-    override fun onBackPressedCompat(): Boolean {
-        save()
-        return false
+    override fun onStart() {
+        super.onStart()
+        sliderValue = SettingOptions.fontScaleSlider(settings.fontScale).toFloat()
     }
 
     override fun onStop() {
         super.onStop()
-        save()
+        settings.fontScale = SettingOptions.fontScaleValue(sliderValue.toInt())
     }
 
-    private fun save() {
-        if (::binding.isInitialized) {
-            settings.fontScale = SettingOptions.fontScaleValue(binding.slider.value.toInt())
+    @Composable
+    override fun Content() {
+        val scale = SettingOptions.fontScaleValue(sliderValue.toInt())
+        val colors = MaterialTheme.colorScheme
+        val density = LocalDensity.current
+        // 原版：tv1 = 16px*scale、tv2 = 14px*scale、tv3 = 11px*scale、档位名 = 18px*scale
+        fun px(size: Float) = with(density) { (size * scale).dp.toSp() }
+
+        Page(getString(R.string.setting_font_scale)) {
+            item {
+                Column(
+                    Modifier.fillParentMaxHeight(0.72f).fillMaxWidth().padding(horizontal = 24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    Text("示例文本", fontSize = px(16f), color = colors.onSurface)
+                    Text("拖动滑块可设置字体大小", Modifier.padding(top = 16.dp),
+                        fontSize = px(14f), color = colors.onSurface)
+                    Text("应用内所有文字会同步缩放", Modifier.padding(top = 16.dp),
+                        fontSize = px(11f), color = colors.onSurfaceVariant)
+                }
+            }
+            item {
+                LedgerCard(Modifier.fillMaxWidth().padding(horizontal = 12.dp).padding(bottom = 64.dp)) {
+                    Text(
+                        SettingOptions.fontScaleName(scale),
+                        Modifier.fillMaxWidth().padding(vertical = 20.dp),
+                        textAlign = TextAlign.Center,
+                        fontSize = px(18f), fontWeight = FontWeight.SemiBold,
+                        color = colors.onSurface
+                    )
+                    Row(
+                        Modifier.padding(horizontal = 4.dp).padding(bottom = 16.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Image(painterResource(R.drawable.ic_format_font_size_decrease), null)
+                        Slider(
+                            value = sliderValue,
+                            onValueChange = { value ->
+                                sliderValue = value
+                                settings.fontScale = SettingOptions.fontScaleValue(value.toInt())
+                            },
+                            valueRange = 9f..13f,
+                            steps = 3,
+                            modifier = Modifier.weight(1f).padding(horizontal = 8.dp)
+                        )
+                        Image(painterResource(R.drawable.ic_format_font_size_increase), null)
+                    }
+                }
+            }
         }
     }
 }

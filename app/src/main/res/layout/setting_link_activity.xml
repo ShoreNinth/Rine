@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <dev.shoreninth.rine.widget.CommonTextTipView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="@dimen/content_margin" app:config_key="setting_link_tip" app:text_tip_text="长按明细 - 批量操作 - 关联，可将多笔明细关联在一起" />
-    <dev.shoreninth.rine.widget.CommonSettingSwitch android:id="@id/layout_link" android:layout_width="fill_parent" android:layout_height="wrap_content" app:cs_sub_title="在明细列表中点击带有关联标记的明细时，优先进入关联界面查看相关明细" app:cs_title="优先查看关联明细" />
-</LinearLayout>

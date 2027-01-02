@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <dev.shoreninth.rine.widget.CommonSettingSwitch android:id="@id/layout_bx_show" android:layout_width="fill_parent" android:layout_height="wrap_content" app:cs_title="@string/setting_bx_show" />
-    <dev.shoreninth.rine.widget.CommonSettingSwitch android:id="@id/layout_bx" android:layout_width="fill_parent" android:layout_height="wrap_content" app:cs_title="@string/setting_bx_include" />
-</LinearLayout>

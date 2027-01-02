@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:orientation="vertical" android:paddingBottom="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <dev.shoreninth.rine.widget.CommonTextTipView android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="@dimen/content_margin" app:config_key="lock_config_activity_tip" app:text_tip_text="为方便对账，仅在通过「返回键/返回手势」退出应用时立即上锁，其他方式离开主页将在1小时后自动上锁" />
-    <dev.shoreninth.rine.widget.CommonSettingSwitch android:id="@id/switch_finger" android:layout_width="fill_parent" android:layout_height="wrap_content" app:cs_title="@string/setting_finger" />
-    <dev.shoreninth.rine.widget.CommonSettingSwitch android:id="@id/switch_lock" android:layout_width="fill_parent" android:layout_height="wrap_content" app:cs_title="@string/lock_title" />
-    <dev.shoreninth.rine.widget.CommonSettingSwitch android:id="@id/switch_lock_can_create" android:layout_width="fill_parent" android:layout_height="wrap_content" app:cs_title="@string/lock_can_create" />
-</LinearLayout>
