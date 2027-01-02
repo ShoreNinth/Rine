@@ -70,7 +70,7 @@ Rine（`dev.shoreninth.rine`，原 OenTap / 一点记）是一个以本地优先
 ### 特殊与第三方 vendored 目录
 
 - `app/src/main/java/com/google/android/accessibility/selecttospeak/SelectToSpeakService.kt`：`AutoAccessibilityService` 的薄子类，在 `AndroidManifest.xml` 中注册为无障碍服务。不要重命名或移动其包名，除非同时更新 manifest 和无障碍配置。
-- 位于 `app/src/main/java/com/` 下的 **第三方 vendored 源码**（`hjq`、`thegrizzlylabs`；其余 6 个旧 UI 库 `andrognito`、`haibin`、`loper7`、`ogaclejapan`、`rd`、`yanzhenjie` 已在 Phase 2 删除）：视为只读的 vendored 库；除非修复具体 bug，否则避免编辑。
+- 位于 `app/src/main/java/com/` 下的 **第三方 vendored 源码**（仅剩 `thegrizzlylabs`；旧 UI 库与 `hjq` 均已删除）：视为只读的 vendored 库；除非修复具体 bug，否则避免编辑。
 - `app/src/main/assets/`：CSV 导入模板（`import.csv`、`import_template.csv`）和离线 HTML 帮助文档（`support/`）。
 - `app/src/debug/`：仅 debug 的 `AndroidManifest.xml` 和 ADB 广播测试接收器。
 - `app/src/test/`：JUnit 4 单元测试和测试夹具（`resources/ledger.lch`）。
@@ -177,6 +177,6 @@ Release 和 `preview` 构建启用 R8（`isMinifyEnabled = true`，`isShrinkReso
 
 - **语言与风格**：遵循 `kotlin.code.style=official`。面向用户的字符串和领域注释主要使用简体中文；请匹配周围文件的语言和风格。
 - **向后兼容**：保留 `xxjz://` 深链接、`bookId = 0L / 1L` 默认账本匹配、旧版 JSON 备份恢复以及 `.lch` 导入兼容性。
-- **范围纪律**：不要编辑 vendored 第三方 Java 包（`com.hjq.*`、`com.thegrizzlylabs.*` 等），除非任务明确针对它们。
+- **范围纪律**：不要编辑 vendored 第三方 Java 包（`com.thegrizzlylabs.*` 等），除非任务明确针对它们。
 - **验证**：逻辑变更后运行 `testDebugUnitTest`；在涉及 Gson 模型、Worker 或反射 View 时，检查 `assemblePreview`（或 `proguard-rules.pro`）。
 - **对话与审查语言**：所有回复、代码审查总结、修复建议及计划说明一律使用简体中文（代码标识符、文件路径、命令和必要的专有名词保持英文），除非用户要求使用其他语言。
