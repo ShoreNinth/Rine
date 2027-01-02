@@ -110,13 +110,31 @@ flowchart LR
 - [ ] **XML 弹窗与自定义输入控件**：迁移 `ChartSummarySheet`（`chart_summary_dialog.xml`）、`ChartTypePickerSheet`（`chart_type_picker_fragment.xml`）、`BackupDialogSheet`（`backup_dialog.xml` / `backup_import_dialog.xml`）、`DayPickerDialog`（`base_day_picker_dialog.xml`）、`KeyboardDialog` / `KeyboardWidget`（`widget_keyboard*.xml`）。
 - [ ] **废弃资源与旧基类清理**：清理已无引用的历史残留布局（如 `bx_confirm_activity.xml`、`pre_confirm_activity.xml`），待全部页面迁完后删除不再使用的 `CommonSetting*`、`CommonOptionTextView`、`DetailListAdapter`、`XxActivity`、`XxSettingActivity` 及配套 XML（**保留** Android RemoteViews 必需的桌面小组件与通知栏 XML：`app_widget_layout*.xml`、`miui_widget_layout*.xml`、`auto_notify_layout.xml`、`auto_widget_layout.xml`）。
 
-### 新 Android 标准适配（Android 15 / 16 / 17，随 Phase 3.5 同步推进）
+### 新 Android 标准与 AOSP 规范适配（Android 15 / 16 / 17，随 Phase 3.5 与测 Bug 同步推进）
+
+#### 1. 安全、权限与 Manifest 合规
+- [ ] **移除已废弃的 `security-crypto`**：`WebDavConfig` 统一收口到 Android Keystore + `Cipher(AES/GCM)`，删除 `androidx.security:security-crypto:1.1.0-alpha06` 依赖。
+- [ ] **收紧明文流量策略**：`AndroidManifest.xml` 将全局 `android:usesCleartextTraffic` 改为 `false`，如需兼容局域网 HTTP WebDAV 改用 `res/xml/network_security_config.xml` 精细放行。
+- [ ] **清理废弃/无效 Manifest 声明**：删除已废弃权限 `USE_FINGERPRINT`（仅保留 `USE_BIOMETRIC`）；移除 `SelectToSpeakService` 上对三方应用无效的 `android:persistent="true"` 并核查 `PROPERTY_SPECIAL_USE_FGS_SUBTYPE` 说明；评估移除 `android:largeHeap="true"`；补齐 Android 12+ `android:dataExtractionRules` 声明。
+- [ ] **16 KB 内存页对齐核验（Android 15/16+ 强制）**：检查打包 APK 中的原生 `.so`（如有）均符合 16 KB page alignment。
+- [ ] **清理已替代的 `uCrop` 残留**：已自研 `PhotoCropActivity` 替代裁剪流程后，评估清理 `com.github.yalantis:ucrop` 依赖、`UCropActivity` 声明与手工复制资源。
+
+#### 2. 废弃 Android API 清理
+- [ ] **统一迁移 Activity Result API**：将残余 15+ 处 `startActivityForResult` / `onActivityResult`（`StartupActivity`、`BackupActivity`、`BudgetEditActivity`、`BookEditActivity`、`ChartListActivity`、`SearchActivity`、`HomeSettingActivity`、`InstallmentCreateActivity`、`InstallmentDetailActivity`、`DetailRefundListActivity`、`SearchFilterActivity`、`DetailCalendarActivity` 等）全部替换为 `registerForActivityResult(ActivityResultContracts.*)`。
+- [ ] **预测性返回手势（Predictive Back）**：`AndroidManifest.xml` 显式配置并验证 `android:enableOnBackInvokedCallback="true"`；移除 `HomeSettingActivity` 残余的 `override fun onBackPressed()`，并将 `onBackPressedCompat()` 逐步收口到 `OnBackPressedDispatcher` / Compose `BackHandler`（及 SDK 36+ `androidx.navigationevent`）。
+
+#### 3. UI 交互与现代系统体验
 - [ ] **全量 Edge-to-Edge 与 Insets 规范化**：随页面迁入 `LedgerPage` / `Scaffold` 统一消费状态栏、手势导航栏、挖孔与 IME 软键盘 Insets，消除旧 `fitsSystemWindows` 与手动 `InsetsUtils` 补丁及底部按钮遮挡问题。
-- [ ] **预测性返回手势（Predictive Back）**：统一验证 `OnBackPressedDispatcher` / Compose `BackHandler`（及 SDK 36+ `NavigationEvent` 演进），覆盖搜索态、批量模式、抽屉与未保存草稿拦截。
+- [ ] **接入官方 SplashScreen API**：`StartupActivity` 迁往 `androidx.core:core-splashscreen`（`installSplashScreen()` + `setKeepOnScreenCondition`），消除 Android 12+ 双启动屏闪烁并清理 `startup_activity.xml`。
 - [ ] **大屏 / 折叠屏 / 自由窗口适应性（Android 16 API 36+）**：逐步审计并解除 `AndroidManifest.xml` 中非必要的 `android:screenOrientation="portrait"` 锁定，验证旋转、分屏与窗口尺寸变化下的状态保持与排版自适应。
-- [ ] **主题与视觉体系彻底统一**：在 `LedgerTheme` 中评估补齐非动态色下的品牌静态色板（对齐原 `Theme.OenTap` 的 `@color/md_theme_*`），消除 XML 与 Compose 共存期及全量迁移后的色彩与动效割裂。
-- [ ] **旧 View 依赖瘦身**：全量去 XML 后评估移除不再被引用的传统 View 依赖（`recyclerview`、`constraintlayout`、`cardview`、`flexbox`、`swiperefreshlayout`、`viewpager`、`viewBinding` 等），并验证 `assemblePreview`（R8）构建与包体表现。
-- [ ] **桌面小组件现代化（可选）**：评估将标准小组件（`AppWidget` / `AppWidget2`）迁往 Jetpack Glance 并适配 Android 17 小组件位图内存与刷新约束（MIUI 小组件按兼容性单独评估）。
+- [ ] **主题与视觉体系彻底统一**：在 `LedgerTheme` 中评估补齐非动态色下的品牌静态色板（对齐原 `Theme.OenTap` 的 `@color/md_theme_*`），消除 XML 与 Compose 共存期及全量迁移后的色彩与动效割裂；核查 `FontScaleHelper` 与 Android 14+ 200% 非线性字体缩放的协作表现。
+- [ ] **系统生态特性（按需补齐）**：为自适应启动图标补充 `<monochrome>` 层适配 Material You 主题图标；配置 `locales_config.xml` + `android:localeConfig` 支持 Android 13+ 按应用语言设置；评估将标准小组件（`AppWidget` / `AppWidget2`）迁往 Jetpack Glance 并适配 Android 17 小组件位图内存与刷新约束（MIUI 小组件按兼容性单独评估）。
+
+#### 4. 依赖治理、数据健壮性与质量基线
+- [ ] **开启 Debug `StrictMode` 与恢复 Android Lint**：在 `debug` 构建开启 `StrictMode`（捕获主线程磁盘 IO、未关闭资源与泄漏）；逐步开启 `app/build.gradle.kts` 中的 Lint 关键规则（`NewApi`、`Deprecated`、`MissingPermission` 等）辅助测 Bug。
+- [ ] **依赖标准化（`libs.versions.toml` + 版本对齐）**：将硬编码依赖迁至 Gradle Version Catalog；移除 `minSdk = 24` 下多余的 `multiDexEnabled = true`；对齐并升级滞后的 AndroidX 核心库（如 `activity-ktx` 与 `activity-compose` 对齐、`core-ktx`、`lifecycle-*`、`work-runtime-ktx`、`fragment-ktx`、`biometric`，保持 `material3:1.5.0` 约束不变）；全量去 XML 后瘦身传统 View 依赖并回归 `assemblePreview`（R8）。
+- [ ] **Room Schema 导出与迁移单测**：`AppDatabase` 开启 `exportSchema = true`（配置 `room.schemaLocation` 签入版本库），使用 `MigrationTestHelper` 为 `MIGRATION_2_3` ~ `MIGRATION_5_6` 及后续升级补充自动化迁移测试。
+- [ ] **性能与长期演进**：核心流程稳定后引入 **Baseline Profiles** 优化 Compose 冷启动与滑动帧率；中长期评估将 `core/Settings.kt` 由 `SharedPreferences` 渐进迁往 **Jetpack DataStore**；待 Android 17 适配稳定后将 `targetSdk` 由 `36` 推进至 `37`。
 
 ---
 
